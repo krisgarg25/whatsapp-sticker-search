@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sticker sheet</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  body { margin: 0; padding: 24px; background: #C5CDCA; font: 12px/1.2 Roboto, sans-serif; color: #171D1B; }
+  #sheet { display: grid; grid-template-columns: repeat(10, 150px); gap: 10px; }
+  figure { margin: 0; text-align: center; }
+  .stk { width: 150px; height: 150px; display: block; }
+</style>
+</head>
+<body>
+<div id="sheet"></div>
+<script src="stickers.js"></script>
+<script>
+  document.body.insertAdjacentHTML('afterbegin', Stickers.defs());
+  const only = new URLSearchParams(location.search).get('only');
+  document.getElementById('sheet').innerHTML = Stickers.ids()
+    .filter((id) => !only || id.includes(only))
+    .map((id) => `<figure>${Stickers.svg(id)}<figcaption>${id}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>

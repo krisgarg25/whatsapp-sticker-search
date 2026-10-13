@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ML Kit's telemetry library asks for this; drop it so nothing can leave the device. -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <!-- Lets the keyboard see the user's other keyboards, so it can hand back to one. -->
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.StickerSearch">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.GuideActivity"
+            android:exported="false"
+            android:label="@string/how_to_use"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <!-- "Find sticker" in the menu shown when text is selected, and in the share sheet for text. -->
+        <!--
+            No task affinity: the sheet must never join the main app's task, or opening it would
+            bring the whole app in front of the chat it is meant to float over.
+        -->
+        <activity
+            android:name=".ui.FindActivity"
+            android:autoRemoveFromRecents="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:label="@string/find_sticker"
+            android:theme="@style/Theme.StickerSearch.Sheet"
+            android:windowSoftInputMode="adjustResize|stateUnchanged" />
+
+        <!-- Each way in is its own entry, so Settings can switch one off without touching the others. -->
+        <activity-alias
+            android:name=".ui.FindFromSelection"
+            android:exported="true"
+            android:label="@string/find_sticker"
+            android:targetActivity=".ui.FindActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ui.FindFromShare"
+            android:exported="true"
+            android:label="@string/find_sticker"
+            android:targetActivity=".ui.FindActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
+        <service
+            android:name=".ime.StickerIme"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
+
+        <!-- The floating button. Off until the user turns it on in Accessibility settings. -->
+        <service
+            android:name=".bubble.BubbleService"
+            android:exported="true"
+            android:label="@string/bubble_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/bubble_service" />
+        </service>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

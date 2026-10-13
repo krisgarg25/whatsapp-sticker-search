@@ -1,0 +1,18 @@
+* text=auto
+
+# The Gradle wrapper scripts must keep the line endings their shells expect.
+gradlew text eol=lf
+*.bat text eol=crlf
+
+# Read line by line at runtime and compared byte for byte in tests: never convert.
+app/src/main/assets/** -text
+app/src/test/resources/** -text
+
+*.onnx binary
+*.jar binary
+*.png binary
+*.webp binary
+
+# Play Store text and graphics tooling, not part of the app.
+store-listing/** linguist-documentation
+logo-concepts/** linguist-documentation

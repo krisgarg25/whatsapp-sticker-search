@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest something Sticker Search should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The situation you were in, and what got in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+    validations:
+      required: true
+  - type: checkboxes
+    id: fits
+    attributes:
+      label: Does it fit the project
+      description: See CONTRIBUTING.md for the reasons behind these.
+      options:
+        - label: It works without an internet connection or any data leaving the phone
+        - label: It can be set up from the phone alone, with no computer, adb or root

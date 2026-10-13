@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+store-listing/node_modules/
+# A screen recording of a real phone, made for the Play Console; not for the public repo.
+store-listing/*.mp4
+.DS_Store
+Thumbs.db

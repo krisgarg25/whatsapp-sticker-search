@@ -1,0 +1,50 @@
+# Contributing to Sticker Search
+
+Bug reports, ideas and pull requests are welcome.
+
+## Reporting a bug
+
+Open an issue with the bug report form. The most useful things to include are:
+
+- your phone, Android version and WhatsApp version;
+- whether the sticker is still or animated;
+- for a sticker that arrived looking wrong, the text from **Settings → If a sticker arrived looking wrong** (tap it to copy).
+
+Please don't attach stickers that show other people without their say-so.
+
+## Building
+
+You need JDK 17 and the Android SDK.
+
+```bash
+./gradlew assembleDebug testDebugUnitTest
+```
+
+On Windows, use `gradlew.bat`. APKs land in `app/build/outputs/apk/debug/`, one per CPU type. The `x86_64` one is for the emulator; run the emulator with host GPU graphics (`-gpu host`), since software rendering has crashed it.
+
+The unit tests run on the JVM and take a few seconds. Add one when you change search ranking, the tokenizer, or the WebP and GIF code.
+
+## What this project keeps to
+
+These are the reasons the app is the way it is. A pull request that goes against one of them is unlikely to be merged.
+
+1. **Nothing leaves the phone.** The app has no internet permission, and that stays. No analytics, no crash reporting, no model downloads at runtime.
+2. **Everything can be set up from the phone.** No adb commands, root, Shizuku or other computer-side steps. The app is meant for the Play Store.
+3. **Ask for as little as possible.** Ways in that need no special permission, such as the text-selection menu, come first. The keyboard and the accessibility helper are optional extras and stay optional.
+4. **The user keeps their own keyboard.** Nothing should require typing on the Sticker Search keyboard.
+5. **Original stickers are never changed.** The app reads the folders it is given and writes only to its own storage.
+
+## Code style
+
+- Kotlin's official style (`kotlin.code.style=official`).
+- Match the code around your change: its naming, its comment density, its way of doing things.
+- Comments say why, in plain words. Measured thresholds carry the measurement that justifies them; see `data/Semantic.kt` for the pattern.
+- Text the user reads lives in `res/values/strings.xml` and is written the way you would say it to someone, not the way the code names it.
+
+[How it works](docs/HOW-IT-WORKS.md) explains each part of the code and where it lives.
+
+## Pull requests
+
+- Keep each pull request to one change.
+- Say what you tested, and on which phone or emulator. Sending behaviour differs between phones and WhatsApp versions, so "tested on a Pixel 8, Android 15, WhatsApp 2.26.39" is worth a lot.
+- By contributing, you agree that your contribution is released under the same licence as the rest of the project.

@@ -1,0 +1,116 @@
+package app.stickerfind.data
+
+/** Search by what a sticker shows, using the picture model's similarity between the query and each sticker. */
+object Semantic {
+    // Measured with MobileCLIP-S0 on test photos: right answers scored 0.20-0.30, unrelated
+    // pictures and nonsense queries topped out around 0.16-0.19.
+    const val MIN_SIMILARITY = 0.195f
+
+    /** How far behind the best match a sticker may be and still be shown. */
+    const val WINDOW = 0.06f
+    const val LIMIT = 40
+
+    fun rank(all: List<Sticker>, query: FloatArray): List<Sticker> {
+        val scored = ArrayList<Pair<Sticker, Float>>()
+        for (s in all) {
+            val e = s.embed ?: continue
+            var sim = 0f
+            for (i in e.indices) sim += e[i] * query[i]
+            if (sim >= MIN_SIMILARITY) scored.add(s to sim)
+        }
+        if (scored.isEmpty()) return emptyList()
+        val best = scored.maxOf { it.second }
+        return scored.filter { it.second >= best - WINDOW }
+            .sortedByDescending { it.second }
+            .take(LIMIT)
+            .map { it.first }
+    }
+
+    /** Word matches first (they're exact), then look-alikes that weren't already found. */
+    fun merge(byWords: List<Sticker>, byPicture: List<Sticker>): List<Sticker> {
+        if (byPicture.isEmpty()) return byWords
+        val seen = byWords.mapTo(HashSet()) { it.id }
+        return byWords + byPicture.filter { it.id !in seen }
+    }
+}
+
+/** Decides whether a newly found face belongs to a person we already know. */
+object FaceCluster {
+    // SFace on test portraits: same person 0.62-0.79, different people at most 0.37.
+    const val SAME_PERSON = 0.45f
+
+    /** Index of the closest centre that is close enough, or -1. Vectors are unit length. */
+    fun match(face: FloatArray, centres: List<FloatArray>): Int {
+        var best = -1
+        var bestSim = SAME_PERSON
+        for ((i, c) in centres.withIndex()) {
+            var sim = 0f
+            for (k in face.indices) sim += face[k] * c[k]
+            if (sim >= bestSim) {
+                bestSim = sim
+                best = i
+            }
+        }
+        return best
+    }
+
+    /** The centre of a group after one more face joins it, kept at unit length. */
+    fun absorb(centre: FloatArray, count: Int, face: FloatArray): FloatArray {
+        val out = FloatArray(centre.size) { centre[it] * count + face[it] }
+        var len = 0f
+        for (v in out) len += v * v
+        len = kotlin.math.sqrt(len)
+        if (len > 0f) for (i in out.indices) out[i] /= len
+        return out
+    }
+}
+
+/** A quick filter shown as a chip in the keyboard and the app. */
+class Chip(val id: String, val label: String, val matches: (Sticker) -> Boolean)
+
+object Chips {
+    const val ALL = "all"
+    private val EVERYTHING = setOf("all", "everything", "sticker", "stickers")
+    private val OTHER_NAMES = mapOf("person" to "People", "gif" to "Animated", "gifs" to "Animated")
+
+    /**
+     * Lets a selected word open a whole group instead of searching for it: "all", a group's name
+     * ("animals", or just "animal"), or a named person. Null means it's an ordinary search.
+     */
+    fun forWord(word: String, chips: List<Chip>): Chip? {
+        val w = Search.normalize(word)
+        if (w.isEmpty()) return null
+        if (w in EVERYTHING) return chips.firstOrNull { it.id == ALL }
+        return chips.firstOrNull { c ->
+            val label = Search.normalize(c.label)
+            c.id != ALL && (label == w || label == w + "s" || OTHER_NAMES[w] == c.label)
+        }
+    }
+
+    private val GROUP_ORDER = listOf("People", "Kids", "Characters", "Animals", "Food", "Emoji", "Words", "Things")
+
+    /** Named people first (that's what people look for), then the automatic groups that have anything in them. */
+    fun build(all: List<Sticker>, people: List<Person>, extras: Boolean): List<Chip> {
+        val out = ArrayList<Chip>()
+        out.add(Chip(ALL, "All") { true })
+        // Only worth a chip while it would narrow the list.
+        if (all.any { it.saved } && !all.all { it.saved }) out.add(Chip("saved", "Saved") { it.saved })
+        for (name in people.map { it.name }.filter { it.isNotBlank() }.distinct().sorted()) {
+            val words = Search.words(name).toSet()
+            out.add(Chip("person:$name", name) { s -> Search.words(s.people).any { it in words } })
+        }
+        for (g in GROUP_ORDER) {
+            // A detected face is better evidence of a person than the picture model's opinion.
+            val test: (Sticker) -> Boolean =
+                if (g == "People") { s -> s.group == g || s.personIds.isNotEmpty() } else { s -> s.group == g }
+            if (all.any(test)) out.add(Chip("group:$g", g, test))
+        }
+        if (all.any { it.animated }) out.add(Chip("animated", "Animated") { it.animated })
+        if (all.any { it.source == Sticker.PACKS }) out.add(Chip("packs", "WhatsApp packs") { it.source == Sticker.PACKS })
+        if (extras) {
+            out.add(Chip("tagged", "Tagged") { it.tags.isNotBlank() })
+            out.add(Chip("notext", "No text") { it.indexed && it.text.isBlank() })
+        }
+        return out
+    }
+}

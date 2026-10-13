@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- a round sticker face: one eye is a dot, the other a magnifying glass (drawn on a 256 grid) -->
+    <group
+        android:scaleX="0.29"
+        android:scaleY="0.29"
+        android:translateX="16.88"
+        android:translateY="16.88">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M28 128 A100 100 0 1 0 228 128 A100 100 0 1 0 28 128 Z M70 110 A14 14 0 1 0 98 110 A14 14 0 1 0 70 110 Z M177.55 134.28 A35 35 0 1 1 190.28 121.55 L212.33 143.6 A9 9 0 0 1 199.6 156.33 Z M140 104 A20 20 0 1 0 180 104 A20 20 0 1 0 140 104 Z M146.97 167.97 A66 66 0 0 1 77.03 167.97 A8 8 0 0 1 85.5 154.4 A50 50 0 0 0 138.5 154.4 A8 8 0 0 1 146.97 167.97 Z" />
+    </group>
+</vector>

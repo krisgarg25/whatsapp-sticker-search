@@ -1,0 +1,55 @@
+package app.stickerfind.ui
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import app.stickerfind.ml.Clip
+import java.util.concurrent.Executors
+
+/**
+ * Works out what a typed phrase looks like to the picture model, without holding up typing:
+ * [get] answers at once if it knows, and otherwise calls [onReady] a moment after typing stops.
+ */
+class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
+    private val app = ctx.applicationContext
+    private val ui = Handler(Looper.getMainLooper())
+    private val worker = Executors.newSingleThreadExecutor()
+    private var known: String? = null
+    private var vector: FloatArray? = null
+    private var wanted: String? = null
+
+    private val ask = Runnable {
+        val q = wanted ?: return@Runnable
+        worker.execute {
+            val v = try {
+                Clip.queryEmbedding(app, q)
+            } catch (e: Throwable) {
+                null
+            }
+            ui.post {
+                if (v != null && wanted == q) {
+                    known = q
+                    vector = v
+                    onReady()
+                }
+            }
+        }
+    }
+
+    fun get(query: String): FloatArray? {
+        // Shorter than this and the picture model matches half the collection.
+        if (query.length < 3) return null
+        if (known == query) return vector
+        if (wanted != query) {
+            wanted = query
+            ui.removeCallbacks(ask)
+            ui.postDelayed(ask, 300)
+        }
+        return null
+    }
+
+    fun close() {
+        ui.removeCallbacks(ask)
+        worker.shutdown()
+    }
+}

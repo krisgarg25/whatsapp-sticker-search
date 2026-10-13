@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticker Search: store listing preview</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 32px 24px 64px; background: #0b100f; color: #dee4e1; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #84d5c4; margin: 40px 0 12px; }
+  p { margin: 0; color: #bec9c5; }
+  img { display: block; max-width: 100%; height: auto; border-radius: 14px; }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .head img { width: 72px; border-radius: 18px; }
+  .feature { width: 1024px; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 14px; }
+  .shots a { flex: none; width: 250px; }
+  code { color: #bec9c5; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <img src="out/app-icon-512x512.png" alt="App icon">
+    <div><h1>Sticker Search</h1><p>Find your WhatsApp stickers by their words, what they show, or who is in them.</p></div>
+  </div>
+
+  <h2>Feature graphic · 1024 × 500</h2>
+  <img class="feature" src="out/feature-graphic-1024x500.png" alt="Feature graphic">
+
+  <h2>Phone screenshots · 1080 × 1920 · in upload order</h2>
+  <div class="shots">
+    <a href="out/phone-01-search-in-chat-1080x1920.png"><img src="out/phone-01-search-in-chat-1080x1920.png" alt="Stop scrolling. Start searching."></a>
+    <a href="out/phone-02-words-on-it-1080x1920.png"><img src="out/phone-02-words-on-it-1080x1920.png" alt="Type the words on it"></a>
+    <a href="out/phone-03-describe-it-1080x1920.png"><img src="out/phone-03-describe-it-1080x1920.png" alt="Or just describe it"></a>
+    <a href="out/phone-04-tap-a-face-1080x1920.png"><img src="out/phone-04-tap-a-face-1080x1920.png" alt="Or tap a face"></a>
+    <a href="out/phone-05-your-own-keyboard-1080x1920.png"><img src="out/phone-05-your-own-keyboard-1080x1920.png" alt="Keep your own keyboard"></a>
+    <a href="out/phone-06-animated-1080x1920.png"><img src="out/phone-06-animated-1080x1920.png" alt="Animated ones arrive moving"></a>
+    <a href="out/phone-07-sorted-1080x1920.png"><img src="out/phone-07-sorted-1080x1920.png" alt="Already sorted for you"></a>
+    <a href="out/phone-08-private-1080x1920.png"><img src="out/phone-08-private-1080x1920.png" alt="Nothing leaves your phone"></a>
+  </div>
+  <p>Click a screenshot for the full-size file. To change one, edit <code>src/shots.js</code> and run <code>node render.mjs</code>.</p>
+</main>
+</body>
+</html>

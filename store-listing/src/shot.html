@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sticker Search store graphic</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="stickers.js"></script>
+<script src="app-ui.js"></script>
+<script src="shots.js"></script>
+<script>
+  // shot.html?id=chat shows one graphic at its real size; render.mjs photographs it.
+  const id = new URLSearchParams(location.search).get('id');
+  const asset = ASSETS.find((a) => a.id === id);
+  if (asset) document.body.innerHTML = Stickers.defs() + asset.html();
+
+  // A headline line that is too long for its stage shrinks the whole headline, rather than wrapping.
+  function fitHeadlines() {
+    for (const h of document.querySelectorAll('.hl')) {
+      const room = h.parentElement.clientWidth;
+      const widest = Math.max(...[...h.querySelectorAll('.l')].map((l) => l.getBoundingClientRect().width));
+      if (widest > room) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * room / widest) + 'px';
+    }
+  }
+  window.ready = (async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.fonts].map((f) => f.load().catch(() => null)));
+    fitHeadlines();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  })();
+</script>
+</body>
+</html>

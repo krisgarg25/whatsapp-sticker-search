@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in Sticker Search doesn't work the way it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a WhatsApp chat
+        2. Type "birthday", select it and choose Find sticker
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem
+      options:
+        - Search results (text)
+        - Search results (picture)
+        - Faces and people
+        - Sending a sticker
+        - An animated sticker arrived frozen or was refused
+        - Reading the sticker folders
+        - Settings or set-up
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Galaxy S25, Android 16
+    validations:
+      required: true
+  - type: input
+    id: whatsapp
+    attributes:
+      label: WhatsApp version
+      description: WhatsApp → Settings → Help → App info
+      placeholder: 2.26.39
+  - type: input
+    id: version
+    attributes:
+      label: Sticker Search version
+      placeholder: "0.2"
+  - type: textarea
+    id: sent
+    attributes:
+      label: For a sticker that arrived looking wrong
+      description: Paste the text from Settings → If a sticker arrived looking wrong (tap it to copy).
+  - type: markdown
+    attributes:
+      value: Please don't attach stickers that show other people without their say-so.

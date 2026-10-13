@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tile">#49514F</color>
+
+    <color name="primary">#84D5C4</color>
+    <color name="on_primary">#00382F</color>
+    <color name="primary_container">#005046</color>
+    <color name="on_primary_container">#A0F2E0</color>
+    <color name="inverse_primary">#1A6B5E</color>
+
+    <color name="secondary">#B1CCC4</color>
+    <color name="on_secondary">#1C352F</color>
+    <color name="secondary_container">#2C433D</color>
+    <color name="on_secondary_container">#CCE8E0</color>
+
+    <color name="tertiary">#FFB59B</color>
+    <color name="on_tertiary">#5B1B02</color>
+    <color name="tertiary_container">#783116</color>
+    <color name="on_tertiary_container">#FFDBCF</color>
+
+    <color name="error">#FFB4AB</color>
+    <color name="on_error">#690005</color>
+    <color name="error_container">#93000A</color>
+    <color name="on_error_container">#FFDAD6</color>
+
+    <color name="surface">#0F1513</color>
+    <color name="on_surface">#DEE4E1</color>
+    <color name="surface_variant">#3F4946</color>
+    <color name="on_surface_variant">#BEC9C5</color>
+    <color name="outline">#899390</color>
+    <color name="outline_variant">#3F4946</color>
+    <color name="surface_dim">#0F1513</color>
+    <color name="surface_bright">#343B38</color>
+    <color name="surface_container_lowest">#0A0F0E</color>
+    <color name="surface_container_low">#171D1B</color>
+    <color name="surface_container">#1B211F</color>
+    <color name="surface_container_high">#252B29</color>
+    <color name="surface_container_highest">#303634</color>
+    <color name="inverse_surface">#DEE4E1</color>
+    <color name="inverse_on_surface">#2B3230</color>
+
+    <color name="ime_background">#1B211F</color>
+    <color name="ime_key">#363D3B</color>
+    <color name="ime_key_special">#272D2B</color>
+    <color name="ime_key_pressed">#505856</color>
+    <color name="ime_text">#DEE4E1</color>
+    <color name="ime_dim">#99A3A0</color>
+
+    <bool name="light_system_bars">false</bool>
+</resources>
