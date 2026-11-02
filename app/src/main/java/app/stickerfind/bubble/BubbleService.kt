@@ -19,6 +19,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.view.animation.DecelerateInterpolator
 import android.view.inputmethod.InputMethodManager
@@ -74,9 +75,14 @@ class BubbleService : AccessibilityService() {
             val pkg = event.packageName?.toString()
             if (pkg != null && pkg != "com.android.systemui" && !isKeyboard(pkg)) lastApp = pkg
         }
+        // Outside WhatsApp with no button up there is nothing to do, so don't even look at the windows.
+        if (bubble == null && lastApp != null && lastApp !in targets) {
+            ui.removeCallbacks(check)
+            return
+        }
         // Window changes arrive in bursts while a keyboard slides in; act once it settles.
         ui.removeCallbacks(check)
-        ui.postDelayed(check, 150)
+        ui.postDelayed(check, SETTLE_EVENTS_MS)
     }
 
     override fun onInterrupt() = Unit
@@ -142,6 +148,8 @@ class BubbleService : AccessibilityService() {
         val apps = all.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
         var sawAnyName = false
         for (w in apps) {
+            // Asking a window for its contents is a call into that app; only the ones in front matter.
+            if (!w.isFocused && !w.isActive) continue
             val pkg = try {
                 w.root?.packageName?.toString()
             } catch (e: Exception) {
@@ -301,7 +309,12 @@ class BubbleService : AccessibilityService() {
      * is back in front, switch to our keyboard, which finds the sticker in [Handoff] and sends it.
      */
     private fun send(s: Sticker) {
-        Handoff.put(s, currentKeyboard().takeIf { it.isNotEmpty() && !it.startsWith("$packageName/") }, keyboardHeight)
+        Handoff.put(
+            s,
+            currentKeyboard().takeIf { it.isNotEmpty() && !it.startsWith("$packageName/") },
+            keyboardHeight,
+            keepKeyboard = Prefs.sheetOpens(this) == Prefs.OPEN_TYPING,
+        )
         val started = SystemClock.uptimeMillis()
         ui.postDelayed(object : Runnable {
             override fun run() {
@@ -339,6 +352,33 @@ class BubbleService : AccessibilityService() {
 
     private var warmedAt = 0L
 
+    /**
+     * The sticker went in and the user's keyboard is selected again. Some chat apps leave it down
+     * after the sheet has been over them; if so, tap the message box, as the user would, so it
+     * comes back up. Waits while the switch back is still under way.
+     */
+    private fun reopenKeyboard(tries: Int) {
+        ui.postDelayed({
+            val all = try {
+                windows
+            } catch (e: Exception) {
+                emptyList()
+            }
+            when {
+                all.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } -> Unit
+                currentKeyboard().startsWith("$packageName/") -> if (tries > 1) reopenKeyboard(tries - 1)
+                else -> {
+                    val box = try {
+                        findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+                    } catch (e: Exception) {
+                        null
+                    }
+                    if (box != null && box.isEditable) box.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+                }
+            }
+        }, REOPEN_AFTER_MS)
+    }
+
     private fun sheetStillUp(): Boolean = try {
         windows.any { it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.root?.packageName?.toString() == packageName }
     } catch (e: Exception) {
@@ -372,15 +412,28 @@ class BubbleService : AccessibilityService() {
     private fun currentKeyboard() =
         Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD).orEmpty()
 
-    private fun isKeyboard(pkg: String) =
-        (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).enabledInputMethodList.any { it.packageName == pkg }
+    /** Called for every screen change in every app, so the list of keyboards is looked up once a minute, not each time. */
+    private fun isKeyboard(pkg: String): Boolean {
+        val now = SystemClock.uptimeMillis()
+        if (keyboardsAt == 0L || now - keyboardsAt > KEYBOARDS_EVERY_MS) {
+            keyboards = (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).enabledInputMethodList.map { it.packageName }.toSet()
+            keyboardsAt = now
+        }
+        return pkg in keyboards
+    }
+
+    private var keyboards: Set<String> = emptySet()
+    private var keyboardsAt = 0L
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 
     companion object {
         private const val SETTLE_MS = 350L
+        private const val SETTLE_EVENTS_MS = 200L
         private const val FIRST_LOOK_MS = 80L
-        private const val WARM_EVERY_MS = 20_000L
+        private const val WARM_EVERY_MS = 60_000L
+        private const val KEYBOARDS_EVERY_MS = 60_000L
+        private const val REOPEN_AFTER_MS = 450L
         private const val FIRST_SCREEN = 24
         private const val GIVE_UP_MS = 4_000L
         private const val HIDE_GRACE_MS = 600L
@@ -410,6 +463,12 @@ class BubbleService : AccessibilityService() {
             if (instance == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
             val imm = ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             return imm.enabledInputMethodList.any { it.packageName == ctx.packageName }
+        }
+
+        /** The sticker keyboard has switched back to the user's after a send; see [reopenKeyboard]. */
+        fun keyboardReturned() {
+            val service = instance ?: return
+            service.ui.post { service.reopenKeyboard(3) }
         }
 
         /** Returns false if the helper has gone away, in which case the caller should copy instead. */

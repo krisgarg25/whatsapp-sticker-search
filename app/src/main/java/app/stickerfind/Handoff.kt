@@ -28,9 +28,17 @@ object Handoff {
     @Volatile
     var keyboardHeight: Int = 0
 
-    fun put(s: Sticker, returnTo: String?, keyboardHeight: Int) {
+    /**
+     * The chat should be left with the user's keyboard up after the sticker goes in. The sheet
+     * closing takes the keyboard down with it, so the sticker keyboard brings it back.
+     */
+    @Volatile
+    var keepKeyboard: Boolean = false
+
+    fun put(s: Sticker, returnTo: String?, keyboardHeight: Int, keepKeyboard: Boolean) {
         this.returnTo = returnTo
         this.keyboardHeight = keyboardHeight
+        this.keepKeyboard = keepKeyboard
         stickerId = s.id
         at = System.currentTimeMillis()
     }

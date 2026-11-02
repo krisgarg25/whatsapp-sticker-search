@@ -6,7 +6,8 @@ import androidx.work.WorkerParameters
 
 class IndexWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
     override fun doWork(): Result {
-        Indexer.runOnce(applicationContext)
+        // Stops between stickers as soon as the phone is unplugged or picked up; the rest waits for next time.
+        Indexer.runOnce(applicationContext) { isStopped }
         return Result.success()
     }
 }

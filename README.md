@@ -82,8 +82,8 @@ Needs Android 10 or newer. Built for WhatsApp and WhatsApp Business.
 
 | File | For |
 | --- | --- |
-| `StickerSearch-0.2-arm64.apk` | current phones |
-| `StickerSearch-0.2-arm32.apk` | older 32-bit phones |
+| `StickerSearch-0.3-arm64.apk` | current phones |
+| `StickerSearch-0.3-arm32.apk` | older 32-bit phones |
 
 Open the APK on the phone to install it; Android will ask you to allow installs from the app you opened it with. Each APK is about 150 MB because the models are inside it.
 

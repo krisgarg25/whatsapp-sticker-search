@@ -222,7 +222,10 @@ class SettingsActivity : AppCompatActivity() {
                 "Opens",
                 listOf(Prefs.OPEN_TYPING, Prefs.OPEN_BROWSING),
                 listOf("Ready to type", "Ready to browse"),
-                listOf("Your keyboard stays up and you search straight away.", "Taller, with the keyboard down until you tap the search box."),
+                listOf(
+                    "Your keyboard stays up while you search, and is still up in the chat after you send.",
+                    "Taller, with the keyboard down until you tap the search box. It stays down after you send.",
+                ),
                 Prefs.sheetOpens(this),
             ) { Prefs.setSheetOpens(this, it) },
             choiceRow("Sticker size", sizes, sizeLabels, listOf("More on screen at once.", "", "Easier to see and tap."), Prefs.sheetSize(this)) {

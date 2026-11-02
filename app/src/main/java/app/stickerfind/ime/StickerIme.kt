@@ -44,6 +44,7 @@ import app.stickerfind.Outbox
 import app.stickerfind.Prefs
 import app.stickerfind.R
 import app.stickerfind.Thumbs
+import app.stickerfind.bubble.BubbleService
 import app.stickerfind.data.Chip
 import app.stickerfind.data.Chips
 import app.stickerfind.data.Repo
@@ -86,6 +87,8 @@ class StickerIme : InputMethodService() {
     private var chipsShown: String? = null
     private var notice: String? = null
     private var handingOff = false
+    private var windowUp = false
+    private var waitingToReturn = false
 
     private lateinit var pictures: PictureLookup
 
@@ -132,6 +135,21 @@ class StickerIme : InputMethodService() {
     }
 
     override fun onEvaluateFullscreenMode() = false
+
+    override fun onWindowShown() {
+        super.onWindowShown()
+        windowUp = true
+        // Up at last, so switching now leaves the user's keyboard up in the chat.
+        if (waitingToReturn) {
+            ui.removeCallbacks(switchBack)
+            ui.post(switchBack)
+        }
+    }
+
+    override fun onWindowHidden() {
+        windowUp = false
+        super.onWindowHidden()
+    }
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
@@ -820,6 +838,9 @@ class StickerIme : InputMethodService() {
         if (EditorInfoCompat.getContentMimeTypes(info).isEmpty()) return false
         val s = Handoff.take() ?: return false
         handingOff = true
+        // The sheet took the keyboard down as it closed. Coming up now, while the sticker is
+        // prepared, means the user's keyboard takes over already up instead of staying down.
+        if (Handoff.keepKeyboard && !windowUp) requestShowSelf(0)
         showCover(true)
         if (built) Thumbs.into(coverImage, s.uri, dp(84))
         send(s, handingOff = true)
@@ -846,8 +867,21 @@ class StickerIme : InputMethodService() {
         handingOff = false
         // Put the keys back only once the user's keyboard has taken over, so they never flash up.
         ui.postDelayed({ if (!handingOff && !Handoff.waiting) showCover(false) }, 600)
+        // Android keeps a keyboard up or down as it switches, so switch once this one is showing.
+        if (Handoff.keepKeyboard && !windowUp) {
+            waitingToReturn = true
+            ui.postDelayed(switchBack, SHOW_WAIT_MS)
+            return
+        }
+        switchBack.run()
+    }
+
+    private val switchBack = Runnable {
+        waitingToReturn = false
         val back = Handoff.returnTo
         if (back != null && imm().enabledInputMethodList.any { it.id == back }) switchInputMethod(back) else leave()
+        // Should the chat still end up without a keyboard, the helper taps its message box.
+        if (Handoff.keepKeyboard) BubbleService.keyboardReturned()
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
@@ -857,5 +891,6 @@ class StickerIme : InputMethodService() {
         const val CHIPS_DP = 34
         const val GRID_DP = 140
         const val KEY_DP = 44
+        const val SHOW_WAIT_MS = 700L
     }
 }

@@ -27,6 +27,7 @@ object Outbox {
     private const val TAG = "StickerSend"
     private const val DIR = "send/sticker"
     private const val FIT_DIR = "send/fit"
+    private const val FINE_FILE = "send/fine.txt"
     private const val DAY_MS = 24 * 60 * 60 * 1000L
     private const val GIF_SIDE = 384
     private const val GIF_FRAMES = 60
@@ -155,28 +156,44 @@ object Outbox {
             val app = ctx.applicationContext
             val enlarge = Prefs.enlargeSmall(app)
             val all = Repo.all.filter { it.name.substringAfterLast('.', "webp").lowercase() == "webp" }
+            val known = fineList(app)
+            val knownBefore = known.size
             var fine = 0
             var made = 0
             var failed = 0
             for ((i, s) in all.withIndex()) {
                 onProgress(i, all.size)
-                if (gentle) waitForQuiet()
+                if (gentle) {
+                    waitForQuiet()
+                    // Unasked-for work stops at the first sign of heat or a low battery; the next run carries on.
+                    if (!comfortable(app)) break
+                }
+                if (fineKey(s) in known) {
+                    fine++
+                    continue
+                }
                 val out = fitFile(app, s, enlarge)
                 if (out.length() > 0 && out.lastModified() >= s.modified) {
                     made++
                     continue
                 }
+                val started = android.os.SystemClock.elapsedRealtime()
                 try {
                     // Checked from the bytes, so stickers that already fit are never copied anywhere.
                     if (WebpWriter.check(read(app, s)).ok) {
                         fine++
+                        // Remembered, so the next run doesn't read every one of them all over again.
+                        known.add(fineKey(s))
                         continue
                     }
                     if (fitted(app, s, stage(app, s), gentle).file == out) made++ else failed++
                 } catch (e: Exception) {
                     failed++
                 }
+                // Fitting an animation is heavy; resting as long as it took keeps the phone cool.
+                if (gentle) Thread.sleep((android.os.SystemClock.elapsedRealtime() - started).coerceIn(50, 2_000))
             }
+            if (known.size != knownBefore) saveFineList(app, known)
             onProgress(all.size, all.size)
             Log.i(TAG, "prepared ${all.size}: $fine fine, $made fitted, $failed failed")
             return Prepared(all.size, fine, made, failed)
@@ -206,6 +223,30 @@ object Outbox {
     private fun waitForQuiet() {
         while (held.get() > 0 || Indexer.state.value.running) Thread.sleep(500)
     }
+
+    private fun comfortable(ctx: Context): Boolean {
+        val power = ctx.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+        if (power.currentThermalStatus >= android.os.PowerManager.THERMAL_STATUS_LIGHT || power.isPowerSaveMode) return false
+        val battery = ctx.getSystemService(Context.BATTERY_SERVICE) as android.os.BatteryManager
+        return battery.isCharging || battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY) !in 1 until 30
+    }
+
+    /** Stickers already known to keep to WhatsApp's rules, as "id:modified", so they aren't read again. */
+    private fun fineList(ctx: Context): MutableSet<String> = try {
+        File(ctx.cacheDir, FINE_FILE).readLines().toMutableSet()
+    } catch (e: Exception) {
+        HashSet()
+    }
+
+    private fun saveFineList(ctx: Context, keys: Set<String>) {
+        try {
+            File(ctx.cacheDir, FINE_FILE).apply { parentFile?.mkdirs() }.writeText(keys.joinToString("\n"))
+        } catch (e: Exception) {
+            // Only a shortcut; the next run checks them again.
+        }
+    }
+
+    private fun fineKey(s: Sticker) = "${s.id}:${s.modified}"
 
     private fun read(ctx: Context, s: Sticker): ByteArray =
         (ctx.contentResolver.openInputStream(Uri.parse(s.uri)) ?: error("no stream")).use { it.readBytes() }

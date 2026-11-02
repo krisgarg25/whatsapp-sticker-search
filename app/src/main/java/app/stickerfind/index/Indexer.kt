@@ -55,7 +55,8 @@ data class IndexState(
  */
 object Indexer {
     private const val TAG = "Indexer"
-    private const val MIN_GAP_MS = 15_000L
+    /** Opening the keyboard or the sheet over and over doesn't re-read the folder each time. */
+    private const val MIN_GAP_MS = 2 * 60_000L
     private const val MAX_DEPTH = 3
     private const val MAX_FILE_BYTES = 4 * 1024 * 1024
     private val IMAGE_EXT = setOf("webp", "png", "jpg", "jpeg", "gif")
@@ -82,8 +83,8 @@ object Indexer {
         scope.launch { runOnce(app) }
     }
 
-    /** Blocking. Call from a background thread. */
-    fun runOnce(app: Context) {
+    /** Blocking. Call from a background thread. [shouldStop] is asked between stickers. */
+    fun runOnce(app: Context, shouldStop: () -> Boolean = { false }) {
         if (!busy.compareAndSet(false, true)) return
         // Background priority keeps this on the phone's efficiency cores: slower, but cool and out of the way.
         val tid = Process.myTid()
@@ -91,7 +92,7 @@ object Indexer {
         Process.setThreadPriority(tid, Process.THREAD_PRIORITY_BACKGROUND)
         try {
             lastScan = SystemClock.elapsedRealtime()
-            scan(app)
+            scan(app, shouldStop)
         } catch (e: Exception) {
             Log.w(TAG, "scan failed", e)
             state.value = IndexState(error = e.message ?: "Indexing failed")
@@ -101,7 +102,7 @@ object Indexer {
         }
     }
 
-    private fun scan(app: Context) {
+    private fun scan(app: Context, shouldStop: () -> Boolean) {
         Repo.init(app)
         val tree = Prefs.treeUri(app) ?: return
         val files = listTree(app, tree, Sticker.CHATS)
@@ -158,7 +159,7 @@ object Indexer {
         var modelProblem: String? = null
         try {
             for ((i, p) in pending.withIndex()) {
-                if (!waitUntilComfortable(app, i, pending.size)) break
+                if (shouldStop() || !waitUntilComfortable(app, i, pending.size)) break
                 val started = SystemClock.elapsedRealtime()
                 try {
                     indexOne(app, p, latin, hindi, centres)?.let { modelProblem = it }
@@ -169,8 +170,10 @@ object Indexer {
                 }
                 state.value = IndexState(running = true, done = i + 1, total = pending.size)
                 if ((i + 1) % 20 == 0) Repo.reload()
-                // Rest a third as long as the sticker took, so the processor is never flat out for minutes.
-                Thread.sleep(((SystemClock.elapsedRealtime() - started) / 3).coerceIn(10, 400))
+                // Rest after each sticker, so the processor is never flat out for minutes: on battery as long
+                // as the sticker took (half speed), on the charger a third as long.
+                val took = SystemClock.elapsedRealtime() - started
+                Thread.sleep(if (charging(app)) (took / 3).coerceIn(10, 400) else took.coerceIn(50, 1_000))
             }
         } finally {
             latin.close()
@@ -219,9 +222,11 @@ object Indexer {
         return changed
     }
 
+    private fun charging(app: Context) = (app.getSystemService(Context.BATTERY_SERVICE) as BatteryManager).isCharging
+
     /**
-     * Holds off while the phone is warm, and stops for now if the battery is low and it isn't
-     * charging (the rest is picked up next time). Returns false to stop.
+     * Holds off as soon as the phone starts to warm, and stops for now if the battery is low and
+     * it isn't charging (the rest is picked up next time). Returns false to stop.
      */
     private fun waitUntilComfortable(app: Context, done: Int, total: Int): Boolean {
         val power = app.getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -234,14 +239,17 @@ object Indexer {
             }
         }
         var waited = 0L
-        while (power.currentThermalStatus >= PowerManager.THERMAL_STATUS_MODERATE && waited < MAX_COOL_MS) {
+        while (power.currentThermalStatus >= WARM && waited < MAX_COOL_MS) {
             state.value = IndexState(running = true, done = done, total = total, resting = "letting the phone cool")
             Thread.sleep(COOL_STEP_MS)
             waited += COOL_STEP_MS
         }
         // Still warm after a long wait: stop rather than push on. The next scan carries on.
-        return power.currentThermalStatus < PowerManager.THERMAL_STATUS_MODERATE
+        return power.currentThermalStatus < WARM
     }
+
+    /** The first sign of heat ("light" throttling), not the point where the phone is already struggling. */
+    private const val WARM = PowerManager.THERMAL_STATUS_LIGHT
 
     /** Returns a message if the picture or face model couldn't run; the sticker's text is indexed regardless. */
     private fun indexOne(
