@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krisgarg25.github.io/whatsapp-sticker-search/sitemap.xml

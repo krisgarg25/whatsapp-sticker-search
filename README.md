@@ -13,8 +13,9 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
 ![Internet permission: none](https://img.shields.io/badge/internet%20permission-none-1F7A6D)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Website](https://img.shields.io/badge/website-krisgarg25.github.io-1F7A6D)](https://krisgarg25.github.io/whatsapp-sticker-search/)
 
-**[⬇ Download the APK](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest)** · [Screenshots](#screenshots) · [Features](#features) · [Sound stickers](#sound-stickers) · [How it works](#how-it-works) · [Build](#build-from-source) · [FAQ](#faq)
+**[⬇ Download the APK](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest)** · [Website](https://krisgarg25.github.io/whatsapp-sticker-search/) · [Screenshots](#screenshots) · [Features](#features) · [Sound stickers](#sound-stickers) · [How it works](#how-it-works) · [Build](#build-from-source) · [FAQ](#faq)
 
 </div>
 
@@ -72,13 +73,13 @@ WhatsApp now has sound stickers: stickers that play a short sound when tapped. S
   3. **Keep it**: your sound stickers stay in the app, ready to play (three times over, as WhatsApp does), share as a video that plays with sound anywhere, or put into WhatsApp.
 - **Into WhatsApp with their sound.** WhatsApp lets only its own sticker maker add a sound, so no app can send a new one straight in. **Save to phone** puts the picture and the sound where WhatsApp's maker finds them, and the app lists the taps with WhatsApp's own button names. From then on it is one of your WhatsApp stickers.
 
-How WhatsApp stores and sends sound stickers, and why no app can attach one, is written up in **[docs/SOUND-STICKERS.md](docs/SOUND-STICKERS.md)**, from WhatsApp's own code and the public reports.
+How WhatsApp stores and sends sound stickers, and why no app can attach one, is written up in **[docs/SOUND-STICKERS.md](docs/SOUND-STICKERS.md)**, from WhatsApp's own code and the public reports. For a step-by-step version, see the guide **[How to make WhatsApp sound stickers](https://krisgarg25.github.io/whatsapp-sticker-search/sound-stickers/)**.
 
 ### Animated stickers that still move
 
 WhatsApp only plays a sticker another app hands it if the file is exactly 512 × 512 and under 500 KB, with every frame up for at least 8 ms and the whole loop no longer than 10 s. Many stickers break those rules, especially ones made in WhatsApp's own sticker maker, and then arrive frozen on the first frame or are refused.
 
-Sticker Search fits each sticker before it goes out, by the gentlest means that works, and never changes your original files. On the library it was built against (560 stickers), 407 needed nothing and 153 were fitted, none failing.
+Sticker Search fits each sticker before it goes out, by the gentlest means that works, and never changes your original files. On the library it was built against (560 stickers), 407 needed nothing and 153 were fitted, none failing. More in [Why WhatsApp animated stickers arrive frozen](https://krisgarg25.github.io/whatsapp-sticker-search/fix-frozen-animated-stickers/).
 
 ### A sticker library that sorts itself
 
@@ -117,7 +118,7 @@ The app is also in closed testing on Google Play. Or [build it from source](#bui
 3. In a WhatsApp chat, type a word, select it and choose **Find sticker** (it may be under ⋮).
 4. Open the **Sounds** tab to make your first sound sticker.
 
-To send with one tap, turn on the two switches in the **Send with one tap** card. Both are optional. The [user guide](docs/USER-GUIDE.md) covers every screen.
+To send with one tap, turn on the two switches in the **Send with one tap** card. Both are optional. The [user guide](docs/USER-GUIDE.md) covers every screen, and [How to search WhatsApp stickers](https://krisgarg25.github.io/whatsapp-sticker-search/search-whatsapp-stickers/) walks through search. What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## How it works
 
@@ -196,6 +197,7 @@ app/src/main/java/app/stickerfind/
   bubble/    the optional helper (round button, one-tap sending)
 app/src/main/assets/models/   the bundled models
 docs/                         user guide, how it works, sound sticker research
+site/                         the website (built by tools/build_site.py, published by GitHub Pages)
 store-listing/                Play Store text and the graphics on this page
 ```
 
