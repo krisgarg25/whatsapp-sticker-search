@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Behind the sticker being made: the same mid-tone as every sticker tile, so a white outline shows. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/tile" />
+    <corners android:radius="20dp" />
+</shape>

@@ -781,4 +781,16 @@
                 app:iconTint="?attr/colorOnSurface" />
         </LinearLayout>
     </LinearLayout>
+
+    <include layout="@layout/view_sounds" />
+
+    <!-- Search and Sounds. Shown once there is a sticker folder; hidden while the keyboard is up. -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurfaceContainer"
+        android:visibility="gone"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/main_tabs" />
 </LinearLayout>

@@ -54,6 +54,34 @@ object Ui {
         setOnClickListener { onClick() }
     }
 
+    /**
+     * The small speaker in the corner of a sound sticker's tile. Dark and see-through with a white
+     * glyph, so it reads on any sticker and in any theme, the keyboard's included.
+     */
+    fun soundBadge(ctx: Context) = android.widget.ImageView(ctx).apply {
+        setImageResource(R.drawable.ic_volume)
+        setColorFilter(android.graphics.Color.WHITE)
+        val pad = dp(ctx, 3)
+        setPadding(pad, pad, pad, pad)
+        background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(0xB3172220.toInt())
+        }
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+
+    /** The touch ripple for a sticker tile, kept inside its rounded corners. */
+    fun tileRipple(ctx: Context) = android.graphics.drawable.RippleDrawable(
+        android.content.res.ColorStateList.valueOf(color(ctx, com.google.android.material.R.attr.colorOnSurface) and 0x00FFFFFF or 0x29000000),
+        null,
+        rounded(android.graphics.Color.WHITE, dp(ctx, 16)),
+    )
+
+    fun soundBadgeParams(ctx: Context) = FrameLayout.LayoutParams(dp(ctx, 20), dp(ctx, 20)).apply {
+        gravity = Gravity.TOP or Gravity.END
+        setMargins(0, dp(ctx, 6), dp(ctx, 6), 0)
+    }
+
     fun chipParams(ctx: Context) = LinearLayout.LayoutParams(WRAP_CONTENT, dp(ctx, 36)).apply { marginEnd = dp(ctx, 6) }
 
     /** An outlined text box for a dialog. Returns the box to add and the field to read. */

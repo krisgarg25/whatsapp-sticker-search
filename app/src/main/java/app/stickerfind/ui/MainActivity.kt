@@ -40,6 +40,7 @@ import app.stickerfind.Prefs
 import app.stickerfind.R
 import app.stickerfind.Thumbs
 import app.stickerfind.data.Chips
+import app.stickerfind.data.MadeRepo
 import app.stickerfind.data.Repo
 import app.stickerfind.data.Search
 import app.stickerfind.data.Semantic
@@ -85,6 +86,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var emptyAction: Button
     private lateinit var selectionBar: View
     private lateinit var selectionCount: TextView
+    private lateinit var tabs: com.google.android.material.bottomnavigation.BottomNavigationView
+    private lateinit var sounds: View
+    private lateinit var soundTab: SoundTab
+    private var onSounds = false
+    private var imeUp = false
 
     private val adapter = GridAdapter()
     private val peopleAdapter = FaceStrip(prompt = "Name?", onHold = ::namePerson) { card ->
@@ -103,6 +109,17 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var pictures: PictureLookup
     private val repoListener: () -> Unit = { render() }
+    private val madeListener: () -> Unit = { if (::soundTab.isInitialized) soundTab.render() }
+
+    private val makeSound = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val id = result.data?.getLongExtra(SoundMakerActivity.EXTRA_MADE_ID, -1) ?: -1
+        if (result.resultCode == RESULT_OK && id >= 0) {
+            showTab(sounds = true)
+            soundTab.render()
+            // Straight on to using it: that is what it was made for.
+            sounds.post { soundTab.open(id) }
+        }
+    }
 
     private val pickFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
@@ -152,6 +169,12 @@ class MainActivity : AppCompatActivity() {
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
             v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            // The tabs step aside while typing, so the keyboard does not push them up into the results.
+            val up = ime.bottom > bars.bottom
+            if (up != imeUp) {
+                imeUp = up
+                v.post { renderTabs() }
+            }
             WindowInsetsCompat.CONSUMED
         }
 
@@ -184,6 +207,34 @@ class MainActivity : AppCompatActivity() {
         emptyAction = findViewById(R.id.emptyAction)
         selectionBar = findViewById(R.id.selectionBar)
         selectionCount = findViewById(R.id.selectionCount)
+        tabs = findViewById(R.id.tabs)
+        sounds = findViewById(R.id.sounds)
+        MadeRepo.init(this)
+        soundTab = SoundTab(
+            this,
+            sounds,
+            onMake = { makeSound.launch(Intent(this, SoundMakerActivity::class.java)) },
+            onShowChatSounds = {
+                chipId = Chips.SOUND
+                personKey = null
+                search.setText("")
+                showTab(sounds = false)
+            },
+        )
+        onSounds = savedInstanceState?.getBoolean(STATE_SOUNDS) ?: false
+        tabs.selectedItemId = if (onSounds) R.id.tab_sounds else R.id.tab_stickers
+        tabs.setOnItemSelectedListener { item ->
+            applyTab(sounds = item.itemId == R.id.tab_sounds)
+            true
+        }
+        tabs.setOnItemReselectedListener { item ->
+            // Tapping the tab already open goes back to the top, as in most apps.
+            if (item.itemId == R.id.tab_sounds) {
+                (sounds as androidx.core.widget.NestedScrollView).smoothScrollTo(0, 0)
+            } else {
+                grid.smoothScrollToPosition(0)
+            }
+        }
 
         findViewById<View>(R.id.folderBtn).setOnClickListener { chooseFolder() }
         findViewById<View>(R.id.settings).setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
@@ -258,11 +309,44 @@ class MainActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         Repo.addListener(repoListener)
+        MadeRepo.addListener(madeListener)
     }
 
     override fun onStop() {
         Repo.removeListener(repoListener)
+        MadeRepo.removeListener(madeListener)
+        app.stickerfind.sound.Playback.stop()
         super.onStop()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_SOUNDS, onSounds)
+    }
+
+    /** Switches tab from code; the tab bar's own listener then does the switching. */
+    private fun showTab(sounds: Boolean) {
+        val want = if (sounds) R.id.tab_sounds else R.id.tab_stickers
+        if (tabs.selectedItemId != want) tabs.selectedItemId = want else applyTab(sounds)
+    }
+
+    private fun applyTab(sounds: Boolean) {
+        if (sounds && selected.isNotEmpty()) clearSelection()
+        onSounds = sounds
+        if (sounds) {
+            imm().hideSoftInputFromWindow(search.windowToken, 0)
+            search.clearFocus()
+        } else {
+            app.stickerfind.sound.Playback.stop()
+        }
+        render()
+    }
+
+    private fun renderTabs() {
+        val folder = Setup.hasFolder(this)
+        tabs.visibility = if (folder && !imeUp) View.VISIBLE else View.GONE
+        library.visibility = if (folder && !onSounds) View.VISIBLE else View.GONE
+        sounds.visibility = if (folder && onSounds) View.VISIBLE else View.GONE
     }
 
     override fun onResume() {
@@ -297,7 +381,7 @@ class MainActivity : AppCompatActivity() {
         val helper = Setup.helperOn
 
         welcome.visibility = if (folder) View.GONE else View.VISIBLE
-        library.visibility = if (folder) View.VISIBLE else View.GONE
+        renderTabs()
         help.visibility = if (folder) View.VISIBLE else View.GONE
         welcomeError.text = indexState.error
         welcomeError.visibility = if (!folder && indexState.error != null) View.VISIBLE else View.GONE
@@ -327,6 +411,7 @@ class MainActivity : AppCompatActivity() {
             progress.setProgressCompat(indexState.done, true)
         }
         if (!folder) return
+        soundTab.render()
 
         // Direct sending is optional: once both switches are on, or the user has said "not now", the card goes.
         val setUp = keyboard && helper
@@ -680,8 +765,25 @@ class MainActivity : AppCompatActivity() {
         line("Text on it", s.text)
         if (s.indexed && s.text.isBlank()) line("Text on it", "None found")
         line("Also found by", s.alt)
-        line("Group", listOf(s.group, if (s.animated) getString(R.string.animated) else "").filter { it.isNotBlank() }.joinToString(" · "))
+        line(
+            "Group",
+            listOf(s.group, if (s.animated) getString(R.string.animated) else "", if (s.hasSound) getString(R.string.sound_group) else "")
+                .filter { it.isNotBlank() }.joinToString(" · "),
+        )
         line("People", s.people)
+        line("About it", s.about)
+        if (s.hasSound) {
+            line(
+                getString(R.string.sound_detail_label),
+                getString(
+                    when {
+                        s.saved -> R.string.sound_detail_saved
+                        Prefs.savedUri(this) == null -> R.string.sound_detail_unknown
+                        else -> R.string.sound_detail_unsaved
+                    },
+                ),
+            )
+        }
 
         val (box, input) = Ui.textField(this, R.string.tags_hint, s.tags, R.string.tags_helper)
         column.addView(box, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(20) })
@@ -690,10 +792,18 @@ class MainActivity : AppCompatActivity() {
             .setView(Ui.padded(android.widget.ScrollView(this).apply { addView(column) }))
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.save) { _, _ -> Repo.setTags(listOf(s.id), input.text.toString()) }
+            // Any sticker can become the picture of a new sound sticker.
+            .setNeutralButton(R.string.details_add_sound) { _, _ ->
+                makeSound.launch(Intent(this, SoundMakerActivity::class.java).putExtra(SoundMakerActivity.EXTRA_STICKER_ID, s.id))
+            }
             .show()
     }
 
     private fun dp(v: Int) = Ui.dp(this, v)
+
+    private companion object {
+        const val STATE_SOUNDS = "on_sounds"
+    }
 
     // ---- grid ----
 
@@ -789,12 +899,15 @@ class MainActivity : AppCompatActivity() {
             val isSelected = s.id in selected
             holder.image.contentDescription = buildString {
                 append(s.text.ifBlank { s.tags.ifBlank { "Sticker" } })
+                if (s.hasSound) append(", with sound")
                 if (isSelected) append(", selected")
             }
             val label = listOf(s.people, s.tags).filter { it.isNotBlank() }.joinToString(" ")
             holder.tag.text = label
             holder.tag.visibility = if (label.isBlank()) View.GONE else View.VISIBLE
-            holder.moving.visibility = if (s.animated) View.VISIBLE else View.GONE
+            // A sound sticker gets the speaker instead: the sound is the thing worth knowing about.
+            holder.moving.setImageResource(if (s.hasSound) R.drawable.ic_volume else R.drawable.ic_play)
+            holder.moving.visibility = if (s.animated || s.hasSound) View.VISIBLE else View.GONE
             holder.tick.visibility = if (isSelected) View.VISIBLE else View.GONE
             holder.image.setBackgroundResource(if (isSelected) R.drawable.bg_tile_selected else R.drawable.bg_tile)
             holder.cell.setOnClickListener { if (selected.isEmpty()) showDetails(s) else toggle(s) }

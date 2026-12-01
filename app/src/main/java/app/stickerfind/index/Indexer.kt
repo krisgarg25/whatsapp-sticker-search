@@ -21,6 +21,7 @@ import app.stickerfind.data.FileEntry
 import app.stickerfind.data.Pending
 import app.stickerfind.data.Repo
 import app.stickerfind.data.Sticker
+import app.stickerfind.data.StickerMeta
 import app.stickerfind.ml.Clip
 import app.stickerfind.ml.Faces
 import app.stickerfind.ml.WebpFrames
@@ -73,8 +74,9 @@ object Indexer {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val busy = AtomicBoolean(false)
 
+    /** Starts a gap in the past, so the first scan isn't skipped when the app opens within minutes of the phone starting. */
     @Volatile
-    private var lastScan = 0L
+    private var lastScan = -MIN_GAP_MS
 
     /** Cheap to call often: it does nothing if a scan is running or one finished moments ago. */
     fun kick(ctx: Context, force: Boolean = false) {
@@ -145,6 +147,7 @@ object Indexer {
         } else if (Repo.db.setSaved(emptySet())) {
             changed = true
         }
+        if (readMeta(app, shouldStop)) changed = true
         if (changed) Repo.reload()
 
         val pending = Repo.db.pending()
@@ -220,6 +223,24 @@ object Indexer {
         val wanted = Repo.db.keptUris()
         dir.listFiles()?.forEach { if (Uri.fromFile(it).toString() !in wanted) it.delete() }
         return changed
+    }
+
+    /**
+     * Reads what WhatsApp wrote into each new sticker file: whether it is a sound sticker, and
+     * what its maker called it. Only the file's metadata is looked at, so this is quick, and it
+     * runs before the slow text and picture work so sound stickers show up straight away.
+     * Returns true if any sticker was read.
+     */
+    private fun readMeta(app: Context, shouldStop: () -> Boolean): Boolean {
+        val todo = Repo.db.missingMeta()
+        for (p in todo) {
+            if (shouldStop()) return true
+            val bytes = readHead(app, Uri.parse(p.uri))
+            val meta = bytes?.let { StickerMeta.read(it) }
+            Repo.db.setMeta(p.id, meta?.soundSha.orEmpty(), meta?.searchText.orEmpty(), bytes?.let(::fingerprint))
+        }
+        if (todo.isNotEmpty()) Log.i(TAG, "read the metadata of ${todo.size} stickers")
+        return todo.isNotEmpty()
     }
 
     private fun charging(app: Context) = (app.getSystemService(Context.BATTERY_SERVICE) as BatteryManager).isCharging

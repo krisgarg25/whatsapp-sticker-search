@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about sound stickers: WhatsApp's own ones in the library, and the maker. -->
+<resources>
+    <!-- Tabs -->
+    <string name="tab_stickers">Stickers</string>
+    <string name="tab_sounds">Sounds</string>
+
+    <!-- WhatsApp's sound stickers in the library -->
+    <string name="sound_group">Sound</string>
+    <string name="sound_detail_label">Sound</string>
+    <string name="sound_detail_saved">Plays a sound when tapped in WhatsApp. WhatsApp has this sticker saved, so it goes out with its sound when you send it from here.</string>
+    <string name="sound_detail_unsaved">Plays a sound when tapped in WhatsApp. The sound itself stays inside WhatsApp, so it only comes along while WhatsApp keeps this sticker among your favourites or recent stickers. Send it once from WhatsApp, or add it to your favourites there.</string>
+    <string name="sound_detail_unknown">Plays a sound when tapped in WhatsApp. The sound itself stays inside WhatsApp, so it comes along while WhatsApp keeps this sticker among your favourites or recent stickers. Add WhatsApp’s saved-stickers folder in Settings to see which ones it keeps.</string>
+    <string name="details_add_sound">Add a sound</string>
+
+    <!-- The Sounds tab -->
+    <string name="sounds_hero_title">Stickers that talk</string>
+    <string name="sounds_hero_body">Pick a photo or one of your stickers, record your voice or take a sound from a song or a video, and keep it here. In WhatsApp it plays when tapped.</string>
+    <string name="sounds_make">Make a sound sticker</string>
+    <plurals name="sounds_in_chats">
+        <item quantity="one">%d sound sticker in your chats</item>
+        <item quantity="other">%d sound stickers in your chats</item>
+    </plurals>
+    <string name="sounds_in_chats_body">Search shows them under Sound, marked with a speaker.</string>
+    <string name="sounds_made">Made here</string>
+    <string name="sounds_made_hint">Tap to use · speaker to hear</string>
+    <string name="sounds_empty_title">Nothing made yet</string>
+    <string name="sounds_empty_body">Your sound stickers are kept here, ready whenever you want them.</string>
+    <string name="sounds_how_title">How they get into WhatsApp</string>
+    <string name="sounds_how_body">WhatsApp only lets its own sticker maker add a sound to a sticker, so no app can send one straight in. Sticker Search makes the picture and the sound to WhatsApp’s rules, saves them to your phone, and shows you the few taps in WhatsApp that put them together. After that it is one of your WhatsApp stickers, sound and all, and Search finds it under Sound.</string>
+    <string name="sounds_tile_length">%1$s of sound</string>
+    <string name="sounds_play_named">Play the sound of %1$s</string>
+    <string name="sounds_tile_description">%1$s, sound sticker, %2$s</string>
+    <string name="sounds_untitled">Sound sticker</string>
+
+    <!-- The maker -->
+    <string name="maker_title">New sound sticker</string>
+    <string name="maker_step_picture">1 · Picture</string>
+    <string name="maker_step_sound">2 · Sound</string>
+    <string name="maker_step_name">3 · Name</string>
+    <string name="maker_pick_title">Choose a picture</string>
+    <string name="maker_pick_body">A photo, or one of your stickers</string>
+    <string name="maker_photo">Photo</string>
+    <string name="maker_sticker">Your stickers</string>
+    <string name="maker_hear">Hear it as WhatsApp plays it</string>
+    <string name="shape_rounded">Rounded</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_whole">Whole</string>
+    <string name="maker_outline">White outline</string>
+    <string name="maker_crop_hint">Drag to move · pinch to zoom · double-tap to start over</string>
+    <string name="maker_sound_prompt">Record your voice, or take the sound from a song or a video. You choose which part plays.</string>
+    <string name="maker_record">Record</string>
+    <string name="maker_record_again">Record again</string>
+    <string name="maker_audio">Audio file</string>
+    <string name="maker_video">From a video</string>
+    <string name="maker_play">Play the chosen part</string>
+    <string name="maker_stop">Stop</string>
+    <string name="maker_remove">Remove</string>
+    <string name="maker_louder">Make it louder</string>
+    <string name="maker_length">%1$s of up to %2$d s</string>
+    <string name="maker_range">%1$s to %2$s · %3$s</string>
+    <string name="maker_trim_hint_long">Drag the highlighted part to choose what plays, or its edges to make it shorter. WhatsApp allows up to %1$d s for %2$s.</string>
+    <string name="maker_trim_hint_short">Drag the edges of the highlighted part to trim it. WhatsApp allows up to %1$d s for %2$s.</string>
+    <string name="maker_limit_still">a still sticker</string>
+    <string name="maker_limit_animated">a moving sticker</string>
+    <string name="maker_trimmed_for_animated">A moving sticker can have up to 5 s of sound, so the sound was shortened</string>
+    <string name="maker_from_recording">your recording</string>
+    <string name="maker_from_file">an audio file</string>
+    <string name="maker_from_video">a video</string>
+    <string name="maker_name_hint">Name it</string>
+    <string name="maker_name_helper">So you can find it, and its saved files have a name you recognise</string>
+    <string name="maker_private">Made on this phone. Nothing is uploaded.</string>
+    <string name="maker_save">Save sound sticker</string>
+    <string name="maker_working">Working…</string>
+    <string name="maker_missing_both">Choose a picture and a sound</string>
+    <string name="maker_missing_picture">Now choose a picture</string>
+    <string name="maker_missing_sound">Now add a sound</string>
+    <string name="maker_ready">Ready · %1$s of sound</string>
+    <string name="maker_photo_failed">Couldn’t open that photo</string>
+    <string name="maker_sticker_failed">Couldn’t read that sticker</string>
+    <string name="maker_no_sound">That file has no sound in it</string>
+    <string name="maker_sound_failed">Couldn’t read the sound in that file</string>
+    <string name="maker_save_failed">Couldn’t save it. Try again, or with a different picture or sound.</string>
+    <string name="maker_discard_title">Throw this sticker away?</string>
+    <string name="maker_discard_body">The picture and sound you chose haven’t been saved.</string>
+    <string name="maker_keep_editing">Keep editing</string>
+    <string name="maker_discard">Throw away</string>
+
+    <!-- The microphone -->
+    <string name="mic_why_title">Use the microphone?</string>
+    <string name="mic_why_body">Sticker Search listens only while you are recording, and the recording stays on this phone. The app has no internet access, so it can’t send it anywhere. Android asks next.</string>
+    <string name="mic_why_continue">Continue</string>
+    <string name="mic_denied_title">The microphone is off for Sticker Search</string>
+    <string name="mic_denied_body">To record, allow the microphone in the app’s settings: Permissions, then Microphone. You can still use an audio file or a video’s sound instead.</string>
+
+    <!-- Recording -->
+    <string name="record_title">Record a sound</string>
+    <string name="record_hint">Tap to record</string>
+    <string name="record_hint_on">Recording… tap to stop</string>
+    <string name="record_hint_done">Keep it, or record again</string>
+    <string name="record_limit">Up to %1$d s. You choose which part plays next.</string>
+    <string name="record_start">Start recording</string>
+    <string name="record_stop">Stop recording</string>
+    <string name="record_again">Again</string>
+    <string name="record_use">Use this</string>
+    <string name="record_done">Recorded %1$s</string>
+    <string name="record_failed">Couldn’t start recording. Another app may be using the microphone.</string>
+    <string name="record_too_short">That was too short to use</string>
+
+    <!-- Picking a sticker from the library -->
+    <string name="pick_sticker_title">Choose a sticker</string>
+    <string name="pick_sticker_none">Your stickers appear here once they have been read.</string>
+    <string name="pick_sticker_nothing">Nothing matches “%1$s”</string>
+
+    <!-- Using a made sound sticker -->
+    <string name="use_meta">%1$s of sound · made %2$s</string>
+    <string name="use_play">Play</string>
+    <string name="use_whatsapp_title">Put it in WhatsApp, with its sound</string>
+    <string name="use_whatsapp_body">WhatsApp adds sounds only in its own sticker maker. Save the picture and the sound to your phone, then a few taps in WhatsApp put them together.</string>
+    <string name="use_whatsapp_body_animated">WhatsApp adds sounds only in its own sticker maker. Save it to your phone as a video with the sound inside, then a few taps in WhatsApp turn it into a sticker that keeps the sound.</string>
+    <string name="use_whatsapp_save">Save to phone</string>
+    <string name="use_saving">Saving…</string>
+    <string name="use_save_failed">Couldn’t save it to your phone</string>
+    <string name="use_whatsapp_saved">Saved. Now in WhatsApp:</string>
+    <string name="use_open_whatsapp">Open WhatsApp</string>
+    <string name="use_step_open">In any chat, open the stickers and tap “Create sticker”.</string>
+    <string name="use_step_picture">Pick the photo “%1$s”. It is the newest one.</string>
+    <string name="use_step_sound">Tap “Add sound”, then “File”, and pick “%1$s” (in Downloads, Sticker Search). Then tap “Use this sound”.</string>
+    <string name="use_step_video">Pick the video “%1$s”. It is the newest one.</string>
+    <string name="use_step_original">WhatsApp keeps the video’s sound as “Original sound”; “Add sound” shows it.</string>
+    <string name="use_step_send">Send it. WhatsApp keeps it in your stickers, with its sound.</string>
+    <string name="use_share_video">Share as a video</string>
+    <string name="use_share_video_detail">Plays with its sound in any app</string>
+    <string name="use_share_sound">Share the sound</string>
+    <string name="use_share_sound_detail">As an audio file</string>
+    <string name="use_rename">Rename</string>
+    <string name="use_delete">Delete</string>
+    <string name="use_delete_title">Delete “%1$s”?</string>
+    <string name="use_delete_body">It is removed from Sticker Search. Copies already saved to your phone or added to WhatsApp stay where they are.</string>
+    <string name="use_making_video">Making the video…</string>
+    <string name="use_preparing">Getting it ready…</string>
+    <string name="use_share_failed">Couldn’t get it ready to share</string>
+</resources>

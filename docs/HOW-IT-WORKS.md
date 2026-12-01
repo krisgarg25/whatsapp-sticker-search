@@ -11,6 +11,7 @@ A tour of the code for anyone who wants to change it, or wants to know what the 
 - [Getting a sticker into the chat](#getting-a-sticker-into-the-chat)
 - [Fitting stickers to WhatsApp's rules](#fitting-stickers-to-whatsapps-rules)
 - [Which stickers WhatsApp has saved](#which-stickers-whatsapp-has-saved)
+- [Sound stickers](#sound-stickers)
 - [Where things live](#where-things-live)
 - [Theme and logo](#theme-and-logo)
 
@@ -169,6 +170,19 @@ WhatsApp names a sticker in its own collection by the SHA-256 of the file. Its s
 
 WhatsApp deletes a sticker's file along with the chat it was in, favourite or not. So every saved sticker gets a copy in the app's own storage while its file is still there. The copy takes over once the file has gone, and is dropped when WhatsApp no longer has the sticker saved.
 
+## Sound stickers
+
+`data/StickerMeta.kt`, `sound/`, `ui/SoundMakerActivity.kt`, `ui/SoundTab.kt`, `ui/SoundUseSheet.kt`
+
+WhatsApp writes a small JSON object into every sticker's EXIF block. A sound sticker's has `"sound-sha256"`, the fingerprint of its sound clip; the clip itself stays in WhatsApp's private storage, and WhatsApp attaches it when it sends a sticker whose file it recognises. So:
+
+- **Indexing** reads each file's EXIF once (`StickerDb.missingMeta`, quick, before the text and picture work). It stores the sound fingerprint, and the description WhatsApp's maker lets people type, which search treats like text on the sticker.
+- **Sending** never fits a sound sticker (`Outbox.fitted`): any change to the file would change its fingerprint and lose the sound.
+- **Making** one: `sound/AudioCodec` decodes any audio or video with `MediaExtractor` and `MediaCodec` into mono 16-bit samples (`Pcm`), `Trim` is the window that plays, `Recorder` reads the microphone into memory, and `Playback` plays clips three times, as WhatsApp does. The finished clip is AAC in an `.m4a`. `StickerArt` draws a framed photo into the 512 × 512 square and writes it as a WebP of at most 100 KB; `VideoMaker` writes an H.264 + AAC MP4 of the sticker with its sound, filling YUV frames through `Image` so it works with any encoder's layout. `SoundExport` saves into Pictures, Download and Movies through `MediaStore`, which needs no permission.
+- **Storing**: a `made` table and `files/made/<id>/sticker.webp` and `sound.m4a`, managed by `MadeRepo`.
+
+No app can hand WhatsApp a sound: its message box takes images only, third-party packs have no sound, and its send-sticker command is allow-listed. [Sound stickers](SOUND-STICKERS.md) has the details and the sources.
+
 ## Where things live
 
 | Path | What it holds |
@@ -177,9 +191,11 @@ WhatsApp deletes a sticker's file along with the chat it was in, favourite or no
 | `ml/Clip.kt`, `ml/ClipTokenizer.kt` | Picture and query embeddings, groups |
 | `ml/Faces.kt` | Face detection, alignment and identity vectors |
 | `ml/WebpFrames.kt`, `ml/WebpWriter.kt`, `ml/GifEncoder.kt` | Reading and writing animated WebP, GIF conversion |
-| `data/StickerDb.kt`, `data/Repo.kt` | The SQLite index: `stickers`, `saved`, `people`, `faces` |
+| `data/StickerDb.kt`, `data/Repo.kt` | The SQLite index: `stickers`, `saved`, `people`, `faces`, `made` |
 | `data/Search.kt`, `data/Semantic.kt` | Word ranking, picture ranking, face clustering, group chips |
 | `StickerFit.kt`, `Outbox.kt`, `Handoff.kt` | Fitting, staging and handing over a sticker |
+| `data/StickerMeta.kt`, `data/Made.kt` | What WhatsApp writes into a sticker file; sound stickers made here |
+| `sound/` | Decoding, trimming, recording, playing and encoding sounds; drawing stickers; MP4s; saving to the phone |
 | `ui/` | Main screen, sticker sheet, settings and the guide |
 | `ime/StickerIme.kt` | The sticker keyboard |
 | `bubble/BubbleService.kt` | The helper: round button and one-tap sending |

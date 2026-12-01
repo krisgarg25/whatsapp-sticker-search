@@ -30,6 +30,9 @@ object Outbox {
     private const val FINE_FILE = "send/fine.txt"
     private const val DAY_MS = 24 * 60 * 60 * 1000L
     private const val GIF_SIDE = 384
+
+    /** How a sound sticker is sent: untouched, so WhatsApp recognises it and puts its sound back. */
+    const val SOUND_NOTE = "original file, a sound sticker, sent untouched so WhatsApp can add its sound"
     private const val GIF_FRAMES = 60
     private val MIME_BY_EXT = mapOf(
         "webp" to "image/webp",
@@ -49,9 +52,13 @@ object Outbox {
      * The forms to try, best first, for a sticker of [plain] type. Still stickers go under
      * WhatsApp's sticker type. Animated ones go under it too by default, so WhatsApp takes them as
      * a sticker with no GIF preview or "send as" question; GIF and the plain image stay as fallbacks.
+     * A sound sticker always goes as a sticker first, whatever the setting: as a GIF it would lose
+     * its sound for certain.
      */
-    fun formsFor(animated: Boolean, animatedAs: String, plain: String): List<String> =
-        if (animated) {
+    fun formsFor(animated: Boolean, animatedAs: String, plain: String, sound: Boolean = false): List<String> =
+        if (sound) {
+            listOf(WA_STICKER, plain, GIF)
+        } else if (animated) {
             when (animatedAs) {
                 Prefs.AS_GIF -> listOf(GIF, WA_STICKER, plain)
                 Prefs.AS_WEBP -> listOf(plain, WA_STICKER, GIF)
@@ -70,7 +77,7 @@ object Outbox {
         val plain = plainMime(file)
         val stickerTypeOk = plain == "image/webp" &&
             (targetPackage?.startsWith("com.whatsapp") == true || WA_STICKER in accepted)
-        for (form in formsFor(s.animated, Prefs.animatedAs(ctx), plain)) {
+        for (form in formsFor(s.animated, Prefs.animatedAs(ctx), plain, s.hasSound)) {
             if (form == WA_STICKER && !stickerTypeOk) continue
             if (accepted.none { ClipDescription.compareMimeTypes(form, it) }) continue
             // A conversion that fails just means trying the next form, not failing the send.
@@ -97,6 +104,9 @@ object Outbox {
      */
     private fun fitted(ctx: Context, s: Sticker, original: File, gentle: Boolean = false): Fitted {
         if (!Prefs.fit(ctx) || original.extension.lowercase() != "webp") return Fitted(original, "original file")
+        // WhatsApp finds a sound sticker's sound by the fingerprint of the file, so changing a single
+        // byte would make it arrive silent. WhatsApp made these itself, to its own rules.
+        if (s.hasSound) return Fitted(original, SOUND_NOTE)
         val enlarge = Prefs.enlargeSmall(ctx)
         // One at a time per sticker: a send must not start the same work a warm-up is halfway through.
         synchronized(locks.getOrPut(s.id) { Any() }) {
@@ -168,7 +178,7 @@ object Outbox {
                     // Unasked-for work stops at the first sign of heat or a low battery; the next run carries on.
                     if (!comfortable(app)) break
                 }
-                if (fineKey(s) in known) {
+                if (s.hasSound || fineKey(s) in known) {
                     fine++
                     continue
                 }
@@ -267,7 +277,7 @@ object Outbox {
         val file = stage(ctx, s)
         val plain = plainMime(file)
         val asGif = try {
-            if (s.animated && Prefs.animatedAs(ctx) == Prefs.AS_GIF) gif(ctx, s, file) else null
+            if (s.animated && !s.hasSound && Prefs.animatedAs(ctx) == Prefs.AS_GIF) gif(ctx, s, file) else null
         } catch (e: Exception) {
             null
         }
@@ -341,6 +351,8 @@ object Outbox {
     fun prune(ctx: Context) {
         val now = System.currentTimeMillis()
         dir(ctx).listFiles()?.forEach { if (it.isFile && it.lastModified() < now - DAY_MS) it.delete() }
+        // Videos and sounds made for sharing a sound sticker; the app that took them has its own copy.
+        File(ctx.cacheDir, "send/share").listFiles()?.forEach { if (it.isFile && it.lastModified() < now - DAY_MS) it.delete() }
         // Fitted copies take real work to make, so they stay until they've gone unused for a good while.
         File(ctx.cacheDir, FIT_DIR).listFiles()?.forEach { if (it.lastModified() < now - 60 * DAY_MS) it.delete() }
     }

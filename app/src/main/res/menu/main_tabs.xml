@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two halves of the app: finding stickers, and making sound stickers. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tab_stickers"
+        android:icon="@drawable/ic_search"
+        android:title="@string/tab_stickers" />
+    <item
+        android:id="@+id/tab_sounds"
+        android:icon="@drawable/ic_graphic_eq"
+        android:title="@string/tab_sounds" />
+</menu>

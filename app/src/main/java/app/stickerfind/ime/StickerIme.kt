@@ -55,6 +55,7 @@ import app.stickerfind.index.Indexer
 import app.stickerfind.ui.MainActivity
 import app.stickerfind.ui.PictureLookup
 import app.stickerfind.ui.StickerDiff
+import app.stickerfind.ui.Ui
 import java.util.concurrent.Executors
 
 /**
@@ -712,7 +713,7 @@ class StickerIme : InputMethodService() {
         var cell = 0
         private var items: List<Sticker> = emptyList()
 
-        inner class Holder(val image: ImageView) : RecyclerView.ViewHolder(image)
+        inner class Holder(val cellView: FrameLayout, val image: ImageView, val sound: ImageView) : RecyclerView.ViewHolder(cellView)
 
         fun submit(list: List<Sticker>) {
             // Rebinding restarts every animation, so leave the grid alone when nothing changed.
@@ -725,8 +726,8 @@ class StickerIme : InputMethodService() {
         override fun getItemCount() = items.size
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+            val frame = FrameLayout(this@StickerIme).apply { layoutParams = RecyclerView.LayoutParams(cell, MATCH_PARENT) }
             val image = ImageView(this@StickerIme).apply {
-                layoutParams = RecyclerView.LayoutParams(cell, MATCH_PARENT)
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 setPadding(dp(7), dp(7), dp(7), dp(7))
                 // A mid-tone tile, so white lettering shows up as well as black does.
@@ -739,13 +740,17 @@ class StickerIme : InputMethodService() {
                 )
                 foreground = ripple()
             }
-            return Holder(image)
+            frame.addView(image, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            val sound = Ui.soundBadge(this@StickerIme)
+            frame.addView(sound, Ui.soundBadgeParams(this@StickerIme))
+            return Holder(frame, image, sound)
         }
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val s = items[position]
-            holder.image.layoutParams = holder.image.layoutParams.apply { width = cell }
-            holder.image.contentDescription = s.text.ifBlank { s.tags.ifBlank { "Sticker" } }
+            holder.cellView.layoutParams = holder.cellView.layoutParams.apply { width = cell }
+            holder.image.contentDescription = s.text.ifBlank { s.tags.ifBlank { "Sticker" } } + if (s.hasSound) ", with sound" else ""
+            holder.sound.visibility = if (s.hasSound) View.VISIBLE else View.GONE
             Thumbs.into(holder.image, s.uri, cell, s.animated)
             holder.image.setOnClickListener { if (tagTarget == null) send(s) }
             holder.image.setOnLongClickListener {

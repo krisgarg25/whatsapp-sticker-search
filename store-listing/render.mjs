@@ -63,10 +63,21 @@ if (args[0] === '--page') {
   await shoot(base + args[1], Number(args[2]), Number(args[3]), path.join(out, args[4]));
 } else {
   await page.goto(base + 'shot.html?list', { waitUntil: 'networkidle0' });
-  const assets = await page.evaluate(() => window.ASSETS.map(({ id, file, w, h, scale }) => ({ id, file, w, h, scale })));
+  const assets = await page.evaluate(() => window.ASSETS.map(({ id, file, w, h, scale, slices }) => ({ id, file, w, h, scale, slices })));
   for (const a of assets) {
-    if (args[0] && !a.file.includes(args[0])) continue;
+    if (args[0] && !a.file.includes(args[0]) && !(a.slices || []).some((f) => f.includes(args[0]))) continue;
     await shoot(`${base}shot.html?id=${a.id}`, a.w, a.h, path.join(out, a.file), a.scale);
+    // A panorama is cut into its screenshots, side by side, each the width of one.
+    if (a.slices) {
+      const whole = PNG.sync.read(fs.readFileSync(path.join(out, a.file)));
+      const w = whole.width / a.slices.length;
+      a.slices.forEach((name, i) => {
+        const part = new PNG({ width: w, height: whole.height });
+        PNG.bitblt(whole, part, i * w, 0, w, whole.height, 0, 0);
+        fs.writeFileSync(path.join(out, name), PNG.sync.write(part, { colorType: 2, inputHasAlpha: true }));
+        console.log(`out/${name}  ${w} x ${whole.height}`);
+      });
+    }
   }
 }
 

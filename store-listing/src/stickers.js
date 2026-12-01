@@ -263,6 +263,16 @@
   def('bahutBadhiya', fit(burst(50, 52, 45, 34, 14, '#FFD23F') + T('बहुत', 46, 48, 24, { font: 'Rozha One', fill: '#E0352B', sw: 0, shadow: null, rot: -5 }) + T('बढ़िया!', 53, 74, 24, { font: 'Rozha One', fill: '#231C2E', sw: 0, shadow: null, rot: -5 }), 0.9, -2));
   def('areWah', fit(`<path d="M18 18 h64 a12 12 0 0 1 12 12 v30 a12 12 0 0 1 -12 12 h-34 l-16 16 l2 -16 h-16 a12 12 0 0 1 -12 -12 v-30 a12 12 0 0 1 12 -12Z" fill="#7B5CFF"/>` + T('अरे', 50, 42, 21, { font: 'Baloo 2', weight: 800, fill: '#FFD23F', sw: 0, shadow: null }) + T('वाह!', 50, 64, 21, { font: 'Baloo 2', weight: 800, fill: '#fff', sw: 0, shadow: null }), 0.9, -3));
 
+  // ---- sound ----
+  // A speaker with sound coming out of it: the mark for stickers that talk.
+  def('speaker', burst(50, 50, 46, 38, 16, '#FFD23F', 0.1) +
+    `<path d="M22 40 h12 l18 -15 v50 l-18 -15 h-12 a4 4 0 0 1 -4 -4 v-12 a4 4 0 0 1 4 -4Z" fill="#1F7A6D" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>` +
+    line('M60 38 Q67 50 60 62', 4, INK) + line('M67 30 Q79 50 67 70', 4, INK) + line('M74 23 Q90 50 74 77', 4, '#F4543B'));
+  def('micLoud', fit(`<rect x="38" y="12" width="24" height="42" rx="12" fill="#7B5CFF" stroke="${INK}" stroke-width="2.6"/>` +
+    line('M30 44 Q30 64 50 64 Q70 64 70 44', 3.2) + line('M50 64 V76 M40 78 H60', 3.2) +
+    T('HELLO!', 50, 96, 19, { font: 'Bangers', fill: '#FFD23F', sw: 4.5, rot: -4, ls: 1 }), 0.86, -1));
+  def('aaah', fit(burst(50, 50, 46, 34, 13, '#3D8BFF') + T('AAAH!', 50, 60, 30, { font: 'Bangers', fill: '#fff', sw: 5, rot: -7, ls: 1 }), 0.9, -2));
+
   const wrap = (inner, cls, box = '0 0 100 100') =>
     `<svg class="stk ${cls || ''}" viewBox="${box}" aria-hidden="true"><g filter="url(#diecut)">${inner}</g></svg>`;
 

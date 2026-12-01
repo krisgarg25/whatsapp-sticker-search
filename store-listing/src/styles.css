@@ -278,3 +278,74 @@ body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; 
 .chat.has-toolbar .c-body { padding-bottom: 66px; }
 .bubble { bottom: 64px; }
 
+
+
+/* ---- sound stickers ---- */
+.moving.snd { opacity: .92; background: #172220; color: #fff; width: 22px; height: 22px; top: 8px; right: 8px; }
+.photo-stk { position: relative; flex: none; border-radius: 50%; padding: 7px; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.28); }
+.photo-stk .ps-in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: linear-gradient(180deg, #3D8BE0 0%, #6FB3D9 55%, #A4C77E 100%); }
+.photo-stk .facecrop { background: transparent; transform: scale(1.08) translateY(6%); }
+.mk-top { padding-left: 12px; color: var(--on-surface); }
+.mk-top .a-id { margin-left: 16px; }
+.mk-body { flex: 1; min-height: 0; padding: 0 14px; overflow: hidden; }
+.mk-sec { padding: 6px; font-weight: 500; font-size: 14px; color: var(--primary); }
+.mk-card { border-radius: 22px; background: var(--sc-low); padding: 12px; }
+.mk-stage { position: relative; height: 222px; border-radius: 18px; background: var(--tile); display: grid; place-items: center; }
+.mk-fab { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--primary-container); color: var(--on-primary-container); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.mk-seg { display: flex; margin-top: 10px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--outline); overflow: hidden; }
+.mk-seg span { flex: 1; height: 38px; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--on-surface); }
+.mk-seg span + span { border-left: 1px solid var(--outline); }
+.mk-seg span.on { background: var(--secondary-container); color: var(--on-secondary-container); }
+.wv { position: relative; height: 78px; border-radius: 14px; background: var(--sc-highest); overflow: hidden; }
+.wv-bars { position: absolute; inset: 10px; display: flex; align-items: center; gap: 2px; }
+.wv-bars i { flex: 1; border-radius: 2px; background: var(--on-surface-variant); opacity: .38; }
+.wv-bars i.in { background: var(--primary); opacity: 1; }
+.wv-win { position: absolute; top: 4px; bottom: 4px; border-radius: 10px; background: color-mix(in srgb, var(--primary) 18%, transparent); box-shadow: inset 0 0 0 2.5px var(--primary); }
+.wv-win .g { position: absolute; top: 0; bottom: 0; width: 8px; border-radius: 4px; background: var(--primary); }
+.wv-win .g.l { left: -3px; }
+.wv-win .g.r { right: -3px; }
+.wv-head { position: absolute; top: 8px; bottom: 8px; width: 2px; background: var(--on-surface); }
+.mk-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.mk-play { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); }
+.mk-tx { flex: 1; min-width: 0; }
+.mk-len { font-weight: 500; font-size: 14px; }
+.mk-rng { font-size: 12px; line-height: 16px; color: var(--on-surface-variant); white-space: nowrap; }
+.mk-src { display: flex; gap: 6px; margin-top: 10px; }
+.mk-src span { flex: 1; height: 64px; border-radius: 20px; background: var(--secondary-container); color: var(--on-secondary-container); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500; }
+.mk-bottom { flex: none; padding: 10px 16px 26px; background: var(--sc); }
+.mk-ready { text-align: center; font-size: 12px; color: var(--on-surface-variant); margin-bottom: 8px; }
+.mk-save { height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: var(--on-primary); font-weight: 500; font-size: 14px; }
+.st-body { flex: 1; min-height: 0; padding: 0 14px; overflow: hidden; }
+.st-hero { border-radius: 22px; padding: 16px; background: var(--primary-container); color: var(--on-primary-container); }
+.st-h { margin-top: 6px; font-weight: 600; font-size: 22px; line-height: 28px; }
+.st-p { margin: 4px 0 12px; font-size: 13px; line-height: 18px; }
+.st-chat { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 20px; background: var(--sc-low); }
+.st-chat > svg { width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: var(--primary-container); color: var(--on-primary-container); }
+.st-chat b { display: block; font-weight: 500; font-size: 14px; }
+.st-chat span { font-size: 12px; color: var(--on-surface-variant); }
+.sounds .a-people-h { padding: 14px 4px 6px; }
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.st-tile .tile { position: relative; aspect-ratio: 1; height: auto; display: grid; place-items: center; padding: 10px; }
+.st-tile .tile > .stk { width: 100%; height: 100%; }
+.st-spk { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #172220; color: #fff; }
+.st-n { margin-top: 6px; font-weight: 500; font-size: 14px; }
+.st-l { font-size: 12px; color: var(--on-surface-variant); }
+.st-tabs { flex: none; height: 72px; padding-bottom: 14px; display: flex; background: var(--sc); }
+.st-tabs span { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 500; color: var(--on-surface-variant); }
+.st-tabs span.on svg { padding: 3px 18px; width: 60px; height: 30px; border-radius: 15px; background: var(--secondary-container); color: var(--on-secondary-container); box-sizing: border-box; }
+
+/* ---- the panorama: eight screenshots that make one picture ---- */
+.stage.pano { width: 8640px; height: 1920px; background: #0D2420; }
+.stage.pano::before, .stage.pano::after { display: none; }
+.pano-bg { position: absolute; left: 0; top: 0; z-index: 0; }
+.pano-dots { position: absolute; inset: 0; z-index: 1; background-image: radial-gradient(rgba(255,255,255,.16) 3.2px, transparent 3.8px); background-size: 36px 36px; mix-blend-mode: soft-light; }
+.panel { position: absolute; top: 0; width: 1080px; height: 1920px; z-index: 3; color: var(--fg); }
+.panel > * { position: absolute; }
+.trail { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; }
+.trail path { fill: none; stroke-linecap: round; }
+.pano .seam { z-index: 9; }
+.pano .phone-wrap { z-index: 4; }
+.pano .mag { z-index: 6; }
+.pano .fl { z-index: 5; }
+.pano .copy { z-index: 7; }
+.pano .note, .pano .arrow { z-index: 8; }

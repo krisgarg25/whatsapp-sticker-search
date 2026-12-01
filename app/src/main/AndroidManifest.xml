@@ -7,6 +7,15 @@
         android:name="android.permission.INTERNET"
         tools:node="remove" />
 
+    <!--
+        Only for recording a sound for a sticker, asked for the first time "Record" is tapped. Not
+        needed for anything else; a phone without a microphone can still use files and videos.
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
     <queries>
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
@@ -39,6 +48,15 @@
             android:exported="false"
             android:label="@string/settings"
             android:parentActivityName=".ui.MainActivity" />
+
+        <!-- Kept through rotation and folding, so a recording or a framed photo isn't lost halfway. -->
+        <activity
+            android:name=".ui.SoundMakerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/maker_title"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
 
         <activity
             android:name=".ui.GuideActivity"

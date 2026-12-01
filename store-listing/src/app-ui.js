@@ -16,6 +16,14 @@
     backspace: 'M22,3H7c-0.69,0 -1.23,0.35 -1.59,0.88L0,12l5.41,8.11c0.36,0.53 0.9,0.89 1.59,0.89h15c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2zM19,15.59L17.59,17 14,13.41 10.41,17 9,15.59 12.59,12 9,8.41 10.41,7 14,10.59 17.59,7 19,8.41 15.41,12 19,15.59z',
     shift: 'M12,4 L3,13 h5 v7 h8 v-7 h5z',
     enter: 'M19,7v4H5.83l3.58,-3.59L8,6l-6,6 6,6 1.41,-1.41L5.83,13H21V7z',
+    volume: 'M3,9v6h4l5,5V4L7,9H3zM16.5,12c0,-1.77 -1.02,-3.29 -2.5,-4.03v8.05c1.48,-0.73 2.5,-2.25 2.5,-4.02zM14,3.23v2.06c2.89,0.86 5,3.54 5,6.71s-2.11,5.85 -5,6.71v2.06c4.01,-0.91 7,-4.49 7,-8.77s-2.99,-7.86 -7,-8.77z',
+    mic: 'M12,14c1.66,0 2.99,-1.34 2.99,-3L15,5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zM17.3,11c0,3 -2.54,5.1 -5.3,5.1S6.7,14 6.7,11H5c0,3.41 2.72,6.23 6,6.72V21h2v-3.28c3.28,-0.48 6,-3.3 6,-6.72h-1.7z',
+    note: 'M12,3v10.55c-0.59,-0.34 -1.27,-0.55 -2,-0.55 -2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4V7h4V3h-6z',
+    movie: 'M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4c-1.1,0 -1.99,0.9 -1.99,2L2,18c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4z',
+    stop: 'M6,6h12v12H6z',
+    check: 'M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41,-1.41z',
+    eq: 'M7,18h2V6H7v12zM11,22h2V2h-2v20zM3,14h2v-4H3v4zM15,18h2V6h-2v12zM19,10v4h2v-4h-2z',
+    add: 'M19,13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
   };
   // The logo, as one path on a 256 grid: the eyes and smile are holes.
   const FACE = 'M28 128 A100 100 0 1 0 228 128 A100 100 0 1 0 28 128 Z M70 110 A14 14 0 1 0 98 110 A14 14 0 1 0 70 110 Z M177.55 134.28 A35 35 0 1 1 190.28 121.55 L212.33 143.6 A9 9 0 0 1 199.6 156.33 Z M140 104 A20 20 0 1 0 180 104 A20 20 0 1 0 140 104 Z M146.97 167.97 A66 66 0 0 1 77.03 167.97 A8 8 0 0 1 85.5 154.4 A50 50 0 0 0 138.5 154.4 A8 8 0 0 1 146.97 167.97 Z';
@@ -43,7 +51,7 @@
     const s = typeof t === 'string' ? { id: t } : t;
     return `<div class="cell"><div class="tile${s.selected ? ' sel' : ''}">${Stickers.svg(s.id)}</div>` +
       (s.tag ? `<span class="tagl">${esc(s.tag)}</span>` : '') +
-      (s.anim ? `<span class="moving">${ic('play', 12)}</span>` : '') + `</div>`;
+      (s.sound ? `<span class="moving snd">${ic('volume', 12)}</span>` : s.anim ? `<span class="moving">${ic('play', 12)}</span>` : '') + `</div>`;
   };
 
   /** people: [{ who, name }]; an empty name is someone still to be named. */
@@ -110,11 +118,61 @@
       { dark, cls: 'chat' + (kb ? ' has-kb' : '') + (sheetOpts ? ' has-sheet' : '') + (toolbar ? ' has-toolbar' : '') });
   }
 
+  /** A sound's wave: bars, with the chosen part [a, b) (fractions) picked out. */
+  function wave(n, a, b, seed = 7) {
+    let x = seed;
+    const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+    const bars = [];
+    for (let i = 0; i < n; i++) {
+      const t = i / n;
+      // Bursts of sound with quiet between them, like a voice.
+      const env = Math.max(0, Math.sin(t * Math.PI * 5.3 + 0.4)) ** 0.6 * (0.55 + 0.45 * Math.sin(t * 9.1)) + 0.06;
+      const h = Math.max(0.06, Math.min(1, env * (0.55 + rnd() * 0.6)));
+      bars.push(`<i style="height:${(h * 100).toFixed(0)}%" class="${t >= a && t < b ? 'in' : ''}"></i>`);
+    }
+    return `<div class="wv"><div class="wv-bars">${bars.join('')}</div><div class="wv-win" style="left:calc(10px + (100% - 20px) * ${a});width:calc((100% - 20px) * ${b - a})"><i class="g l"></i><i class="g r"></i></div><i class="wv-head" style="left:calc(10px + (100% - 20px) * ${a + (b - a) * 0.42})"></i></div>`;
+  }
+
+  /** The sound part of the maker: the wave, what is chosen, and a play button. */
+  const soundCard = ({ len = '4.7 s of up to 10 s', range = '1.2 s to 5.9 s · your recording', a = 0.16, b = 0.6 } = {}) =>
+    `<div class="mk-card">${wave(64, a, b)}<div class="mk-row"><span class="mk-play">${ic('stop', 20)}</span><div class="mk-tx"><div class="mk-len">${esc(len)}</div><div class="mk-rng">${esc(range)}</div></div><span class="btn text">Remove</span></div></div>`;
+
+  /** A photo made into a round sticker, the way the maker draws one: white outline, sky behind. */
+  const photoSticker = (who, size = 180) =>
+    `<div class="photo-stk" style="width:${size}px;height:${size}px"><div class="ps-in">${Stickers.faceOf(who)}</div></div>`;
+
+  /** The sound sticker maker. */
+  function maker({ dark, who = 'riya', shape = 'Circle', sound = {} }) {
+    const seg = ['Rounded', 'Circle', 'Whole'].map((t) => `<span class="${t === shape ? 'on' : ''}">${t === shape ? ic('check', 16) : ''}${t}</span>`).join('');
+    return screen(
+      `<div class="a-top mk-top">${ic('back')}<div class="a-id"><div class="a-title">New sound sticker</div></div></div>` +
+      `<div class="mk-body">` +
+      `<div class="mk-sec">1 · Picture</div>` +
+      `<div class="mk-card"><div class="mk-stage">${photoSticker(who, 196)}<span class="mk-fab">${ic('volume', 22)}</span></div><div class="mk-seg">${seg}</div></div>` +
+      `<div class="mk-sec">2 · Sound</div>` + soundCard(sound) +
+      `<div class="mk-src"><span>${ic('mic', 20)}Record again</span><span>${ic('note', 20)}Audio file</span><span>${ic('movie', 20)}From a video</span></div>` +
+      `</div>` +
+      `<div class="mk-bottom"><div class="mk-ready">Ready · 4.7 s of sound</div><div class="mk-save">${ic('check', 20)}Save sound sticker</div></div>`,
+      { dark, cls: 'mk' });
+  }
+
+  /** The Sounds tab: the way into the maker, and the ones made so far. */
+  function soundsTab({ dark, made }) {
+    return screen(
+      `<div class="a-top">${logoMark(36)}<div class="a-id"><div class="a-title">Sticker Search</div><div class="a-sub">1,248 stickers · 412 with text</div></div><span class="a-ib">${ic('help')}</span><span class="a-ib">${ic('settings')}</span></div>` +
+      `<div class="st-body"><div class="st-hero">${ic('eq', 30)}<div class="st-h">Stickers that talk</div><div class="st-p">Pick a photo or one of your stickers, record your voice or take a sound from a song or a video.</div><div class="mk-save">${ic('add', 20)}Make a sound sticker</div></div>` +
+      `<div class="st-chat">${ic('volume', 22)}<div><b>6 sound stickers in your chats</b><span>Search shows them under Sound</span></div></div>` +
+      `<div class="a-people-h"><span class="sec">Made here</span><span class="hint">Tap to use · speaker to hear</span></div>` +
+      `<div class="st-grid">${made.map((m) => `<div class="st-tile"><div class="tile">${m.who ? photoSticker(m.who, 112) : Stickers.svg(m.id)}<span class="st-spk">${ic('volume', 18)}</span></div><div class="st-n">${esc(m.name)}</div><div class="st-l">${esc(m.len)} of sound</div></div>`).join('')}</div></div>` +
+      `<div class="st-tabs"><span>${ic('search')}Stickers</span><span class="on">${ic('eq')}Sounds</span></div>`,
+      { dark, cls: 'sounds' });
+  }
+
   const sw = (on = true) => `<span class="sw${on ? ' on' : ''}"><i></i></span>`;
   const row = ({ title, summary, end = '' }) =>
     `<div class="s-row"><div class="s-tx"><div class="s-t">${esc(title)}</div>${summary ? `<div class="s-s">${esc(summary)}</div>` : ''}</div>${end}</div>`;
   const card = (rows) => `<div class="s-card">${rows.map(row).join('')}</div>`;
   const section = (title, rows) => `<div class="s-sec">${esc(title)}</div>${card(rows)}`;
 
-  window.UI = { ic, faceMark, logoMark, library, chat, sheet, section, card, row, sw, chips, tile, faces, esc };
+  window.UI = { ic, faceMark, logoMark, library, chat, sheet, section, card, row, sw, chips, tile, faces, esc, maker, soundsTab, soundCard, wave, photoSticker };
 })();

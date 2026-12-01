@@ -71,7 +71,16 @@ class Chip(val id: String, val label: String, val matches: (Sticker) -> Boolean)
 object Chips {
     const val ALL = "all"
     private val EVERYTHING = setOf("all", "everything", "sticker", "stickers")
-    private val OTHER_NAMES = mapOf("person" to "People", "gif" to "Animated", "gifs" to "Animated")
+    const val SOUND = "sound"
+    private val OTHER_NAMES = mapOf(
+        "person" to "People",
+        "gif" to "Animated",
+        "gifs" to "Animated",
+        "sounds" to "Sound",
+        "audio" to "Sound",
+        "audios" to "Sound",
+        "voice" to "Sound",
+    )
 
     /**
      * Lets a selected word open a whole group instead of searching for it: "all", a group's name
@@ -106,6 +115,8 @@ object Chips {
             if (all.any(test)) out.add(Chip("group:$g", g, test))
         }
         if (all.any { it.animated }) out.add(Chip("animated", "Animated") { it.animated })
+        // WhatsApp's sound stickers: they play a sound in the chat when tapped.
+        if (all.any { it.hasSound }) out.add(Chip(SOUND, "Sound") { it.hasSound })
         if (all.any { it.source == Sticker.PACKS }) out.add(Chip("packs", "WhatsApp packs") { it.source == Sticker.PACKS })
         if (extras) {
             out.add(Chip("tagged", "Tagged") { it.tags.isNotBlank() })

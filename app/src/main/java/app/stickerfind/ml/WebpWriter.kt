@@ -214,6 +214,47 @@ object WebpWriter {
         return out.toByteArray()
     }
 
+    /**
+     * The same WebP with its EXIF block replaced by [exif] (or removed, if null), still or animated.
+     * Every other chunk is copied byte for byte, so the picture is untouched.
+     */
+    fun replaceExif(b: ByteArray, exif: ByteArray?): ByteArray {
+        if (b.size < 20 || tag(b, 0) != "RIFF" || tag(b, 8) != "WEBP") return b
+        // A plain still (no VP8X header) has nowhere to say it carries EXIF; withExif adds one.
+        if (tag(b, 12) != "VP8X") return if (exif == null) b else withExif(b, exif)
+        val out = ByteArrayOutputStream(b.size + (exif?.size ?: 0) + 16)
+        out.write("RIFF".toByteArray(Charsets.US_ASCII))
+        le32(out, 0)
+        out.write("WEBP".toByteArray(Charsets.US_ASCII))
+        var pos = 12
+        while (pos + 8 <= b.size) {
+            val name = tag(b, pos)
+            val length = u32(b, pos + 4)
+            if (length < 0 || pos + 8 + length > b.size) break
+            val padded = length + (length and 1)
+            if (name == "VP8X") {
+                out.write(b, pos, 8)
+                val flags = b[pos + 8].toInt() and 0xFF
+                out.write(if (exif != null) flags or FLAG_EXIF else flags and FLAG_EXIF.inv())
+                out.write(b, pos + 9, length - 1)
+                if (length and 1 == 1) out.write(0)
+            } else if (name != "EXIF") {
+                out.write(b, pos, 8 + minOf(padded, b.size - pos - 8))
+            }
+            pos += 8 + padded
+        }
+        if (exif != null) {
+            out.write("EXIF".toByteArray(Charsets.US_ASCII))
+            le32(out, exif.size)
+            out.write(exif)
+            if (exif.size and 1 == 1) out.write(0)
+        }
+        val bytes = out.toByteArray()
+        val riff = bytes.size - 8
+        bytes[4] = riff.toByte(); bytes[5] = (riff shr 8).toByte(); bytes[6] = (riff shr 16).toByte(); bytes[7] = (riff shr 24).toByte()
+        return bytes
+    }
+
     /** The body of the first chunk called [name], or null. */
     fun chunk(b: ByteArray, name: String): ByteArray? {
         if (b.size < 12 || tag(b, 0) != "RIFF" || tag(b, 8) != "WEBP") return null

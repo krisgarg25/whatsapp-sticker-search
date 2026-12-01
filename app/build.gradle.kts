@@ -20,8 +20,8 @@ android {
         applicationId = "app.stickerfind"
         minSdk = 29
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.3"
+        versionCode = 7
+        versionName = "0.4"
     }
 
     // The bundled models are large, so build one APK per CPU type: arm64 for current phones,

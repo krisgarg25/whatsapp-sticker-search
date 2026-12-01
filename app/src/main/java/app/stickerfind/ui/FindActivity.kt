@@ -439,7 +439,7 @@ class FindActivity : AppCompatActivity() {
                 notifyItemRangeChanged(0, itemCount)
             }
 
-        inner class Holder(val cell: SquareFrameLayout, val image: ImageView) : RecyclerView.ViewHolder(cell)
+        inner class Holder(val cell: SquareFrameLayout, val image: ImageView, val sound: ImageView) : RecyclerView.ViewHolder(cell)
 
         fun submit(list: List<Sticker>) {
             // Rebinding restarts every animation, so leave the grid alone when nothing changed.
@@ -463,13 +463,16 @@ class FindActivity : AppCompatActivity() {
                 foreground = tileRipple()
             }
             cell.addView(image, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
-            return Holder(cell, image)
+            val sound = Ui.soundBadge(parent.context)
+            cell.addView(sound, Ui.soundBadgeParams(parent.context))
+            return Holder(cell, image, sound)
         }
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val s = items[position]
             Thumbs.into(holder.image, s.uri, thumbPx, s.animated && playing)
-            holder.image.contentDescription = s.text.ifBlank { s.tags.ifBlank { "Sticker" } }
+            holder.image.contentDescription = s.text.ifBlank { s.tags.ifBlank { "Sticker" } } + if (s.hasSound) ", with sound" else ""
+            holder.sound.visibility = if (s.hasSound) View.VISIBLE else View.GONE
             holder.cell.setOnClickListener { pick(s) }
         }
     }

@@ -14,7 +14,7 @@ class Pending(val id: Long, val uri: String)
 /** A face group's running average, used while indexing to place new faces. */
 class Centre(val id: Long, var vector: FloatArray, var count: Int)
 
-class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 4) {
+class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -39,6 +39,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 4) {
         addPictureSearch(db)
         addSources(db)
         addKept(db)
+        addSounds(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -49,6 +50,34 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 4) {
         }
         if (oldVersion < 3) addSources(db)
         if (oldVersion < 4) addKept(db)
+        if (oldVersion < 5) addSounds(db)
+    }
+
+    /**
+     * Version 5: what each sticker's own file says about it (WhatsApp writes whether it has a
+     * sound, and what its maker called it, into the file), and the sound stickers made in this app.
+     * [meta] is 1 once a file has been read for that; existing stickers are read again quickly,
+     * without the text and picture work.
+     */
+    private fun addSounds(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE stickers ADD COLUMN sound TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE stickers ADD COLUMN about TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE stickers ADD COLUMN meta INTEGER NOT NULL DEFAULT 0")
+        db.execSQL(
+            """
+            CREATE TABLE made (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL DEFAULT '',
+                picture TEXT NOT NULL,
+                sound TEXT NOT NULL,
+                duration_ms INTEGER NOT NULL,
+                animated INTEGER NOT NULL DEFAULT 0,
+                created INTEGER NOT NULL,
+                uses INTEGER NOT NULL DEFAULT 0,
+                last_used INTEGER NOT NULL DEFAULT 0
+            )
+            """.trimIndent(),
+        )
     }
 
     /**
@@ -100,7 +129,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 4) {
 
         val out = ArrayList<Sticker>()
         db.rawQuery(
-            "SELECT id, uri, name, modified, size, text, alt, grp, tags, uses, last_used, animated, indexed, embed, source, hash " +
+            "SELECT id, uri, name, modified, size, text, alt, grp, tags, uses, last_used, animated, indexed, embed, source, hash, sound, about " +
                 "FROM stickers WHERE indexed < $UNUSABLE ORDER BY modified DESC",
             null,
         ).use { c ->
@@ -127,6 +156,8 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 4) {
                         personIds = persons,
                         source = c.getInt(14),
                         saved = c.getString(15) in saved,
+                        sound = c.getString(16),
+                        about = c.getString(17),
                     ),
                 )
             }
@@ -205,6 +236,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 4) {
                             put("size", f.size)
                             put("indexed", 0)
                             put("hash", "")
+                            put("meta", 0)
                             // The copy was of the old file.
                             put("kept", "")
                         },
@@ -281,6 +313,94 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 4) {
             db.endTransaction()
         }
         return true
+    }
+
+    /** Stickers whose file hasn't yet been read for what WhatsApp wrote into it. */
+    fun missingMeta(): List<Pending> {
+        val out = ArrayList<Pending>()
+        readableDatabase.rawQuery("SELECT id, uri FROM stickers WHERE meta = 0 AND indexed < $UNUSABLE ORDER BY modified DESC", null)
+            .use { c -> while (c.moveToNext()) out.add(Pending(c.getLong(0), c.getString(1))) }
+        return out
+    }
+
+    /** [hash] is filled in too when given, since the file has just been read anyway. */
+    fun setMeta(id: Long, sound: String, about: String, hash: String?) {
+        writableDatabase.update(
+            "stickers",
+            ContentValues().apply {
+                put("sound", sound)
+                put("about", about)
+                put("meta", 1)
+                if (hash != null) put("hash", hash)
+            },
+            "id = ?",
+            arrayOf(id.toString()),
+        )
+    }
+
+    // ---- sound stickers made in this app ----
+
+    fun loadMade(): List<Made> {
+        val out = ArrayList<Made>()
+        readableDatabase.rawQuery(
+            "SELECT id, name, picture, sound, duration_ms, animated, created, uses, last_used FROM made ORDER BY created DESC",
+            null,
+        ).use { c ->
+            while (c.moveToNext()) {
+                out.add(
+                    Made(
+                        id = c.getLong(0),
+                        name = c.getString(1),
+                        picture = c.getString(2),
+                        sound = c.getString(3),
+                        durationMs = c.getInt(4),
+                        animated = c.getInt(5) != 0,
+                        created = c.getLong(6),
+                        uses = c.getInt(7),
+                        lastUsed = c.getLong(8),
+                    ),
+                )
+            }
+        }
+        return out
+    }
+
+    /** Files are put in place afterwards, under the id this returns. */
+    fun addMade(name: String, durationMs: Int, animated: Boolean, now: Long): Long = writableDatabase.insert(
+        "made",
+        null,
+        ContentValues().apply {
+            put("name", name)
+            put("picture", "")
+            put("sound", "")
+            put("duration_ms", durationMs)
+            put("animated", if (animated) 1 else 0)
+            put("created", now)
+        },
+    )
+
+    fun setMadeFiles(id: Long, picture: String, sound: String) {
+        writableDatabase.update(
+            "made",
+            ContentValues().apply {
+                put("picture", picture)
+                put("sound", sound)
+            },
+            "id = ?",
+            arrayOf(id.toString()),
+        )
+    }
+
+    fun renameMade(id: Long, name: String) {
+        writableDatabase.update("made", ContentValues().apply { put("name", name) }, "id = ?", arrayOf(id.toString()))
+    }
+
+    fun deleteMade(id: Long) {
+        writableDatabase.delete("made", "id = ?", arrayOf(id.toString()))
+    }
+
+    fun markMadeUsed(id: Long, now: Long) {
+        writableDatabase.execSQL("UPDATE made SET uses = uses + 1, last_used = ? WHERE id = ?", arrayOf<Any>(now, id))
     }
 
     // ---- copies of the stickers WhatsApp has saved ----

@@ -12,7 +12,8 @@ The text and graphics for Sticker Search's Play Store listing, and the banner an
 | --- | --- | --- |
 | `app-icon-512x512.png` | Play Store app icon | 512 × 512 |
 | `feature-graphic-1024x500.png` | Play Store feature graphic, README banner | 1024 × 500 |
-| `phone-01` … `phone-08` | Play Store phone screenshots, in upload order | 1080 × 1920 |
+| `phone-01` … `phone-08` | Play Store phone screenshots, in upload order. They are slices of one panorama, so they join up side by side | 1080 × 1920 |
+| `phone-panorama-8640x1920.png` | The panorama the eight are cut from (not uploaded) | 8640 × 1920 |
 | `github-social-preview-1280x640.png` | GitHub social preview (repository Settings → Social preview) | 1280 × 640 |
 
 ## Rendering

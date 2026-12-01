@@ -4,6 +4,7 @@ Everything the app does, screen by screen. For a shorter introduction, see the [
 
 - [Set up (once)](#set-up-once)
 - [Sending a sticker](#sending-a-sticker)
+- [Sound stickers](#sound-stickers)
 - [Settings](#settings)
 - [Organising](#organising)
 - [Known limits](#known-limits)
@@ -52,6 +53,28 @@ So before a sticker goes out, the app brings it within those rules by the gentle
 
 On the library this was built against (560 stickers), 407 needed nothing and 153 were fitted, none failing; all but eight kept every frame at the top quality setting.
 
+## Sound stickers
+
+WhatsApp's sound stickers play a short sound when tapped in the chat.
+
+### The ones you already have
+
+They have a speaker in the corner of their tile, and a **Sound** group (type `sound`, `audio` or `voice` to open it). The sound itself stays inside WhatsApp, not in the sticker file, so the app sends a sound sticker exactly as it is and WhatsApp adds the sound back on. WhatsApp keeps the sound for stickers in its own collection (favourites, recent ones and ones you made); the sticker's details say whether it has this one saved, once the Saved stickers folder is added.
+
+### Making one
+
+Open the **Sounds** tab and tap **Make a sound sticker**, or tap any sticker in the library and choose **Add a sound**.
+
+1. **Picture**: **Photo** opens the phone's photo picker (the app sees only the photo you pick). Drag to move it, pinch to zoom, double-tap to start over, and choose **Rounded**, **Circle** or **Whole**, with or without the **White outline**. Or choose one of **Your stickers**; moving ones stay moving.
+2. **Sound**: **Record** (the first time, the app explains and Android asks for the microphone), **Audio file**, or **From a video**. Drag the highlighted part of the wave to choose what plays, or drag its edges. A still sticker can have up to 10 s and a moving one 5 s, as in WhatsApp. **Make it louder** helps quiet recordings. The speaker on the picture plays it the way WhatsApp will: three times over.
+3. **Name** it, and **Save sound sticker**.
+
+It is kept in the Sounds tab under **Made here**. Tap the speaker on a tile to hear it, or the tile for:
+
+- **Save to phone**, then **Open WhatsApp**: WhatsApp only adds sounds in its own sticker maker, so the picture is saved to Pictures › Sticker Search and the sound to Downloads › Sticker Search (a moving sticker is saved as a video, with the sound inside, to Movies › Sticker Search). The sheet then shows the taps: in a chat, open stickers and tap **Create sticker**, pick the picture, tap **Add sound** › **File** and pick the sound, then **Use this sound** and send. From then on it is one of your WhatsApp stickers, sound and all.
+- **Share as a video**: plays with its sound in any app.
+- **Share the sound**, **Rename**, **Delete**. Deleting removes it from the app only; anything saved to the phone or added to WhatsApp stays.
+
 ## Settings
 
 The card at the top says which of the two is true right now, "Stickers go straight into the chat" or "Stickers are copied for you to paste", and carries the button for whichever switch is still off.
@@ -81,4 +104,5 @@ On the main screen the search box and the group chips stay put; the setup card a
 - A sticker over 500 KB loses some quality, and a very long one some frames, when it is fitted.
 - A GIF has no see-through background once WhatsApp plays it, and WhatsApp may show its GIF preview before sending.
 - Hindi recognition on stylised lettering is hit and miss.
+- Sound stickers were worked out from WhatsApp 2.26.46 and tried on the emulator. Sending one with its sound, WhatsApp taking the saved sound under "File", and recording on a real microphone have yet to be tried on a phone. The 10 s and 5 s limits come from reports of WhatsApp's beta, not from its code.
 - Picture search and grouping were tuned on a small set of photos; expect some wrong guesses on drawn stickers.
