@@ -644,6 +644,8 @@ page("404.html", "Page not found – Sticker Search", "This page doesn't exist. 
     encoding="utf-8",
 )
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
+# Proves to Google Search Console that this site is ours; must stay for the property to stay verified.
+(SITE / "googled5d37e0bdf84eec1.html").write_text("google-site-verification: googled5d37e0bdf84eec1.html", encoding="utf-8")
 # Serve the files as they are, without Jekyll.
 (SITE / ".nojekyll").write_text("", encoding="utf-8")
 print("built", len(pages) + 1, "pages")
