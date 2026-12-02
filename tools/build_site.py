@@ -145,7 +145,7 @@ def page(path, title, description, body, ld=(), current="", og_type="website", o
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="{BASE}"><img src="{BASE}assets/icon-192.png" width="38" height="38" alt="">Sticker Search</a>
-<nav class="nav" aria-label="Main"><div class="nav-links">{nav}</div><a class="btn btn--primary" href="{BASE}download/">Download</a></nav>
+<nav class="nav" aria-label="Main"><div class="nav-links">{nav}</div><a class="btn btn--star" href="{REPO}" aria-label="Star Sticker Search on GitHub">{ICON["star"]}<span>Star</span></a><a class="btn btn--primary" href="{BASE}download/">Download</a></nav>
 </div></header>
 <main id="main">
 {body}
