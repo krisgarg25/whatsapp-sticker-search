@@ -1,0 +1,27 @@
+# Sticker Search
+
+> Search WhatsApp stickers by the text on them, what they show or who is in them, send them with any keyboard, and make sound stickers. Offline, on-device, open source.
+
+Free, MIT-licensed Android app (Android 10+), version 0.4. No internet permission; everything runs on the phone. Not affiliated with WhatsApp or Meta.
+
+## Guides
+
+- [Search your WhatsApp stickers](https://krisgarg25.github.io/whatsapp-sticker-search/search-whatsapp-stickers/): Set it up once, then find any sticker from inside a chat.
+- [Search by the words on a sticker](https://krisgarg25.github.io/whatsapp-sticker-search/search-stickers-by-text/): English and Hindi lettering, Hindi typed in English letters too.
+- [Find a sticker by describing it](https://krisgarg25.github.io/whatsapp-sticker-search/find-stickers-by-picture/): Type crying cat or chai: on-device AI finds stickers with no words.
+- [Find stickers by face](https://krisgarg25.github.io/whatsapp-sticker-search/find-stickers-by-face/): Stickers grouped by who is in them. Name a friend once.
+- [Make WhatsApp sound stickers](https://krisgarg25.github.io/whatsapp-sticker-search/sound-stickers/): A photo or sticker plus your voice, a song or a video's sound.
+- [Send stickers with any keyboard](https://krisgarg25.github.io/whatsapp-sticker-search/send-stickers-with-any-keyboard/): Select a word, choose Find sticker. Gboard, Samsung, SwiftKey.
+- [Fix frozen animated stickers](https://krisgarg25.github.io/whatsapp-sticker-search/fix-frozen-animated-stickers/): WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
+- [WhatsApp packs and favourites](https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-packs-and-favourites/): Where WhatsApp keeps stickers, and keeping favourites after a chat is deleted.
+- [Organise stickers automatically](https://krisgarg25.github.io/whatsapp-sticker-search/organise-whatsapp-stickers/): Groups, tags and shortcut words, with no sorting by hand.
+- [Private and offline](https://krisgarg25.github.io/whatsapp-sticker-search/privacy/): No internet permission, so nothing can leave the phone.
+
+## Project
+
+- [Download Sticker Search](https://krisgarg25.github.io/whatsapp-sticker-search/download/): The APK for Android 10 and newer, and how to install it.
+- [How it works](https://krisgarg25.github.io/whatsapp-sticker-search/how-it-works/): The on-device models and the rules behind every step.
+- [Questions and answers](https://krisgarg25.github.io/whatsapp-sticker-search/faq/): Everything people ask about the app and WhatsApp stickers.
+- [What's new](https://krisgarg25.github.io/whatsapp-sticker-search/changelog/): What changed in each version.
+- [Source code](https://github.com/krisgarg25/whatsapp-sticker-search): Kotlin, on GitHub
+- [Sound sticker research](https://github.com/krisgarg25/whatsapp-sticker-search/blob/main/docs/SOUND-STICKERS.md): how WhatsApp stores sticker sounds

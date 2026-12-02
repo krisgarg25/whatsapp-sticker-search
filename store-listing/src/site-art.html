@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sticker Search site art</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  html, body { background: transparent !important; margin: 0; }
+  .lone { width: 200px; height: 200px; padding: 8px; box-sizing: border-box; }
+  .lone .stk { display: block; width: 100%; height: 100%; }
+  .screen .cam { display: none; }
+  .screen { border-radius: 28px; }
+  .settings-shot .s-sec { margin: 18px 4px 8px; }
+</style>
+</head>
+<body>
+<script src="stickers.js"></script>
+<script src="app-ui.js"></script>
+<script src="site-art.js"></script>
+<script>
+  const f = new URLSearchParams(location.search).get('f');
+  const item = SITE_ART.find((a) => a.file === f);
+  if (item) document.body.innerHTML = Stickers.defs() + item.html();
+  window.ready = (async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.fonts].map((x) => x.load().catch(() => null)));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  })();
+</script>
+</body>
+</html>

@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 
+# AI search crawlers are welcome to read and cite these pages.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://krisgarg25.github.io/whatsapp-sticker-search/sitemap.xml
