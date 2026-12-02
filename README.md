@@ -6,6 +6,7 @@
 
 **Find any WhatsApp sticker by the words on it, by what it shows, or by who is in it, and send it without leaving the chat.<br>Make sound stickers of your own. Offline, on-device, open source.**
 
+[![GitHub stars](https://img.shields.io/github/stars/krisgarg25/whatsapp-sticker-search?style=social)](https://github.com/krisgarg25/whatsapp-sticker-search/stargazers)
 [![Build](https://github.com/krisgarg25/whatsapp-sticker-search/actions/workflows/build.yml/badge.svg)](https://github.com/krisgarg25/whatsapp-sticker-search/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/krisgarg25/whatsapp-sticker-search?color=1F7A6D&label=release)](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/krisgarg25/whatsapp-sticker-search/total?color=1F7A6D)](https://github.com/krisgarg25/whatsapp-sticker-search/releases)
@@ -16,6 +17,8 @@
 [![Website](https://img.shields.io/badge/website-krisgarg25.github.io-1F7A6D)](https://krisgarg25.github.io/whatsapp-sticker-search/)
 
 **[⬇ Download the APK](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest)** · [Website](https://krisgarg25.github.io/whatsapp-sticker-search/) · [Screenshots](#screenshots) · [Features](#features) · [Sound stickers](#sound-stickers) · [How it works](#how-it-works) · [Build](#build-from-source) · [FAQ](#faq)
+
+**⭐ If Sticker Search helps you, please [star this repo](https://github.com/krisgarg25/whatsapp-sticker-search) so more people can find it!**
 
 </div>
 
@@ -246,9 +249,17 @@ No. Sticker Search is Android only.
 
 The [user guide](docs/USER-GUIDE.md#known-limits) has the full list.
 
+## Support the project
+
+Sticker Search is free, has no ads and collects nothing, so stars are how it gets found.
+
+**If you like it, please [⭐ star this repo](https://github.com/krisgarg25/whatsapp-sticker-search) on GitHub.** It takes one tap and really helps. Telling a friend who has too many WhatsApp stickers helps too.
+
+[![Star history](https://api.star-history.com/svg?repos=krisgarg25/whatsapp-sticker-search&type=Date)](https://star-history.com/#krisgarg25/whatsapp-sticker-search&Date)
+
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the build steps and the few rules this project keeps to, the main one being that nothing leaves the phone. If Sticker Search is useful to you, a ⭐ helps other people find it.
+Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the build steps and the few rules this project keeps to, the main one being that nothing leaves the phone.
 
 ## Licence and credits
 

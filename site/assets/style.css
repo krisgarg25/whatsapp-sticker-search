@@ -317,6 +317,7 @@ a.fill:active { translate: 4px 5px; box-shadow: var(--shadow-press); }
 @media (min-width: 900px) { .close .wrap { grid-template-columns: minmax(0, 1.3fr) auto; } }
 .close h2 { max-width: 16ch; }
 .close p { font-size: var(--text-lg); margin-top: var(--space-md); max-width: 46ch; }
+.close-note { font-size: var(--text-sm) !important; margin-top: var(--space-md); }
 .close .stk-row { display: flex; gap: var(--space-sm); margin-top: var(--space-lg); }
 .close .stk-row img { width: 72px; height: 72px; }
 .close .stk-row img:nth-child(odd) { rotate: -8deg; }

@@ -39,6 +39,7 @@ ICON = {
     "download": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>',
     "github": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
     "search": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>',
+    "star": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',
     "volume": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>',
 }
 
@@ -152,7 +153,8 @@ def page(path, title, description, body, ld=(), current="", og_type="website", o
 <footer><div class="wrap">
 <div class="foot-cols">
 <div><a class="brand" href="{BASE}"><img src="{BASE}assets/icon-192.png" width="38" height="38" alt="">Sticker Search</a>
-<p>A free, open-source WhatsApp sticker finder and sound sticker maker for Android. Everything runs on your phone.</p></div>
+<p>A free, open-source WhatsApp sticker finder and sound sticker maker for Android. Everything runs on your phone.</p>
+<p><a href="{REPO}">Star it on GitHub</a> if it helps you; it is how people find it.</p></div>
 <div><h2>Search</h2><ul>{"".join(cols["Search"])}<li><a href="{BASE}features/">Every feature</a></li></ul></div>
 <div><h2>Make and send</h2><ul>{"".join(cols["Make and send"])}</ul></div>
 <div><h2>Project</h2><ul>{project_links}<li><a href="{BASE}privacy/">Privacy policy</a></li><li><a href="{REPO}">Source code on GitHub</a></li><li><a href="{REPO}/issues">Report a problem</a></li></ul></div>
@@ -233,7 +235,8 @@ def close_band(title="Get Sticker Search", text="Free and open source, for Andro
     row = "".join(stk(s, "", 72) for s in stickers)
     return f"""<section class="close" aria-labelledby="get"><div class="wrap">
 <div><h2 id="get">{title}</h2><p>{text}</p><div class="stk-row" aria-hidden="true">{row}</div></div>
-<div class="actions"><a class="btn btn--primary" href="{APK64}">{ICON["download"]} Download the APK</a><a class="btn" href="{BASE}download/">Install help</a></div>
+<div><div class="actions"><a class="btn btn--primary" href="{APK64}">{ICON["download"]} Download the APK</a><a class="btn" href="{REPO}">{ICON["star"]} Star on GitHub</a></div>
+<p class="close-note">Like it? A star on GitHub helps other people find it. <a href="{BASE}download/">Install help</a></p></div>
 </div></section>"""
 
 
