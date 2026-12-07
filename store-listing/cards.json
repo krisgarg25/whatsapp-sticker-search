@@ -1,0 +1,201 @@
+[
+ {
+  "file": "home",
+  "kicker": "Free for Android · offline · open source",
+  "title": "Find any WhatsApp sticker by typing",
+  "screen": "assets/app/whatsapp-sticker-search-in-chat.webp",
+  "stickers": [
+   "kyaBaat",
+   "catCry",
+   "riyaOk",
+   "speaker"
+  ]
+ },
+ {
+  "file": "features",
+  "kicker": "Every feature, with a guide",
+  "title": "Search, send and make WhatsApp stickers",
+  "screen": "assets/app/search-whatsapp-stickers-by-text.webp",
+  "stickers": [
+   "happyBirthday",
+   "catCry",
+   "speaker",
+   "dogCool"
+  ]
+ },
+ {
+  "file": "search-whatsapp-stickers",
+  "kicker": "WhatsApp's own search, and what it misses",
+  "title": "How to search stickers in WhatsApp",
+  "screen": "assets/app/whatsapp-sticker-search-in-chat.webp",
+  "stickers": [
+   "happyBirthday",
+   "goodNight",
+   "catCry"
+  ]
+ },
+ {
+  "file": "search-stickers-by-text",
+  "kicker": "English and Hindi lettering",
+  "title": "Search WhatsApp stickers by the words on them",
+  "screen": "assets/app/search-hindi-whatsapp-stickers.webp",
+  "stickers": [
+   "kyaBaat",
+   "bahutBadhiya",
+   "lol"
+  ]
+ },
+ {
+  "file": "find-stickers-by-picture",
+  "kicker": "On-device AI, no tagging",
+  "title": "Find a WhatsApp sticker by describing it",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "chai",
+   "thumb"
+  ]
+ },
+ {
+  "file": "find-stickers-by-face",
+  "kicker": "On-device face grouping",
+  "title": "Find every sticker a friend is in",
+  "screen": "assets/app/whatsapp-stickers-grouped-by-face.webp",
+  "stickers": [
+   "riyaOk",
+   "riyaOmg",
+   "riyaBday"
+  ]
+ },
+ {
+  "file": "sound-stickers",
+  "kicker": "Your voice, a song or a video's sound",
+  "title": "How to make WhatsApp sound stickers",
+  "screen": "assets/app/whatsapp-sound-sticker-maker.webp",
+  "stickers": [
+   "speaker",
+   "micLoud",
+   "aaah"
+  ]
+ },
+ {
+  "file": "send-stickers-with-any-keyboard",
+  "kicker": "Gboard · Samsung Keyboard · SwiftKey",
+  "title": "Your WhatsApp stickers, from any keyboard",
+  "screen": "assets/app/find-sticker-in-text-selection-menu-gboard.webp",
+  "stickers": [
+   "okBye",
+   "thumb",
+   "heart"
+  ]
+ },
+ {
+  "file": "fix-frozen-animated-stickers",
+  "kicker": "512 × 512 · 500 KB · 8 ms · 10 s",
+  "title": "Why WhatsApp animated stickers arrive frozen",
+  "screen": "assets/app/animated-whatsapp-stickers.webp",
+  "stickers": [
+   "catParty",
+   "faceLaugh",
+   "fire"
+  ]
+ },
+ {
+  "file": "whatsapp-sticker-packs-and-favourites",
+  "kicker": "Android/media/com.whatsapp/WhatsApp",
+  "title": "Where WhatsApp stores stickers on Android",
+  "screen": "assets/app/fit-stickers-to-whatsapp-512-rules.webp",
+  "stickers": [
+   "gift",
+   "heart",
+   "star"
+  ]
+ },
+ {
+  "file": "find-favourite-stickers-whatsapp",
+  "kicker": "The star tab, and keeping them for good",
+  "title": "How to find favourite stickers in WhatsApp",
+  "screen": "assets/app/whatsapp-sticker-search-in-chat.webp",
+  "stickers": [
+   "heart",
+   "catLove",
+   "faceLove"
+  ]
+ },
+ {
+  "file": "whatsapp-sticker-size-requirements",
+  "kicker": "512 × 512 WebP · 100 KB · 500 KB",
+  "title": "WhatsApp sticker size and format rules",
+  "screen": "assets/app/animated-whatsapp-stickers.webp",
+  "stickers": [
+   "star",
+   "catParty",
+   "thumb"
+  ]
+ },
+ {
+  "file": "organise-whatsapp-stickers",
+  "kicker": "Groups, tags and shortcut words",
+  "title": "Organise WhatsApp stickers automatically",
+  "screen": "assets/app/whatsapp-stickers-sorted-into-groups.webp",
+  "stickers": [
+   "dogCool",
+   "catHappy",
+   "pizza"
+  ]
+ },
+ {
+  "file": "download",
+  "kicker": "Android 10 and newer · free APK",
+  "title": "Download Sticker Search",
+  "screen": "assets/app/whatsapp-sticker-search-in-chat.webp",
+  "stickers": [
+   "gift",
+   "kyaBaat",
+   "speaker"
+  ]
+ },
+ {
+  "file": "how-it-works",
+  "kicker": "ML Kit · MobileCLIP · SFace · SQLite",
+  "title": "How Sticker Search works",
+  "screen": "assets/app/sticker-search-privacy-offline.webp",
+  "stickers": [
+   "star",
+   "lock",
+   "catCry"
+  ]
+ },
+ {
+  "file": "faq",
+  "kicker": "Search, favourites, sound stickers, privacy",
+  "title": "Questions about WhatsApp stickers",
+  "screen": "assets/app/search-whatsapp-stickers-by-text.webp",
+  "stickers": [
+   "thumb",
+   "catWhy",
+   "speaker"
+  ]
+ },
+ {
+  "file": "changelog",
+  "kicker": "Version 0.4: sound stickers",
+  "title": "What's new in Sticker Search",
+  "screen": "assets/app/sound-stickers-tab.webp",
+  "stickers": [
+   "fire",
+   "speaker",
+   "micLoud"
+  ]
+ },
+ {
+  "file": "privacy",
+  "kicker": "No internet permission · no account",
+  "title": "Sticker Search privacy policy",
+  "screen": "assets/app/sticker-search-privacy-offline.webp",
+  "stickers": [
+   "lock",
+   "ghost"
+  ]
+ }
+]

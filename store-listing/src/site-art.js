@@ -108,8 +108,19 @@
     'speaker', 'micLoud', 'aaah', 'lock', 'ghost',
     'catSleep', 'dogSleep', 'faceSleep', 'arjunNight', 'faceLove', 'faceCool', 'faceWow', 'dogParty', 'cake', 'balloons', 'catShock', 'catSmug', 'faceAngry', 'faceParty'];
 
+  // Screens are saved under names that say what they show, which image search reads.
+  // Keep in step with SCREEN_FILE in tools/build_site.py.
+  const SCREEN_FILE = {
+    'search-in-chat': 'whatsapp-sticker-search-in-chat', 'words-on-it': 'search-whatsapp-stickers-by-text',
+    'hindi': 'search-hindi-whatsapp-stickers', 'describe-it': 'find-whatsapp-sticker-by-describing-it',
+    'faces': 'whatsapp-stickers-grouped-by-face', 'keyboard': 'find-sticker-in-text-selection-menu-gboard',
+    'maker': 'whatsapp-sound-sticker-maker', 'sounds-tab': 'sound-stickers-tab',
+    'animated': 'animated-whatsapp-stickers', 'sound-group': 'whatsapp-sound-stickers-from-chats',
+    'groups': 'whatsapp-stickers-sorted-into-groups', 'settings': 'fit-stickers-to-whatsapp-512-rules',
+    'privacy': 'sticker-search-privacy-offline',
+  };
   window.SITE_ART = [
-    ...Object.entries(SCREENS).map(([name, html]) => ({ file: `app/${name}`, w: 360, h: 780, html, kind: 'screen' })),
+    ...Object.entries(SCREENS).map(([name, html]) => ({ file: `app/${SCREEN_FILE[name] || name}`, w: 360, h: 780, html, kind: 'screen' })),
     ...STICKERS.map((id) => ({ file: `stk/${id}`, w: 200, h: 200, html: () => `<div class="lone">${Stickers.svg(id)}</div>`, kind: 'sticker' })),
   ];
 })();

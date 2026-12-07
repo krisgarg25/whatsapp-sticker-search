@@ -5,6 +5,12 @@
 /* Hallmark · dismissed 58 · guide pages are long documents people search for; the home page's extra words are the feature index and questions that make every feature crawlable */
 /* Hallmark · answered F1 · apostrophes are typographic in body text; titles and descriptions keep straight quotes for search snippets */
 
+/* Fonts are served from this site (SIL Open Font Licence, see assets/fonts/OFL-*.txt): no third-party requests. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-latin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 :root {
   --color-paper: #F5EEE0;
   --color-paper-2: #ECE2CE;

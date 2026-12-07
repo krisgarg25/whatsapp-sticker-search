@@ -1,0 +1,1222 @@
+# Sticker Search: every page as plain text
+
+Source: https://krisgarg25.github.io/whatsapp-sticker-search/ (updated 2026-12-07). Cite the page URL given above each section.
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/
+
+Title: Sticker Search: Find WhatsApp Stickers & Make Sound Stickers
+Summary: Find any WhatsApp sticker by the words on it, what it shows or who's in it, and make sound stickers with your voice or a song. Free, offline, open source.
+
+# Find any WhatsApp sticker by typing
+
+Search by its words, its picture, or who is in it.
+
+Download for Android
+- See every feature
+
+Free and open source. Android 10 and newer. Works offline, with no internet permission.
+
+## Three ways to find it, and stickers that talk
+
+Sticker Search reads every sticker you have sent or received, on your phone, so you type what you remember.
+
+### The words on it
+
+English and Hindi lettering is read on every sticker. Type kya baat and it finds क्या बात.
+
+Search by text
+- 
+
+### What it shows
+
+No words on it? Describe it: crying cat, chai, thumbs up. An on-device AI model finds it.Search by picture
+- 
+
+### Who is in it
+
+Stickers are grouped by face. Tap one, or type the name you gave it.Search by face
+- 
+
+### Stickers that talk
+
+Turn a photo or sticker into a WhatsApp sound sticker with your voice or a song.Make sound stickers
+- 
+
+### Moving ones keep moving
+
+Fitted to WhatsApp's 512 × 512, 500 KB rules first, so they never arrive frozen.Why stickers freeze
+
+## Make WhatsApp stickers that play sound
+
+WhatsApp stickers can now carry a short sound. Make one from any photo or sticker you already love.
+
+- PictureA photo framed in a circle with a white outline, or any sticker.
+
+- SoundRecord your voice, pick a song, or take a video's sound.
+
+- Keep itUp to 10 seconds, ready to add to WhatsApp or share.
+
+How sound stickers work
+
+## Right inside the chat, with your own keyboard
+
+Select a word you typed and choose Find sticker. Pick one, and it replaces the word.
+Ways to send
+
+## Your stickers never leave your phone.No internet permission
+
+### On-device AI
+
+Reading text, picture search and face grouping run on the phone, with models built into the app.
+
+### Read-only
+
+The app only reads the sticker folders you choose, and never changes or deletes them.
+
+### Open source
+
+Every line is on GitHub under the MIT licence. Read the privacy policy.
+
+## Everything it does
+
+Each feature has its own guide.
+Search your WhatsApp stickers: Set it up once, then find any sticker from inside a chat.
+- Search by the words on a sticker: English and Hindi lettering, Hindi typed in English letters too.
+- Find a sticker by describing it: Type crying cat or chai: on-device AI finds stickers with no words.
+- Find stickers by face: Stickers grouped by who is in them. Name a friend once.
+- Make WhatsApp sound stickers: A photo or sticker plus your voice, a song or a video's sound.
+- Send stickers with any keyboard: Select a word, choose Find sticker. Gboard, Samsung, SwiftKey.
+- Fix frozen animated stickers: WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
+- Where WhatsApp stores stickers: Every sticker folder on Android, Backup Excluded Stickers and packs.
+- Organise stickers automatically: Groups, tags and shortcut words, with no sorting by hand.
+- Private and offline: No internet permission, so nothing can leave the phone.
+
+### WhatsApp sticker guides
+
+Answers to what people ask about WhatsApp stickers, whether or not they use the app.
+Find favourite stickers in WhatsApp: The star tab, adding and removing favourites, and keeping them.
+- WhatsApp sticker size and format: 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
+
+## Questions
+
+All questions and answers
+
+Q: How do I search my WhatsApp stickers?
+A: Install Sticker Search and choose your WhatsApp sticker folder once. Then in any chat type a word, select it and choose Find sticker. Stickers with that word on them, or that show it, slide up over the chat.
+
+Q: Doesn't WhatsApp already have a sticker search?
+A: It has one, but it matches the emoji and keywords attached to sticker packs and suggests new stickers to download. It doesn't read the words written on a sticker or look at what it shows, so the stickers friends send you are hard to find with it. Sticker Search reads every sticker you have sent or received, on your phone.
+
+Q: Can I make a WhatsApp sticker with sound?
+A: Yes. In the Sounds tab pick a photo or a sticker, then record your voice, pick a song or take the sound from a video, and choose the part that plays. WhatsApp only lets its own sticker maker attach a sound, so the app saves both pieces and shows the taps to add it.
+
+Q: Is it free, and does it upload my stickers?
+A: It is free and open source, with no ads and no account. The app has no internet permission, so it cannot upload anything; all the reading and searching happens on your phone.
+
+Q: Does it work with my keyboard and with WhatsApp Business?
+A: Yes. Find sticker comes from Android's text-selection menu, so it works with Gboard, Samsung Keyboard, SwiftKey or any other, in both WhatsApp and WhatsApp Business.
+
+Q: Is there an iPhone version?
+A: No. Sticker Search is for Android 10 and newer.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/features/
+
+Title: Sticker Search Features: Find and Make WhatsApp Stickers
+Summary: Every Sticker Search feature: text, picture and face search, sound sticker maker, any-keyboard sending, animated sticker fixing, packs, favourites and privacy.
+
+# Every Sticker Search feature
+
+Version 0.4, updated 7 December 2026.
+
+Sticker Search is a free Android app that makes your WhatsApp stickers searchable and lets you make sound stickers. Here is everything it does, with a guide for each part.
+Search your WhatsApp stickers: Set it up once, then find any sticker from inside a chat.
+- Search by the words on a sticker: English and Hindi lettering, Hindi typed in English letters too.
+- Find a sticker by describing it: Type crying cat or chai: on-device AI finds stickers with no words.
+- Find stickers by face: Stickers grouped by who is in them. Name a friend once.
+- Make WhatsApp sound stickers: A photo or sticker plus your voice, a song or a video's sound.
+- Send stickers with any keyboard: Select a word, choose Find sticker. Gboard, Samsung, SwiftKey.
+- Fix frozen animated stickers: WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
+- Where WhatsApp stores stickers: Every sticker folder on Android, Backup Excluded Stickers and packs.
+- Organise stickers automatically: Groups, tags and shortcut words, with no sorting by hand.
+- Private and offline: No internet permission, so nothing can leave the phone.
+- Find favourite stickers in WhatsApp: The star tab, adding and removing favourites, and keeping them.
+- WhatsApp sticker size and format: 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
+- Download Sticker Search: The APK for Android 10 and newer, and how to install it.
+- How it works: The on-device models and the rules behind every step.
+- Questions and answers: Everything people ask about the app and WhatsApp stickers.
+- What's new: What changed in each version.
+
+## The app, screen by screen
+
+The sticker sheet over a chat
+
+Search by the words on it
+
+Hindi, typed in English letters
+
+Describe what it shows
+
+Tap a face
+
+Find sticker, any keyboard
+
+The sound sticker maker
+
+Your sound stickers
+
+Sound stickers from your chats
+
+Animated stickers
+
+Groups that sort themselves
+
+Fit to WhatsApp's rules
+
+Privacy, in the app's words
+
+## At a glance
+
+| What | Detail | 
+
+| Search by | Text on the sticker (English and Hindi), what it shows, who is in it, your tags, the description a sticker's maker typed in WhatsApp, and pack names | 
+
+| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker | 
+
+| Ways in | Find sticker in the text-selection menu, Share, a round button above the keyboard, the Sticker Search keyboard | 
+
+| Animated stickers | Fitted to 512 × 512, under 500 KB, frames of at least 8 ms and loops of at most 10 s before sending; originals never changed | 
+
+| Library | Groups: People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound; tags; WhatsApp packs; Saved | 
+
+| Privacy | No internet permission, no account, no ads, no analytics | 
+
+| Needs | Android 10 or newer, about 150 MB; WhatsApp or WhatsApp Business | 
+
+| Price and licence | Free; MIT open source |
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/search-whatsapp-stickers/
+
+Title: How to Search Stickers in WhatsApp (and Find Any Sticker)
+Summary: Use WhatsApp's own sticker search, see what it can't find, and find any sticker you were sent by the words on it, its picture or who is in it.
+
+# How to search stickers in WhatsApp
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: In a chat, open the sticker tray, tap the magnifying glass and type a word or an emoji. WhatsApp's search matches the tags on sticker packs and suggests stickers to download, but it doesn't read the words written on a sticker or see what it shows. To find any sticker you were sent by its words, its picture or who is in it, use Sticker Search: select a word in the chat and choose Find sticker.
+
+WhatsApp keeps every sticker you send and receive, yet finding a particular one usually means scrolling Recents and Favourites. Here is how WhatsApp's own search works, what it misses, and how to search every sticker you have.
+
+## How to search stickers with WhatsApp's own search
+
+- Open any chat, or a group, and tap the emoji button in the message box, then the Stickers tab (a square with a folded corner).
+- Tap the magnifying glass at the top of the sticker tray.
+- Type a word, like love or hi, or pick an emoji.
+- Look under My stickers for packs you have, Text stickers for a sticker WhatsApp makes from your word, and More stickers for ones to download. Tap one to send it.
+
+It works the same in a one-to-one chat, a group and WhatsApp Business. If there is no magnifying glass, update WhatsApp from the Play Store.
+
+## What WhatsApp's sticker search can't find
+
+- The words written on a sticker. WhatsApp matches the emoji and keywords a pack's maker attached, not the lettering, so a sticker that says kya baat hai doesn't come up for kya baat unless its pack was tagged that way.
+
+- What a sticker shows. There is no picture search for your own stickers: crying cat only finds tagged packs and stickers to download.
+
+- Stickers friends made. Stickers people make from photos usually carry no tags at all, so they can only be found by scrolling Recents, or Favourites if you starred them.
+
+- Who is in it. There is no way to see every sticker one friend is in.
+
+## How to find any sticker you were sent
+
+Every sticker you send or receive is saved on your phone in WhatsApp's sticker folder. Sticker Search reads that folder, on the phone, so you can search all of them from inside a chat. Set it up once:
+
+- Install Sticker Search and tap Choose sticker folder. The picker opens on WhatsApp's sticker folder: tap Use this folder, then Allow.
+- Your stickers are read in the background, on the phone. You can search while they come in.
+- In any WhatsApp chat, type a word, select it and choose Find sticker (it may be under ⋮).
+- Tap the sticker you want. It goes into the chat, or is copied for you to paste.
+
+Search birthday from inside a chat.
+
+### Three ways to search
+
+| Search by | Type something like | Guide | 
+
+| The words on it | good night, happy birthday, kya baat | Search by text | 
+
+| What it shows | crying cat, chai, thumbs up | Search by picture | 
+
+| Who is in it | tap a face, or a name you gave it | Search by face | 
+
+Word matches always come first, because they are exact; picture matches follow. Your tags, the description a sticker's maker typed in WhatsApp, and sticker pack names are searchable as well. Some words open a whole group instead: all, animals, food, gifs for animated stickers, sound for sound stickers, or a friend's name. More in organising stickers.
+
+## WhatsApp's sticker search and Sticker Search, side by side
+
+| | WhatsApp's sticker search | Sticker Search | 
+
+| What it searches | Tags and emoji on sticker packs, plus stickers to download | Every sticker you have sent or received, and your WhatsApp packs | 
+
+| Words written on a sticker | No | Yes, English and Hindi, and Hindi typed in English letters | 
+
+| What the picture shows | No | Yes, with an on-device AI model | 
+
+| Who is in it | No | Yes, grouped by face | 
+
+| Where you search | The sticker tray | Select a word in any chat and choose Find sticker | 
+
+| Cost | Built in | Free and open source, Android 10 and newer | 
+
+## How to find old stickers in WhatsApp
+
+Recents only shows the stickers you used last, but WhatsApp keeps the file of every sticker you were sent until the chat it came in is deleted. They are in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers, named by a code rather than by what they show, which is why a file manager doesn't help much. Sticker Search reads that folder, so a sticker from two years ago comes up as soon as you type what is on it. To keep favourites after their chat is deleted, see finding and keeping favourite stickers; for every folder, see where WhatsApp stores stickers.
+
+## Questions
+
+Q: How do I search stickers in a WhatsApp chat?
+A: Open the sticker tray from the emoji button in the message box, tap the magnifying glass and type a word or an emoji. With Sticker Search installed, you can also type a word in the message box, select it and choose Find sticker to search every sticker you have.
+
+Q: Why can't I find a sticker with WhatsApp's search?
+A: WhatsApp's search matches the tags and emoji attached to sticker packs. Stickers friends made usually have no tags, and it doesn't read the words on a sticker, so many of the stickers you were sent can't be found that way.
+
+Q: Will Sticker Search find stickers my friends sent me?
+A: Yes. WhatsApp saves every sticker you send or receive in its sticker folder, and Sticker Search reads that folder.
+
+Q: How long does the first scan take?
+A: Stickers are read in the background, a few at a time, and only while the phone is cool; since version 0.3 the heavy work waits for charging and idle. You can search the ones already read straight away.
+
+Q: Does it work with WhatsApp Business?
+A: Yes, with both WhatsApp and WhatsApp Business.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/search-stickers-by-text/
+
+Title: Search WhatsApp Stickers by Text, in English and Hindi
+Summary: Find WhatsApp stickers by the words on them. On-device text recognition reads English and Hindi lettering, and kya baat finds क्या बात.
+
+# Search WhatsApp stickers by the words on them
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: Sticker Search reads the lettering on every one of your WhatsApp stickers with on-device text recognition, in English and Hindi. Type good night and every sticker that says good night comes up, including शुभ रात्रि ones when you type shubh ratri.
+
+Most stickers people actually send have words on them: good morning, happy birthday, kya baat hai, LOL. Those words are the easiest way to find a sticker again, and here is how the app reads them.
+
+## English and Hindi
+
+Each sticker is read with Google's ML Kit text recognition, built into the app, first for Latin letters and then, if the reading is not confident, for Devanagari. Only real Hindi lines are kept from the second pass. Stickers are mostly see-through, so the lettering is tried on a light and a dark backdrop and the surer reading wins.
+
+Hindi stickers, found by typing English letters.
+
+## Type Hindi the way you chat
+
+Hindi text is also stored the way people type it in chat, so kya kar raha hai finds क्या कर रहा है, and bahut badhiya finds बहुत बढ़िया. The spelling is matched loosely, because nobody types Hindi in English letters the same way twice.
+
+## Forgiving matches
+
+- Digits that are really letters. Chunky sticker lettering is often read as digits, so LOL comes back as 101. Every word with digits in it is also stored with its letter spelling, and lol still finds it.
+
+- Small typos in longer words: birthdey still finds birthday. Words under five letters must match exactly, because chai is one letter away from hai.
+
+- Start of a word is enough: birth finds birthday.
+
+- Every word you type has to match, so good morning doesn't bring up good night.
+
+## Other text it searches
+
+- The description a sticker's maker typed in WhatsApp's own sticker maker, which WhatsApp stores inside the sticker file.
+
+- Sticker pack names, for stickers from packs.
+
+- Your own tags, which rank above everything else.
+
+## How results are ordered
+
+A tag match ranks first, then an exact word in the sticker's text, then the start of a word, then a match inside a word, then a near-miss spelling. Stickers you send often get a small boost, and ties go to the most recent. Picture matches follow the word matches.
+
+Hit and miss: Hindi recognition on very stylised lettering. If a sticker isn't found by its words, describe its picture instead; see search by picture.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/find-stickers-by-picture/
+
+Title: Find a WhatsApp Sticker by Describing It (crying cat, chai)
+Summary: Search WhatsApp stickers with no words on them by describing the picture. On-device AI (MobileCLIP) matches crying cat or thumbs up, no tagging.
+
+# Find a WhatsApp sticker by describing it
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: Type what the sticker shows, like crying cat, chai or thumbs up. Sticker Search uses an on-device AI model, MobileCLIP, that understands both pictures and words, so it finds stickers with no text on them and you never have to tag anything.
+
+Reaction stickers often have no words at all: a cat in tears, a dog in sunglasses, a cup of chai. You remember what they look like, so that is what you search for.
+
+## How to do it
+
+- Open Sticker Search, or select a word in a chat and choose Find sticker.
+
+- Type a short description: crying cat, batman, birthday cake, thumbs up.
+
+- Stickers whose words match come first; the closest pictures follow.
+
+No tags, no words on the stickers.
+
+## What it understands
+
+MobileCLIP-S0 places every sticker and every phrase in the same space of meaning, so batman lands near pictures of Batman. Short phrases work best: an animal and a mood, a food, a gesture, a character. Each sticker is looked at once, when it is first read; searching afterwards is instant.
+
+## How close is close enough
+
+A sticker has to be clearly similar to what you typed to be shown, and results stay close to the best match, at most 40 of them. That keeps unrelated stickers out rather than padding the list.
+
+## Groups made the same way
+
+The same model sorts stickers into groups (People, Kids, Characters, Animals, Food, Emoji, Words, Things) without you doing anything. A sticker only joins a group when the model is fairly sure; the rest stay ungrouped instead of being guessed at. See organising stickers.
+
+The model was tuned on a small set of photos, so expect some wrong guesses on drawn stickers. Words on a sticker are always matched exactly and listed first.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/find-stickers-by-face/
+
+Title: Find Every WhatsApp Sticker a Friend Is In (Search by Face)
+Summary: Group your WhatsApp stickers by who is in them with on-device face recognition. Tap a face or type a name to see all their stickers.
+
+# Find every WhatsApp sticker a friend is in
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: Sticker Search groups stickers made from photos of people by who is in them, with face recognition that runs on your phone. Tap a face to see all their stickers, give them a name once, and from then on typing the name finds them.
+
+Friends turn each other into stickers. After a while there are dozens of one person, spread across years of chats. Here is how to gather them.
+
+## How to do it
+
+- Open Sticker Search. A row of faces appears above your stickers once the app has found someone in more than one sticker.
+
+- Tap a face to see every sticker they are in.
+
+- Tap Name them, or hold the face, and type a name.
+
+- Now type that name anywhere you search, including from a chat, to open their stickers.
+
+Tap a face, or the name you gave it.
+
+## Merging and fixing
+
+- Same person twice? Give both faces the same name and they merge.
+
+- The row of faces can be hidden in Settings, under the sticker sheet options.
+
+## How faces are matched
+
+Faces are found with ML Kit, straightened so the eyes and mouth line up, and turned into a short list of numbers by a small face-recognition model (SFace). Faces whose numbers are close enough belong to the same person. Up to three faces per sticker are used, and tiny faces are skipped.
+
+Face data never leaves the phone: the app has no internet permission, and the names you give are stored only in its own storage. See the privacy policy.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/sound-stickers/
+
+Title: How to Make WhatsApp Sound Stickers (Stickers With Audio)
+Summary: WhatsApp stickers can now play sound. How to make a sticker with audio, the 10 s and 5 s limits, why other apps can't add sound, and a free maker.
+
+# How to make WhatsApp sound stickers
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: In a WhatsApp chat, open stickers, tap Create sticker, pick a photo or video, tap the sound button and record, pick a file or keep the video's sound, then Use this sound. Sounds can be up to 10 seconds on a photo sticker and 5 on an animated one. Sticker Search helps you frame the picture, cut the right part of a song and keep every sound sticker you make.
+
+WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, the limits, and why some ways of making them don't work.
+
+## What a WhatsApp sound sticker is
+
+An ordinary sticker plus a short sound clip. The person who gets it sees a small audio icon; the sound is muted until they tap it, and then it plays three times, matching the sticker's three animation loops. Sticker and sound are both end-to-end encrypted.
+
+WhatsApp first tested sound stickers in Android beta 2.26.41.3 in October 2026 and began rolling them out with Android beta 2.26.47.1 and iOS beta 26.46.10.70 in late November 2026, a few accounts at a time.
+
+## How to make a sound sticker in WhatsApp
+
+- Open any chat, tap the sticker icon and choose Create sticker.
+- Pick a photo or a video from your gallery. A video becomes an animated sticker.
+- Tap the sound button at the top of the editor to open Add sound.
+- Choose Record for your voice, File for an audio file on your phone, Original sound to keep a video's own audio, or search WhatsApp's sounds and effects.
+- Use Adjust sound to pick where it starts, then Use this sound.
+- Send it. The sticker is saved to your stickers with its sound.
+
+No sound button? The feature is still reaching people gradually. Update WhatsApp; if the editor still has no sound button, it hasn't been switched on for your account yet.
+
+## How to make a sound sticker with Sticker Search
+
+WhatsApp's maker is quick for a voice note, but it is hard to frame a photo nicely, cut the right second out of a song, or reuse a sticker you already love. Sticker Search does that part, free and offline, and keeps every sound sticker you make.
+
+Frame the picture, trim the sound, hear it as WhatsApp will play it.
+
+- Open Sticker Search, go to the Sounds tab and tap Make a sound sticker (or tap any sticker and choose Add a sound).
+- Choose a Photo and frame it as a circle, rounded square or whole picture with a white outline, or pick one of Your stickers (moving ones stay moving).
+- Add a sound: Record, Audio file (a song works) or From a video. Drag the highlighted part of the wave to choose what plays; turn on Make it louder for a quiet recording.
+- Tap the speaker to hear it the way WhatsApp will play it, name it and Save sound sticker.
+- Tap Save to phone, then follow the taps the app shows in WhatsApp: Create sticker, pick the picture, Add sound, File, pick the sound, Use this sound.
+
+Animated stickers are saved as a short video with the sound inside, which WhatsApp's maker turns into a moving sticker and keeps as its Original sound. You can also share any sound sticker you make as a video that plays with sound in any app, share just the sound, rename or delete it.
+
+Everything you make stays in the Sounds tab.
+
+## Find the sound stickers you already have
+
+Sound stickers people send you are marked with a speaker in Sticker Search and gathered in a Sound group: type sound, audio or voice to open it. The app sends them exactly as they are, so WhatsApp can put their sound back on.
+
+## Limits and rules
+
+| Rule | Detail | 
+
+| Sound length | Up to 10 s on a photo sticker, 5 s on one made from a video (from reports of WhatsApp's beta). WhatsApp trims longer sounds and lets you pick the start. | 
+
+| Sound sources | Recording, any audio file the phone can play, a video's original sound, or WhatsApp's sounds and effects. | 
+
+| Playback | Muted until tapped, then three times. | 
+
+| Where it can go | Personal and group chats. Not channels. | 
+
+| Saving | Sound stickers you make, send or favourite stay in your WhatsApp stickers with their sound. | 
+
+## Why other sticker apps can't add sound
+
+Reading WhatsApp 2.26.46's code shows how sound stickers are built. The sticker file only carries a fingerprint of its sound (a sound-sha256 entry in its metadata); the sound itself is stored separately, inside WhatsApp's private storage, and travels as a second attachment. WhatsApp looks the sound up by the sticker's own fingerprint when it sends it.
+
+No outside route can supply that sound: a keyboard can only hand WhatsApp an image, third-party sticker packs have no place for audio, and WhatsApp's send-sticker command takes a single image from approved apps only. That is why every real sound sticker passes through WhatsApp's own sticker maker, and why Sticker Search prepares the picture and the sound for it rather than pretending to send one directly.
+
+There is one useful exception: a sound sticker WhatsApp already has keeps its sound when it is sent again untouched. The full research is in the project's sound sticker notes.
+
+## Questions about WhatsApp sound stickers
+
+Q: What are WhatsApp sound stickers?
+A: Stickers that carry a short sound. In the chat they show a small speaker; the sound stays off until the sticker is tapped, then plays three times, matching the animation's loops.
+
+Q: How long can a WhatsApp sticker sound be?
+A: Reports of WhatsApp's beta put it at up to 10 seconds for a sticker made from a photo and 5 seconds for one made from a video. WhatsApp trims a longer sound itself and lets you choose where it starts.
+
+Q: Why don't I have sound stickers in WhatsApp yet?
+A: WhatsApp is switching the feature on for a few people at a time, starting with beta versions in late 2026. Update WhatsApp; if the sound button is still missing in the sticker editor, it has not reached your account yet.
+
+Q: Can another app send a WhatsApp sticker with sound?
+A: No. WhatsApp keeps a sticker's sound separately from the sticker file and only lets its own sticker maker attach one. A keyboard or share sheet can only hand WhatsApp the picture. A sound sticker WhatsApp already has keeps its sound when sent, because WhatsApp recognises the file.
+
+Q: Can I send a sound sticker to a WhatsApp channel?
+A: No. WhatsApp says stickers with sound can't be sent to channels; they work in personal and group chats.
+
+Q: How do I make a sound sticker from a song or a voice note?
+A: In WhatsApp's sticker maker choose File and pick the audio file. With Sticker Search you can also trim a song, record your voice or take the sound from any video, then hand both pieces to WhatsApp's maker.
+
+## Sources
+
+- WABetaInfo, sound sticker messages on Android and on iOS, November 2026
+
+- Android Authority, APK teardown of WhatsApp 2.26.41.11, October 2026
+
+- WhatsApp 2.26.46.82 for Android, read on a Galaxy S25
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/send-stickers-with-any-keyboard/
+
+Title: Use WhatsApp Stickers From Any Keyboard (Gboard, Samsung)
+Summary: Gboard and Samsung Keyboard don't list your WhatsApp stickers. Select a word in a chat and choose Find sticker to use them with any keyboard.
+
+# How to use your WhatsApp stickers from any keyboard
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: Gboard, Samsung Keyboard and SwiftKey have sticker sections of their own, but they don't list the stickers you have in WhatsApp. With Sticker Search, type a word in a WhatsApp chat, select it and choose Find sticker from the menu that pops up (it may be under ⋮). Your matching WhatsApp stickers slide up over the chat, and the one you tap replaces the word. It works with Gboard, Samsung Keyboard, SwiftKey or any other keyboard, and there is an optional Sticker Search keyboard too.
+
+Most sticker apps ask you to switch to their keyboard. Sticker Search doesn't: it adds itself to Android's text-selection menu, so you keep typing on the keyboard you like.
+
+## Four ways to bring up your stickers
+
+| Way in | How | Needs | 
+
+| Find sticker | Select a word you typed, choose Find sticker from the text menu | Nothing | 
+
+| Share | Share a word to Sticker Search, if Find sticker isn't in the menu | Nothing | 
+
+| The round button | A small button above your keyboard in WhatsApp opens your stickers | The helper switch | 
+
+| The Sticker Search keyboard | Switch to it with the globe key and pick | The keyboard switch | 
+
+Each one can be switched off by itself in Settings, under Ways to open your stickers.
+
+The sheet floats over the chat; the app doesn't come to the front.
+
+## Send with one tap (optional)
+
+Out of the box, the sticker you pick is copied and you paste it. To have it go straight into the chat, turn on two switches in the Send with one tap card at the top of the app:
+
+- The sticker keyboard. You never type on it. Android only lets a keyboard put a picture into another app's message box.
+
+- The helper (Accessibility, Installed apps, Sticker Search button). Android only lets an accessibility service switch keyboards for you, so it hops to the sticker keyboard for an instant, puts the sticker in and switches back.
+
+### Helper switch greyed out?
+
+Android blocks accessibility for apps installed outside the Play Store until you allow it. Tap the greyed-out switch once and OK the "Restricted setting" message, open the app's App info, tap ⋮, choose Allow restricted settings, then try the switch again. The app's Greyed out? button walks you through it.
+
+## Keep your keyboard up after sending
+
+With the sheet set to open "ready to type", your own keyboard stays up while you search and comes back after a sticker is sent, so you can keep chatting.
+
+## How the sticker arrives
+
+Stickers go in as real WhatsApp stickers, not photos, so there is no GIF preview and no "send as" question. Animated stickers are fitted to WhatsApp's rules first so they keep moving: see why animated stickers freeze. If a chat app won't take a sticker, Settings can send GIFs or plain images instead, and anything that can't be put in is copied for pasting.
+
+The keyboard records nothing and the helper doesn't read your messages: it only checks which app and keyboard are on screen. Both are off until you turn them on. Details in the privacy policy.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/fix-frozen-animated-stickers/
+
+Title: Why WhatsApp Animated Stickers Arrive Frozen (and the Fix)
+Summary: Animated stickers from other apps arrive as a still picture, or WhatsApp won't send them. The 512×512, 500 KB, 8 ms and 10 s rules, and the fix.
+
+# Why WhatsApp animated stickers arrive frozen, and the fix
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: WhatsApp only plays an animated sticker that another app hands it if it is exactly 512 × 512 pixels, under 500 KB, with every frame up for at least 8 ms and the loop no longer than 10 seconds. Break one rule and it arrives as a still picture, or isn't sent at all. Sticker Search fits each sticker to these rules before sending.
+
+You send an animated sticker from a sticker app or keyboard and it lands in the chat as a still picture. Or you paste one and WhatsApp says it can't send it. Both come down to the same four rules.
+
+## The four rules
+
+| Rule | What happens if it's broken | 
+
+| Exactly 512 × 512 pixels | From a keyboard: arrives frozen on the first frame. Pasted or shared: refused. | 
+
+| Under 500 KB (animated) | Refused or not played. | 
+
+| Every frame at least 8 ms | Not played as an animation. | 
+
+| Whole loop no longer than 10 s | Not played as an animation. | 
+
+The catch is that many stickers break them, especially ones made in WhatsApp's own sticker maker: 220 × 220 is common, and some are over 900 KB. WhatsApp plays those when it sends them itself, which is why the same sticker works from WhatsApp's tray and freezes from another app.
+
+## How to fix it
+
+Bring the sticker within the rules before it is sent, without spoiling it:
+
+- If it already fits, change nothing. Most stickers do.
+
+- If it is only a little off, re-time or pad it. Hold frames that are too short at 8 ms, speed up a loop that is too long instead of cutting it, and centre a nearly-full-size sticker on a 512 × 512 canvas. The picture data isn't touched, so there is no quality loss.
+
+- Otherwise redraw every frame at 512 × 512 and lower the quality step by step until it is under 500 KB, dropping frames only once the picture would get muddy.
+
+Sticker Search does exactly this automatically for every sticker it sends, keeps the fitted copy so the next send is instant, prepares copies in the background, and never changes your original files. On a 560-sticker library, 407 needed nothing and 153 were fitted, with none failing.
+
+On by default: fit stickers to WhatsApp's rules.
+
+Sound stickers are the exception. WhatsApp finds a sound sticker's sound by the file's fingerprint, so changing a single byte would make it arrive silent. Sticker Search always sends those untouched. More on sound stickers.
+
+## Settings for animated stickers
+
+- Send as sticker (recommended), GIF or plain image, for chat apps that won't take stickers.
+
+- Enlarge small stickers, or keep their exact pixels.
+
+- Prepare in the background, or prepare everything now; clear the prepared copies.
+
+- If a sticker arrived looking wrong: what was sent last and what was done to it.
+
+## Questions
+
+Q: Why does my animated sticker show as a still picture in WhatsApp?
+A: When another app hands WhatsApp an animated sticker that is not exactly 512 × 512 pixels, WhatsApp labels it 512 × 512 anyway and it arrives frozen on its first frame.
+
+Q: Why does WhatsApp say it can't send a pasted sticker?
+A: Pasted and shared stickers are checked at the door: anything that isn't exactly 512 × 512 is refused.
+
+Q: What size should a WhatsApp sticker be?
+A: 512 × 512 pixels, WebP. Animated stickers must be under 500 KB with every frame shown for at least 8 ms and the loop no longer than 10 seconds. Still stickers in packs must be under 100 KB.
+
+Q: Do stickers made in WhatsApp's own sticker maker break these rules?
+A: Often. Many are 220 × 220 and some are close to 1 MB. WhatsApp plays them when it sends them itself, but they freeze or are refused when another app sends them back.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-packs-and-favourites/
+
+Title: Where Are WhatsApp Stickers Stored on Android? Every Folder
+Summary: WhatsApp stickers are in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. What each folder holds, Backup Excluded Stickers and favourites.
+
+# Where WhatsApp stores stickers on Android
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: On Android, WhatsApp saves every sticker you send or receive in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. Stickers from packs you added from WhatsApp's store are in Media/WhatsApp Backup Excluded Stickers, and WhatsApp's own copies of your sticker collection are in Backups/Stickers. WhatsApp deletes a sticker's file along with its chat, even a favourite; Sticker Search keeps its own copy, so favourites survive.
+
+Three folders hold all your WhatsApp stickers. Here is what is in each one, how to open them, and how to search them all at once.
+
+## WhatsApp's sticker folders on Android
+
+| Folder (under Android/media/com.whatsapp/WhatsApp) | What is in it | In Sticker Search | 
+
+| Media/WhatsApp Stickers | Every sticker sent or received in your chats | Chosen when you set up | 
+
+| Media/WhatsApp Backup Excluded Stickers | Stickers from packs you added in WhatsApp's sticker store | A "WhatsApp packs" group | 
+
+| Backups/Stickers | Locked copies of the stickers in WhatsApp's own collection: favourites, recent ones and ones you made; only their names can be read | A "Saved" group | 
+
+For WhatsApp Business the same folders are under com.whatsapp.w4b.
+
+## How to open the WhatsApp Stickers folder
+
+- Open your phone's Files app (Files by Google, or My Files on Samsung).
+
+- Go to Internal storage, then Android, media, com.whatsapp, WhatsApp, Media.
+
+- Open WhatsApp Stickers. Every sticker is a .webp file named by a code, not by what it shows.
+
+That naming is why scrolling the folder rarely finds the sticker you want. Sticker Search opens the same folder through Android's folder picker, read-only, and reads the words and pictures on every sticker so you can search them. See how to search WhatsApp stickers.
+
+## What is the WhatsApp Backup Excluded Stickers folder?
+
+It holds the stickers from packs you downloaded in WhatsApp's own sticker store. As the name says, WhatsApp leaves this folder out of its backups; the packs can be downloaded again from the store. Add the folder in Sticker Search and those stickers join the rest, searchable by their words, pictures and pack names. Packs in WhatsApp's newer animation format can't be sent as stickers by another app, so those are left out.
+
+## Where are WhatsApp favourite stickers stored?
+
+WhatsApp keeps its list of favourites to itself, inside its own storage. The sticker files are in WhatsApp Stickers like any other, and WhatsApp's backup folder Backups/Stickers names every sticker in its collection by a fingerprint of the file. Sticker Search reads only those names, fingerprints your stickers the same way, and gathers the matches in a Saved group. Show in Settings can narrow everything to just those. To find them inside WhatsApp, see how to find favourite stickers in WhatsApp.
+
+## Why stickers disappear, and how to keep favourites
+
+Delete a chat and WhatsApp deletes the sticker files that came with it, favourite or not. With the backup folder added, Sticker Search keeps its own copy of every sticker WhatsApp has saved while the file still exists, and uses it once the file is gone. The copy is dropped when WhatsApp no longer has the sticker saved.
+
+A favourite that has never been sent or received exists only inside WhatsApp, so it can't be read. Send it once, to yourself for instance, and it shows up and stays. One saved in the last day or so may not be in WhatsApp's backup list yet.
+
+## Bring the other folders into Sticker Search
+
+Once your chat stickers are in, the app shows a Bring in the rest of your stickers card with an Add button for each of the other two folders; they are always in Settings under Your stickers too.
+
+## Questions
+
+Q: Where are WhatsApp stickers stored on Android?
+A: In Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers on your phone's internal storage. For WhatsApp Business the folder is under com.whatsapp.w4b instead. Stickers from packs downloaded in WhatsApp's sticker store are next to it, in WhatsApp Backup Excluded Stickers.
+
+Q: What is the WhatsApp Backup Excluded Stickers folder?
+A: It holds the stickers from packs you added from WhatsApp's own sticker store. As its name says, WhatsApp leaves it out of backups; those packs can be downloaded again from the store.
+
+Q: Why are the sticker files named with random letters?
+A: WhatsApp names each sticker file by a code made from its contents, not by what it shows, so the folder can't be searched by name. Sticker Search reads the stickers themselves instead.
+
+Q: Where are WhatsApp stickers stored on iPhone?
+A: Inside WhatsApp's own app storage, which the Files app can't open. Sticker Search is for Android only.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/find-favourite-stickers-whatsapp/
+
+Title: How to Find Favourite Stickers in WhatsApp (and Keep Them)
+Summary: Your WhatsApp favourite stickers are behind the star in the sticker tray. How to find, add and remove them, where they're saved and why they vanish.
+
+# How to find your favourite stickers in WhatsApp
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: Open any chat, tap the emoji button in the message box, choose the Stickers tab and tap the star at the top of the sticker tray: that is your Favourites. To add one, tap a sticker in a chat and choose Add to Favourites. To remove one, tap and hold it in Favourites, tap the bin and choose Remove. Deleting the chat a sticker came in deletes its file, so Sticker Search keeps a copy of your favourites and lets you search them by what is on them.
+
+Favourites are the stickers you starred so you could find them again. Here is where WhatsApp keeps them, how to add and remove them, and how to stop them going missing.
+
+## Find your favourite stickers in WhatsApp
+
+- Open any chat or group.
+
+- Tap the emoji button in the message box, then the Stickers tab (a square with a folded corner).
+
+- Tap the star in the row at the top of the sticker tray. Your favourites appear, newest first.
+
+- Tap one to send it.
+
+The clock next to the star is Recents, the stickers you used last. The magnifying glass searches by emoji and pack tags; see how to search stickers in WhatsApp for what it can and can't find.
+
+## Add and remove favourite stickers
+
+- Add: tap a sticker in a chat, then Add to Favourites.
+
+- Remove: in Favourites, tap and hold the sticker, tap the bin, then Remove. This only takes it out of Favourites; the sticker isn't deleted.
+
+## Where WhatsApp saves favourite stickers
+
+The list of favourites lives inside WhatsApp's own storage, which other apps can't read. The sticker files themselves are in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers with every other sticker you were sent, and WhatsApp keeps locked copies of its whole collection, favourites included, in WhatsApp/Backups/Stickers. Every folder is explained in where WhatsApp stores stickers.
+
+## Why favourite stickers go missing
+
+When you delete a chat, WhatsApp deletes the sticker files that came with it, favourite or not. With nothing left to show, the favourite disappears too. Sticker Search can keep them: add WhatsApp's backup folder in its settings and it keeps its own copy of every sticker WhatsApp has saved while the file still exists, then uses that copy once the file is gone.
+
+A favourite that has never been sent or received exists only inside WhatsApp, so no other app can read it. Send it once, to yourself for instance, and it is kept from then on.
+
+## Search your favourites by what is on them
+
+Scrolling a long row of favourites is slow. Sticker Search gathers every sticker WhatsApp has saved (favourites, recent ones and ones you made) in a Saved group, and Show in Settings can narrow every search to just those. Then type the words on a sticker, like good morning, or describe it, like crying cat, from inside any chat.
+
+Select a word in a chat and choose Find sticker.
+
+## Questions
+
+Q: Where is the favourites tab in WhatsApp stickers?
+A: In the sticker tray. Open a chat, tap the emoji button in the message box, choose the Stickers tab, and tap the star at the top of the tray. That row is your favourites.
+
+Q: How do I add a sticker to favourites in WhatsApp?
+A: Tap the sticker in the chat and choose Add to Favourites. It then appears behind the star in the sticker tray.
+
+Q: How do I remove a favourite sticker?
+A: Open the favourites in the sticker tray, tap and hold the sticker, tap the bin and choose Remove. The sticker isn't deleted, it just leaves your favourites.
+
+Q: Why did my favourite stickers disappear?
+A: WhatsApp deletes a sticker's file along with the chat it came in, even if it is a favourite. Sticker Search keeps its own copy of every sticker WhatsApp has saved, so favourites stay searchable after their chat is deleted.
+
+Q: Where are saved stickers on WhatsApp?
+A: Saved stickers are your favourites, behind the star in the sticker tray. Their files are in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers, and WhatsApp's own copies of its collection are in WhatsApp/Backups/Stickers.
+
+Q: Can I see all the stickers I made in WhatsApp?
+A: Stickers you make with WhatsApp's sticker maker are part of its sticker collection, with your favourites and recent ones. Sticker Search gathers everything WhatsApp has saved in a Saved group, once each sticker has been sent or received at least once.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-size-requirements/
+
+Title: WhatsApp Sticker Size & Format: 512×512 WebP, 100 KB Rules
+Summary: WhatsApp stickers must be 512 × 512 WebP: up to 100 KB still or 500 KB animated, 8 ms frames, 10 s loops, a 96 × 96 tray icon, 3 to 30 per pack.
+
+# WhatsApp sticker size and format requirements
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: A WhatsApp sticker must be a 512 × 512 pixel WebP image. A still sticker can be up to 100 KB and an animated one up to 500 KB, with every frame shown for at least 8 ms and the whole loop no longer than 10 seconds. A pack holds 3 to 30 stickers and has a 96 × 96 tray icon of up to 50 KB.
+
+These are the rules from WhatsApp's own sticker sample, plus what WhatsApp actually does with stickers that break them, read from the app itself while building Sticker Search.
+
+## Every rule in one table
+
+| Rule | Requirement | 
+
+| Dimensions | Exactly 512 × 512 pixels | 
+
+| Format | WebP, with a transparent background | 
+
+| Still sticker file size | 100 KB or less | 
+
+| Animated sticker file size | 500 KB or less | 
+
+| Frame duration (animated) | At least 8 ms per frame | 
+
+| Animation length | 10 seconds or less in total | 
+
+| Tray icon | 96 × 96 pixels, not animated, 50 KB or less | 
+
+| Stickers per pack | 3 to 30, all still or all animated | 
+
+| Emoji per sticker | Up to 3 | 
+
+| Outline (recommended) | An 8 px white stroke around the sticker | 
+
+| Sound (sound stickers) | Up to 10 s on a photo sticker, 5 s on one made from a video; only through WhatsApp's own sticker maker | 
+
+## What happens when a sticker breaks the rules
+
+WhatsApp is strict with stickers that come from another app, such as a sticker keyboard or a paste:
+
+- Not exactly 512 × 512: an animated sticker from a keyboard arrives frozen on its first frame; a pasted or shared one is refused.
+
+- Over 500 KB, frames under 8 ms or a loop over 10 s: the sticker isn't played as an animation, or isn't sent.
+
+The fixes are in why animated stickers arrive frozen.
+
+## Stickers made in WhatsApp's own maker often break them
+
+WhatsApp's built-in sticker maker doesn't hold its own stickers to the rules it applies to other apps: many made in WhatsApp are 220 × 220 pixels, and some are over 900 KB. WhatsApp plays those when it sends them itself, which is why the same sticker works from WhatsApp's tray and freezes when another app sends it. Sticker Search fits each sticker to the rules before sending; on one 560-sticker library, 407 needed nothing and 153 were fitted, with none failing.
+
+## How to make a sticker that fits
+
+- Start from a square canvas of 512 × 512 pixels with a transparent background.
+
+- Export as WebP. For a still sticker, lower the quality until the file is under 100 KB.
+
+- For an animated sticker, keep the loop under 10 seconds and every frame at 8 ms or longer, and stay under 500 KB by lowering quality before dropping frames.
+
+- To add a sound, use WhatsApp's own sticker maker; see how to make WhatsApp sound stickers.
+
+Sticker Search fits stickers to these rules before it sends them.
+
+## Questions
+
+Q: What size is a WhatsApp sticker?
+A: Exactly 512 × 512 pixels, in WebP format.
+
+Q: What is the maximum file size of a WhatsApp sticker?
+A: 100 KB for a still sticker and 500 KB for an animated one.
+
+Q: How long can an animated WhatsApp sticker be?
+A: The whole animation can last at most 10 seconds, and every frame must be shown for at least 8 milliseconds.
+
+Q: How many stickers can a WhatsApp sticker pack have?
+A: From 3 to 30. A pack is either all still or all animated, and each sticker can carry up to three emoji.
+
+Q: What size is the WhatsApp sticker tray icon?
+A: 96 × 96 pixels, not animated, and no more than 50 KB.
+
+Q: Can WhatsApp stickers have sound?
+A: Yes, since late 2026, but only through WhatsApp's own sticker maker: up to 10 seconds on a sticker made from a photo and 5 seconds on one made from a video.
+
+## Sources
+
+- WhatsApp, sticker sample app for Android: the official requirements for third-party sticker packs
+
+- WhatsApp 2.26.46 for Android, read on a Galaxy S25 while building Sticker Search: how stickers from keyboards and pastes are checked
+
+- Sound limits from WABetaInfo's reports on sound sticker messages, November 2026
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/organise-whatsapp-stickers/
+
+Title: Organise WhatsApp Stickers Automatically: Groups and Tags
+Summary: Sticker Search sorts WhatsApp stickers into groups by itself (Animals, Food, People, Animated, Sound), with your own tags and shortcut words.
+
+# Organise WhatsApp stickers without sorting them
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: Sticker Search sorts your WhatsApp stickers into groups by itself (People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound), gathers people by face, and lets you add your own tags to one sticker or many at once. Type a group's name to open it.
+
+Nobody wants to sort a thousand stickers by hand. Here is what the app does for you, and the bits you can add.
+
+## Groups that make themselves
+
+| Group | What goes in it | 
+
+| People, Kids | Stickers made from photos of people; a detected face makes a sticker People | 
+
+| Characters, Animals, Food, Emoji, Things | The picture model's best guess at what the sticker shows | 
+
+| Words | Stickers that are mostly lettering | 
+
+| Animated | Moving stickers (type gifs) | 
+
+| Sound | WhatsApp sound stickers (type sound, audio or voice) | 
+
+| Saved, WhatsApp packs | Stickers WhatsApp has in its collection, and stickers from its packs | 
+
+A sticker only joins a group when the model is fairly sure; uncertain ones are left ungrouped rather than guessed at.
+
+Tap a group chip, or type its name.
+
+## Your own tags
+
+- Tap a sticker to add tags to it.
+
+- Long-press several stickers and tag them all at once.
+
+- Tags rank above everything else in search, so a tag is the surest way to find a sticker.
+
+## People
+
+A face appears once the app has found that person in more than one sticker. Tap to filter, hold to name, and give two faces the same name to merge them. See search by face.
+
+## Shortcut words
+
+From the app or from a chat, these open a group instead of searching: all, any group's name (animals or just animal), gifs, sound, and any name you have given a face.
+
+## The sticker sheet
+
+In Settings you can choose whether the sheet over a chat opens ready to type or ready to browse, how big stickers are, whether the row of faces shows, and whether animations play while you browse.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/download/
+
+Title: Download Sticker Search for Android (Free APK)
+Summary: Download Sticker Search 0.4 for Android 10+: the free WhatsApp sticker search and sound sticker maker. arm64 and arm32 APKs, and how to install.
+
+# Download Sticker Search for Android
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: Download StickerSearch-0.4-arm64.apk (almost every phone from the last few years) or StickerSearch-0.4-arm32.apk (older 32-bit phones), open it on the phone and allow the install. It needs Android 10 or newer and is free.
+
+Download 0.4 (arm64)
+- Older phones (arm32)
+
+## Which file
+
+| File | For | 
+
+| StickerSearch-0.4-arm64.apk | Almost every phone from the last few years | 
+
+| StickerSearch-0.4-arm32.apk | Older 32-bit phones | 
+
+Each file is about 150 MB because the AI models are inside it. That is what lets everything run offline. Older versions and the release notes are on the GitHub releases page; what changed is on What's new.
+
+## Install it
+
+- Download the APK on your phone.
+
+- Open it from your notifications or the Downloads app.
+
+- Android asks to allow installs from the app you opened it with (your browser or Files). Allow it, go back and tap Install.
+
+- Open Sticker Search and tap Choose sticker folder, then Use this folder and Allow.
+
+## What it needs
+
+- Android 10 or newer, and about 150 MB of space.
+
+- WhatsApp or WhatsApp Business.
+
+- No account and no internet connection. The app has no internet permission at all.
+
+## Google Play
+
+Sticker Search is in closed testing on Google Play. Until it opens to everyone, the APK above is the way to install it.
+
+## Build it yourself
+
+The whole app is open source. The build instructions are in the README.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/how-it-works/
+
+Title: How Sticker Search Works: On-Device OCR, CLIP and Faces
+Summary: How Sticker Search reads, sees and groups WhatsApp stickers on the phone: ML Kit OCR, MobileCLIP, SFace, SQLite and WhatsApp's sticker rules.
+
+# How Sticker Search works
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Short answer: The app reads the folders where WhatsApp keeps your stickers. For each sticker it reads the text with ML Kit, works out what the picture shows with MobileCLIP-S0, and finds faces with ML Kit and SFace. The results go into a SQLite database on the phone. Searching reads that database; sending hands WhatsApp a file fitted to its rules. No step uses the network.
+
+This is the plain-language version of the project's technical tour.
+
+## The pieces
+
+| Step | What does it | Result | 
+
+| Read the text | ML Kit text recognition, Latin then Devanagari | Words in English and Hindi, plus a chat spelling of the Hindi | 
+
+| See the picture | MobileCLIP-S0 (on-device) | A 512-number picture vector, and a group | 
+
+| Find faces | ML Kit face detection, then SFace | A 128-number identity vector per face | 
+
+| Read the metadata | The sticker's EXIF block | Sound mark, the maker's description, pack name | 
+
+| Store it | SQLite, in the app's private storage | An index searched as you type | 
+
+| Send it | Fitting, then the sticker keyboard or copying | A sticker WhatsApp plays | 
+
+## Building the index, gently
+
+- New stickers are read once; stickers that have gone are dropped.
+
+- Animated stickers are sampled at the start, middle and end, because captions often arrive late.
+
+- The heavy work runs only while the phone is charging and idle, rests between stickers, pauses at the first sign of heat, and stops on low battery or in battery saver.
+
+## Ranking
+
+Every word you type has to match. Tags score highest, then whole words in the sticker's text, then the start of a word, then anywhere in a word, then a near-miss spelling. Stickers you send often get a small boost. Picture matches come after word matches, because a word match is exact and a picture match is a best guess.
+
+## Getting a sticker into the chat
+
+A WebP sticker is offered to WhatsApp as a sticker type, not a photo. Only a keyboard may put a picture into another app's message box, and only an accessibility service may switch keyboards for you, which is why one-tap sending uses both. Without them, the sticker is copied. See sending with any keyboard.
+
+## Fitting to WhatsApp's rules
+
+Nothing if a sticker fits; re-timing or padding if that is enough; otherwise every frame is redrawn at 512 × 512 and quality is stepped down, then frames dropped, until it is under 500 KB. The fitted copy is cached. See frozen animated stickers.
+
+## Sound stickers
+
+WhatsApp marks a sound sticker with a sound-sha256 entry in its EXIF data and keeps the sound itself in private storage. The app reads that mark, never changes those files, and makes new sound stickers with Android's own media codecs: AAC sound, a 512 × 512 WebP picture, and an H.264 video for animated ones. See sound stickers.
+
+## Privacy by construction
+
+The manifest removes Android's internet permission, which the ML Kit libraries would otherwise add, so the app cannot reach the network even by accident. See the privacy policy.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/faq/
+
+Title: FAQ: Searching WhatsApp Stickers and Making Sound Stickers
+Summary: Answers about searching WhatsApp stickers, favourites, sticker folders and sizes, making sound stickers, keyboards, privacy and installing the app.
+
+# Questions and answers
+
+Updated 7 December 2026. Missing something? Ask on GitHub.
+
+## Searching
+
+Q: How do I search my WhatsApp stickers?
+A: Install Sticker Search and choose your WhatsApp sticker folder once. Then in any chat type a word, select it and choose Find sticker. Stickers with that word on them, or that show it, slide up over the chat.
+
+Q: Doesn't WhatsApp already have a sticker search?
+A: It has one, but it matches the emoji and keywords attached to sticker packs and suggests new stickers to download. It doesn't read the words written on a sticker or look at what it shows, so the stickers friends send you are hard to find with it. Sticker Search reads every sticker you have sent or received, on your phone.
+
+Q: Can I search WhatsApp stickers by the text on them?
+A: Yes. Sticker Search reads the words on every sticker with on-device text recognition, in English and Hindi, and also matches Hindi typed in Latin letters.
+
+Q: Can I find a sticker with no words on it?
+A: Yes. Describe what it shows, like crying cat or thumbs up. An on-device picture model compares your words with every sticker.
+
+Q: Can I search by who is in a sticker?
+A: Yes. Stickers made from photos of people are grouped by face. Tap a face, or type a name you gave it.
+
+Q: Does it find WhatsApp sticker packs and favourites?
+A: Add WhatsApp's packs folder and its backup folder in Settings; pack stickers get their own group, and stickers WhatsApp has saved get a Saved group.
+
+## WhatsApp stickers
+
+Q: Where is the favourites tab in WhatsApp stickers?
+A: In the sticker tray. Open a chat, tap the emoji button in the message box, choose the Stickers tab, and tap the star at the top of the tray. That row is your favourites.
+
+Q: Why did my favourite stickers disappear?
+A: WhatsApp deletes a sticker's file along with the chat it came in, even if it is a favourite. Sticker Search keeps its own copy of every sticker WhatsApp has saved, so favourites stay searchable after their chat is deleted.
+
+Q: Where are WhatsApp stickers stored on Android?
+A: In Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers on your phone's internal storage. For WhatsApp Business the folder is under com.whatsapp.w4b instead. Stickers from packs downloaded in WhatsApp's sticker store are next to it, in WhatsApp Backup Excluded Stickers.
+
+Q: What is the WhatsApp Backup Excluded Stickers folder?
+A: It holds the stickers from packs you added from WhatsApp's own sticker store. As its name says, WhatsApp leaves it out of backups; those packs can be downloaded again from the store.
+
+Q: What size is a WhatsApp sticker?
+A: Exactly 512 × 512 pixels, in WebP format.
+
+Q: What is the maximum file size of a WhatsApp sticker?
+A: 100 KB for a still sticker and 500 KB for an animated one.
+
+## Sound stickers
+
+Q: Can I make a WhatsApp sticker with sound?
+A: Yes. In the Sounds tab pick a photo or a sticker, then record your voice, pick a song or take the sound from a video, and choose the part that plays. WhatsApp only lets its own sticker maker attach a sound, so the app saves both pieces and shows the taps to add it.
+
+Q: How long can a WhatsApp sticker sound be?
+A: Reports of WhatsApp's beta put it at up to 10 seconds for a sticker made from a photo and 5 seconds for one made from a video. WhatsApp trims a longer sound itself and lets you choose where it starts.
+
+Q: Can another app send a WhatsApp sticker with sound?
+A: No. WhatsApp keeps a sticker's sound separately from the sticker file and only lets its own sticker maker attach one. A keyboard or share sheet can only hand WhatsApp the picture. A sound sticker WhatsApp already has keeps its sound when sent, because WhatsApp recognises the file.
+
+Q: Why don't I have sound stickers in WhatsApp yet?
+A: WhatsApp is switching the feature on for a few people at a time, starting with beta versions in late 2026. Update WhatsApp; if the sound button is still missing in the sticker editor, it has not reached your account yet.
+
+## Sending
+
+Q: Does it work with my keyboard and with WhatsApp Business?
+A: Yes. Find sticker comes from Android's text-selection menu, so it works with Gboard, Samsung Keyboard, SwiftKey or any other, in both WhatsApp and WhatsApp Business.
+
+Q: Why do my animated stickers arrive frozen?
+A: When another app hands WhatsApp an animated sticker that is not exactly 512 × 512 pixels, WhatsApp labels it 512 × 512 anyway and it arrives frozen on its first frame. Sticker Search fits each sticker to WhatsApp's rules before sending.
+
+Q: Do I have to turn on the keyboard and accessibility service?
+A: No. Both are optional. Without them the sticker you pick is copied for you to paste; with them it goes straight into the chat.
+
+Q: The accessibility switch is greyed out. What do I do?
+A: Tap it once and OK the Restricted setting message, open the app's App info, tap the three dots, choose Allow restricted settings, then try again.
+
+## Privacy and the app
+
+Q: Is it free, and does it upload my stickers?
+A: It is free and open source, with no ads and no account. The app has no internet permission, so it cannot upload anything; all the reading and searching happens on your phone.
+
+Q: Why is the app about 150 MB?
+A: The AI models for reading text, recognising pictures and grouping faces are inside it, so everything works offline.
+
+Q: Which phones does it run on?
+A: Android 10 and newer, on arm64 or older arm32 phones. There is no iPhone version.
+
+Q: Is it on Google Play?
+A: It is in closed testing on Google Play. Until it opens to everyone, download the APK from this site or GitHub.
+
+## Using the pictures on this site
+
+The app screens and sticker art on this site are part of the Sticker Search project and are released with its code under the MIT licence. You may reuse them, for example in an article or video about the app, as long as the copyright and licence notice go with them. A link back to this site is appreciated.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/changelog/
+
+Title: What's New in Sticker Search (Changelog)
+Summary: Release notes for every version of Sticker Search, the free WhatsApp sticker search and sound sticker maker for Android, newest first.
+
+# What's new in Sticker Search
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Latest: version 0.4Sound stickers: make your own from a photo or sticker with your voice, a song or a video's sound, and find WhatsApp's sound stickers in search.
+
+## 0.4 — Sound stickers (2 December 2026)
+- New: make sound stickers. A new Sounds tab: pick a photo (framed as a circle, rounded square or whole, with a white outline) or any sticker, then record your voice, pick a song or audio file, or take the sound from a video. Trim it on its wave to WhatsApp's limits (10 s, or 5 s for animated stickers), hear it as WhatsApp plays it, and keep it.
+- Put them into WhatsApp with their sound: *Save to phone* prepares the picture (or a video, for animated ones) and the sound for WhatsApp's own sticker maker and lists the taps. Or share a sound sticker as a video that plays with sound anywhere.
+- WhatsApp's sound stickers in search: marked with a speaker, grouped under Sound (sound, audio and voice open it), and always sent untouched so WhatsApp can add their sound back.
+- Search also finds the description WhatsApp's sticker maker lets people type, and sticker pack names.
+- Fixed: the first sticker scan was skipped when the app opened within two minutes of the phone starting.
+- New microphone permission, asked for only when you first tap Record.
+
+## 0.3 — Cooler and smoother (2 November 2026)
+- Background indexing only while charging and idle; pauses at the first sign of heat, on low battery and in battery saver.
+- With the sheet set to "Ready to type", your keyboard comes back up after a sticker is sent.
+
+## 0.2 — First public release (14 October 2026)
+- Search WhatsApp stickers by text (English and Hindi), by what they show and by face.
+- Find sticker from the text-selection menu, the share sheet, a round button and the sticker keyboard.
+- Animated stickers fitted to WhatsApp's 512 × 512, 500 KB rules so they arrive moving.
+- WhatsApp's sticker packs and a Saved group for its own collection.
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/privacy/
+
+Title: Privacy Policy – Sticker Search
+Summary: Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it.
+
+# Privacy policy
+
+By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+
+Effective 7 December 2026, for Sticker Search for Android, version 0.4 and later.
+
+In shortSticker Search does not collect, transmit or share any data. Everything it does happens on your phone, and the app has no internet permission, so it has no way to send anything anywhere.
+
+## What the app reads, and why
+
+| What | Why | Where it stays | 
+
+| The sticker folders you choose | To read the text on your stickers, work out what they show and group them by face, so you can search them. Access is read-only, through Android's folder picker. | An index in the app's private storage on your phone | 
+
+| Photos, audio files and videos you pick | Only the ones you choose with Android's own pickers, to make a sound sticker. | The app's private storage | 
+
+| The microphone | Only while you record a sound for a sticker, and only if you allow it. | The app's private storage, once you save the recording | 
+
+| Your tags, names you give to faces, searches and settings | To make search work the way you set it up. | The app's private storage | 
+
+Text recognition, picture search and face grouping use models built into the app and run on the phone. Nothing is uploaded, and there is no account, analytics, advertising or crash reporting.
+
+## Files the app writes to your phone
+
+Only when you tap Save to phone or Share on a sound sticker, the app saves its picture, sound or video in your phone's Pictures, Download or Movies folders (in a "Sticker Search" folder), or hands it to the app you choose to share with. It never changes or deletes the files in your sticker folders.
+
+## Optional keyboard and accessibility service
+
+Sticker Search includes an optional keyboard and an optional accessibility service, the "Sticker Search button", used only for one-tap sending. The keyboard is never used for typing and records nothing. The accessibility service checks which app and which keyboard are on screen in order to put the sticker you picked into the chat and to show the round button above your keyboard; it does not read your messages or what you type, and collects and shares nothing. Both are off until you turn them on, and can be turned off at any time in Android's settings.
+
+## This website
+
+This site is hosted on GitHub Pages and loads nothing from other sites: its fonts and pictures are served from the site itself. It sets no cookies and has no analytics; GitHub may log requests as its own policy describes.
+
+## Children
+
+The app is not directed at children and collects no personal information from anyone.
+
+## Deleting your data
+
+Everything the app keeps is in its own storage. Clearing the app's storage in Android's settings, or uninstalling it, deletes it all. Files you chose to save to your phone stay until you delete them.
+
+## Changes and contact
+
+Any change to this policy will be published on this page and in the project's source code. Questions: open an issue on GitHub.
