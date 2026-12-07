@@ -28,6 +28,11 @@ VERSION = "0.4"
 UPDATED = "2026-12-07"
 UPDATED_TEXT = "7 December 2026"
 PUBLISHED = "2026-12-02"
+
+
+def iso(day):
+    """A date as the full ISO 8601 time Google asks for in structured data (India time)."""
+    return f"{day}T09:00:00+05:30"
 APK64 = f"{REPO}/releases/download/v{VERSION}/StickerSearch-{VERSION}-arm64.apk"
 APK32 = f"{REPO}/releases/download/v{VERSION}/StickerSearch-{VERSION}-arm32.apk"
 RELEASES = f"{REPO}/releases/latest"
@@ -219,8 +224,8 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
     ld_tags = "".join(
         f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>' for d in ld
     )
-    article_meta = (f'\n<meta property="article:published_time" content="{PUBLISHED}">'
-                    f'\n<meta property="article:modified_time" content="{UPDATED}">'
+    article_meta = (f'\n<meta property="article:published_time" content="{iso(PUBLISHED)}">'
+                    f'\n<meta property="article:modified_time" content="{iso(UPDATED)}">'
                     f'\n<meta property="article:author" content="https://github.com/krisgarg25">') if og_type == "article" else ""
     cols = {"Search": [], "Make and send": []}
     for p, n, _, _, col in FEATURES + GUIDES:
@@ -335,8 +340,8 @@ def article_ld(path, headline, description, image, kind="TechArticle", about=Non
         "@id": LIVE + path + "#article",
         "headline": headline,
         "description": description,
-        "datePublished": published,
-        "dateModified": UPDATED,
+        "datePublished": iso(published),
+        "dateModified": iso(UPDATED),
         "author": AUTHOR,
         "publisher": AUTHOR,
         "image": LIVE + image,
@@ -349,7 +354,8 @@ def article_ld(path, headline, description, image, kind="TechArticle", about=Non
     return d
 
 
-APP_REF = {"@type": "MobileApplication", "@id": LIVE + "#app", "name": "Sticker Search", "url": LIVE}
+# A reference only: a full app entry on every guide reads to Google as an app listing missing its ratings.
+APP_REF = {"@id": LIVE + "#app"}
 
 
 def related(paths):
@@ -589,8 +595,8 @@ app_ld = {
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Sticker search and sound sticker maker",
     "softwareVersion": VERSION,
-    "datePublished": "2026-10-14",
-    "dateModified": UPDATED,
+    "datePublished": iso("2026-10-14"),
+    "dateModified": iso(UPDATED),
     "url": LIVE,
     "downloadUrl": APK64,
     "installUrl": LIVE + "download/",
