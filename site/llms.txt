@@ -6,30 +6,30 @@ Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No inte
 
 ## Features
 
-- [Search your WhatsApp stickers](https://krisgarg25.github.io/whatsapp-sticker-search/search-whatsapp-stickers/): Set it up once, then find any sticker from inside a chat.
-- [Search by the words on a sticker](https://krisgarg25.github.io/whatsapp-sticker-search/search-stickers-by-text/): English and Hindi lettering, Hindi typed in English letters too.
-- [Find a sticker by describing it](https://krisgarg25.github.io/whatsapp-sticker-search/find-stickers-by-picture/): Type crying cat or chai: on-device AI finds stickers with no words.
-- [Find stickers by face](https://krisgarg25.github.io/whatsapp-sticker-search/find-stickers-by-face/): Stickers grouped by who is in them. Name a friend once.
-- [Make WhatsApp sound stickers](https://krisgarg25.github.io/whatsapp-sticker-search/sound-stickers/): A photo or sticker plus your voice, a song or a video's sound.
-- [Send stickers with any keyboard](https://krisgarg25.github.io/whatsapp-sticker-search/send-stickers-with-any-keyboard/): Select a word, choose Find sticker. Gboard, Samsung, SwiftKey.
-- [Fix frozen animated stickers](https://krisgarg25.github.io/whatsapp-sticker-search/fix-frozen-animated-stickers/): WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
-- [Where WhatsApp stores stickers](https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-packs-and-favourites/): Every sticker folder on Android, Backup Excluded Stickers and packs.
-- [Organise stickers automatically](https://krisgarg25.github.io/whatsapp-sticker-search/organise-whatsapp-stickers/): Groups, tags and shortcut words, with no sorting by hand.
-- [Private and offline](https://krisgarg25.github.io/whatsapp-sticker-search/privacy/): No internet permission, so nothing can leave the phone.
+- [Search your WhatsApp stickers](https://stickersearch.krisgarg.in/search-whatsapp-stickers/): Set it up once, then find any sticker from inside a chat.
+- [Search by the words on a sticker](https://stickersearch.krisgarg.in/search-stickers-by-text/): English and Hindi lettering, Hindi typed in English letters too.
+- [Find a sticker by describing it](https://stickersearch.krisgarg.in/find-stickers-by-picture/): Type crying cat or chai: on-device AI finds stickers with no words.
+- [Find stickers by face](https://stickersearch.krisgarg.in/find-stickers-by-face/): Stickers grouped by who is in them. Name a friend once.
+- [Make WhatsApp sound stickers](https://stickersearch.krisgarg.in/sound-stickers/): A photo or sticker plus your voice, a song or a video's sound.
+- [Send stickers with any keyboard](https://stickersearch.krisgarg.in/send-stickers-with-any-keyboard/): Select a word, choose Find sticker. Gboard, Samsung, SwiftKey.
+- [Fix frozen animated stickers](https://stickersearch.krisgarg.in/fix-frozen-animated-stickers/): WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
+- [Where WhatsApp stores stickers](https://stickersearch.krisgarg.in/whatsapp-sticker-packs-and-favourites/): Every sticker folder on Android, Backup Excluded Stickers and packs.
+- [Organise stickers automatically](https://stickersearch.krisgarg.in/organise-whatsapp-stickers/): Groups, tags and shortcut words, with no sorting by hand.
+- [Private and offline](https://stickersearch.krisgarg.in/privacy/): No internet permission, so nothing can leave the phone.
 
 ## WhatsApp sticker guides
 
-- [Find favourite stickers in WhatsApp](https://krisgarg25.github.io/whatsapp-sticker-search/find-favourite-stickers-whatsapp/): The star tab, adding and removing favourites, and keeping them.
-- [WhatsApp sticker size and format](https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-size-requirements/): 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
-- [Cómo hacer stickers con audio en WhatsApp](https://krisgarg25.github.io/whatsapp-sticker-search/es/stickers-con-audio/): the sound sticker guide in Spanish
-- [Como fazer figurinha com som no WhatsApp](https://krisgarg25.github.io/whatsapp-sticker-search/pt/figurinhas-com-som/): the sound sticker guide in Portuguese
+- [Find favourite stickers in WhatsApp](https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/): The star tab, adding and removing favourites, and keeping them.
+- [WhatsApp sticker size and format](https://stickersearch.krisgarg.in/whatsapp-sticker-size-requirements/): 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
+- [Cómo hacer stickers con audio en WhatsApp](https://stickersearch.krisgarg.in/es/stickers-con-audio/): the sound sticker guide in Spanish
+- [Como fazer figurinha com som no WhatsApp](https://stickersearch.krisgarg.in/pt/figurinhas-com-som/): the sound sticker guide in Portuguese
 
 ## Project
 
-- [Download Sticker Search](https://krisgarg25.github.io/whatsapp-sticker-search/download/): The APK for Android 10 and newer, and how to install it.
-- [How it works](https://krisgarg25.github.io/whatsapp-sticker-search/how-it-works/): The on-device models and the rules behind every step.
-- [Questions and answers](https://krisgarg25.github.io/whatsapp-sticker-search/faq/): Everything people ask about the app and WhatsApp stickers.
-- [What's new](https://krisgarg25.github.io/whatsapp-sticker-search/changelog/): What changed in each version.
+- [Download Sticker Search](https://stickersearch.krisgarg.in/download/): The APK for Android 10 and newer, and how to install it.
+- [How it works](https://stickersearch.krisgarg.in/how-it-works/): The on-device models and the rules behind every step.
+- [Questions and answers](https://stickersearch.krisgarg.in/faq/): Everything people ask about the app and WhatsApp stickers.
+- [What's new](https://stickersearch.krisgarg.in/changelog/): What changed in each version.
 - [Source code](https://github.com/krisgarg25/whatsapp-sticker-search): Kotlin, on GitHub
 - [Sound sticker research](https://github.com/krisgarg25/whatsapp-sticker-search/blob/main/docs/SOUND-STICKERS.md): how WhatsApp stores sticker sounds
-- [Every guide as plain text](https://krisgarg25.github.io/whatsapp-sticker-search/llms-full.txt)
+- [Every guide as plain text](https://stickersearch.krisgarg.in/llms-full.txt)

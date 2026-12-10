@@ -21,10 +21,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # SITE_BASE lets the pages be previewed locally; the default is where GitHub Pages serves them.
-BASE = os.environ.get("SITE_BASE", "https://krisgarg25.github.io/whatsapp-sticker-search/")
-LIVE = "https://krisgarg25.github.io/whatsapp-sticker-search/"
-# The hostname's home page (root-site/). Google Search reads a site's name and favicon only there.
-HOST = "https://krisgarg25.github.io/"
+# The site has its own hostname since 2026-12-10, so Google takes its name and logo from its own home
+# page. GitHub 301-redirects the old krisgarg25.github.io/whatsapp-sticker-search/ addresses here.
+BASE = os.environ.get("SITE_BASE", "https://stickersearch.krisgarg.in/")
+LIVE = "https://stickersearch.krisgarg.in/"
+HOST = LIVE
+# The account's github.io home page (root-site/, the krisgarg25.github.io repository).
+GH_HOST = "https://krisgarg25.github.io/"
 REPO = "https://github.com/krisgarg25/whatsapp-sticker-search"
 VERSION = "0.4"
 UPDATED = "2026-12-07"
@@ -59,9 +62,8 @@ def iso(day):
     return f"{day}T09:00:00+05:30"
 
 
-# One WebSite node, the same on the host's home page and every page here. Google takes the site name
-# from the host's home page (krisgarg25.github.io/); repeating it here keeps every signal in agreement,
-# where before the results said "GitHub Pages documentation".
+# One WebSite node on every page. Google takes the site name from the host's home page; repeating it
+# everywhere keeps every signal in agreement (on github.io the results said "GitHub Pages documentation").
 SITE_NAME = "Sticker Search"
 SITE_NODE = {"@type": "WebSite", "@id": HOST + "#website", "name": SITE_NAME,
              "alternateName": ["Sticker Search for WhatsApp", "WhatsApp Sticker Search"], "url": HOST}
@@ -1902,6 +1904,8 @@ llms += [f"- [Source code]({REPO}): Kotlin, on GitHub", f"- [Sound sticker resea
 (SITE / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
 # Proves to Google Search Console that this site is ours; must stay for the property to stay verified.
 (SITE / "googled5d37e0bdf84eec1.html").write_text("google-site-verification: googled5d37e0bdf84eec1.html", encoding="utf-8")
+# The custom domain (also set in the repository's Pages settings).
+(SITE / "CNAME").write_text(LIVE.split("//")[1].strip("/") + "\n", encoding="utf-8")
 # Serve the files as they are, without Jekyll.
 (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -1920,9 +1924,8 @@ if missing:
 
 # ------------------------------------------------------------------------------------------
 # root-site/: the home page of https://krisgarg25.github.io/ (the krisgarg25.github.io repository).
-# Google Search takes a site's favicon and site name only from the home page of its hostname, so
-# this page is what puts the Sticker Search logo beside every result instead of a globe.
-# Copy the folder's files into that repository to publish them.
+# It gave the old github.io addresses a logo and name in Google; now it points to the site's own
+# domain. Copy the folder's files into that repository to publish them.
 # ------------------------------------------------------------------------------------------
 ROOT_SITE = ROOT / "root-site"
 ROOT_SITE.mkdir(exist_ok=True)
@@ -1930,8 +1933,7 @@ ICON_SRC.save(ROOT_SITE / "favicon.ico", sizes=ICO_SIZES)
 ICON_SRC.resize((192, 192), Image.LANCZOS).save(ROOT_SITE / "icon-192.png", optimize=True)
 ICON_SRC.resize((512, 512), Image.LANCZOS).save(ROOT_SITE / "icon-512.png", optimize=True)
 root_ld = [
-    {"@context": "https://schema.org", **SITE_NODE, "inLanguage": "en", "publisher": AUTHOR},
-    {**app_ld, "@id": LIVE + "#app"},
+    {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": GH_HOST, "inLanguage": "en", "publisher": AUTHOR},
 ]
 root_guides = "".join(f'<li><a href="{LIVE}{p}">{n}</a></li>' for p, n, *_ in FEATURES[:5] + GUIDES)
 root_guides += (f'<li lang="es"><a href="{LIVE}{ES_PATH}" hreflang="es">Cómo hacer stickers con audio en WhatsApp</a></li>'
@@ -1943,12 +1945,12 @@ root_guides += (f'<li lang="es"><a href="{LIVE}{ES_PATH}" hreflang="es">Cómo ha
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sticker Search: Find WhatsApp Stickers by Typing</title>
 <meta name="description" content="Sticker Search finds any WhatsApp sticker by the words on it, what it shows or who is in it, and makes sound stickers. Free and open source for Android.">
-<link rel="canonical" href="{HOST}">
+<link rel="canonical" href="{GH_HOST}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sticker Search">
 <meta property="og:title" content="Sticker Search: Find WhatsApp Stickers by Typing">
 <meta property="og:description" content="Find any WhatsApp sticker by the words on it, what it shows or who is in it. Free and open source for Android.">
-<meta property="og:url" content="{HOST}">
+<meta property="og:url" content="{GH_HOST}">
 <meta property="og:image" content="{LIVE}assets/cards/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="application-name" content="Sticker Search">
@@ -1982,12 +1984,12 @@ ul{{padding-left:1.2em}} li{{margin:6px 0}} small{{color:#52625C}}
 """, encoding="utf-8")
 # At the host's root, robots.txt is the one crawlers read; it points them at both sitemaps. The root
 # sitemap lists the home page itself, which is where Google reads the site name and favicon.
-(ROOT_SITE / "robots.txt").write_text(ROBOTS + f"Sitemap: {HOST}sitemap.xml\n", encoding="utf-8")
+(ROOT_SITE / "robots.txt").write_text(ROBOTS + f"Sitemap: {GH_HOST}sitemap.xml\n", encoding="utf-8")
 (ROOT_SITE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
     'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-    f"  <url><loc>{HOST}</loc><lastmod>{max([UPDATED, *REVISED.values()])}</lastmod>"
-    f"<image:image><image:loc>{HOST}icon-512.png</image:loc></image:image></url>\n</urlset>\n", encoding="utf-8")
+    f"  <url><loc>{GH_HOST}</loc><lastmod>{max([UPDATED, *REVISED.values()])}</lastmod>"
+    f"<image:image><image:loc>{GH_HOST}icon-512.png</image:loc></image:image></url>\n</urlset>\n", encoding="utf-8")
 # The same Search Console file as the project site, so the root can be its own property there
 # (URL Inspection > Request indexing is the quickest way to have Google read the logo and name).
 (ROOT_SITE / "googled5d37e0bdf84eec1.html").write_text("google-site-verification: googled5d37e0bdf84eec1.html", encoding="utf-8")

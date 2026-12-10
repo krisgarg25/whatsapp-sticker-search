@@ -1,8 +1,8 @@
 # Sticker Search: every page as plain text
 
-Source: https://krisgarg25.github.io/whatsapp-sticker-search/ (updated 2026-12-10). Cite the page URL given above each section.
+Source: https://stickersearch.krisgarg.in/ (updated 2026-12-10). Cite the page URL given above each section.
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/
+URL: https://stickersearch.krisgarg.in/
 
 Title: Sticker Search: Find WhatsApp Stickers & Make Sound Stickers
 Summary: Find any WhatsApp sticker by the words on it, what it shows or who's in it, and make sound stickers with your voice or a song. Free, offline, open source.
@@ -121,7 +121,7 @@ A: No. Sticker Search is for Android 10 and newer.
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/features/
+URL: https://stickersearch.krisgarg.in/features/
 
 Title: Sticker Search Features: Find and Make WhatsApp Stickers
 Summary: Every Sticker Search feature: text, picture and face search, sound sticker maker, any-keyboard sending, animated sticker fixing, packs, favourites and privacy.
@@ -198,7 +198,7 @@ Privacy, in the app's words
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/search-whatsapp-stickers/
+URL: https://stickersearch.krisgarg.in/search-whatsapp-stickers/
 
 Title: How to Search Stickers in WhatsApp (and Find Any Sticker)
 Summary: Use WhatsApp's own sticker search, see what it can't find, and find any sticker you were sent by the words on it, its picture or who is in it.
@@ -292,7 +292,7 @@ A: Yes, with both WhatsApp and WhatsApp Business.
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/search-stickers-by-text/
+URL: https://stickersearch.krisgarg.in/search-stickers-by-text/
 
 Title: Search WhatsApp Stickers by Text, in English and Hindi
 Summary: Find WhatsApp stickers by the words on them. On-device text recognition reads English and Hindi lettering, and kya baat finds क्या बात.
@@ -341,7 +341,7 @@ Hit and miss: Hindi recognition on very stylised lettering. If a sticker isn't f
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/find-stickers-by-picture/
+URL: https://stickersearch.krisgarg.in/find-stickers-by-picture/
 
 Title: Find a WhatsApp Sticker by Describing It (crying cat, chai)
 Summary: Search WhatsApp stickers with no words on them by describing the picture. On-device AI (MobileCLIP) matches crying cat or thumbs up, no tagging.
@@ -380,7 +380,7 @@ The model was tuned on a small set of photos, so expect some wrong guesses on dr
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/find-stickers-by-face/
+URL: https://stickersearch.krisgarg.in/find-stickers-by-face/
 
 Title: Find Every WhatsApp Sticker a Friend Is In (Search by Face)
 Summary: Group your WhatsApp stickers by who is in them with on-device face recognition. Tap a face or type a name to see all their stickers.
@@ -419,7 +419,7 @@ Face data never leaves the phone: the app has no internet permission, and the na
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/sound-stickers/
+URL: https://stickersearch.krisgarg.in/sound-stickers/
 
 Title: WhatsApp Sound Stickers: How to Make a Sticker With Sound
 Summary: Now open to everyone: how to add your voice, a song or a video's sound to a WhatsApp sticker, the time limit, and what to do if there's no sound button.
@@ -560,7 +560,7 @@ A: In WhatsApp's sticker maker choose File and pick the audio file. With Sticker
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/es/stickers-con-audio/
+URL: https://stickersearch.krisgarg.in/es/stickers-con-audio/
 
 Title: Cómo hacer stickers con audio en WhatsApp: sonido y voz
 Summary: WhatsApp ya deja a todos crear stickers con sonido. Cómo añadir tu voz, una canción o el audio de un video, el límite de tiempo y qué hacer si no ves el botón.
@@ -678,7 +678,7 @@ A: No. Los stickers con sonido funcionan en chats individuales y grupos, no en c
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/pt/figurinhas-com-som/
+URL: https://stickersearch.krisgarg.in/pt/figurinhas-com-som/
 
 Title: Como fazer figurinha com som no WhatsApp: áudio e voz
 Summary: Agora todo mundo pode criar figurinha com som no WhatsApp. Como pôr sua voz, uma música ou o som de um vídeo, o limite de tempo e o que fazer se o botão não aparece.
@@ -796,7 +796,7 @@ A: Não. Figurinhas com som funcionam em conversas individuais e grupos, não em
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/send-stickers-with-any-keyboard/
+URL: https://stickersearch.krisgarg.in/send-stickers-with-any-keyboard/
 
 Title: Use WhatsApp Stickers From Any Keyboard (Gboard, Samsung)
 Summary: Gboard and Samsung Keyboard don't list your WhatsApp stickers. Select a word in a chat and choose Find sticker to use them with any keyboard.
@@ -849,7 +849,7 @@ The keyboard records nothing and the helper doesn't read your messages: it only 
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/fix-frozen-animated-stickers/
+URL: https://stickersearch.krisgarg.in/fix-frozen-animated-stickers/
 
 Title: Why WhatsApp Animated Stickers Arrive Frozen (and the Fix)
 Summary: Animated stickers from other apps arrive as a still picture, or WhatsApp won't send them. The 512×512, 500 KB, 8 ms and 10 s rules, and the fix.
@@ -918,7 +918,7 @@ A: Often. Many are 220 × 220 and some are close to 1 MB. WhatsApp plays them wh
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-packs-and-favourites/
+URL: https://stickersearch.krisgarg.in/whatsapp-sticker-packs-and-favourites/
 
 Title: Where Are WhatsApp Stickers Stored on Android? Every Folder
 Summary: WhatsApp stickers are in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. What each folder holds, Backup Excluded Stickers and favourites.
@@ -987,7 +987,7 @@ A: Inside WhatsApp's own app storage, which the Files app can't open. Sticker Se
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/find-favourite-stickers-whatsapp/
+URL: https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/
 
 Title: How to Find Favourite Stickers in WhatsApp (and Keep Them)
 Summary: Your WhatsApp favourite stickers are behind the star in the sticker tray. How to find, add and remove them, where they're saved and why they vanish.
@@ -1056,7 +1056,7 @@ A: Stickers you make with WhatsApp's sticker maker are part of its sticker colle
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-size-requirements/
+URL: https://stickersearch.krisgarg.in/whatsapp-sticker-size-requirements/
 
 Title: WhatsApp Sticker Size & Format: 512×512 WebP, 100 KB Rules
 Summary: WhatsApp stickers must be 512 × 512 WebP: up to 100 KB still or 500 KB animated, 8 ms frames, 10 s loops, a 96 × 96 tray icon, 3 to 30 per pack.
@@ -1151,7 +1151,7 @@ A: Yes, since late 2026, but only through WhatsApp's own sticker maker: up to 10
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/organise-whatsapp-stickers/
+URL: https://stickersearch.krisgarg.in/organise-whatsapp-stickers/
 
 Title: Organise WhatsApp Stickers Automatically: Groups and Tags
 Summary: Sticker Search sorts WhatsApp stickers into groups by itself (Animals, Food, People, Animated, Sound), with your own tags and shortcut words.
@@ -1206,7 +1206,7 @@ In Settings you can choose whether the sheet over a chat opens ready to type or 
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/download/
+URL: https://stickersearch.krisgarg.in/download/
 
 Title: Download Sticker Search for Android (Free APK)
 Summary: Download Sticker Search 0.4 for Android 10+: the free WhatsApp sticker search and sound sticker maker. arm64 and arm32 APKs, and how to install.
@@ -1258,7 +1258,7 @@ The whole app is open source. The build instructions are in the README.
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/how-it-works/
+URL: https://stickersearch.krisgarg.in/how-it-works/
 
 Title: How Sticker Search Works: On-Device OCR, CLIP and Faces
 Summary: How Sticker Search reads, sees and groups WhatsApp stickers on the phone: ML Kit OCR, MobileCLIP, SFace, SQLite and WhatsApp's sticker rules.
@@ -1317,7 +1317,7 @@ The manifest removes Android's internet permission, which the ML Kit libraries w
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/faq/
+URL: https://stickersearch.krisgarg.in/faq/
 
 Title: FAQ: Searching WhatsApp Stickers and Making Sound Stickers
 Summary: Answers about searching WhatsApp stickers, favourites, sticker folders and sizes, making sound stickers, keyboards, privacy and installing the app.
@@ -1420,7 +1420,7 @@ The app screens and sticker art on this site are part of the Sticker Search proj
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/changelog/
+URL: https://stickersearch.krisgarg.in/changelog/
 
 Title: What's New in Sticker Search (Changelog)
 Summary: Release notes for every version of Sticker Search, the free WhatsApp sticker search and sound sticker maker for Android, newest first.
@@ -1451,7 +1451,7 @@ Latest: version 0.4Sound stickers: make your own from a photo or sticker with yo
 
 ---
 
-URL: https://krisgarg25.github.io/whatsapp-sticker-search/privacy/
+URL: https://stickersearch.krisgarg.in/privacy/
 
 Title: Privacy Policy – Sticker Search
 Summary: Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it.

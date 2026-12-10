@@ -41,5 +41,5 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://krisgarg25.github.io/whatsapp-sticker-search/sitemap.xml
+Sitemap: https://stickersearch.krisgarg.in/sitemap.xml
 Sitemap: https://krisgarg25.github.io/sitemap.xml
