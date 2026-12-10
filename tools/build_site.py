@@ -1904,6 +1904,8 @@ llms += [f"- [Source code]({REPO}): Kotlin, on GitHub", f"- [Sound sticker resea
 (SITE / "googled5d37e0bdf84eec1.html").write_text("google-site-verification: googled5d37e0bdf84eec1.html", encoding="utf-8")
 # Proves to Bing Webmaster Tools that this site is ours (stickersearch.krisgarg.in, added 2026-12-10).
 (SITE / "BingSiteAuth.xml").write_text('<?xml version="1.0"?>\n<users>\n\t<user>D54727EB21B3798EB16529E80094C7C3</user>\n</users>\n', encoding="utf-8")
+# Proves to Yandex Webmaster that this site is ours.
+(SITE / "yandex_3e9e4ea23461c4e5.html").write_text('<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n</head>\n<body>Verification: 3e9e4ea23461c4e5</body>\n</html>\n', encoding="utf-8")
 # The custom domain (also set in the repository's Pages settings).
 (SITE / "CNAME").write_text(LIVE.split("//")[1].strip("/") + "\n", encoding="utf-8")
 # Serve the files as they are, without Jekyll.
