@@ -21,6 +21,8 @@ Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No inte
 
 - [Find favourite stickers in WhatsApp](https://krisgarg25.github.io/whatsapp-sticker-search/find-favourite-stickers-whatsapp/): The star tab, adding and removing favourites, and keeping them.
 - [WhatsApp sticker size and format](https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-size-requirements/): 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
+- [Cómo hacer stickers con audio en WhatsApp](https://krisgarg25.github.io/whatsapp-sticker-search/es/stickers-con-audio/): the sound sticker guide in Spanish
+- [Como fazer figurinha com som no WhatsApp](https://krisgarg25.github.io/whatsapp-sticker-search/pt/figurinhas-com-som/): the sound sticker guide in Portuguese
 
 ## Project
 

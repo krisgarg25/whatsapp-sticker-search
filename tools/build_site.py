@@ -23,16 +23,48 @@ SITE = ROOT / "site"
 # SITE_BASE lets the pages be previewed locally; the default is where GitHub Pages serves them.
 BASE = os.environ.get("SITE_BASE", "https://krisgarg25.github.io/whatsapp-sticker-search/")
 LIVE = "https://krisgarg25.github.io/whatsapp-sticker-search/"
+# The hostname's home page (root-site/). Google Search reads a site's name and favicon only there.
+HOST = "https://krisgarg25.github.io/"
 REPO = "https://github.com/krisgarg25/whatsapp-sticker-search"
 VERSION = "0.4"
 UPDATED = "2026-12-07"
 UPDATED_TEXT = "7 December 2026"
 PUBLISHED = "2026-12-02"
+# Pages changed since UPDATED, with the day they changed: their byline, structured data and sitemap
+# entry say so, and the rest keep their own date rather than all looking freshly edited.
+REVISED = {
+    "": "2026-12-10",
+    "sound-stickers/": "2026-12-10",
+    "es/stickers-con-audio/": "2026-12-10",
+    "pt/figurinhas-com-som/": "2026-12-10",
+    "whatsapp-sticker-packs-and-favourites/": "2026-12-10",
+    "faq/": "2026-12-10",
+}
+MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+          "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+          "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]}
+
+
+def updated(path):
+    return REVISED.get(path, UPDATED)
+
+
+def day_text(day, lang="en"):
+    y, m, d = (int(x) for x in day.split("-"))
+    return f"{d} {MONTHS[lang][m - 1]} {y}" if lang == "en" else f"{d} de {MONTHS[lang][m - 1]} de {y}"
 
 
 def iso(day):
     """A date as the full ISO 8601 time Google asks for in structured data (India time)."""
     return f"{day}T09:00:00+05:30"
+
+
+# One WebSite node, the same on the host's home page and every page here. Google takes the site name
+# from the host's home page (krisgarg25.github.io/); repeating it here keeps every signal in agreement,
+# where before the results said "GitHub Pages documentation".
+SITE_NAME = "Sticker Search"
+SITE_NODE = {"@type": "WebSite", "@id": HOST + "#website", "name": SITE_NAME,
+             "alternateName": ["Sticker Search for WhatsApp", "WhatsApp Sticker Search"], "url": HOST}
 APK64 = f"{REPO}/releases/download/v{VERSION}/StickerSearch-{VERSION}-arm64.apk"
 APK32 = f"{REPO}/releases/download/v{VERSION}/StickerSearch-{VERSION}-arm32.apk"
 RELEASES = f"{REPO}/releases/latest"
@@ -176,7 +208,7 @@ CARD_W, CARD_H = 1200, 675  # 16:9, what Google Discover, link previews and arti
 
 
 def slug_of(path):
-    return path.strip("/").replace(".html", "") or "home"
+    return path.strip("/").replace(".html", "").replace("/", "-") or "home"
 
 
 def image_object(url, caption, w, h):
@@ -184,13 +216,59 @@ def image_object(url, caption, w, h):
             "caption": caption, **IMAGE_RIGHTS}
 
 
-def page(path, title, description, body, ld=(), current="", og_type="website", card=None, index=True):
+# The words around a page (header, footer, byline) in each language a page is written in.
+CHROME = {
+    "en": {"locale": "en_US", "skip": "Skip to content", "star_label": "Star Sticker Search on GitHub", "star": "Star", "download": "Download",
+           "blurb": "A free, open-source WhatsApp sticker finder and sound sticker maker for Android. Everything runs on your phone.",
+           "star_line": f'<a href="{REPO}">Star it on GitHub</a> if it helps you; it is how people find it.',
+           "fine": f'Sticker Search is an independent app by <a href="https://github.com/krisgarg25">Kris Garg</a>. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner. Code released under the MIT licence.',
+           "by": "By", "maker": "maker of Sticker Search", "updated": "Updated", "get_app": "Get the app", "keep_reading": "Keep reading",
+           "close_title": "Get Sticker Search", "close_text": "Free and open source, for Android 10 and newer. No account, no ads, no internet permission.",
+           "apk": "Download the APK", "star_btn": "Star on GitHub", "close_note": f'Like it? A star on GitHub helps other people find it. <a href="{BASE}download/">Install help</a>',
+           "home": "Home"},
+    "es": {"locale": "es_ES", "skip": "Ir al contenido", "star_label": "Dar una estrella a Sticker Search en GitHub", "star": "Estrella", "download": "Descargar",
+           "blurb": "Buscador de stickers de WhatsApp y creador de stickers con audio, gratis y de código abierto, para Android. Todo funciona en tu teléfono.",
+           "star_line": f'Si te sirve, <a href="{REPO}">dale una estrella en GitHub</a>: así lo encuentra más gente.',
+           "fine": f'Sticker Search es una app independiente de <a href="https://github.com/krisgarg25">Kris Garg</a>. No está afiliada a WhatsApp ni a Meta, ni cuenta con su patrocinio o aprobación. WhatsApp es una marca de su propietario. Código con licencia MIT.',
+           "by": "Por", "maker": "creador de Sticker Search", "updated": "Actualizado el", "get_app": "Descargar la app", "keep_reading": "Sigue leyendo",
+           "close_title": "Haz tu primer sticker con audio", "close_text": "Sticker Search es gratis, de código abierto y funciona sin internet en Android 10 o superior. La app está en inglés.",
+           "apk": "Descargar el APK", "star_btn": "Estrella en GitHub", "close_note": f'¿Te gusta? Una estrella en GitHub ayuda a que otros la encuentren. <a href="{BASE}download/">Ayuda para instalar (en inglés)</a>',
+           "home": "Inicio"},
+    "pt": {"locale": "pt_BR", "skip": "Ir para o conteúdo", "star_label": "Dar uma estrela ao Sticker Search no GitHub", "star": "Estrela", "download": "Baixar",
+           "blurb": "Buscador de figurinhas do WhatsApp e criador de figurinhas com som, grátis e de código aberto, para Android. Tudo roda no seu celular.",
+           "star_line": f'Se ajudou, <a href="{REPO}">dê uma estrela no GitHub</a>: é assim que mais gente encontra o app.',
+           "fine": f'Sticker Search é um app independente de <a href="https://github.com/krisgarg25">Kris Garg</a>. Não é afiliado, patrocinado nem aprovado pelo WhatsApp ou pela Meta. WhatsApp é marca do seu proprietário. Código sob licença MIT.',
+           "by": "Por", "maker": "criador do Sticker Search", "updated": "Atualizado em", "get_app": "Baixar o app", "keep_reading": "Continue lendo",
+           "close_title": "Faça sua primeira figurinha com som", "close_text": "O Sticker Search é grátis, de código aberto e funciona sem internet no Android 10 ou mais novo. O app está em inglês.",
+           "apk": "Baixar o APK", "star_btn": "Estrela no GitHub", "close_note": f'Gostou? Uma estrela no GitHub ajuda outras pessoas a encontrar o app. <a href="{BASE}download/">Ajuda para instalar (em inglês)</a>',
+           "home": "Início"},
+}
+# Pages written in more than one language, so each version can point to the others (hreflang).
+TRANSLATIONS = [{"en": "sound-stickers/", "es": "es/stickers-con-audio/", "pt": "pt/figurinhas-com-som/"}]
+
+
+def alternates_for(path):
+    for group in TRANSLATIONS:
+        if path in group.values():
+            return group
+    return {}
+
+
+def page(path, title, description, body, ld=(), current="", og_type="website", card=None, index=True, lang="en"):
     """Writes one page. card = (kicker, headline, screen name, [sticker ids]) for its share picture."""
     url = LIVE + path
     slug = slug_of(path)
+    c = CHROME[lang]
     nav = "".join(
         f'<a href="{BASE}{p}"{" aria-current=page" if p == current else ""}>{n}</a>' for p, n in NAV
-    )
+    ) if lang == "en" else "".join(
+        f'<a href="{BASE}{p}" hreflang="{l}" lang="{l}"{" aria-current=page" if p == path else ""}>{n}</a>'
+        for l, n in (("en", "English"), ("es", "Español"), ("pt", "Português")) if (p := alternates_for(path).get(l)))
+    alts = alternates_for(path)
+    hreflang = "".join(f'\n<link rel="alternate" hreflang="{l}" href="{LIVE}{p}">' for l, p in alts.items())
+    if alts:
+        hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{LIVE}{alts["en"]}">'
+    og_alt_locales = "".join(f'\n<meta property="og:locale:alternate" content="{CHROME[l]["locale"]}">' for l in alts if l != lang)
     # The page's own share picture, drawn by render-cards.mjs; the old shared one is the fallback.
     if card:
         kicker, headline, scr, stickers = card
@@ -225,27 +303,39 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
         f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>' for d in ld
     )
     article_meta = (f'\n<meta property="article:published_time" content="{iso(PUBLISHED)}">'
-                    f'\n<meta property="article:modified_time" content="{iso(UPDATED)}">'
+                    f'\n<meta property="article:modified_time" content="{iso(updated(path))}">'
                     f'\n<meta property="article:author" content="https://github.com/krisgarg25">') if og_type == "article" else ""
     cols = {"Search": [], "Make and send": []}
     for p, n, _, _, col in FEATURES + GUIDES:
         if col in cols:
             cols[col].append(f'<li><a href="{BASE}{p}">{n}</a></li>')
     project_links = "".join(f'<li><a href="{BASE}{p}">{n}</a></li>' for p, n, _, _ in PROJECT)
+    if lang == "en":
+        foot_cols = f"""<div><h2>Search</h2><ul>{"".join(cols["Search"])}<li><a href="{BASE}features/">Every feature</a></li></ul></div>
+<div><h2>Make and send</h2><ul>{"".join(cols["Make and send"])}</ul></div>
+<div><h2>Project</h2><ul>{project_links}<li><a href="{BASE}privacy/">Privacy policy</a></li><li><a href="{REPO}">Source code on GitHub</a></li><li><a href="{REPO}/issues">Report a problem</a></li></ul></div>"""
+    else:
+        # Guides in this language, then the English pages (named as such) for everything else.
+        own = "".join(f'<li><a href="{BASE}{p}" hreflang="{l}" lang="{l}">{n}</a></li>'
+                      for l, n in (("es", "Stickers con audio en WhatsApp"), ("pt", "Figurinhas com som no WhatsApp"))
+                      if (p := alts.get(l)))
+        foot_cols = f"""<div><h2>{c["home"]}</h2><ul>{own}<li><a href="{BASE}" hreflang="en">Sticker Search (English)</a></li></ul></div>
+<div><h2>English</h2><ul>{"".join(cols["Search"][:2])}{"".join(cols["Make and send"][:2])}</ul></div>
+<div><h2>GitHub</h2><ul><li><a href="{BASE}download/" hreflang="en">Download (English)</a></li><li><a href="{BASE}privacy/" hreflang="en">Privacy policy</a></li><li><a href="{REPO}">Source code</a></li></ul></div>"""
     html = f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{hreflang}
 <meta name="robots" content="{'index, follow, max-image-preview:large, max-snippet:-1' if index else 'noindex, follow'}">
 <meta name="theme-color" content="#F5EEE0">
 <meta name="author" content="Kris Garg">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Sticker Search">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{c["locale"]}">{og_alt_locales}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
@@ -273,10 +363,10 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
 {ld_tags}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{c["skip"]}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="{BASE}"><img src="{BASE}assets/icon-192.png" width="38" height="38" alt="">Sticker Search</a>
-<nav class="nav" aria-label="Main"><div class="nav-links">{nav}</div><a class="btn btn--star" href="{REPO}" aria-label="Star Sticker Search on GitHub">{ICON["star"]}<span>Star</span></a><a class="btn btn--primary" href="{BASE}download/">Download</a></nav>
+<nav class="nav" aria-label="Main"><div class="nav-links">{nav}</div><a class="btn btn--star" href="{REPO}" aria-label="{c["star_label"]}">{ICON["star"]}<span>{c["star"]}</span></a><a class="btn btn--primary" href="{BASE}download/">{c["download"]}</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -284,13 +374,11 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
 <footer><div class="wrap">
 <div class="foot-cols">
 <div><a class="brand" href="{BASE}"><img src="{BASE}assets/icon-192.png" width="38" height="38" alt="">Sticker Search</a>
-<p>A free, open-source WhatsApp sticker finder and sound sticker maker for Android. Everything runs on your phone.</p>
-<p><a href="{REPO}">Star it on GitHub</a> if it helps you; it is how people find it.</p></div>
-<div><h2>Search</h2><ul>{"".join(cols["Search"])}<li><a href="{BASE}features/">Every feature</a></li></ul></div>
-<div><h2>Make and send</h2><ul>{"".join(cols["Make and send"])}</ul></div>
-<div><h2>Project</h2><ul>{project_links}<li><a href="{BASE}privacy/">Privacy policy</a></li><li><a href="{REPO}">Source code on GitHub</a></li><li><a href="{REPO}/issues">Report a problem</a></li></ul></div>
+<p>{c["blurb"]}</p>
+<p>{c["star_line"]}</p></div>
+{foot_cols}
 </div>
-<p class="fine">Sticker Search is an independent app by <a href="https://github.com/krisgarg25">Kris Garg</a>. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner. Code released under the MIT licence.</p>
+<p class="fine">{c["fine"]}</p>
 </div></footer>
 </body>
 </html>
@@ -300,7 +388,7 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     if index:
-        BUILT.append((path, [i["url"] for i in images]))
+        BUILT.append((path, [i["url"] for i in images], alts))
         FULLTEXT.append((url, f"Title: {title}\nSummary: {description}\n\n{to_text(body)}"))
     return url
 
@@ -333,7 +421,7 @@ def faq_html(qas):
     return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in qas) + "</div>"
 
 
-def article_ld(path, headline, description, image, kind="TechArticle", about=None, published=PUBLISHED):
+def article_ld(path, headline, description, image, kind="TechArticle", about=None, published=PUBLISHED, lang="en"):
     d = {
         "@context": "https://schema.org",
         "@type": kind,
@@ -341,13 +429,13 @@ def article_ld(path, headline, description, image, kind="TechArticle", about=Non
         "headline": headline,
         "description": description,
         "datePublished": iso(published),
-        "dateModified": iso(UPDATED),
+        "dateModified": iso(updated(path)),
         "author": AUTHOR,
         "publisher": AUTHOR,
         "image": LIVE + image,
-        "inLanguage": "en",
+        "inLanguage": lang,
         "mainEntityOfPage": LIVE + path,
-        "isPartOf": {"@type": "WebSite", "@id": LIVE + "#site", "name": "Sticker Search", "url": LIVE},
+        "isPartOf": {"@id": SITE_NODE["@id"]},
     }
     if about:
         d["about"] = about
@@ -358,44 +446,47 @@ def article_ld(path, headline, description, image, kind="TechArticle", about=Non
 APP_REF = {"@id": LIVE + "#app"}
 
 
-def related(paths):
-    items = [(p, n, line) for p, n, line, _, _ in FEATURES + GUIDES] + [(p, n, line) for p, n, line, _ in PROJECT]
+def related(paths, lang="en", extra=()):
+    """Cards for other pages; extra = [(path, name, line)] for pages outside the English lists."""
+    items = list(extra) + [(p, n, line) for p, n, line, _, _ in FEATURES + GUIDES] + [(p, n, line) for p, n, line, _ in PROJECT]
     cards = "".join(f'<a href="{BASE}{p}"><strong>{n}</strong><span>{line}</span></a>' for p, n, line in items if p in paths)
-    return f'<section class="related"><h2>Keep reading</h2><div class="cards">{cards}</div></section>'
+    return f'<section class="related"><h2>{CHROME[lang]["keep_reading"]}</h2><div class="cards">{cards}</div></section>'
 
 
-def close_band(title="Get Sticker Search", text="Free and open source, for Android 10 and newer. No account, no ads, no internet permission.",
-               stickers=("kyaBaat", "catCry", "speaker", "riyaOk")):
+def close_band(title=None, text=None, stickers=("kyaBaat", "catCry", "speaker", "riyaOk"), lang="en"):
+    c = CHROME[lang]
+    title, text = title or c["close_title"], text or c["close_text"]
     row = "".join(stk(s, "", 72) for s in stickers)
     return f"""<section class="close" aria-labelledby="get"><div class="wrap">
 <div><h2 id="get">{title}</h2><p>{text}</p><div class="stk-row" aria-hidden="true">{row}</div></div>
-<div><div class="actions"><a class="btn btn--primary" href="{APK64}">{ICON["download"]} Download the APK</a><a class="btn" href="{REPO}">{ICON["star"]} Star on GitHub</a></div>
-<p class="close-note">Like it? A star on GitHub helps other people find it. <a href="{BASE}download/">Install help</a></p></div>
+<div><div class="actions"><a class="btn btn--primary" href="{APK64}">{ICON["download"]} {c["apk"]}</a><a class="btn" href="{REPO}">{ICON["star"]} {c["star_btn"]}</a></div>
+<p class="close-note">{c["close_note"]}</p></div>
 </div></section>"""
 
 
-def article(path, crumb, h1, lead_html, body_html, aside, related_paths, close=None):
+def article(path, crumb, h1, lead_html, body_html, aside, related_paths, close=None, lang="en", related_extra=()):
     """A guide: breadcrumb, headline, byline, a direct answer, the text, and a screen pinned beside it."""
-    crumbs = [("", "Home"), (path, crumb)]
+    c = CHROME[lang]
+    crumbs = [("", c["home"]), (path, crumb)]
     return f"""<article class="doc"><div class="wrap">
 {crumbs_html(crumbs)}
 <div class="doc-grid">
 <div>
 <h1>{h1}</h1>
-<p class="byline">By <a href="https://github.com/krisgarg25" rel="author">Kris Garg</a>, maker of Sticker Search. Updated <time datetime="{UPDATED}">{UPDATED_TEXT}</time>.</p>
+<p class="byline">{c["by"]} <a href="https://github.com/krisgarg25" rel="author">Kris Garg</a>, {c["maker"]}. {c["updated"]} <time datetime="{updated(path)}">{day_text(updated(path), lang)}</time>.</p>
 <div class="prose">
 {lead_html}
 {body_html}
-{related(related_paths)}
+{related(related_paths, lang, related_extra)}
 </div>
 </div>
 <aside class="doc-aside" aria-label="The app">
 {aside.replace('loading="lazy"', 'fetchpriority="high"')}
-<div class="aside-cta"><a class="btn btn--primary" href="{BASE}download/">{ICON["download"]} Get the app</a></div>
+<div class="aside-cta"><a class="btn btn--primary" href="{BASE}download/">{ICON["download"]} {c["get_app"]}</a></div>
 </aside>
 </div>
 </div></article>
-{close or close_band()}"""
+{close or close_band(lang=lang)}"""
 
 
 # ------------------------------------------------------------------------------------------
@@ -537,13 +628,13 @@ home_body = f"""
 <section class="section" aria-labelledby="sound"><div class="wrap split">
 <div class="copy">
 <h2 id="sound">Make WhatsApp stickers that play sound</h2>
-<p>WhatsApp stickers can now carry a short sound. Make one from any photo or sticker you already love.</p>
+<p>Since 9 December 2026 everyone on WhatsApp can make stickers with sound. Make one from any photo or sticker you already love.</p>
 <ol class="steps-cards">
 <li><b>Picture</b>A photo framed in a circle with a white outline, or any sticker.</li>
 <li><b>Sound</b>Record your voice, pick a song, or take a video's sound.</li>
 <li><b>Keep it</b>Up to 10 seconds, ready to add to WhatsApp or share.</li>
 </ol>
-<a class="btn" href="{BASE}sound-stickers/">How sound stickers work</a>
+<a class="btn" href="{BASE}sound-stickers/">How to make WhatsApp sound stickers</a>
 </div>
 {screen("maker", "The Sticker Search sound sticker maker: a round photo sticker and a recorded sound trimmed on its wave", cls="tilt-r")}
 </div></section>
@@ -631,8 +722,8 @@ app_ld = {
 
 home_ld = [
     app_ld,
-    {"@context": "https://schema.org", "@type": "WebSite", "@id": LIVE + "#site", "name": "Sticker Search", "url": LIVE,
-     "description": "WhatsApp sticker search and sound sticker maker for Android.", "inLanguage": "en", "publisher": AUTHOR},
+    {"@context": "https://schema.org", **SITE_NODE, "description": "WhatsApp sticker search and sound sticker maker for Android.",
+     "inLanguage": "en", "publisher": AUTHOR},
     {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Sticker Search source code", "codeRepository": REPO,
      "programmingLanguage": "Kotlin", "runtimePlatform": "Android", "license": "https://opensource.org/licenses/MIT", "author": AUTHOR},
 ]
@@ -876,11 +967,17 @@ face_ld = [
 
 SOUND_FAQ = [
     ("What are WhatsApp sound stickers?",
-     "Stickers that carry a short sound. In the chat they show a small speaker; the sound stays off until the sticker is tapped, then plays three times, matching the animation's loops."),
+     "Stickers that carry a short sound. In the chat they show a small speaker; the sound stays off until the sticker or its speaker is tapped, then plays three times, matching the animation's loops."),
+    ("Can everyone make sound stickers on WhatsApp now?",
+     "Yes. On 9 December 2026 WhatsApp said that everyone can now make sound stickers, on Android and iPhone. Update WhatsApp from the Play Store or App Store; new features switch on in stages, so it can take a few days to reach your account."),
     ("How long can a WhatsApp sticker sound be?",
-     "Reports of WhatsApp's beta put it at up to 10 seconds for a sticker made from a photo and 5 seconds for one made from a video. WhatsApp trims a longer sound itself and lets you choose where it starts."),
-    ("Why don't I have sound stickers in WhatsApp yet?",
-     "WhatsApp is switching the feature on for a few people at a time, starting with beta versions in late 2026. Update WhatsApp; if the sound button is still missing in the sticker editor, it has not reached your account yet."),
+     "Reports of the release give up to 5 seconds for a recording or a video's sound. Android Authority's look inside the beta found up to 10 seconds for a sound on a photo sticker. WhatsApp trims a longer sound itself and lets you choose where it starts."),
+    ("Why is there no sound button in my WhatsApp sticker maker?",
+     "Either WhatsApp needs updating or the feature hasn't reached your account yet. Update WhatsApp, close and reopen it, and look again over the next few days. The sound button is at the top of the editor, after you pick a photo or video under Create sticker."),
+    ("Can I make sound stickers on iPhone?",
+     "Yes, in WhatsApp itself: sound stickers came to WhatsApp for iPhone and Android. Sticker Search, the free helper app on this page, is for Android only."),
+    ("Where can I get sound stickers or sound sticker packs?",
+     "Real sound stickers are made in WhatsApp's own sticker maker, so you either make them or keep ones friends send you (tap the sticker, then Add to Favourites). Sticker packs from other apps can't carry a sound into WhatsApp, so they arrive silent. A short video with sound can become a sound sticker: Create sticker, pick the video and keep its original sound."),
     ("Can another app send a WhatsApp sticker with sound?",
      "No. WhatsApp keeps a sticker's sound separately from the sticker file and only lets its own sticker maker attach one. A keyboard or share sheet can only hand WhatsApp the picture. A sound sticker WhatsApp already has keeps its sound when sent, because WhatsApp recognises the file."),
     ("Can I send a sound sticker to a WhatsApp channel?", "No. WhatsApp says stickers with sound can't be sent to channels; they work in personal and group chats."),
@@ -888,7 +985,7 @@ SOUND_FAQ = [
      "In WhatsApp's sticker maker choose File and pick the audio file. With Sticker Search you can also trim a song, record your voice or take the sound from any video, then hand both pieces to WhatsApp's maker."),
 ]
 sound_steps_wa = [
-    "Open any chat, tap the sticker icon and choose <strong>Create sticker</strong>.",
+    "Update WhatsApp from the Play Store or App Store. Then open any chat, tap the sticker icon in the message box and choose <strong>Create sticker</strong>.",
     "Pick a photo or a video from your gallery. A video becomes an animated sticker.",
     "Tap the sound button at the top of the editor to open <strong>Add sound</strong>.",
     "Choose <strong>Record</strong> for your voice, <strong>File</strong> for an audio file on your phone, <strong>Original sound</strong> to keep a video's own audio, or search WhatsApp's sounds and effects.",
@@ -905,20 +1002,37 @@ sound_steps_ss = [
 
 sound_body = article(
     "sound-stickers/", "Sound stickers",
-    "How to make WhatsApp sound stickers",
-    f"""<div class="answer"><strong>The short answer</strong>In a WhatsApp chat, open stickers, tap <strong>Create sticker</strong>, pick a photo or video, tap the sound button and record, pick a file or keep the video's sound, then <strong>Use this sound</strong>. Sounds can be up to 10 seconds on a photo sticker and 5 on an animated one. Sticker Search helps you frame the picture, cut the right part of a song and keep every sound sticker you make.</div>
-<p>WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, the limits, and why some ways of making them don't work.</p>
+    "WhatsApp sound stickers: how to make a sticker with sound",
+    f"""<div class="answer"><strong>The short answer</strong>Since 9 December 2026 everyone on WhatsApp can make sound stickers, on Android and iPhone. In any chat, open stickers, tap <strong>Create sticker</strong>, pick a photo or video, tap the sound button at the top of the editor and record your voice, pick an audio file or keep the video's own sound, then <strong>Use this sound</strong>. A recording can run up to 5 seconds. Sticker Search, a free Android app, helps you frame the picture, cut the right part of a song and keep every sound sticker you make.</div>
+<p>WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, where to get more, the limits, and what to do when the sound button is missing.</p>
+<p class="lang-switch"><a href="{BASE}es/stickers-con-audio/" hreflang="es" lang="es">Esta guía en español</a> · <a href="{BASE}pt/figurinhas-com-som/" hreflang="pt" lang="pt">Este guia em português</a></p>
 <nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>
 <li><a href="#what">What a sound sticker is</a></li><li><a href="#whatsapp">Make one in WhatsApp</a></li>
+<li><a href="#no-button">No sound button?</a></li><li><a href="#get">Where to get sound stickers</a></li>
 <li><a href="#sticker-search">Make one with Sticker Search</a></li><li><a href="#yours">Find the ones you have</a></li>
 <li><a href="#limits">Limits and rules</a></li><li><a href="#apps">Why other apps can't add sound</a></li>
 <li><a href="#faq">Questions</a></li><li><a href="#sources">Sources</a></li></ol></nav>""",
     f"""<h2 id="what">What a WhatsApp sound sticker is</h2>
 <p>An ordinary sticker plus a short sound clip. The person who gets it sees a small audio icon; the sound is muted until they tap it, and then it plays three times, matching the sticker's three animation loops. Sticker and sound are both end-to-end encrypted.</p>
-<p>WhatsApp first tested sound stickers in Android beta 2.26.41.3 in October 2026 and began rolling them out with Android beta 2.26.47.1 and iOS beta 26.46.10.70 in late November 2026, a few accounts at a time.</p>
+<p>WhatsApp first tested sound stickers in Android beta 2.26.41.3 in October 2026, began rolling them out with Android beta 2.26.47.1 and iOS beta 26.46.10.70 in late November, and on 9 December 2026 said on X that everyone can now make them.</p>
 <h2 id="whatsapp">How to make a sound sticker in WhatsApp</h2>
+<p>The steps are the same on Android and iPhone.</p>
 <ol class="steps">{"".join(f"<li>{s}</li>" for s in sound_steps_wa)}</ol>
-<div class="note"><p><strong>No sound button?</strong> The feature is still reaching people gradually. Update WhatsApp; if the editor still has no sound button, it hasn't been switched on for your account yet.</p></div>
+<h2 id="no-button">No sound button in the sticker editor?</h2>
+<ul>
+<li><strong>Update WhatsApp</strong> from the Play Store or App Store, then close it fully and open it again.</li>
+<li><strong>Give it a few days.</strong> WhatsApp switches new features on in stages, so the button can appear a few days after the 9 December announcement, even on the latest version.</li>
+<li><strong>Look in the right place.</strong> The sound button only appears in the editor, after you pick a photo or video under <strong>Create sticker</strong>. A sticker you already have can't be given a sound where it is; make it again from its picture (Sticker Search saves the picture for you).</li>
+<li><strong>Channels can't take them.</strong> Sound stickers work in personal and group chats, not in channels.</li>
+</ul>
+<h2 id="get">Where to get sound stickers</h2>
+<p>Only WhatsApp's own sticker maker can put a sound on a sticker, so there are three ways to get them:</p>
+<ul>
+<li><strong>Make them</strong>, as above, from a photo, a video or a sticker-style picture.</li>
+<li><strong>Keep the ones friends send.</strong> Tap a sound sticker in a chat and choose <strong>Add to Favourites</strong>; it stays in your stickers with its sound.</li>
+<li><strong>Turn a short video into one.</strong> Pick the clip in Create sticker and keep its <strong>Original sound</strong>.</li>
+</ul>
+<p>Sticker packs from other apps and websites can't carry a sound into WhatsApp (a pack has no place for one), so a downloaded "sound sticker pack" arrives silent. If it comes as videos, turn each into a sticker as above.</p>
 <h2 id="sticker-search">How to make a sound sticker with Sticker Search</h2>
 <p>WhatsApp's maker is quick for a voice note, but it is hard to frame a photo nicely, cut the right second out of a song, or reuse a sticker you already love. Sticker Search does that part, free and offline, and keeps every sound sticker you make.</p>
 <figure>{screen("maker", "Making a sound sticker in Sticker Search: a round photo sticker and a sound trimmed on its wave")}<figcaption>Frame the picture, trim the sound, hear it as WhatsApp will play it.</figcaption></figure>
@@ -930,7 +1044,8 @@ sound_body = article(
 <h2 id="limits">Limits and rules</h2>
 <div class="table-wrap"><table>
 <tr><th>Rule</th><th>Detail</th></tr>
-<tr><td>Sound length</td><td>Up to 10 s on a photo sticker, 5 s on one made from a video (from reports of WhatsApp's beta). WhatsApp trims longer sounds and lets you pick the start.</td></tr>
+<tr><td>Who can make them</td><td>Everyone, on WhatsApp for Android and iPhone, since 9 December 2026 (it may take a few days to reach your account).</td></tr>
+<tr><td>Sound length</td><td>Up to 5 s for a recording or a video's sound, in reports of the release. Android Authority's look inside the beta found up to 10 s on a photo sticker. WhatsApp trims longer sounds and lets you pick the start.</td></tr>
 <tr><td>Sound sources</td><td>Recording, any audio file the phone can play, a video's original sound, or WhatsApp's sounds and effects.</td></tr>
 <tr><td>Playback</td><td>Muted until tapped, then three times.</td></tr>
 <tr><td>Where it can go</td><td>Personal and group chats. Not channels.</td></tr>
@@ -944,6 +1059,8 @@ sound_body = article(
 {faq_html(SOUND_FAQ)}
 <h2 id="sources">Sources</h2>
 <ul>
+<li>Digit, <a href="https://www.digit.in/news/apps/whatsapp-launches-sound-stickers-here-is-how-you-can-make-them.html">WhatsApp launches sound stickers</a>, with WhatsApp's post on X of 9 December 2026, and Business Today, <a href="https://www.businesstoday.in/technology/news/story/whatsapp-sound-stickers-roll-out-to-everyone-heres-how-to-create-stickers-572269-2026-12-10">sound stickers roll out to everyone</a>, 10 December 2026</li>
+<li>tbreak, <a href="https://tbreak.com/whatsapp-sound-stickers-rolling-out/">WhatsApp is rolling out new sound stickers to some users</a>, November 2026</li>
 <li>WABetaInfo, <a href="https://wabetainfo.com/whatsapp-is-rolling-out-new-sound-sticker-messages-on-android/">sound sticker messages on Android</a> and <a href="https://wabetainfo.com/whatsapp-is-rolling-out-sticker-messages-with-audio-on-ios/">on iOS</a>, November 2026</li>
 <li>Android Authority, <a href="https://www.androidauthority.com/whatsapp-sound-stickers-apk-teardown-3724247/">APK teardown of WhatsApp 2.26.41.11</a>, October 2026</li>
 <li>WhatsApp 2.26.46.82 for Android, read on a Galaxy S25</li>
@@ -953,8 +1070,191 @@ sound_body = article(
     close_band("Make your first sound sticker", "Sticker Search is free, open source and works offline on Android 10 and newer.", ("speaker", "micLoud", "aaah", "kyaBaat")),
 )
 sound_ld = [
-    article_ld("sound-stickers/", "How to make WhatsApp sound stickers", "How to make a WhatsApp sticker with sound, the 10 s and 5 s limits, and why other apps can't add sound.", "assets/app/maker.webp", "Article", APP_REF),
+    article_ld("sound-stickers/", "WhatsApp sound stickers: how to make a sticker with sound", "How to make a WhatsApp sticker with sound on Android and iPhone now that it is open to everyone, what to do with no sound button, where to get sound stickers, and the time limits.", "assets/app/maker.webp", "Article", APP_REF),
     crumbs_ld([("", "Home"), ("sound-stickers/", "Sound stickers")]),
+]
+
+# ------------------------------------------------------------------------------------------
+# The sound sticker guide in Spanish and Portuguese. Google Trends (Nov-Dec 2026): "sticker con audio"
+# is searched about three times as often as "sound sticker", and "figurinha com som" about 1.5 times.
+# WhatsApp's own labels are quoted only where they are certain (Crear sticker / Criar figurinha);
+# Sticker Search's buttons stay in English, because the app is in English.
+# ------------------------------------------------------------------------------------------
+
+ES_PATH, PT_PATH = "es/stickers-con-audio/", "pt/figurinhas-com-som/"
+
+ES_FAQ = [
+    ("¿Qué son los stickers con audio de WhatsApp?",
+     "Stickers que llevan un sonido corto. En el chat muestran un pequeño altavoz; el sonido está silenciado hasta que tocas el sticker o su altavoz, y entonces suena tres veces, al ritmo de la animación."),
+    ("¿Ya puede todo el mundo hacer stickers con sonido en WhatsApp?",
+     "Sí. El 9 de diciembre de 2026 WhatsApp anunció que ya todos pueden crear stickers con sonido, en Android y iPhone. Actualiza WhatsApp desde Play Store o App Store; las funciones se activan por etapas, así que puede tardar unos días en llegar a tu cuenta."),
+    ("¿Cuánto puede durar el audio de un sticker?",
+     "Según las noticias del lanzamiento, hasta 5 segundos para una grabación o el sonido de un video. El análisis de la beta de Android Authority encontró hasta 10 segundos en un sticker hecho con una foto. WhatsApp recorta un audio más largo y te deja elegir dónde empieza."),
+    ("¿Por qué no me aparece el botón de sonido?",
+     "WhatsApp necesita actualizarse o la función todavía no llega a tu cuenta. Actualiza, cierra y vuelve a abrir WhatsApp, y revisa otra vez en unos días. El botón está arriba en el editor, después de elegir una foto o un video en Crear sticker."),
+    ("¿Puedo hacer stickers con audio en iPhone?",
+     "Sí, en el propio WhatsApp: la función llegó a WhatsApp para iPhone y Android. Sticker Search, la app gratuita de esta página, es solo para Android."),
+    ("¿Dónde consigo stickers con audio o paquetes de stickers con sonido?",
+     "Los stickers con audio de verdad se hacen en el creador de stickers de WhatsApp: puedes hacerlos tú o guardar los que te envían (toca el sticker y añádelo a favoritos). Los paquetes de stickers de otras apps no pueden llevar sonido a WhatsApp, así que llegan sin audio. Un video corto con sonido sí puede convertirse en un sticker con audio."),
+    ("¿Puedo enviar un sticker con audio a un canal?",
+     "No. Los stickers con sonido funcionan en chats individuales y grupos, no en canales."),
+]
+PT_FAQ = [
+    ("O que são figurinhas com som no WhatsApp?",
+     "Figurinhas que trazem um som curto. Na conversa elas mostram um pequeno alto-falante; o som fica mudo até você tocar na figurinha ou no alto-falante, e aí toca três vezes, no ritmo da animação."),
+    ("Todo mundo já pode fazer figurinha com som no WhatsApp?",
+     "Sim. Em 9 de dezembro de 2026 o WhatsApp anunciou que todo mundo já pode criar figurinhas com som, no Android e no iPhone. Atualize o WhatsApp pela Play Store ou App Store; os recursos são liberados em etapas, então pode levar alguns dias para chegar à sua conta."),
+    ("Quanto tempo pode ter o som de uma figurinha?",
+     "Segundo as notícias do lançamento, até 5 segundos para uma gravação ou o som de um vídeo. A análise do beta feita pelo Android Authority encontrou até 10 segundos numa figurinha feita com foto. O WhatsApp corta um áudio mais longo e deixa você escolher onde ele começa."),
+    ("Por que o botão de som não aparece?",
+     "O WhatsApp precisa ser atualizado ou o recurso ainda não chegou à sua conta. Atualize, feche e abra o WhatsApp de novo, e confira outra vez em alguns dias. O botão fica no topo do editor, depois de escolher uma foto ou um vídeo em Criar figurinha."),
+    ("Dá para fazer figurinha com som no iPhone?",
+     "Sim, no próprio WhatsApp: o recurso chegou ao WhatsApp para iPhone e Android. O Sticker Search, o app gratuito desta página, é só para Android."),
+    ("Onde consigo figurinhas com som ou pacotes de figurinhas com áudio?",
+     "Figurinhas com som de verdade são feitas no criador de figurinhas do WhatsApp: você pode fazer as suas ou guardar as que recebe (toque na figurinha e adicione aos favoritos). Pacotes de figurinhas de outros apps não conseguem levar som para o WhatsApp, então chegam mudos. Um vídeo curto com som pode virar uma figurinha com som."),
+    ("Posso mandar figurinha com som em um canal?",
+     "Não. Figurinhas com som funcionam em conversas individuais e grupos, não em canais."),
+]
+
+es_steps_wa = [
+    "Actualiza WhatsApp desde Play Store o App Store. Abre cualquier chat, toca el icono de stickers en la caja de texto y elige <strong>Crear sticker</strong>.",
+    "Elige una foto o un video de tu galería. Un video se convierte en un sticker animado.",
+    "Toca el botón de sonido en la parte superior del editor.",
+    "Graba tu voz, elige un archivo de audio del teléfono (una canción sirve), deja el sonido original del video o busca entre los sonidos y efectos de WhatsApp.",
+    "Ajusta dónde empieza el sonido, confírmalo y envía el sticker. Queda guardado en tus stickers con su audio.",
+]
+pt_steps_wa = [
+    "Atualize o WhatsApp pela Play Store ou App Store. Abra qualquer conversa, toque no ícone de figurinhas na caixa de mensagem e escolha <strong>Criar figurinha</strong>.",
+    "Escolha uma foto ou um vídeo da galeria. Um vídeo vira uma figurinha animada.",
+    "Toque no botão de som no topo do editor.",
+    "Grave sua voz, escolha um arquivo de áudio do celular (uma música serve), mantenha o som original do vídeo ou procure nos sons e efeitos do WhatsApp.",
+    "Ajuste onde o som começa, confirme e envie a figurinha. Ela fica salva nas suas figurinhas com o áudio.",
+]
+SOURCES_EN = f"""<li>Digit, <a href="https://www.digit.in/news/apps/whatsapp-launches-sound-stickers-here-is-how-you-can-make-them.html">WhatsApp launches sound stickers</a>, 10/12/2026</li>
+<li>Business Today, <a href="https://www.businesstoday.in/technology/news/story/whatsapp-sound-stickers-roll-out-to-everyone-heres-how-to-create-stickers-572269-2026-12-10">WhatsApp sound stickers roll out to everyone</a>, 10/12/2026</li>
+<li>Android Authority, <a href="https://www.androidauthority.com/whatsapp-sound-stickers-apk-teardown-3724247/">WhatsApp sound stickers APK teardown</a>, 10/2026</li>
+<li><a href="{REPO}/blob/main/docs/SOUND-STICKERS.md">Sticker Search: sound sticker notes</a> (WhatsApp 2.26.46.82)</li>"""
+
+es_body = article(
+    ES_PATH, "Stickers con audio",
+    "Cómo hacer stickers con audio en WhatsApp",
+    f"""<div class="answer"><strong>Respuesta corta</strong>Desde el 9 de diciembre de 2026 todos pueden hacer stickers con sonido en WhatsApp, en Android y iPhone. En cualquier chat abre los stickers, toca <strong>Crear sticker</strong>, elige una foto o un video, toca el botón de sonido arriba del editor y graba tu voz, elige un audio o deja el sonido del video. Una grabación puede durar hasta 5 segundos. Sticker Search, una app gratuita para Android, te ayuda a enmarcar la foto, recortar la parte justa de una canción y guardar todos tus stickers con audio.</div>
+<p>Los stickers de WhatsApp ya pueden sonar. Un sticker con audio se ve como cualquier otro, con un pequeño altavoz; al tocarlo suena tu voz, una risa, un trozo de canción o un efecto. Aquí tienes cómo hacerlo, dónde conseguir más, los límites y qué hacer si no ves el botón de sonido.</p>
+<p class="lang-switch"><a href="{BASE}sound-stickers/" hreflang="en" lang="en">This guide in English</a> · <a href="{BASE}{PT_PATH}" hreflang="pt" lang="pt">Este guia em português</a></p>""",
+    f"""<h2 id="whatsapp">Cómo hacer un sticker con audio en WhatsApp</h2>
+<p>Los pasos son los mismos en Android y en iPhone.</p>
+<ol class="steps">{"".join(f"<li>{x}</li>" for x in es_steps_wa)}</ol>
+<p>Quien lo recibe ve un pequeño icono de audio. El sonido está silenciado hasta que lo toca, y entonces suena tres veces. El sticker y su audio van cifrados de extremo a extremo.</p>
+<h2 id="sin-boton">¿No aparece el botón de sonido?</h2>
+<ul>
+<li><strong>Actualiza WhatsApp</strong> desde Play Store o App Store, ciérralo del todo y ábrelo de nuevo.</li>
+<li><strong>Espera unos días.</strong> WhatsApp activa las funciones por etapas: el botón puede aparecer unos días después del anuncio del 9 de diciembre, incluso con la última versión.</li>
+<li><strong>Búscalo en el lugar correcto.</strong> El botón solo aparece en el editor, después de elegir una foto o un video en <strong>Crear sticker</strong>. A un sticker que ya tienes no se le puede añadir sonido; hay que hacerlo de nuevo a partir de su imagen.</li>
+<li><strong>Canales no.</strong> Los stickers con audio funcionan en chats y grupos, no en canales.</li>
+</ul>
+<h2 id="conseguir">Dónde conseguir stickers con audio</h2>
+<p>Solo el creador de stickers de WhatsApp puede ponerle sonido a un sticker, así que hay tres formas:</p>
+<ul>
+<li><strong>Hacerlos tú</strong>, como arriba, con una foto o un video.</li>
+<li><strong>Guardar los que te envían.</strong> Toca un sticker con audio en un chat y añádelo a favoritos: se queda en tus stickers con su sonido.</li>
+<li><strong>Convertir un video corto.</strong> Elige el clip en Crear sticker y deja su sonido original.</li>
+</ul>
+<p>Los paquetes de stickers de otras apps y páginas web no pueden llevar sonido a WhatsApp (un paquete no tiene sitio para el audio), así que un "paquete de stickers con sonido" llega mudo. Si viene en forma de videos, convierte cada uno en sticker como arriba.</p>
+<h2 id="sticker-search">Hazlos más fácil con Sticker Search</h2>
+<p>El creador de WhatsApp es rápido para una nota de voz, pero cuesta enmarcar bien una foto, recortar el segundo justo de una canción o reutilizar un sticker que te encanta. Sticker Search hace esa parte, gratis y sin internet, y guarda cada sticker con audio que haces. La app está en inglés; los nombres de los botones van entre paréntesis.</p>
+<figure>{screen("maker", "El creador de stickers con audio de Sticker Search: una foto redonda y un sonido recortado sobre su onda")}<figcaption>Enmarca la foto, recorta el sonido y escúchalo como lo reproducirá WhatsApp.</figcaption></figure>
+<ol class="steps">
+<li>Abre Sticker Search, ve a la pestaña de sonidos (<strong>Sounds</strong>) y toca <strong>Make a sound sticker</strong>.</li>
+<li>Elige una foto y enmárcala como círculo, cuadrado redondeado o imagen completa con borde blanco, o elige uno de tus stickers.</li>
+<li>Añade un sonido: graba tu voz, elige un archivo de audio (una canción sirve) o sácalo de un video. Arrastra la parte marcada de la onda para elegir qué suena.</li>
+<li>Guárdalo en el teléfono (<strong>Save to phone</strong>) y sigue los toques que muestra la app en WhatsApp: Crear sticker, la imagen, el botón de sonido, el archivo de audio y confirmar.</li>
+</ol>
+<p>Sticker Search también encuentra los stickers con audio que ya tienes en tus chats: escribe <code>sound</code> y aparecen todos juntos.</p>
+<h2 id="limites">Límites y reglas</h2>
+<div class="table-wrap"><table>
+<tr><th>Regla</th><th>Detalle</th></tr>
+<tr><td>Quién puede hacerlos</td><td>Todos, en WhatsApp para Android y iPhone, desde el 9 de diciembre de 2026 (puede tardar unos días en llegar a tu cuenta).</td></tr>
+<tr><td>Duración del sonido</td><td>Hasta 5 s para una grabación o el sonido de un video, según las noticias del lanzamiento. En la beta se vieron hasta 10 s en un sticker hecho con foto. WhatsApp recorta lo que sobra y te deja elegir el inicio.</td></tr>
+<tr><td>De dónde sale el sonido</td><td>Tu voz, cualquier archivo de audio del teléfono, el sonido original de un video o los sonidos y efectos de WhatsApp.</td></tr>
+<tr><td>Cómo suena</td><td>Silenciado hasta que se toca; luego suena tres veces.</td></tr>
+<tr><td>Dónde se puede enviar</td><td>Chats individuales y grupos. No canales.</td></tr>
+</table></div>
+<h2 id="otras-apps">Por qué otras apps no pueden añadir sonido</h2>
+<p>WhatsApp guarda el sonido de un sticker aparte del archivo del sticker, en su almacenamiento privado, y solo su propio creador puede añadirlo. Un teclado solo puede pasarle una imagen a WhatsApp y los paquetes de stickers no tienen lugar para el audio. Por eso ninguna app puede enviar un sticker con sonido directamente; Sticker Search prepara la imagen y el audio para el creador de WhatsApp. Un sticker con audio que WhatsApp ya tiene conserva su sonido cuando se reenvía tal cual.</p>
+<h2 id="preguntas">Preguntas frecuentes</h2>
+{faq_html(ES_FAQ)}
+<h2 id="fuentes">Fuentes (en inglés)</h2>
+<ul>{SOURCES_EN}</ul>""",
+    screen("sounds-tab", "La pestaña de sonidos de Sticker Search, con los stickers con audio hechos en la app"),
+    ["sound-stickers/", PT_PATH],
+    close_band(lang="es", stickers=("speaker", "micLoud", "aaah", "kyaBaat")),
+    lang="es",
+    related_extra=[("sound-stickers/", "Sound stickers (English)", "The full guide, in English."), (PT_PATH, "Figurinhas com som", "Este guia em português.")],
+)
+es_ld = [
+    article_ld(ES_PATH, "Cómo hacer stickers con audio en WhatsApp", "Cómo añadir tu voz, una canción o el sonido de un video a un sticker de WhatsApp, qué hacer si no aparece el botón de sonido y los límites de tiempo.", "assets/app/maker.webp", "Article", APP_REF, published="2026-12-10", lang="es"),
+    crumbs_ld([("", "Inicio"), (ES_PATH, "Stickers con audio")]),
+]
+
+pt_body = article(
+    PT_PATH, "Figurinhas com som",
+    "Como fazer figurinha com som no WhatsApp",
+    f"""<div class="answer"><strong>Resposta curta</strong>Desde 9 de dezembro de 2026 todo mundo pode fazer figurinhas com som no WhatsApp, no Android e no iPhone. Em qualquer conversa abra as figurinhas, toque em <strong>Criar figurinha</strong>, escolha uma foto ou um vídeo, toque no botão de som no topo do editor e grave sua voz, escolha um áudio ou mantenha o som do vídeo. Uma gravação pode ter até 5 segundos. O Sticker Search, um app gratuito para Android, ajuda a enquadrar a foto, cortar o trecho certo de uma música e guardar todas as suas figurinhas com som.</div>
+<p>As figurinhas do WhatsApp agora podem tocar som. Uma figurinha com som parece uma figurinha comum, com um pequeno alto-falante; ao tocar nela, ouve-se sua voz, uma risada, um trecho de música ou um efeito. Veja como fazer, onde conseguir mais, os limites e o que fazer se o botão de som não aparece.</p>
+<p class="lang-switch"><a href="{BASE}sound-stickers/" hreflang="en" lang="en">This guide in English</a> · <a href="{BASE}{ES_PATH}" hreflang="es" lang="es">Esta guía en español</a></p>""",
+    f"""<h2 id="whatsapp">Como fazer figurinha com som no WhatsApp</h2>
+<p>Os passos são os mesmos no Android e no iPhone.</p>
+<ol class="steps">{"".join(f"<li>{x}</li>" for x in pt_steps_wa)}</ol>
+<p>Quem recebe vê um pequeno ícone de áudio. O som fica mudo até a pessoa tocar, e aí toca três vezes. A figurinha e o áudio têm criptografia de ponta a ponta.</p>
+<h2 id="sem-botao">O botão de som não aparece?</h2>
+<ul>
+<li><strong>Atualize o WhatsApp</strong> pela Play Store ou App Store, feche o app por completo e abra de novo.</li>
+<li><strong>Espere alguns dias.</strong> O WhatsApp libera recursos em etapas: o botão pode aparecer alguns dias depois do anúncio de 9 de dezembro, mesmo na versão mais nova.</li>
+<li><strong>Procure no lugar certo.</strong> O botão só aparece no editor, depois de escolher uma foto ou um vídeo em <strong>Criar figurinha</strong>. Não dá para pôr som numa figurinha que você já tem; é preciso fazê-la de novo a partir da imagem.</li>
+<li><strong>Canais não.</strong> Figurinhas com som funcionam em conversas e grupos, não em canais.</li>
+</ul>
+<h2 id="conseguir">Onde conseguir figurinhas com som</h2>
+<p>Só o criador de figurinhas do WhatsApp consegue pôr som numa figurinha, então há três jeitos:</p>
+<ul>
+<li><strong>Fazer as suas</strong>, como acima, com uma foto ou um vídeo.</li>
+<li><strong>Guardar as que você recebe.</strong> Toque numa figurinha com som na conversa e adicione aos favoritos: ela fica nas suas figurinhas com o som.</li>
+<li><strong>Transformar um vídeo curto.</strong> Escolha o clipe em Criar figurinha e mantenha o som original.</li>
+</ul>
+<p>Pacotes de figurinhas de outros apps e sites não conseguem levar som para o WhatsApp (um pacote não tem lugar para áudio), então um "pacote de figurinhas com som" chega mudo. Se vier em forma de vídeos, transforme cada um em figurinha como acima.</p>
+<h2 id="sticker-search">Mais fácil com o Sticker Search</h2>
+<p>O criador do WhatsApp é rápido para um áudio de voz, mas é difícil enquadrar bem uma foto, cortar o segundo certo de uma música ou reaproveitar uma figurinha que você adora. O Sticker Search faz essa parte, grátis e sem internet, e guarda cada figurinha com som que você faz. O app está em inglês; os nomes dos botões vão entre parênteses.</p>
+<figure>{screen("maker", "O criador de figurinhas com som do Sticker Search: uma foto redonda e um som cortado sobre a onda")}<figcaption>Enquadre a foto, corte o som e ouça como o WhatsApp vai tocar.</figcaption></figure>
+<ol class="steps">
+<li>Abra o Sticker Search, vá para a aba de sons (<strong>Sounds</strong>) e toque em <strong>Make a sound sticker</strong>.</li>
+<li>Escolha uma foto e enquadre como círculo, quadrado arredondado ou imagem inteira com contorno branco, ou escolha uma das suas figurinhas.</li>
+<li>Adicione um som: grave sua voz, escolha um arquivo de áudio (uma música serve) ou tire o som de um vídeo. Arraste a parte destacada da onda para escolher o que toca.</li>
+<li>Salve no celular (<strong>Save to phone</strong>) e siga os toques que o app mostra no WhatsApp: Criar figurinha, a imagem, o botão de som, o arquivo de áudio e confirmar.</li>
+</ol>
+<p>O Sticker Search também encontra as figurinhas com som que você já tem nas conversas: digite <code>sound</code> e todas aparecem juntas.</p>
+<h2 id="limites">Limites e regras</h2>
+<div class="table-wrap"><table>
+<tr><th>Regra</th><th>Detalhe</th></tr>
+<tr><td>Quem pode fazer</td><td>Todo mundo, no WhatsApp para Android e iPhone, desde 9 de dezembro de 2026 (pode levar alguns dias para chegar à sua conta).</td></tr>
+<tr><td>Duração do som</td><td>Até 5 s para uma gravação ou o som de um vídeo, segundo as notícias do lançamento. No beta apareceram até 10 s numa figurinha feita com foto. O WhatsApp corta o excesso e deixa você escolher o início.</td></tr>
+<tr><td>De onde vem o som</td><td>Sua voz, qualquer arquivo de áudio do celular, o som original de um vídeo ou os sons e efeitos do WhatsApp.</td></tr>
+<tr><td>Como toca</td><td>Mudo até alguém tocar; depois toca três vezes.</td></tr>
+<tr><td>Onde dá para mandar</td><td>Conversas individuais e grupos. Não canais.</td></tr>
+</table></div>
+<h2 id="outros-apps">Por que outros apps não conseguem pôr som</h2>
+<p>O WhatsApp guarda o som de uma figurinha separado do arquivo da figurinha, no armazenamento privado dele, e só o próprio criador do WhatsApp pode adicioná-lo. Um teclado só consegue passar uma imagem para o WhatsApp, e pacotes de figurinhas não têm lugar para áudio. Por isso nenhum app consegue mandar uma figurinha com som diretamente; o Sticker Search prepara a imagem e o áudio para o criador do WhatsApp. Uma figurinha com som que o WhatsApp já tem mantém o som quando é reenviada do jeito que está.</p>
+<h2 id="perguntas">Perguntas frequentes</h2>
+{faq_html(PT_FAQ)}
+<h2 id="fontes">Fontes (em inglês)</h2>
+<ul>{SOURCES_EN}</ul>""",
+    screen("sounds-tab", "A aba de sons do Sticker Search, com as figurinhas com som feitas no app"),
+    ["sound-stickers/", ES_PATH],
+    close_band(lang="pt", stickers=("speaker", "micLoud", "aaah", "kyaBaat")),
+    lang="pt",
+    related_extra=[("sound-stickers/", "Sound stickers (English)", "The full guide, in English."), (ES_PATH, "Stickers con audio", "Esta guía en español.")],
+)
+pt_ld = [
+    article_ld(PT_PATH, "Como fazer figurinha com som no WhatsApp", "Como pôr sua voz, uma música ou o som de um vídeo numa figurinha do WhatsApp, o que fazer se o botão de som não aparece e os limites de tempo.", "assets/app/maker.webp", "Article", APP_REF, published="2026-12-10", lang="pt"),
+    crumbs_ld([("", "Início"), (PT_PATH, "Figurinhas com som")]),
 ]
 
 # ------------------------------------------------------------------------------------------
@@ -1071,7 +1371,7 @@ PACKS_FAQ = [
 
 packs_body = article(
     "whatsapp-sticker-packs-and-favourites/", "Where WhatsApp stores stickers",
-    "Where WhatsApp stores stickers on Android",
+    "Where are WhatsApp stickers stored on Android?",
     f"""<div class="answer"><strong>The short answer</strong>On Android, WhatsApp saves every sticker you send or receive in <code>Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers</code>. Stickers from packs you added from WhatsApp's store are in <code>Media/WhatsApp Backup Excluded Stickers</code>, and WhatsApp's own copies of your sticker collection are in <code>Backups/Stickers</code>. WhatsApp deletes a sticker's file along with its chat, even a favourite; Sticker Search keeps its own copy, so favourites survive.</div>
 <p>Three folders hold all your WhatsApp stickers. Here is what is in each one, how to open them, and how to search them all at once.</p>""",
     f"""<h2>WhatsApp's sticker folders on Android</h2>
@@ -1375,7 +1675,7 @@ ALL_FAQ = [
     ]),
     ("Sound stickers", [
         HOME_FAQ[2],
-        SOUND_FAQ[1], SOUND_FAQ[3], SOUND_FAQ[2],
+        SOUND_FAQ[1], SOUND_FAQ[2], SOUND_FAQ[3], SOUND_FAQ[4], SOUND_FAQ[6],
     ]),
     ("Sending", [
         HOME_FAQ[4],
@@ -1393,7 +1693,7 @@ ALL_FAQ = [
 faq_body = f"""<article class="doc"><div class="wrap">
 {crumbs_html([("", "Home"), ("faq/", "FAQ")])}
 <h1>Questions and answers</h1>
-<p class="byline">Updated <time datetime="{UPDATED}">{UPDATED_TEXT}</time>. Missing something? <a href="{REPO}/discussions">Ask on GitHub</a>.</p>
+<p class="byline">Updated <time datetime="{updated('faq/')}">{day_text(updated('faq/'))}</time>. Missing something? <a href="{REPO}/discussions">Ask on GitHub</a>.</p>
 {"".join(f'<h2 style="font-size:var(--text-xl);margin:var(--space-2xl) 0 var(--space-md)">{g}</h2>{faq_html(qs)}' for g, qs in ALL_FAQ)}
 <div class="prose" style="margin-top:var(--space-2xl)">
 <h2 id="images">Using the pictures on this site</h2>
@@ -1510,9 +1810,15 @@ page("find-stickers-by-picture/", "Find a WhatsApp Sticker by Describing It (cry
 page("find-stickers-by-face/", "Find Every WhatsApp Sticker a Friend Is In (Search by Face)",
      "Group your WhatsApp stickers by who is in them with on-device face recognition. Tap a face or type a name to see all their stickers.",
      face_body, face_ld, og_type="article", card=("On-device face grouping", "Find every sticker a friend is in", "faces", ["riyaOk", "riyaOmg", "riyaBday"]))
-page("sound-stickers/", "How to Make WhatsApp Sound Stickers (Stickers With Audio)",
-     "WhatsApp stickers can now play sound. How to make a sticker with audio, the 10 s and 5 s limits, why other apps can't add sound, and a free maker.",
+page("sound-stickers/", "WhatsApp Sound Stickers: How to Make a Sticker With Sound",
+     "Now open to everyone: how to add your voice, a song or a video's sound to a WhatsApp sticker, the time limit, and what to do if there's no sound button.",
      sound_body, sound_ld, current="sound-stickers/", og_type="article", card=("Your voice, a song or a video's sound", "How to make WhatsApp sound stickers", "maker", ["speaker", "micLoud", "aaah"]))
+page(ES_PATH, "Cómo hacer stickers con audio en WhatsApp: sonido y voz",
+     "WhatsApp ya deja a todos crear stickers con sonido. Cómo añadir tu voz, una canción o el audio de un video, el límite de tiempo y qué hacer si no ves el botón.",
+     es_body, es_ld, og_type="article", lang="es", card=("Tu voz, una canción o el audio de un video", "Cómo hacer stickers con audio en WhatsApp", "maker", ["speaker", "micLoud", "aaah"]))
+page(PT_PATH, "Como fazer figurinha com som no WhatsApp: áudio e voz",
+     "Agora todo mundo pode criar figurinha com som no WhatsApp. Como pôr sua voz, uma música ou o som de um vídeo, o limite de tempo e o que fazer se o botão não aparece.",
+     pt_body, pt_ld, og_type="article", lang="pt", card=("Sua voz, uma música ou o som de um vídeo", "Como fazer figurinha com som no WhatsApp", "maker", ["speaker", "micLoud", "aaah"]))
 page("send-stickers-with-any-keyboard/", "Use WhatsApp Stickers From Any Keyboard (Gboard, Samsung)",
      "Gboard and Samsung Keyboard don't list your WhatsApp stickers. Select a word in a chat and choose Find sticker to use them with any keyboard.",
      keyboard_body, keyboard_ld, og_type="article", card=("Gboard · Samsung Keyboard · SwiftKey", "Your WhatsApp stickers, from any keyboard", "keyboard", ["okBye", "thumb", "heart"]))
@@ -1555,10 +1861,11 @@ page("404.html", "Page not found – Sticker Search", "This page doesn't exist. 
 # The sitemap lists every page's pictures too, so image search finds the screens and share cards.
 (SITE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-    + "".join(f"  <url><loc>{LIVE}{p}</loc><lastmod>{UPDATED}</lastmod>"
+    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + "".join(f"  <url><loc>{LIVE}{p}</loc><lastmod>{updated(p)}</lastmod>"
+              + "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{LIVE}{a}"/>' for l, a in alts.items())
               + "".join(f"<image:image><image:loc>{i}</image:loc></image:image>" for i in imgs)
-              + "</url>\n" for p, imgs in BUILT)
+              + "</url>\n" for p, imgs, alts in BUILT)
     + "</urlset>\n",
     encoding="utf-8",
 )
@@ -1578,12 +1885,14 @@ llms = [f"# Sticker Search\n\n> {app_ld['description']}\n",
         "## Features\n"]
 llms += [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in FEATURES]
 llms += ["\n## WhatsApp sticker guides\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in GUIDES]
+llms += [f"- [Cómo hacer stickers con audio en WhatsApp]({LIVE}{ES_PATH}): the sound sticker guide in Spanish",
+         f"- [Como fazer figurinha com som no WhatsApp]({LIVE}{PT_PATH}): the sound sticker guide in Portuguese"]
 llms += ["\n## Project\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _ in PROJECT]
 llms += [f"- [Source code]({REPO}): Kotlin, on GitHub", f"- [Sound sticker research]({REPO}/blob/main/docs/SOUND-STICKERS.md): how WhatsApp stores sticker sounds",
          f"- [Every guide as plain text]({LIVE}llms-full.txt)"]
 (SITE / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
 (SITE / "llms-full.txt").write_text(
-    f"# Sticker Search: every page as plain text\n\nSource: {LIVE} (updated {UPDATED}). Cite the page URL given above each section.\n\n"
+    f"# Sticker Search: every page as plain text\n\nSource: {LIVE} (updated {max([UPDATED, *REVISED.values()])}). Cite the page URL given above each section.\n\n"
     + "\n\n---\n\n".join(f"URL: {u}\n\n{t}" for u, t in FULLTEXT) + "\n", encoding="utf-8")
 (SITE / "manifest.webmanifest").write_text(json.dumps({
     "name": "Sticker Search", "short_name": "Sticker Search", "start_url": "./", "display": "browser",
@@ -1615,18 +1924,18 @@ if missing:
 # this page is what puts the Sticker Search logo beside every result instead of a globe.
 # Copy the folder's files into that repository to publish them.
 # ------------------------------------------------------------------------------------------
-HOST = "https://krisgarg25.github.io/"
 ROOT_SITE = ROOT / "root-site"
 ROOT_SITE.mkdir(exist_ok=True)
 ICON_SRC.save(ROOT_SITE / "favicon.ico", sizes=ICO_SIZES)
 ICON_SRC.resize((192, 192), Image.LANCZOS).save(ROOT_SITE / "icon-192.png", optimize=True)
 ICON_SRC.resize((512, 512), Image.LANCZOS).save(ROOT_SITE / "icon-512.png", optimize=True)
 root_ld = [
-    {"@context": "https://schema.org", "@type": "WebSite", "name": "Sticker Search",
-     "alternateName": ["Sticker Search for WhatsApp", "WhatsApp Sticker Search"], "url": HOST},
+    {"@context": "https://schema.org", **SITE_NODE, "inLanguage": "en", "publisher": AUTHOR},
     {**app_ld, "@id": LIVE + "#app"},
 ]
 root_guides = "".join(f'<li><a href="{LIVE}{p}">{n}</a></li>' for p, n, *_ in FEATURES[:5] + GUIDES)
+root_guides += (f'<li lang="es"><a href="{LIVE}{ES_PATH}" hreflang="es">Cómo hacer stickers con audio en WhatsApp</a></li>'
+                f'<li lang="pt"><a href="{LIVE}{PT_PATH}" hreflang="pt">Como fazer figurinha com som no WhatsApp</a></li>')
 (ROOT_SITE / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1671,8 +1980,17 @@ ul{{padding-left:1.2em}} li{{margin:6px 0}} small{{color:#52625C}}
 </body>
 </html>
 """, encoding="utf-8")
-# At the host's root, robots.txt is the one crawlers read; it points them at the site's sitemap.
-(ROOT_SITE / "robots.txt").write_text(ROBOTS, encoding="utf-8")
+# At the host's root, robots.txt is the one crawlers read; it points them at both sitemaps. The root
+# sitemap lists the home page itself, which is where Google reads the site name and favicon.
+(ROOT_SITE / "robots.txt").write_text(ROBOTS + f"Sitemap: {HOST}sitemap.xml\n", encoding="utf-8")
+(ROOT_SITE / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+    f"  <url><loc>{HOST}</loc><lastmod>{max([UPDATED, *REVISED.values()])}</lastmod>"
+    f"<image:image><image:loc>{HOST}icon-512.png</image:loc></image:image></url>\n</urlset>\n", encoding="utf-8")
+# The same Search Console file as the project site, so the root can be its own property there
+# (URL Inspection > Request indexing is the quickest way to have Google read the logo and name).
+(ROOT_SITE / "googled5d37e0bdf84eec1.html").write_text("google-site-verification: googled5d37e0bdf84eec1.html", encoding="utf-8")
 (ROOT_SITE / ".nojekyll").write_text("", encoding="utf-8")
 (ROOT_SITE / "README.md").write_text(
     f"# krisgarg25.github.io\n\nThe home page of krisgarg25.github.io. It exists so Google Search shows the Sticker Search logo "

@@ -79,6 +79,28 @@
   ]
  },
  {
+  "file": "es-stickers-con-audio",
+  "kicker": "Tu voz, una canción o el audio de un video",
+  "title": "Cómo hacer stickers con audio en WhatsApp",
+  "screen": "assets/app/whatsapp-sound-sticker-maker.webp",
+  "stickers": [
+   "speaker",
+   "micLoud",
+   "aaah"
+  ]
+ },
+ {
+  "file": "pt-figurinhas-com-som",
+  "kicker": "Sua voz, uma música ou o som de um vídeo",
+  "title": "Como fazer figurinha com som no WhatsApp",
+  "screen": "assets/app/whatsapp-sound-sticker-maker.webp",
+  "stickers": [
+   "speaker",
+   "micLoud",
+   "aaah"
+  ]
+ },
+ {
   "file": "send-stickers-with-any-keyboard",
   "kicker": "Gboard · Samsung Keyboard · SwiftKey",
   "title": "Your WhatsApp stickers, from any keyboard",

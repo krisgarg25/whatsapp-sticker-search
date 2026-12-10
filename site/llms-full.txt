@@ -1,6 +1,6 @@
 # Sticker Search: every page as plain text
 
-Source: https://krisgarg25.github.io/whatsapp-sticker-search/ (updated 2026-12-07). Cite the page URL given above each section.
+Source: https://krisgarg25.github.io/whatsapp-sticker-search/ (updated 2026-12-10). Cite the page URL given above each section.
 
 URL: https://krisgarg25.github.io/whatsapp-sticker-search/
 
@@ -48,7 +48,7 @@ Fitted to WhatsApp's 512 × 512, 500 KB rules first, so they never arrive frozen
 
 ## Make WhatsApp stickers that play sound
 
-WhatsApp stickers can now carry a short sound. Make one from any photo or sticker you already love.
+Since 9 December 2026 everyone on WhatsApp can make stickers with sound. Make one from any photo or sticker you already love.
 
 - PictureA photo framed in a circle with a white outline, or any sticker.
 
@@ -56,7 +56,7 @@ WhatsApp stickers can now carry a short sound. Make one from any photo or sticke
 
 - Keep itUp to 10 seconds, ready to add to WhatsApp or share.
 
-How sound stickers work
+How to make WhatsApp sound stickers
 
 ## Right inside the chat, with your own keyboard
 
@@ -421,33 +421,57 @@ Face data never leaves the phone: the app has no internet permission, and the na
 
 URL: https://krisgarg25.github.io/whatsapp-sticker-search/sound-stickers/
 
-Title: How to Make WhatsApp Sound Stickers (Stickers With Audio)
-Summary: WhatsApp stickers can now play sound. How to make a sticker with audio, the 10 s and 5 s limits, why other apps can't add sound, and a free maker.
+Title: WhatsApp Sound Stickers: How to Make a Sticker With Sound
+Summary: Now open to everyone: how to add your voice, a song or a video's sound to a WhatsApp sticker, the time limit, and what to do if there's no sound button.
 
-# How to make WhatsApp sound stickers
+# WhatsApp sound stickers: how to make a sticker with sound
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 10 December 2026.
 
-Short answer: In a WhatsApp chat, open stickers, tap Create sticker, pick a photo or video, tap the sound button and record, pick a file or keep the video's sound, then Use this sound. Sounds can be up to 10 seconds on a photo sticker and 5 on an animated one. Sticker Search helps you frame the picture, cut the right part of a song and keep every sound sticker you make.
+Short answer: Since 9 December 2026 everyone on WhatsApp can make sound stickers, on Android and iPhone. In any chat, open stickers, tap Create sticker, pick a photo or video, tap the sound button at the top of the editor and record your voice, pick an audio file or keep the video's own sound, then Use this sound. A recording can run up to 5 seconds. Sticker Search, a free Android app, helps you frame the picture, cut the right part of a song and keep every sound sticker you make.
 
-WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, the limits, and why some ways of making them don't work.
+WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, where to get more, the limits, and what to do when the sound button is missing.
+
+Esta guía en español · Este guia em português
 
 ## What a WhatsApp sound sticker is
 
 An ordinary sticker plus a short sound clip. The person who gets it sees a small audio icon; the sound is muted until they tap it, and then it plays three times, matching the sticker's three animation loops. Sticker and sound are both end-to-end encrypted.
 
-WhatsApp first tested sound stickers in Android beta 2.26.41.3 in October 2026 and began rolling them out with Android beta 2.26.47.1 and iOS beta 26.46.10.70 in late November 2026, a few accounts at a time.
+WhatsApp first tested sound stickers in Android beta 2.26.41.3 in October 2026, began rolling them out with Android beta 2.26.47.1 and iOS beta 26.46.10.70 in late November, and on 9 December 2026 said on X that everyone can now make them.
 
 ## How to make a sound sticker in WhatsApp
 
-- Open any chat, tap the sticker icon and choose Create sticker.
+The steps are the same on Android and iPhone.
+
+- Update WhatsApp from the Play Store or App Store. Then open any chat, tap the sticker icon in the message box and choose Create sticker.
 - Pick a photo or a video from your gallery. A video becomes an animated sticker.
 - Tap the sound button at the top of the editor to open Add sound.
 - Choose Record for your voice, File for an audio file on your phone, Original sound to keep a video's own audio, or search WhatsApp's sounds and effects.
 - Use Adjust sound to pick where it starts, then Use this sound.
 - Send it. The sticker is saved to your stickers with its sound.
 
-No sound button? The feature is still reaching people gradually. Update WhatsApp; if the editor still has no sound button, it hasn't been switched on for your account yet.
+## No sound button in the sticker editor?
+
+- Update WhatsApp from the Play Store or App Store, then close it fully and open it again.
+
+- Give it a few days. WhatsApp switches new features on in stages, so the button can appear a few days after the 9 December announcement, even on the latest version.
+
+- Look in the right place. The sound button only appears in the editor, after you pick a photo or video under Create sticker. A sticker you already have can't be given a sound where it is; make it again from its picture (Sticker Search saves the picture for you).
+
+- Channels can't take them. Sound stickers work in personal and group chats, not in channels.
+
+## Where to get sound stickers
+
+Only WhatsApp's own sticker maker can put a sound on a sticker, so there are three ways to get them:
+
+- Make them, as above, from a photo, a video or a sticker-style picture.
+
+- Keep the ones friends send. Tap a sound sticker in a chat and choose Add to Favourites; it stays in your stickers with its sound.
+
+- Turn a short video into one. Pick the clip in Create sticker and keep its Original sound.
+
+Sticker packs from other apps and websites can't carry a sound into WhatsApp (a pack has no place for one), so a downloaded "sound sticker pack" arrives silent. If it comes as videos, turn each into a sticker as above.
 
 ## How to make a sound sticker with Sticker Search
 
@@ -473,7 +497,9 @@ Sound stickers people send you are marked with a speaker in Sticker Search and g
 
 | Rule | Detail | 
 
-| Sound length | Up to 10 s on a photo sticker, 5 s on one made from a video (from reports of WhatsApp's beta). WhatsApp trims longer sounds and lets you pick the start. | 
+| Who can make them | Everyone, on WhatsApp for Android and iPhone, since 9 December 2026 (it may take a few days to reach your account). | 
+
+| Sound length | Up to 5 s for a recording or a video's sound, in reports of the release. Android Authority's look inside the beta found up to 10 s on a photo sticker. WhatsApp trims longer sounds and lets you pick the start. | 
 
 | Sound sources | Recording, any audio file the phone can play, a video's original sound, or WhatsApp's sounds and effects. | 
 
@@ -494,13 +520,22 @@ There is one useful exception: a sound sticker WhatsApp already has keeps its so
 ## Questions about WhatsApp sound stickers
 
 Q: What are WhatsApp sound stickers?
-A: Stickers that carry a short sound. In the chat they show a small speaker; the sound stays off until the sticker is tapped, then plays three times, matching the animation's loops.
+A: Stickers that carry a short sound. In the chat they show a small speaker; the sound stays off until the sticker or its speaker is tapped, then plays three times, matching the animation's loops.
+
+Q: Can everyone make sound stickers on WhatsApp now?
+A: Yes. On 9 December 2026 WhatsApp said that everyone can now make sound stickers, on Android and iPhone. Update WhatsApp from the Play Store or App Store; new features switch on in stages, so it can take a few days to reach your account.
 
 Q: How long can a WhatsApp sticker sound be?
-A: Reports of WhatsApp's beta put it at up to 10 seconds for a sticker made from a photo and 5 seconds for one made from a video. WhatsApp trims a longer sound itself and lets you choose where it starts.
+A: Reports of the release give up to 5 seconds for a recording or a video's sound. Android Authority's look inside the beta found up to 10 seconds for a sound on a photo sticker. WhatsApp trims a longer sound itself and lets you choose where it starts.
 
-Q: Why don't I have sound stickers in WhatsApp yet?
-A: WhatsApp is switching the feature on for a few people at a time, starting with beta versions in late 2026. Update WhatsApp; if the sound button is still missing in the sticker editor, it has not reached your account yet.
+Q: Why is there no sound button in my WhatsApp sticker maker?
+A: Either WhatsApp needs updating or the feature hasn't reached your account yet. Update WhatsApp, close and reopen it, and look again over the next few days. The sound button is at the top of the editor, after you pick a photo or video under Create sticker.
+
+Q: Can I make sound stickers on iPhone?
+A: Yes, in WhatsApp itself: sound stickers came to WhatsApp for iPhone and Android. Sticker Search, the free helper app on this page, is for Android only.
+
+Q: Where can I get sound stickers or sound sticker packs?
+A: Real sound stickers are made in WhatsApp's own sticker maker, so you either make them or keep ones friends send you (tap the sticker, then Add to Favourites). Sticker packs from other apps can't carry a sound into WhatsApp, so they arrive silent. A short video with sound can become a sound sticker: Create sticker, pick the video and keep its original sound.
 
 Q: Can another app send a WhatsApp sticker with sound?
 A: No. WhatsApp keeps a sticker's sound separately from the sticker file and only lets its own sticker maker attach one. A keyboard or share sheet can only hand WhatsApp the picture. A sound sticker WhatsApp already has keeps its sound when sent, because WhatsApp recognises the file.
@@ -513,11 +548,251 @@ A: In WhatsApp's sticker maker choose File and pick the audio file. With Sticker
 
 ## Sources
 
+- Digit, WhatsApp launches sound stickers, with WhatsApp's post on X of 9 December 2026, and Business Today, sound stickers roll out to everyone, 10 December 2026
+
+- tbreak, WhatsApp is rolling out new sound stickers to some users, November 2026
+
 - WABetaInfo, sound sticker messages on Android and on iOS, November 2026
 
 - Android Authority, APK teardown of WhatsApp 2.26.41.11, October 2026
 
 - WhatsApp 2.26.46.82 for Android, read on a Galaxy S25
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/es/stickers-con-audio/
+
+Title: Cómo hacer stickers con audio en WhatsApp: sonido y voz
+Summary: WhatsApp ya deja a todos crear stickers con sonido. Cómo añadir tu voz, una canción o el audio de un video, el límite de tiempo y qué hacer si no ves el botón.
+
+# Cómo hacer stickers con audio en WhatsApp
+
+Por Kris Garg, creador de Sticker Search. Actualizado el 10 de diciembre de 2026.
+
+Respuesta cortaDesde el 9 de diciembre de 2026 todos pueden hacer stickers con sonido en WhatsApp, en Android y iPhone. En cualquier chat abre los stickers, toca Crear sticker, elige una foto o un video, toca el botón de sonido arriba del editor y graba tu voz, elige un audio o deja el sonido del video. Una grabación puede durar hasta 5 segundos. Sticker Search, una app gratuita para Android, te ayuda a enmarcar la foto, recortar la parte justa de una canción y guardar todos tus stickers con audio.
+
+Los stickers de WhatsApp ya pueden sonar. Un sticker con audio se ve como cualquier otro, con un pequeño altavoz; al tocarlo suena tu voz, una risa, un trozo de canción o un efecto. Aquí tienes cómo hacerlo, dónde conseguir más, los límites y qué hacer si no ves el botón de sonido.
+
+This guide in English · Este guia em português
+
+## Cómo hacer un sticker con audio en WhatsApp
+
+Los pasos son los mismos en Android y en iPhone.
+
+- Actualiza WhatsApp desde Play Store o App Store. Abre cualquier chat, toca el icono de stickers en la caja de texto y elige Crear sticker.
+- Elige una foto o un video de tu galería. Un video se convierte en un sticker animado.
+- Toca el botón de sonido en la parte superior del editor.
+- Graba tu voz, elige un archivo de audio del teléfono (una canción sirve), deja el sonido original del video o busca entre los sonidos y efectos de WhatsApp.
+- Ajusta dónde empieza el sonido, confírmalo y envía el sticker. Queda guardado en tus stickers con su audio.
+
+Quien lo recibe ve un pequeño icono de audio. El sonido está silenciado hasta que lo toca, y entonces suena tres veces. El sticker y su audio van cifrados de extremo a extremo.
+
+## ¿No aparece el botón de sonido?
+
+- Actualiza WhatsApp desde Play Store o App Store, ciérralo del todo y ábrelo de nuevo.
+
+- Espera unos días. WhatsApp activa las funciones por etapas: el botón puede aparecer unos días después del anuncio del 9 de diciembre, incluso con la última versión.
+
+- Búscalo en el lugar correcto. El botón solo aparece en el editor, después de elegir una foto o un video en Crear sticker. A un sticker que ya tienes no se le puede añadir sonido; hay que hacerlo de nuevo a partir de su imagen.
+
+- Canales no. Los stickers con audio funcionan en chats y grupos, no en canales.
+
+## Dónde conseguir stickers con audio
+
+Solo el creador de stickers de WhatsApp puede ponerle sonido a un sticker, así que hay tres formas:
+
+- Hacerlos tú, como arriba, con una foto o un video.
+
+- Guardar los que te envían. Toca un sticker con audio en un chat y añádelo a favoritos: se queda en tus stickers con su sonido.
+
+- Convertir un video corto. Elige el clip en Crear sticker y deja su sonido original.
+
+Los paquetes de stickers de otras apps y páginas web no pueden llevar sonido a WhatsApp (un paquete no tiene sitio para el audio), así que un "paquete de stickers con sonido" llega mudo. Si viene en forma de videos, convierte cada uno en sticker como arriba.
+
+## Hazlos más fácil con Sticker Search
+
+El creador de WhatsApp es rápido para una nota de voz, pero cuesta enmarcar bien una foto, recortar el segundo justo de una canción o reutilizar un sticker que te encanta. Sticker Search hace esa parte, gratis y sin internet, y guarda cada sticker con audio que haces. La app está en inglés; los nombres de los botones van entre paréntesis.
+
+Enmarca la foto, recorta el sonido y escúchalo como lo reproducirá WhatsApp.
+
+- Abre Sticker Search, ve a la pestaña de sonidos (Sounds) y toca Make a sound sticker.
+
+- Elige una foto y enmárcala como círculo, cuadrado redondeado o imagen completa con borde blanco, o elige uno de tus stickers.
+
+- Añade un sonido: graba tu voz, elige un archivo de audio (una canción sirve) o sácalo de un video. Arrastra la parte marcada de la onda para elegir qué suena.
+
+- Guárdalo en el teléfono (Save to phone) y sigue los toques que muestra la app en WhatsApp: Crear sticker, la imagen, el botón de sonido, el archivo de audio y confirmar.
+
+Sticker Search también encuentra los stickers con audio que ya tienes en tus chats: escribe sound y aparecen todos juntos.
+
+## Límites y reglas
+
+| Regla | Detalle | 
+
+| Quién puede hacerlos | Todos, en WhatsApp para Android y iPhone, desde el 9 de diciembre de 2026 (puede tardar unos días en llegar a tu cuenta). | 
+
+| Duración del sonido | Hasta 5 s para una grabación o el sonido de un video, según las noticias del lanzamiento. En la beta se vieron hasta 10 s en un sticker hecho con foto. WhatsApp recorta lo que sobra y te deja elegir el inicio. | 
+
+| De dónde sale el sonido | Tu voz, cualquier archivo de audio del teléfono, el sonido original de un video o los sonidos y efectos de WhatsApp. | 
+
+| Cómo suena | Silenciado hasta que se toca; luego suena tres veces. | 
+
+| Dónde se puede enviar | Chats individuales y grupos. No canales. | 
+
+## Por qué otras apps no pueden añadir sonido
+
+WhatsApp guarda el sonido de un sticker aparte del archivo del sticker, en su almacenamiento privado, y solo su propio creador puede añadirlo. Un teclado solo puede pasarle una imagen a WhatsApp y los paquetes de stickers no tienen lugar para el audio. Por eso ninguna app puede enviar un sticker con sonido directamente; Sticker Search prepara la imagen y el audio para el creador de WhatsApp. Un sticker con audio que WhatsApp ya tiene conserva su sonido cuando se reenvía tal cual.
+
+## Preguntas frecuentes
+
+Q: ¿Qué son los stickers con audio de WhatsApp?
+A: Stickers que llevan un sonido corto. En el chat muestran un pequeño altavoz; el sonido está silenciado hasta que tocas el sticker o su altavoz, y entonces suena tres veces, al ritmo de la animación.
+
+Q: ¿Ya puede todo el mundo hacer stickers con sonido en WhatsApp?
+A: Sí. El 9 de diciembre de 2026 WhatsApp anunció que ya todos pueden crear stickers con sonido, en Android y iPhone. Actualiza WhatsApp desde Play Store o App Store; las funciones se activan por etapas, así que puede tardar unos días en llegar a tu cuenta.
+
+Q: ¿Cuánto puede durar el audio de un sticker?
+A: Según las noticias del lanzamiento, hasta 5 segundos para una grabación o el sonido de un video. El análisis de la beta de Android Authority encontró hasta 10 segundos en un sticker hecho con una foto. WhatsApp recorta un audio más largo y te deja elegir dónde empieza.
+
+Q: ¿Por qué no me aparece el botón de sonido?
+A: WhatsApp necesita actualizarse o la función todavía no llega a tu cuenta. Actualiza, cierra y vuelve a abrir WhatsApp, y revisa otra vez en unos días. El botón está arriba en el editor, después de elegir una foto o un video en Crear sticker.
+
+Q: ¿Puedo hacer stickers con audio en iPhone?
+A: Sí, en el propio WhatsApp: la función llegó a WhatsApp para iPhone y Android. Sticker Search, la app gratuita de esta página, es solo para Android.
+
+Q: ¿Dónde consigo stickers con audio o paquetes de stickers con sonido?
+A: Los stickers con audio de verdad se hacen en el creador de stickers de WhatsApp: puedes hacerlos tú o guardar los que te envían (toca el sticker y añádelo a favoritos). Los paquetes de stickers de otras apps no pueden llevar sonido a WhatsApp, así que llegan sin audio. Un video corto con sonido sí puede convertirse en un sticker con audio.
+
+Q: ¿Puedo enviar un sticker con audio a un canal?
+A: No. Los stickers con sonido funcionan en chats individuales y grupos, no en canales.
+
+## Fuentes (en inglés)
+
+- Digit, WhatsApp launches sound stickers, 10/12/2026
+
+- Business Today, WhatsApp sound stickers roll out to everyone, 10/12/2026
+
+- Android Authority, WhatsApp sound stickers APK teardown, 10/2026
+
+- Sticker Search: sound sticker notes (WhatsApp 2.26.46.82)
+
+---
+
+URL: https://krisgarg25.github.io/whatsapp-sticker-search/pt/figurinhas-com-som/
+
+Title: Como fazer figurinha com som no WhatsApp: áudio e voz
+Summary: Agora todo mundo pode criar figurinha com som no WhatsApp. Como pôr sua voz, uma música ou o som de um vídeo, o limite de tempo e o que fazer se o botão não aparece.
+
+# Como fazer figurinha com som no WhatsApp
+
+Por Kris Garg, criador do Sticker Search. Atualizado em 10 de dezembro de 2026.
+
+Resposta curtaDesde 9 de dezembro de 2026 todo mundo pode fazer figurinhas com som no WhatsApp, no Android e no iPhone. Em qualquer conversa abra as figurinhas, toque em Criar figurinha, escolha uma foto ou um vídeo, toque no botão de som no topo do editor e grave sua voz, escolha um áudio ou mantenha o som do vídeo. Uma gravação pode ter até 5 segundos. O Sticker Search, um app gratuito para Android, ajuda a enquadrar a foto, cortar o trecho certo de uma música e guardar todas as suas figurinhas com som.
+
+As figurinhas do WhatsApp agora podem tocar som. Uma figurinha com som parece uma figurinha comum, com um pequeno alto-falante; ao tocar nela, ouve-se sua voz, uma risada, um trecho de música ou um efeito. Veja como fazer, onde conseguir mais, os limites e o que fazer se o botão de som não aparece.
+
+This guide in English · Esta guía en español
+
+## Como fazer figurinha com som no WhatsApp
+
+Os passos são os mesmos no Android e no iPhone.
+
+- Atualize o WhatsApp pela Play Store ou App Store. Abra qualquer conversa, toque no ícone de figurinhas na caixa de mensagem e escolha Criar figurinha.
+- Escolha uma foto ou um vídeo da galeria. Um vídeo vira uma figurinha animada.
+- Toque no botão de som no topo do editor.
+- Grave sua voz, escolha um arquivo de áudio do celular (uma música serve), mantenha o som original do vídeo ou procure nos sons e efeitos do WhatsApp.
+- Ajuste onde o som começa, confirme e envie a figurinha. Ela fica salva nas suas figurinhas com o áudio.
+
+Quem recebe vê um pequeno ícone de áudio. O som fica mudo até a pessoa tocar, e aí toca três vezes. A figurinha e o áudio têm criptografia de ponta a ponta.
+
+## O botão de som não aparece?
+
+- Atualize o WhatsApp pela Play Store ou App Store, feche o app por completo e abra de novo.
+
+- Espere alguns dias. O WhatsApp libera recursos em etapas: o botão pode aparecer alguns dias depois do anúncio de 9 de dezembro, mesmo na versão mais nova.
+
+- Procure no lugar certo. O botão só aparece no editor, depois de escolher uma foto ou um vídeo em Criar figurinha. Não dá para pôr som numa figurinha que você já tem; é preciso fazê-la de novo a partir da imagem.
+
+- Canais não. Figurinhas com som funcionam em conversas e grupos, não em canais.
+
+## Onde conseguir figurinhas com som
+
+Só o criador de figurinhas do WhatsApp consegue pôr som numa figurinha, então há três jeitos:
+
+- Fazer as suas, como acima, com uma foto ou um vídeo.
+
+- Guardar as que você recebe. Toque numa figurinha com som na conversa e adicione aos favoritos: ela fica nas suas figurinhas com o som.
+
+- Transformar um vídeo curto. Escolha o clipe em Criar figurinha e mantenha o som original.
+
+Pacotes de figurinhas de outros apps e sites não conseguem levar som para o WhatsApp (um pacote não tem lugar para áudio), então um "pacote de figurinhas com som" chega mudo. Se vier em forma de vídeos, transforme cada um em figurinha como acima.
+
+## Mais fácil com o Sticker Search
+
+O criador do WhatsApp é rápido para um áudio de voz, mas é difícil enquadrar bem uma foto, cortar o segundo certo de uma música ou reaproveitar uma figurinha que você adora. O Sticker Search faz essa parte, grátis e sem internet, e guarda cada figurinha com som que você faz. O app está em inglês; os nomes dos botões vão entre parênteses.
+
+Enquadre a foto, corte o som e ouça como o WhatsApp vai tocar.
+
+- Abra o Sticker Search, vá para a aba de sons (Sounds) e toque em Make a sound sticker.
+
+- Escolha uma foto e enquadre como círculo, quadrado arredondado ou imagem inteira com contorno branco, ou escolha uma das suas figurinhas.
+
+- Adicione um som: grave sua voz, escolha um arquivo de áudio (uma música serve) ou tire o som de um vídeo. Arraste a parte destacada da onda para escolher o que toca.
+
+- Salve no celular (Save to phone) e siga os toques que o app mostra no WhatsApp: Criar figurinha, a imagem, o botão de som, o arquivo de áudio e confirmar.
+
+O Sticker Search também encontra as figurinhas com som que você já tem nas conversas: digite sound e todas aparecem juntas.
+
+## Limites e regras
+
+| Regra | Detalhe | 
+
+| Quem pode fazer | Todo mundo, no WhatsApp para Android e iPhone, desde 9 de dezembro de 2026 (pode levar alguns dias para chegar à sua conta). | 
+
+| Duração do som | Até 5 s para uma gravação ou o som de um vídeo, segundo as notícias do lançamento. No beta apareceram até 10 s numa figurinha feita com foto. O WhatsApp corta o excesso e deixa você escolher o início. | 
+
+| De onde vem o som | Sua voz, qualquer arquivo de áudio do celular, o som original de um vídeo ou os sons e efeitos do WhatsApp. | 
+
+| Como toca | Mudo até alguém tocar; depois toca três vezes. | 
+
+| Onde dá para mandar | Conversas individuais e grupos. Não canais. | 
+
+## Por que outros apps não conseguem pôr som
+
+O WhatsApp guarda o som de uma figurinha separado do arquivo da figurinha, no armazenamento privado dele, e só o próprio criador do WhatsApp pode adicioná-lo. Um teclado só consegue passar uma imagem para o WhatsApp, e pacotes de figurinhas não têm lugar para áudio. Por isso nenhum app consegue mandar uma figurinha com som diretamente; o Sticker Search prepara a imagem e o áudio para o criador do WhatsApp. Uma figurinha com som que o WhatsApp já tem mantém o som quando é reenviada do jeito que está.
+
+## Perguntas frequentes
+
+Q: O que são figurinhas com som no WhatsApp?
+A: Figurinhas que trazem um som curto. Na conversa elas mostram um pequeno alto-falante; o som fica mudo até você tocar na figurinha ou no alto-falante, e aí toca três vezes, no ritmo da animação.
+
+Q: Todo mundo já pode fazer figurinha com som no WhatsApp?
+A: Sim. Em 9 de dezembro de 2026 o WhatsApp anunciou que todo mundo já pode criar figurinhas com som, no Android e no iPhone. Atualize o WhatsApp pela Play Store ou App Store; os recursos são liberados em etapas, então pode levar alguns dias para chegar à sua conta.
+
+Q: Quanto tempo pode ter o som de uma figurinha?
+A: Segundo as notícias do lançamento, até 5 segundos para uma gravação ou o som de um vídeo. A análise do beta feita pelo Android Authority encontrou até 10 segundos numa figurinha feita com foto. O WhatsApp corta um áudio mais longo e deixa você escolher onde ele começa.
+
+Q: Por que o botão de som não aparece?
+A: O WhatsApp precisa ser atualizado ou o recurso ainda não chegou à sua conta. Atualize, feche e abra o WhatsApp de novo, e confira outra vez em alguns dias. O botão fica no topo do editor, depois de escolher uma foto ou um vídeo em Criar figurinha.
+
+Q: Dá para fazer figurinha com som no iPhone?
+A: Sim, no próprio WhatsApp: o recurso chegou ao WhatsApp para iPhone e Android. O Sticker Search, o app gratuito desta página, é só para Android.
+
+Q: Onde consigo figurinhas com som ou pacotes de figurinhas com áudio?
+A: Figurinhas com som de verdade são feitas no criador de figurinhas do WhatsApp: você pode fazer as suas ou guardar as que recebe (toque na figurinha e adicione aos favoritos). Pacotes de figurinhas de outros apps não conseguem levar som para o WhatsApp, então chegam mudos. Um vídeo curto com som pode virar uma figurinha com som.
+
+Q: Posso mandar figurinha com som em um canal?
+A: Não. Figurinhas com som funcionam em conversas individuais e grupos, não em canais.
+
+## Fontes (em inglês)
+
+- Digit, WhatsApp launches sound stickers, 10/12/2026
+
+- Business Today, WhatsApp sound stickers roll out to everyone, 10/12/2026
+
+- Android Authority, WhatsApp sound stickers APK teardown, 10/2026
+
+- Sticker Search: sound sticker notes (WhatsApp 2.26.46.82)
 
 ---
 
@@ -648,9 +923,9 @@ URL: https://krisgarg25.github.io/whatsapp-sticker-search/whatsapp-sticker-packs
 Title: Where Are WhatsApp Stickers Stored on Android? Every Folder
 Summary: WhatsApp stickers are in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. What each folder holds, Backup Excluded Stickers and favourites.
 
-# Where WhatsApp stores stickers on Android
+# Where are WhatsApp stickers stored on Android?
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 10 December 2026.
 
 Short answer: On Android, WhatsApp saves every sticker you send or receive in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. Stickers from packs you added from WhatsApp's store are in Media/WhatsApp Backup Excluded Stickers, and WhatsApp's own copies of your sticker collection are in Backups/Stickers. WhatsApp deletes a sticker's file along with its chat, even a favourite; Sticker Search keeps its own copy, so favourites survive.
 
@@ -1049,7 +1324,7 @@ Summary: Answers about searching WhatsApp stickers, favourites, sticker folders 
 
 # Questions and answers
 
-Updated 7 December 2026. Missing something? Ask on GitHub.
+Updated 10 December 2026. Missing something? Ask on GitHub.
 
 ## Searching
 
@@ -1096,14 +1371,20 @@ A: 100 KB for a still sticker and 500 KB for an animated one.
 Q: Can I make a WhatsApp sticker with sound?
 A: Yes. In the Sounds tab pick a photo or a sticker, then record your voice, pick a song or take the sound from a video, and choose the part that plays. WhatsApp only lets its own sticker maker attach a sound, so the app saves both pieces and shows the taps to add it.
 
+Q: Can everyone make sound stickers on WhatsApp now?
+A: Yes. On 9 December 2026 WhatsApp said that everyone can now make sound stickers, on Android and iPhone. Update WhatsApp from the Play Store or App Store; new features switch on in stages, so it can take a few days to reach your account.
+
 Q: How long can a WhatsApp sticker sound be?
-A: Reports of WhatsApp's beta put it at up to 10 seconds for a sticker made from a photo and 5 seconds for one made from a video. WhatsApp trims a longer sound itself and lets you choose where it starts.
+A: Reports of the release give up to 5 seconds for a recording or a video's sound. Android Authority's look inside the beta found up to 10 seconds for a sound on a photo sticker. WhatsApp trims a longer sound itself and lets you choose where it starts.
+
+Q: Why is there no sound button in my WhatsApp sticker maker?
+A: Either WhatsApp needs updating or the feature hasn't reached your account yet. Update WhatsApp, close and reopen it, and look again over the next few days. The sound button is at the top of the editor, after you pick a photo or video under Create sticker.
+
+Q: Can I make sound stickers on iPhone?
+A: Yes, in WhatsApp itself: sound stickers came to WhatsApp for iPhone and Android. Sticker Search, the free helper app on this page, is for Android only.
 
 Q: Can another app send a WhatsApp sticker with sound?
 A: No. WhatsApp keeps a sticker's sound separately from the sticker file and only lets its own sticker maker attach one. A keyboard or share sheet can only hand WhatsApp the picture. A sound sticker WhatsApp already has keeps its sound when sent, because WhatsApp recognises the file.
-
-Q: Why don't I have sound stickers in WhatsApp yet?
-A: WhatsApp is switching the feature on for a few people at a time, starting with beta versions in late 2026. Update WhatsApp; if the sound button is still missing in the sticker editor, it has not reached your account yet.
 
 ## Sending
 
