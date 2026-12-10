@@ -26,8 +26,6 @@ SITE = ROOT / "site"
 BASE = os.environ.get("SITE_BASE", "https://stickersearch.krisgarg.in/")
 LIVE = "https://stickersearch.krisgarg.in/"
 HOST = LIVE
-# The account's github.io home page (root-site/, the krisgarg25.github.io repository).
-GH_HOST = "https://krisgarg25.github.io/"
 REPO = "https://github.com/krisgarg25/whatsapp-sticker-search"
 VERSION = "0.4"
 UPDATED = "2026-12-07"
@@ -1923,80 +1921,32 @@ if missing:
     print("share pictures to draw (cd store-listing && node render-cards.mjs):", ", ".join(missing))
 
 # ------------------------------------------------------------------------------------------
-# root-site/: the home page of https://krisgarg25.github.io/ (the krisgarg25.github.io repository).
-# It gave the old github.io addresses a logo and name in Google; now it points to the site's own
-# domain. Copy the folder's files into that repository to publish them.
+# root-site/: https://krisgarg25.github.io/ (the krisgarg25.github.io repository). The site's home is
+# stickersearch.krisgarg.in, so this is only a redirect there: no logo, no sitemap, nothing for
+# Google to index under github.io. (Project pages under github.io are 301-redirected by GitHub.)
+# Copy the folder's files into that repository to publish them.
 # ------------------------------------------------------------------------------------------
 ROOT_SITE = ROOT / "root-site"
 ROOT_SITE.mkdir(exist_ok=True)
-ICON_SRC.save(ROOT_SITE / "favicon.ico", sizes=ICO_SIZES)
-ICON_SRC.resize((192, 192), Image.LANCZOS).save(ROOT_SITE / "icon-192.png", optimize=True)
-ICON_SRC.resize((512, 512), Image.LANCZOS).save(ROOT_SITE / "icon-512.png", optimize=True)
-root_ld = [
-    {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": GH_HOST, "inLanguage": "en", "publisher": AUTHOR},
-]
-root_guides = "".join(f'<li><a href="{LIVE}{p}">{n}</a></li>' for p, n, *_ in FEATURES[:5] + GUIDES)
-root_guides += (f'<li lang="es"><a href="{LIVE}{ES_PATH}" hreflang="es">Cómo hacer stickers con audio en WhatsApp</a></li>'
-                f'<li lang="pt"><a href="{LIVE}{PT_PATH}" hreflang="pt">Como fazer figurinha com som no WhatsApp</a></li>')
+for old in ("favicon.ico", "icon-192.png", "icon-512.png", "sitemap.xml", "googled5d37e0bdf84eec1.html"):
+    (ROOT_SITE / old).unlink(missing_ok=True)
 (ROOT_SITE / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sticker Search: Find WhatsApp Stickers by Typing</title>
-<meta name="description" content="Sticker Search finds any WhatsApp sticker by the words on it, what it shows or who is in it, and makes sound stickers. Free and open source for Android.">
-<link rel="canonical" href="{GH_HOST}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Sticker Search">
-<meta property="og:title" content="Sticker Search: Find WhatsApp Stickers by Typing">
-<meta property="og:description" content="Find any WhatsApp sticker by the words on it, what it shows or who is in it. Free and open source for Android.">
-<meta property="og:url" content="{GH_HOST}">
-<meta property="og:image" content="{LIVE}assets/cards/home.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="application-name" content="Sticker Search">
-<meta name="theme-color" content="#F5EEE0">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/icon-192.png">
-{"".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>' for d in root_ld)}
-<style>
-body{{margin:0;background:#F5EEE0;color:#14312B;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
-main{{max-width:640px;margin:0 auto;padding:12vh 24px 64px}}
-img{{border-radius:22%;box-shadow:5px 6px 0 #14312B}}
-h1{{font:800 clamp(2.2rem,6vw,3.4rem)/1.05 system-ui,sans-serif;margin:28px 0 12px;letter-spacing:-.02em}}
-a{{color:#17625A;text-decoration-thickness:2px}}
-.go{{display:inline-block;margin:18px 0 8px;padding:14px 24px;background:#1F7A6D;color:#FFFDF8;border:2px solid #14312B;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:3px 4px 0 #14312B}}
-ul{{padding-left:1.2em}} li{{margin:6px 0}} small{{color:#52625C}}
-</style>
+<title>Sticker Search has moved</title>
+<link rel="canonical" href="{LIVE}">
+<meta http-equiv="refresh" content="0; url={LIVE}">
+<script>location.replace("{LIVE}" + location.search + location.hash)</script>
 </head>
-<body>
-<main>
-<img src="/icon-192.png" width="96" height="96" alt="Sticker Search logo">
-<h1>Sticker Search</h1>
-<p>Find any WhatsApp sticker by typing: the words on it, what it shows, or who is in it. Make WhatsApp sound stickers with your voice or a song. Free, offline and open source, for Android 10 and newer.</p>
-<a class="go" href="{LIVE}">Open Sticker Search</a>
-<h2>Guides</h2>
-<ul>{root_guides}</ul>
-<p><small>By <a href="https://github.com/krisgarg25">Kris Garg</a>. Source on <a href="{REPO}">GitHub</a>. Not affiliated with WhatsApp or Meta.</small></p>
-</main>
-</body>
+<body><p>Sticker Search is at <a href="{LIVE}">{LIVE}</a>.</p></body>
 </html>
 """, encoding="utf-8")
-# At the host's root, robots.txt is the one crawlers read; it points them at both sitemaps. The root
-# sitemap lists the home page itself, which is where Google reads the site name and favicon.
-(ROOT_SITE / "robots.txt").write_text(ROBOTS + f"Sitemap: {GH_HOST}sitemap.xml\n", encoding="utf-8")
-(ROOT_SITE / "sitemap.xml").write_text(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-    f"  <url><loc>{GH_HOST}</loc><lastmod>{max([UPDATED, *REVISED.values()])}</lastmod>"
-    f"<image:image><image:loc>{GH_HOST}icon-512.png</image:loc></image:image></url>\n</urlset>\n", encoding="utf-8")
-# The same Search Console file as the project site, so the root can be its own property there
-# (URL Inspection > Request indexing is the quickest way to have Google read the logo and name).
-(ROOT_SITE / "googled5d37e0bdf84eec1.html").write_text("google-site-verification: googled5d37e0bdf84eec1.html", encoding="utf-8")
+(ROOT_SITE / "404.html").write_text((ROOT_SITE / "index.html").read_text(encoding="utf-8"), encoding="utf-8")
+(ROOT_SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {LIVE}sitemap.xml\n", encoding="utf-8")
 (ROOT_SITE / ".nojekyll").write_text("", encoding="utf-8")
 (ROOT_SITE / "README.md").write_text(
-    f"# krisgarg25.github.io\n\nThe home page of krisgarg25.github.io. It exists so Google Search shows the Sticker Search logo "
-    f"and name beside results from {LIVE} (Google reads both only from a hostname's home page).\n\n"
+    f"# krisgarg25.github.io\n\nRedirects to Sticker Search's home, {LIVE}\n\n"
     "Generated by `tools/build_site.py` in [whatsapp-sticker-search](" + REPO + "); edit it there.\n", encoding="utf-8")
 
 print("built", len(BUILT), "indexable pages")
