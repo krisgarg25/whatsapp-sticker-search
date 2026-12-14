@@ -101,6 +101,39 @@
   ]
  },
  {
+  "file": "hi-whatsapp-sound-sticker",
+  "kicker": "आपकी आवाज़, गाना या वीडियो की आवाज़",
+  "title": "WhatsApp पर साउंड स्टिकर कैसे बनाएँ",
+  "screen": "assets/app/whatsapp-sound-sticker-maker.webp",
+  "stickers": [
+   "speaker",
+   "micLoud",
+   "aaah"
+  ]
+ },
+ {
+  "file": "id-stiker-suara-whatsapp",
+  "kicker": "Suaramu, lagu, atau suara video",
+  "title": "Cara membuat stiker suara di WhatsApp",
+  "screen": "assets/app/whatsapp-sound-sticker-maker.webp",
+  "stickers": [
+   "speaker",
+   "micLoud",
+   "aaah"
+  ]
+ },
+ {
+  "file": "ar-mulsaqat-sawtiya-whatsapp",
+  "kicker": "صوتك أو أغنية أو صوت فيديو",
+  "title": "كيف تصنع ملصقات صوتية في واتساب",
+  "screen": "assets/app/whatsapp-sound-sticker-maker.webp",
+  "stickers": [
+   "speaker",
+   "micLoud",
+   "aaah"
+  ]
+ },
+ {
   "file": "send-stickers-with-any-keyboard",
   "kicker": "Gboard · Samsung Keyboard · SwiftKey",
   "title": "Your WhatsApp stickers, from any keyboard",

@@ -29,6 +29,12 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: Applebot-Extended
 Allow: /
 
@@ -39,6 +45,18 @@ User-agent: DuckAssistBot
 Allow: /
 
 User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: YandexAdditional
 Allow: /
 
 Sitemap: https://stickersearch.krisgarg.in/sitemap.xml

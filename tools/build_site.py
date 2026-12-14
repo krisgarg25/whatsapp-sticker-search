@@ -34,16 +34,24 @@ PUBLISHED = "2026-12-02"
 # Pages changed since UPDATED, with the day they changed: their byline, structured data and sitemap
 # entry say so, and the rest keep their own date rather than all looking freshly edited.
 REVISED = {
-    "": "2026-12-10",
-    "sound-stickers/": "2026-12-10",
-    "es/stickers-con-audio/": "2026-12-10",
-    "pt/figurinhas-com-som/": "2026-12-10",
     "whatsapp-sticker-packs-and-favourites/": "2026-12-10",
-    "faq/": "2026-12-10",
+    "faq/": "2026-12-14",
+    # 14 Dec 2026: sending and "not playing" answers, every language version linked from every other.
+    "sound-stickers/": "2026-12-14",
+    "es/stickers-con-audio/": "2026-12-14",
+    "pt/figurinhas-com-som/": "2026-12-14",
+    "hi/whatsapp-sound-sticker/": "2026-12-14",
+    "id/stiker-suara-whatsapp/": "2026-12-14",
+    "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-14",
+    "": "2026-12-14",
 }
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
           "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
-          "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]}
+          "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+          "hi": ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
+          "id": ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
+          "ar": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]}
+RTL = {"ar"}
 
 
 def updated(path):
@@ -52,7 +60,7 @@ def updated(path):
 
 def day_text(day, lang="en"):
     y, m, d = (int(x) for x in day.split("-"))
-    return f"{d} {MONTHS[lang][m - 1]} {y}" if lang == "en" else f"{d} de {MONTHS[lang][m - 1]} de {y}"
+    return f"{d} de {MONTHS[lang][m - 1]} de {y}" if lang in ("es", "pt") else f"{d} {MONTHS[lang][m - 1]} {y}"
 
 
 def iso(day):
@@ -242,9 +250,50 @@ CHROME = {
            "close_title": "Faça sua primeira figurinha com som", "close_text": "O Sticker Search é grátis, de código aberto e funciona sem internet no Android 10 ou mais novo. O app está em inglês.",
            "apk": "Baixar o APK", "star_btn": "Estrela no GitHub", "close_note": f'Gostou? Uma estrela no GitHub ajuda outras pessoas a encontrar o app. <a href="{BASE}download/">Ajuda para instalar (em inglês)</a>',
            "home": "Início"},
+    "hi": {"locale": "hi_IN", "skip": "सीधे लेख पर जाएँ", "star_label": "GitHub पर Sticker Search को स्टार दें", "star": "स्टार", "download": "डाउनलोड",
+           "blurb": "Android के लिए मुफ़्त और ओपन-सोर्स WhatsApp स्टिकर सर्च और साउंड स्टिकर मेकर। सब कुछ आपके फ़ोन पर ही चलता है।",
+           "star_line": f'काम आया हो तो <a href="{REPO}">GitHub पर स्टार दें</a>: इसी से और लोग इसे ढूँढ पाते हैं।',
+           "fine": f'Sticker Search, <a href="https://github.com/krisgarg25">Kris Garg</a> का एक स्वतंत्र ऐप है। इसका WhatsApp या Meta से कोई संबंध नहीं है, न ही उनका प्रायोजन या समर्थन। WhatsApp अपने मालिक का ट्रेडमार्क है। कोड MIT लाइसेंस के तहत है।',
+           "by": "लेखक", "maker": "Sticker Search के निर्माता", "updated": "अपडेट किया गया", "get_app": "ऐप पाएँ", "keep_reading": "आगे पढ़ें",
+           "close_title": "अपना पहला साउंड स्टिकर बनाइए", "close_text": "Sticker Search मुफ़्त है, ओपन-सोर्स है और Android 10 या नए फ़ोन पर बिना इंटरनेट के चलता है। ऐप अंग्रेज़ी में है।",
+           "apk": "APK डाउनलोड करें", "star_btn": "GitHub पर स्टार", "close_note": f'पसंद आया? GitHub पर एक स्टार से दूसरों को यह ऐप मिलता है। <a href="{BASE}download/">इंस्टॉल करने में मदद (अंग्रेज़ी में)</a>',
+           "home": "होम"},
+    "id": {"locale": "id_ID", "skip": "Langsung ke isi", "star_label": "Beri bintang Sticker Search di GitHub", "star": "Bintang", "download": "Unduh",
+           "blurb": "Pencari stiker WhatsApp dan pembuat stiker suara untuk Android, gratis dan open source. Semuanya berjalan di ponselmu.",
+           "star_line": f'Kalau bermanfaat, <a href="{REPO}">beri bintang di GitHub</a>: dari situlah orang lain menemukannya.',
+           "fine": f'Sticker Search adalah aplikasi independen buatan <a href="https://github.com/krisgarg25">Kris Garg</a>. Tidak berafiliasi dengan, disponsori, atau didukung oleh WhatsApp atau Meta. WhatsApp adalah merek dagang pemiliknya. Kode berlisensi MIT.',
+           "by": "Oleh", "maker": "pembuat Sticker Search", "updated": "Diperbarui", "get_app": "Unduh aplikasinya", "keep_reading": "Baca juga",
+           "close_title": "Buat stiker suara pertamamu", "close_text": "Sticker Search gratis, open source, dan berjalan tanpa internet di Android 10 ke atas. Aplikasinya berbahasa Inggris.",
+           "apk": "Unduh APK", "star_btn": "Bintang di GitHub", "close_note": f'Suka? Bintang di GitHub membantu orang lain menemukannya. <a href="{BASE}download/">Bantuan instalasi (bahasa Inggris)</a>',
+           "home": "Beranda"},
+    "ar": {"locale": "ar_AR", "skip": "انتقل إلى المحتوى", "star_label": "ضع نجمة لتطبيق Sticker Search على GitHub", "star": "نجمة", "download": "تنزيل",
+           "blurb": "تطبيق مجاني ومفتوح المصدر لأندرويد للبحث في ملصقات واتساب وصنع الملصقات الصوتية. كل شيء يعمل على هاتفك.",
+           "star_line": f'إذا أفادك، <a href="{REPO}">ضع له نجمة على GitHub</a>: هكذا يجده الآخرون.',
+           "fine": f'Sticker Search تطبيق مستقل من تطوير <a href="https://github.com/krisgarg25">Kris Garg</a>، ولا يتبع واتساب أو Meta ولا يحظى برعايتهما أو اعتمادهما. واتساب علامة تجارية لمالكها. الشيفرة مرخّصة بموجب MIT.',
+           "by": "بقلم", "maker": "مطوّر Sticker Search", "updated": "آخر تحديث", "get_app": "نزّل التطبيق", "keep_reading": "اقرأ أيضًا",
+           "close_title": "اصنع أول ملصق صوتي لك", "close_text": "Sticker Search مجاني ومفتوح المصدر ويعمل دون إنترنت على أندرويد 10 أو أحدث. واجهة التطبيق بالإنجليزية.",
+           "apk": "تنزيل ملف APK", "star_btn": "نجمة على GitHub", "close_note": f'أعجبك؟ نجمة على GitHub تساعد الآخرين على إيجاده. <a href="{BASE}download/">مساعدة التثبيت (بالإنجليزية)</a>',
+           "home": "الرئيسية"},
 }
 # Pages written in more than one language, so each version can point to the others (hreflang).
-TRANSLATIONS = [{"en": "sound-stickers/", "es": "es/stickers-con-audio/", "pt": "pt/figurinhas-com-som/"}]
+# Search Console (Dec 2026): India, Indonesia, Malaysia, Spain and Latin America, Syria and Egypt bring
+# most of the sound sticker guide's impressions, so it is written in each of their languages.
+TRANSLATIONS = [{"en": "sound-stickers/", "es": "es/stickers-con-audio/", "pt": "pt/figurinhas-com-som/",
+                 "hi": "hi/whatsapp-sound-sticker/", "id": "id/stiker-suara-whatsapp/", "ar": "ar/mulsaqat-sawtiya-whatsapp/"}]
+LANG_EN = {"es": "Spanish", "pt": "Portuguese", "hi": "Hindi", "id": "Indonesian", "ar": "Arabic"}
+LANG_NAMES = {"en": "English", "es": "Español", "pt": "Português", "hi": "हिन्दी", "id": "Bahasa Indonesia", "ar": "العربية"}
+# What each language's sound sticker guide is called, in that language (footer, related cards, llms.txt).
+GUIDE_NAMES = {"es": "Stickers con audio en WhatsApp", "pt": "Figurinhas com som no WhatsApp", "hi": "WhatsApp साउंड स्टिकर",
+               "id": "Stiker suara WhatsApp", "ar": "الملصقات الصوتية في واتساب"}
+SWITCH_TEXT = {"en": "This guide in English", "es": "Esta guía en español", "pt": "Este guia em português",
+               "hi": "यह गाइड हिन्दी में", "id": "Panduan ini dalam bahasa Indonesia", "ar": "هذا الدليل بالعربية"}
+
+
+def lang_switch(path):
+    """Links to the other language versions of a page, each named in its own language."""
+    links = " · ".join(f'<a href="{BASE}{p}" hreflang="{l}" lang="{l}"{" dir=rtl" if l in RTL else ""}>{SWITCH_TEXT[l]}</a>'
+                       for l, p in alternates_for(path).items() if p != path)
+    return f'<p class="lang-switch">{links}</p>'
 
 
 def alternates_for(path):
@@ -263,7 +312,7 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
         f'<a href="{BASE}{p}"{" aria-current=page" if p == current else ""}>{n}</a>' for p, n in NAV
     ) if lang == "en" else "".join(
         f'<a href="{BASE}{p}" hreflang="{l}" lang="{l}"{" aria-current=page" if p == path else ""}>{n}</a>'
-        for l, n in (("en", "English"), ("es", "Español"), ("pt", "Português")) if (p := alternates_for(path).get(l)))
+        for l, n in LANG_NAMES.items() if (p := alternates_for(path).get(l)))
     alts = alternates_for(path)
     hreflang = "".join(f'\n<link rel="alternate" hreflang="{l}" href="{LIVE}{p}">' for l, p in alts.items())
     if alts:
@@ -317,13 +366,12 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
     else:
         # Guides in this language, then the English pages (named as such) for everything else.
         own = "".join(f'<li><a href="{BASE}{p}" hreflang="{l}" lang="{l}">{n}</a></li>'
-                      for l, n in (("es", "Stickers con audio en WhatsApp"), ("pt", "Figurinhas com som no WhatsApp"))
-                      if (p := alts.get(l)))
+                      for l, n in GUIDE_NAMES.items() if (p := alts.get(l)))
         foot_cols = f"""<div><h2>{c["home"]}</h2><ul>{own}<li><a href="{BASE}" hreflang="en">Sticker Search (English)</a></li></ul></div>
 <div><h2>English</h2><ul>{"".join(cols["Search"][:2])}{"".join(cols["Make and send"][:2])}</ul></div>
 <div><h2>GitHub</h2><ul><li><a href="{BASE}download/" hreflang="en">Download (English)</a></li><li><a href="{BASE}privacy/" hreflang="en">Privacy policy</a></li><li><a href="{REPO}">Source code</a></li></ul></div>"""
     html = f"""<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}"{' dir="rtl"' if lang in RTL else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -449,7 +497,9 @@ APP_REF = {"@id": LIVE + "#app"}
 def related(paths, lang="en", extra=()):
     """Cards for other pages; extra = [(path, name, line)] for pages outside the English lists."""
     items = list(extra) + [(p, n, line) for p, n, line, _, _ in FEATURES + GUIDES] + [(p, n, line) for p, n, line, _ in PROJECT]
-    cards = "".join(f'<a href="{BASE}{p}"><strong>{n}</strong><span>{line}</span></a>' for p, n, line in items if p in paths)
+    seen = set()
+    items = [(p, n, line) for p, n, line in items if p in paths and not (p in seen or seen.add(p))]
+    cards = "".join(f'<a href="{BASE}{p}"><strong>{n}</strong><span>{line}</span></a>' for p, n, line in items)
     return f'<section class="related"><h2>{CHROME[lang]["keep_reading"]}</h2><div class="cards">{cards}</div></section>'
 
 
@@ -976,13 +1026,20 @@ SOUND_FAQ = [
      "Either WhatsApp needs updating or the feature hasn't reached your account yet. Update WhatsApp, close and reopen it, and look again over the next few days. The sound button is at the top of the editor, after you pick a photo or video under Create sticker."),
     ("Can I make sound stickers on iPhone?",
      "Yes, in WhatsApp itself: sound stickers came to WhatsApp for iPhone and Android. Sticker Search, the free helper app on this page, is for Android only."),
-    ("Where can I get sound stickers or sound sticker packs?",
+    ("Where can I get or download sound stickers and sound sticker packs?",
      "Real sound stickers are made in WhatsApp's own sticker maker, so you either make them or keep ones friends send you (tap the sticker, then Add to Favourites). Sticker packs from other apps can't carry a sound into WhatsApp, so they arrive silent. A short video with sound can become a sound sticker: Create sticker, pick the video and keep its original sound."),
     ("Can another app send a WhatsApp sticker with sound?",
      "No. WhatsApp keeps a sticker's sound separately from the sticker file and only lets its own sticker maker attach one. A keyboard or share sheet can only hand WhatsApp the picture. A sound sticker WhatsApp already has keeps its sound when sent, because WhatsApp recognises the file."),
     ("Can I send a sound sticker to a WhatsApp channel?", "No. WhatsApp says stickers with sound can't be sent to channels; they work in personal and group chats."),
     ("How do I make a sound sticker from a song or a voice note?",
      "In WhatsApp's sticker maker choose File and pick the audio file. With Sticker Search you can also trim a song, record your voice or take the sound from any video, then hand both pieces to WhatsApp's maker."),
+    # Added 14 Dec 2026 for what people search: "how to send sticker with sound", "whatsapp sound sticker app".
+    ("Why can't I hear a sound sticker?",
+     "Sound stickers stay muted until you tap the sticker or its small speaker. If tapping plays nothing, turn up the media volume (not the ringer), check that Bluetooth earphones aren't connected, and update WhatsApp. Stickers from packs, keyboards and other apps never carry a sound, so they are silent by design."),
+    ("How do I send a sticker with sound in WhatsApp?",
+     "Make it in Create sticker with a sound (see the steps above) and send it; after that it sits in your sticker tray with its sound, so you send it again with one tap like any sticker. To keep one a friend sent, tap it and choose Add to Favourites."),
+    ("Is there an app for WhatsApp sound stickers?",
+     "WhatsApp's own sticker maker is the only thing that can attach a sound, and it is built in. Sticker Search is a free, open-source Android helper for it: it frames a photo or reuses a sticker, cuts the right part of a song or video, saves both for WhatsApp's maker and finds the sound stickers already in your chats. An app that claims to add sound to a sticker pack can't: packs arrive silent."),
 ]
 sound_steps_wa = [
     "Update WhatsApp from the Play Store or App Store. Then open any chat, tap the sticker icon in the message box and choose <strong>Create sticker</strong>.",
@@ -1005,10 +1062,11 @@ sound_body = article(
     "WhatsApp sound stickers: how to make a sticker with sound",
     f"""<div class="answer"><strong>The short answer</strong>Since 9 December 2026 everyone on WhatsApp can make sound stickers, on Android and iPhone. In any chat, open stickers, tap <strong>Create sticker</strong>, pick a photo or video, tap the sound button at the top of the editor and record your voice, pick an audio file or keep the video's own sound, then <strong>Use this sound</strong>. A recording can run up to 5 seconds. Sticker Search, a free Android app, helps you frame the picture, cut the right part of a song and keep every sound sticker you make.</div>
 <p>WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, where to get more, the limits, and what to do when the sound button is missing.</p>
-<p class="lang-switch"><a href="{BASE}es/stickers-con-audio/" hreflang="es" lang="es">Esta guía en español</a> · <a href="{BASE}pt/figurinhas-com-som/" hreflang="pt" lang="pt">Este guia em português</a></p>
+{lang_switch("sound-stickers/")}
 <nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>
 <li><a href="#what">What a sound sticker is</a></li><li><a href="#whatsapp">Make one in WhatsApp</a></li>
-<li><a href="#no-button">No sound button?</a></li><li><a href="#get">Where to get sound stickers</a></li>
+<li><a href="#no-button">No sound button?</a></li><li><a href="#send">Send one, and hear one</a></li>
+<li><a href="#no-sound">Sound sticker not playing?</a></li><li><a href="#get">Where to get sound stickers</a></li>
 <li><a href="#sticker-search">Make one with Sticker Search</a></li><li><a href="#yours">Find the ones you have</a></li>
 <li><a href="#limits">Limits and rules</a></li><li><a href="#apps">Why other apps can't add sound</a></li>
 <li><a href="#faq">Questions</a></li><li><a href="#sources">Sources</a></li></ol></nav>""",
@@ -1024,6 +1082,20 @@ sound_body = article(
 <li><strong>Give it a few days.</strong> WhatsApp switches new features on in stages, so the button can appear a few days after the 9 December announcement, even on the latest version.</li>
 <li><strong>Look in the right place.</strong> The sound button only appears in the editor, after you pick a photo or video under <strong>Create sticker</strong>. A sticker you already have can't be given a sound where it is; make it again from its picture (Sticker Search saves the picture for you).</li>
 <li><strong>Channels can't take them.</strong> Sound stickers work in personal and group chats, not in channels.</li>
+</ul>
+<h2 id="send">How to send a sound sticker, and hear one</h2>
+<ul>
+<li><strong>Send one you made.</strong> After <strong>Use this sound</strong>, send it from the editor. It is then in your sticker tray with its sound, so next time it is one tap, like any sticker.</li>
+<li><strong>Send one again later.</strong> Open the sticker tray in any chat and tap it. WhatsApp sends the sound with it every time.</li>
+<li><strong>Keep one a friend sent.</strong> Tap the sticker in the chat and choose <strong>Add to Favourites</strong>; it stays in the star tab with its sound.</li>
+<li><strong>Hear one.</strong> A sound sticker shows a small speaker and stays muted until you tap the sticker or the speaker. Then the sound plays three times, once for each loop of the animation.</li>
+</ul>
+<h2 id="no-sound">Sound sticker not playing?</h2>
+<ul>
+<li><strong>Tap it.</strong> Sound stickers never play by themselves; a tap on the sticker or its speaker turns the sound on.</li>
+<li><strong>Turn up the media volume.</strong> The sound plays at media volume, not ringer volume. Press a volume key and raise the media slider, and check no Bluetooth earphones or speaker are connected.</li>
+<li><strong>Update WhatsApp on both phones.</strong> Sound stickers are new (December 2026); an out-of-date WhatsApp may show the picture without its sound.</li>
+<li><strong>Check where it came from.</strong> Only stickers made in WhatsApp's own sticker maker carry a sound. Stickers from packs, keyboards and other apps are silent, and so is a sound sticker saved as an image and sent again.</li>
 </ul>
 <h2 id="get">Where to get sound stickers</h2>
 <p>Only WhatsApp's own sticker maker can put a sound on a sticker, so there are three ways to get them:</p>
@@ -1140,7 +1212,7 @@ es_body = article(
     "Cómo hacer stickers con audio en WhatsApp",
     f"""<div class="answer"><strong>Respuesta corta</strong>Desde el 9 de diciembre de 2026 todos pueden hacer stickers con sonido en WhatsApp, en Android y iPhone. En cualquier chat abre los stickers, toca <strong>Crear sticker</strong>, elige una foto o un video, toca el botón de sonido arriba del editor y graba tu voz, elige un audio o deja el sonido del video. Una grabación puede durar hasta 5 segundos. Sticker Search, una app gratuita para Android, te ayuda a enmarcar la foto, recortar la parte justa de una canción y guardar todos tus stickers con audio.</div>
 <p>Los stickers de WhatsApp ya pueden sonar. Un sticker con audio se ve como cualquier otro, con un pequeño altavoz; al tocarlo suena tu voz, una risa, un trozo de canción o un efecto. Aquí tienes cómo hacerlo, dónde conseguir más, los límites y qué hacer si no ves el botón de sonido.</p>
-<p class="lang-switch"><a href="{BASE}sound-stickers/" hreflang="en" lang="en">This guide in English</a> · <a href="{BASE}{PT_PATH}" hreflang="pt" lang="pt">Este guia em português</a></p>""",
+{lang_switch(ES_PATH)}""",
     f"""<h2 id="whatsapp">Cómo hacer un sticker con audio en WhatsApp</h2>
 <p>Los pasos son los mismos en Android y en iPhone.</p>
 <ol class="steps">{"".join(f"<li>{x}</li>" for x in es_steps_wa)}</ol>
@@ -1186,10 +1258,11 @@ es_body = article(
 <h2 id="fuentes">Fuentes (en inglés)</h2>
 <ul>{SOURCES_EN}</ul>""",
     screen("sounds-tab", "La pestaña de sonidos de Sticker Search, con los stickers con audio hechos en la app"),
-    ["sound-stickers/", PT_PATH],
+    list(TRANSLATIONS[0].values()),
     close_band(lang="es", stickers=("speaker", "micLoud", "aaah", "kyaBaat")),
     lang="es",
-    related_extra=[("sound-stickers/", "Sound stickers (English)", "The full guide, in English."), (PT_PATH, "Figurinhas com som", "Este guia em português.")],
+    related_extra=[("sound-stickers/", "Sound stickers (English)", "The full guide, in English.")]
+    + [(p, GUIDE_NAMES[l], SWITCH_TEXT[l]) for l, p in TRANSLATIONS[0].items() if l not in ("en", "es")],
 )
 es_ld = [
     article_ld(ES_PATH, "Cómo hacer stickers con audio en WhatsApp", "Cómo añadir tu voz, una canción o el sonido de un video a un sticker de WhatsApp, qué hacer si no aparece el botón de sonido y los límites de tiempo.", "assets/app/maker.webp", "Article", APP_REF, published="2026-12-10", lang="es"),
@@ -1201,7 +1274,7 @@ pt_body = article(
     "Como fazer figurinha com som no WhatsApp",
     f"""<div class="answer"><strong>Resposta curta</strong>Desde 9 de dezembro de 2026 todo mundo pode fazer figurinhas com som no WhatsApp, no Android e no iPhone. Em qualquer conversa abra as figurinhas, toque em <strong>Criar figurinha</strong>, escolha uma foto ou um vídeo, toque no botão de som no topo do editor e grave sua voz, escolha um áudio ou mantenha o som do vídeo. Uma gravação pode ter até 5 segundos. O Sticker Search, um app gratuito para Android, ajuda a enquadrar a foto, cortar o trecho certo de uma música e guardar todas as suas figurinhas com som.</div>
 <p>As figurinhas do WhatsApp agora podem tocar som. Uma figurinha com som parece uma figurinha comum, com um pequeno alto-falante; ao tocar nela, ouve-se sua voz, uma risada, um trecho de música ou um efeito. Veja como fazer, onde conseguir mais, os limites e o que fazer se o botão de som não aparece.</p>
-<p class="lang-switch"><a href="{BASE}sound-stickers/" hreflang="en" lang="en">This guide in English</a> · <a href="{BASE}{ES_PATH}" hreflang="es" lang="es">Esta guía en español</a></p>""",
+{lang_switch(PT_PATH)}""",
     f"""<h2 id="whatsapp">Como fazer figurinha com som no WhatsApp</h2>
 <p>Os passos são os mesmos no Android e no iPhone.</p>
 <ol class="steps">{"".join(f"<li>{x}</li>" for x in pt_steps_wa)}</ol>
@@ -1247,15 +1320,299 @@ pt_body = article(
 <h2 id="fontes">Fontes (em inglês)</h2>
 <ul>{SOURCES_EN}</ul>""",
     screen("sounds-tab", "A aba de sons do Sticker Search, com as figurinhas com som feitas no app"),
-    ["sound-stickers/", ES_PATH],
+    list(TRANSLATIONS[0].values()),
     close_band(lang="pt", stickers=("speaker", "micLoud", "aaah", "kyaBaat")),
     lang="pt",
-    related_extra=[("sound-stickers/", "Sound stickers (English)", "The full guide, in English."), (ES_PATH, "Stickers con audio", "Esta guía en español.")],
+    related_extra=[("sound-stickers/", "Sound stickers (English)", "The full guide, in English.")]
+    + [(p, GUIDE_NAMES[l], SWITCH_TEXT[l]) for l, p in TRANSLATIONS[0].items() if l not in ("en", "pt")],
 )
 pt_ld = [
     article_ld(PT_PATH, "Como fazer figurinha com som no WhatsApp", "Como pôr sua voz, uma música ou o som de um vídeo numa figurinha do WhatsApp, o que fazer se o botão de som não aparece e os limites de tempo.", "assets/app/maker.webp", "Article", APP_REF, published="2026-12-10", lang="pt"),
     crumbs_ld([("", "Início"), (PT_PATH, "Figurinhas com som")]),
 ]
+
+# ------------------------------------------------------------------------------------------
+# The sound sticker guide in Hindi, Indonesian and Arabic (added 14 Dec 2026). Search Console's first
+# days on stickersearch.krisgarg.in: India brought the most impressions (and a "whatsapp stickers with
+# sound download hindi" click), then Malaysia and Indonesia; Syria and Egypt led the AI-answer
+# impressions. Hindi keeps WhatsApp's English labels (most Indian phones show them); Indonesian and
+# Arabic name WhatsApp's own label with the English one beside it at first use.
+# ------------------------------------------------------------------------------------------
+
+HI_PATH, ID_PATH, AR_PATH = (TRANSLATIONS[0][l] for l in ("hi", "id", "ar"))
+
+LOCAL_GUIDES = {
+    "hi": {
+        "path": HI_PATH, "crumb": "साउंड स्टिकर", "h1": "WhatsApp पर साउंड स्टिकर कैसे बनाएँ",
+        "title": "WhatsApp साउंड स्टिकर कैसे बनाएँ: आवाज़ वाला स्टिकर (हिंदी गाइड)",
+        "desc": "अब हर कोई WhatsApp पर आवाज़ वाला स्टिकर बना सकता है। अपनी आवाज़, गाना या वीडियो की आवाज़ स्टिकर में कैसे जोड़ें, समय सीमा, और साउंड बटन न दिखे तो क्या करें।",
+        "card": ("आपकी आवाज़, गाना या वीडियो की आवाज़", "WhatsApp पर साउंड स्टिकर कैसे बनाएँ"),
+        "answer_label": "छोटा जवाब",
+        "answer": "9 दिसंबर 2026 से हर कोई WhatsApp पर साउंड स्टिकर बना सकता है, Android और iPhone दोनों पर। किसी भी चैट में स्टिकर खोलें, <strong>Create sticker</strong> पर टैप करें, फ़ोटो या वीडियो चुनें, एडिटर में ऊपर साउंड बटन दबाएँ और अपनी आवाज़ रिकॉर्ड करें, कोई ऑडियो चुनें या वीडियो की अपनी आवाज़ रखें। रिकॉर्डिंग 5 सेकंड तक की हो सकती है। Sticker Search, Android का एक मुफ़्त ऐप, फ़ोटो को सुंदर फ़्रेम करने, गाने का सही हिस्सा काटने और आपके सारे साउंड स्टिकर सँभालकर रखने में मदद करता है।",
+        "intro": "WhatsApp स्टिकर अब बोल भी सकते हैं। साउंड स्टिकर बाक़ी स्टिकरों जैसा ही दिखता है, बस उस पर एक छोटा स्पीकर होता है; टैप करते ही आपकी आवाज़, हँसी, किसी गाने की लाइन या कोई इफ़ेक्ट बजता है। लोग इसे <em>WhatsApp sound sticker kaise banaye</em> लिखकर भी ढूँढते हैं। यहाँ जानिए इसे कैसे बनाएँ, कहाँ से पाएँ, इसकी सीमाएँ क्या हैं, और साउंड बटन न दिखे तो क्या करें।",
+        "h_make": "WhatsApp में साउंड स्टिकर कैसे बनाएँ", "same_steps": "Android और iPhone पर तरीक़ा एक ही है।",
+        "steps": [
+            "Play Store या App Store से WhatsApp अपडेट करें। फिर कोई भी चैट खोलें, मैसेज बॉक्स में स्टिकर आइकन पर टैप करें और <strong>Create sticker</strong> चुनें।",
+            "गैलरी से कोई फ़ोटो या वीडियो चुनें। वीडियो से चलने वाला (ऐनिमेटेड) स्टिकर बनता है।",
+            "एडिटर में सबसे ऊपर साउंड बटन पर टैप करें।",
+            "अपनी आवाज़ रिकॉर्ड करें, फ़ोन से कोई ऑडियो फ़ाइल चुनें (गाना भी चलेगा), वीडियो की अपनी आवाज़ रखें, या WhatsApp की आवाज़ों और इफ़ेक्ट्स में से चुनें।",
+            "चुनें कि आवाज़ कहाँ से शुरू हो, पक्का करें और स्टिकर भेज दें। वह आवाज़ के साथ आपके स्टिकरों में सेव हो जाता है।",
+        ],
+        "receiver": "जिसे स्टिकर मिलता है, उसे एक छोटा ऑडियो आइकन दिखता है। आवाज़ तब तक बंद रहती है जब तक वह टैप न करे, फिर तीन बार बजती है। स्टिकर और उसकी आवाज़ दोनों एंड-टू-एंड एन्क्रिप्टेड होते हैं।",
+        "h_nobutton": "साउंड बटन नहीं दिख रहा?",
+        "nobutton": [
+            "<strong>WhatsApp अपडेट करें</strong> Play Store या App Store से, फिर उसे पूरी तरह बंद करके दोबारा खोलें।",
+            "<strong>कुछ दिन रुकें।</strong> WhatsApp नए फ़ीचर धीरे-धीरे चालू करता है, इसलिए नए वर्ज़न पर भी बटन 9 दिसंबर की घोषणा के कुछ दिन बाद आ सकता है।",
+            "<strong>सही जगह देखें।</strong> बटन सिर्फ़ एडिटर में दिखता है, <strong>Create sticker</strong> में फ़ोटो या वीडियो चुनने के बाद। पहले से मौजूद स्टिकर में आवाज़ नहीं जोड़ी जा सकती; उसकी तस्वीर से उसे दोबारा बनाना पड़ता है।",
+            "<strong>चैनल में नहीं चलते।</strong> साउंड स्टिकर पर्सनल और ग्रुप चैट के लिए हैं, चैनल के लिए नहीं।",
+        ],
+        "h_nosound": "साउंड स्टिकर भेजना, और आवाज़ न आए तो",
+        "nosound": [
+            "<strong>भेजना:</strong> बनाने के बाद स्टिकर आवाज़ के साथ आपकी स्टिकर ट्रे में रहता है, इसलिए अगली बार बाक़ी स्टिकरों की तरह एक टैप में भेजें। किसी दोस्त का भेजा साउंड स्टिकर रखना हो तो उस पर टैप करके <strong>Add to Favourites</strong> चुनें।",
+            "<strong>टैप करें:</strong> साउंड स्टिकर अपने आप नहीं बजते; स्टिकर या उसके स्पीकर पर टैप करने से आवाज़ चलती है।",
+            "<strong>मीडिया वॉल्यूम बढ़ाएँ:</strong> आवाज़ मीडिया वॉल्यूम पर बजती है, रिंगटोन वॉल्यूम पर नहीं। यह भी देखें कि ब्लूटूथ ईयरफ़ोन जुड़े तो नहीं हैं।",
+            "<strong>दोनों फ़ोन में WhatsApp अपडेट करें:</strong> पुराने WhatsApp में स्टिकर बिना आवाज़ के दिख सकता है।",
+        ],
+        "h_get": "साउंड स्टिकर कहाँ से पाएँ (हिंदी वाले भी)",
+        "get_p": "स्टिकर में आवाज़ सिर्फ़ WhatsApp का अपना स्टिकर मेकर जोड़ सकता है, इसलिए साउंड स्टिकर पाने के तीन तरीक़े हैं:",
+        "get": [
+            "<strong>ख़ुद बनाइए</strong>, ऊपर बताए तरीक़े से, किसी फ़ोटो या वीडियो से। हिंदी साउंड स्टिकर के लिए अपनी आवाज़ में कोई डायलॉग या <em>क्या बात है!</em> जैसी लाइन रिकॉर्ड कर लीजिए।",
+            "<strong>दोस्तों के भेजे हुए रख लीजिए।</strong> चैट में साउंड स्टिकर पर टैप करें और <strong>Add to Favourites</strong> चुनें; वह आवाज़ के साथ आपके स्टिकरों में रहेगा।",
+            "<strong>छोटे वीडियो से बनाइए।</strong> Create sticker में वीडियो क्लिप चुनें और उसकी <strong>Original sound</strong> रहने दें।",
+        ],
+        "packs": "दूसरे ऐप या वेबसाइट के स्टिकर पैक WhatsApp में आवाज़ नहीं ले जा सकते (पैक में ऑडियो की जगह ही नहीं होती), इसलिए डाउनलोड किया गया \"साउंड स्टिकर पैक\" बिना आवाज़ के आता है। अगर वह वीडियो के रूप में है, तो हर वीडियो से ऊपर की तरह स्टिकर बना लीजिए।",
+        "h_ss": "Sticker Search से और आसान",
+        "ss_p": "WhatsApp का मेकर वॉइस नोट के लिए तो तेज़ है, पर फ़ोटो को ठीक से फ़्रेम करना, गाने का सही सेकंड काटना या अपना पसंदीदा स्टिकर दोबारा इस्तेमाल करना मुश्किल है। Sticker Search यह काम मुफ़्त और बिना इंटरनेट के करता है, और आपका हर साउंड स्टिकर सँभालकर रखता है। ऐप अंग्रेज़ी में है; बटनों के नाम कोष्ठक में दिए हैं।",
+        "fig_alt": "Sticker Search का साउंड स्टिकर मेकर: गोल फ़ोटो स्टिकर और उसकी वेव पर काटी गई आवाज़",
+        "fig_cap": "फ़ोटो फ़्रेम करें, आवाज़ काटें और वैसे ही सुनें जैसे WhatsApp बजाएगा।",
+        "ss_steps": [
+            "Sticker Search खोलें, साउंड टैब (<strong>Sounds</strong>) में जाएँ और <strong>Make a sound sticker</strong> पर टैप करें।",
+            "कोई फ़ोटो चुनें और उसे गोल, गोल कोनों वाले चौकोर या सफ़ेद किनारे वाली पूरी तस्वीर के रूप में फ़्रेम करें, या अपने स्टिकरों में से कोई चुनें।",
+            "आवाज़ जोड़ें: अपनी आवाज़ रिकॉर्ड करें, कोई ऑडियो फ़ाइल चुनें (गाना भी चलेगा) या किसी वीडियो से आवाज़ लें। वेव का हाइलाइट किया हिस्सा खिसकाकर चुनें कि क्या बजे।",
+            "फ़ोन में सेव करें (<strong>Save to phone</strong>) और ऐप में दिखाए गए स्टेप WhatsApp में अपनाएँ: Create sticker, तस्वीर, साउंड बटन, ऑडियो फ़ाइल, और पक्का करें।",
+        ],
+        "ss_find": "Sticker Search आपकी चैट में पहले से मौजूद साउंड स्टिकर भी ढूँढता है: <code>sound</code> लिखें और सब एक साथ दिख जाएँगे।",
+        "h_limits": "सीमाएँ और नियम", "th": ("नियम", "जानकारी"),
+        "limits": [
+            ("कौन बना सकता है", "हर कोई, Android और iPhone के WhatsApp पर, 9 दिसंबर 2026 से (आपके अकाउंट तक पहुँचने में कुछ दिन लग सकते हैं)।"),
+            ("आवाज़ की लंबाई", "लॉन्च की ख़बरों के अनुसार रिकॉर्डिंग या वीडियो की आवाज़ 5 सेकंड तक। बीटा में फ़ोटो वाले स्टिकर पर 10 सेकंड तक देखी गई। ज़्यादा लंबी आवाज़ WhatsApp काट देता है और आप शुरुआत चुन सकते हैं।"),
+            ("आवाज़ कहाँ से", "आपकी आवाज़, फ़ोन की कोई भी ऑडियो फ़ाइल, वीडियो की अपनी आवाज़, या WhatsApp की आवाज़ें और इफ़ेक्ट।"),
+            ("कैसे बजता है", "टैप करने तक म्यूट; फिर तीन बार बजता है।"),
+            ("कहाँ भेज सकते हैं", "पर्सनल और ग्रुप चैट। चैनल नहीं।"),
+        ],
+        "h_apps": "दूसरे ऐप आवाज़ क्यों नहीं जोड़ सकते",
+        "apps": "WhatsApp स्टिकर की आवाज़ को स्टिकर फ़ाइल से अलग, अपनी प्राइवेट स्टोरेज में रखता है, और सिर्फ़ उसका अपना मेकर ही आवाज़ जोड़ सकता है। कीबोर्ड WhatsApp को सिर्फ़ एक तस्वीर दे सकता है और स्टिकर पैक में ऑडियो की जगह नहीं होती। इसलिए कोई भी ऐप सीधे आवाज़ वाला स्टिकर नहीं भेज सकता; Sticker Search तस्वीर और आवाज़ WhatsApp के मेकर के लिए तैयार करता है। जो साउंड स्टिकर WhatsApp में पहले से है, वह बिना बदले दोबारा भेजने पर अपनी आवाज़ बनाए रखता है।",
+        "h_faq": "अक्सर पूछे जाने वाले सवाल", "h_sources": "स्रोत (अंग्रेज़ी में)",
+        "aside_alt": "Sticker Search का साउंड टैब, ऐप में बनाए गए साउंड स्टिकरों के साथ",
+        "faq": [
+            ("WhatsApp साउंड स्टिकर क्या होते हैं?", "ऐसे स्टिकर जिनमें एक छोटी आवाज़ होती है। चैट में उन पर एक छोटा स्पीकर दिखता है; आवाज़ तब तक बंद रहती है जब तक कोई स्टिकर या स्पीकर पर टैप न करे, फिर वह तीन बार बजती है।"),
+            ("क्या अब हर कोई WhatsApp पर साउंड स्टिकर बना सकता है?", "हाँ। 9 दिसंबर 2026 को WhatsApp ने बताया कि अब सभी लोग Android और iPhone पर साउंड स्टिकर बना सकते हैं। Play Store या App Store से WhatsApp अपडेट करें; नए फ़ीचर धीरे-धीरे चालू होते हैं, इसलिए आपके अकाउंट तक पहुँचने में कुछ दिन लग सकते हैं।"),
+            ("स्टिकर की आवाज़ कितनी लंबी हो सकती है?", "लॉन्च की ख़बरों के अनुसार रिकॉर्डिंग या वीडियो की आवाज़ 5 सेकंड तक। Android Authority को बीटा में फ़ोटो वाले स्टिकर पर 10 सेकंड तक की आवाज़ मिली। लंबी आवाज़ को WhatsApp ख़ुद काट देता है और आप चुन सकते हैं कि वह कहाँ से शुरू हो।"),
+            ("साउंड बटन क्यों नहीं दिख रहा?", "या तो WhatsApp अपडेट करना है या फ़ीचर अभी आपके अकाउंट तक नहीं पहुँचा। अपडेट करें, WhatsApp पूरी तरह बंद करके फिर खोलें, और कुछ दिन बाद दोबारा देखें। बटन एडिटर में सबसे ऊपर होता है, Create sticker में फ़ोटो या वीडियो चुनने के बाद।"),
+            ("स्टिकर की आवाज़ सुनाई क्यों नहीं देती?", "साउंड स्टिकर तब तक म्यूट रहते हैं जब तक आप उन पर टैप न करें। टैप करने पर भी कुछ सुनाई न दे तो फ़ोन का मीडिया वॉल्यूम बढ़ाएँ (रिंगटोन वाला नहीं), देखें कि ब्लूटूथ ईयरफ़ोन जुड़े तो नहीं हैं, और WhatsApp अपडेट करें। दूसरे ऐप या स्टिकर पैक से आए स्टिकर में आवाज़ होती ही नहीं।"),
+            ("हिंदी साउंड स्टिकर कहाँ से डाउनलोड करें?", "असली साउंड स्टिकर सिर्फ़ WhatsApp के अपने स्टिकर मेकर में बनते हैं, इसलिए किसी वेबसाइट या ऐप के \"साउंड स्टिकर पैक\" WhatsApp में बिना आवाज़ के पहुँचते हैं। हिंदी वाले साउंड स्टिकर पाने के दो तरीक़े हैं: अपनी आवाज़ में कोई डायलॉग रिकॉर्ड करके ख़ुद बनाइए, या दोस्तों के भेजे साउंड स्टिकर पर टैप करके उन्हें Favourites में जोड़ लीजिए।"),
+            ("क्या iPhone पर साउंड स्टिकर बना सकते हैं?", "हाँ, WhatsApp में ही: यह फ़ीचर iPhone और Android दोनों के WhatsApp में आया है। Sticker Search, इस पेज वाला मुफ़्त ऐप, सिर्फ़ Android के लिए है।"),
+            ("क्या चैनल में साउंड स्टिकर भेज सकते हैं?", "नहीं। साउंड स्टिकर पर्सनल और ग्रुप चैट में चलते हैं, चैनल में नहीं।"),
+        ],
+    },
+    "id": {
+        "path": ID_PATH, "crumb": "Stiker suara", "h1": "Cara membuat stiker suara di WhatsApp",
+        "title": "Cara Membuat Stiker Suara di WhatsApp (Stiker WA Bersuara)",
+        "desc": "Kini semua bisa membuat stiker WhatsApp bersuara: cara menambahkan suaramu, lagu, atau suara video, batas waktunya, dan solusi jika tombol suara tidak muncul.",
+        "card": ("Suaramu, lagu, atau suara video", "Cara membuat stiker suara di WhatsApp"),
+        "answer_label": "Jawaban singkat",
+        "answer": "Sejak 9 Desember 2026 semua orang bisa membuat stiker suara di WhatsApp, di Android maupun iPhone. Di chat mana pun, buka stiker, ketuk <strong>Buat stiker</strong>, pilih foto atau video, ketuk tombol suara di bagian atas editor, lalu rekam suaramu, pilih file audio, atau pakai suara asli videonya. Rekaman bisa sampai 5 detik. Sticker Search, aplikasi Android gratis, membantu membingkai foto, memotong bagian lagu yang pas, dan menyimpan semua stiker suara buatanmu.",
+        "intro": "Stiker WhatsApp sekarang bisa bersuara. Stiker suara terlihat seperti stiker biasa dengan ikon speaker kecil; saat diketuk, terdengar suaramu, tawa, potongan lagu, atau efek suara. Berikut cara membuatnya, tempat mendapatkannya, batasannya, dan apa yang harus dilakukan kalau tombol suara tidak ada.",
+        "h_make": "Cara membuat stiker suara di WhatsApp", "same_steps": "Langkahnya sama di Android dan iPhone.",
+        "steps": [
+            "Perbarui WhatsApp lewat Play Store atau App Store. Buka chat mana saja, ketuk ikon stiker di kolom pesan, lalu pilih <strong>Buat stiker</strong> (Create sticker).",
+            "Pilih foto atau video dari galeri. Video akan menjadi stiker animasi.",
+            "Ketuk tombol suara di bagian atas editor.",
+            "Rekam suaramu, pilih file audio dari ponsel (lagu juga bisa), pertahankan suara asli video, atau cari di suara dan efek bawaan WhatsApp.",
+            "Atur titik mulai suaranya, konfirmasi, lalu kirim stikernya. Stiker tersimpan di koleksi stikermu lengkap dengan suaranya.",
+        ],
+        "receiver": "Penerima akan melihat ikon audio kecil. Suaranya mati sampai stiker diketuk, lalu diputar tiga kali. Stiker dan suaranya terenkripsi end-to-end.",
+        "h_nobutton": "Tombol suara tidak muncul?",
+        "nobutton": [
+            "<strong>Perbarui WhatsApp</strong> lewat Play Store atau App Store, tutup aplikasinya sepenuhnya, lalu buka lagi.",
+            "<strong>Tunggu beberapa hari.</strong> WhatsApp mengaktifkan fitur baru secara bertahap, jadi tombolnya bisa muncul beberapa hari setelah pengumuman 9 Desember, bahkan di versi terbaru.",
+            "<strong>Cari di tempat yang benar.</strong> Tombol hanya muncul di editor, setelah memilih foto atau video di <strong>Buat stiker</strong>. Stiker yang sudah ada tidak bisa ditambahi suara; buat ulang dari gambarnya.",
+            "<strong>Bukan untuk saluran.</strong> Stiker suara bisa dipakai di chat pribadi dan grup, tidak di saluran (channel).",
+        ],
+        "h_nosound": "Mengirim stiker suara, dan kalau suaranya tidak terdengar",
+        "nosound": [
+            "<strong>Mengirim:</strong> setelah dibuat, stiker tersimpan di baki stiker bersama suaranya, jadi lain kali cukup sekali ketuk seperti stiker biasa. Untuk menyimpan stiker suara kiriman teman, ketuk stikernya lalu tambahkan ke favorit.",
+            "<strong>Ketuk stikernya:</strong> stiker suara tidak berbunyi sendiri; suara baru diputar setelah stiker atau ikon speakernya diketuk.",
+            "<strong>Naikkan volume media:</strong> suara diputar dengan volume media, bukan volume dering. Pastikan juga tidak ada earphone Bluetooth yang tersambung.",
+            "<strong>Perbarui WhatsApp di kedua ponsel:</strong> WhatsApp versi lama bisa menampilkan gambarnya tanpa suara.",
+        ],
+        "h_get": "Di mana mendapatkan stiker suara",
+        "get_p": "Hanya pembuat stiker bawaan WhatsApp yang bisa menambahkan suara, jadi ada tiga cara:",
+        "get": [
+            "<strong>Buat sendiri</strong>, seperti di atas, dari foto atau video.",
+            "<strong>Simpan kiriman teman.</strong> Ketuk stiker suara di chat dan tambahkan ke favorit; stiker tetap tersimpan bersama suaranya.",
+            "<strong>Ubah video pendek.</strong> Pilih klipnya di Buat stiker dan pertahankan suara aslinya.",
+        ],
+        "packs": "Paket stiker dari aplikasi atau situs lain tidak bisa membawa suara ke WhatsApp (paket tidak punya tempat untuk audio), jadi \"paket stiker suara\" yang diunduh akan tiba tanpa suara. Kalau bentuknya video, ubah setiap video menjadi stiker seperti di atas.",
+        "h_ss": "Lebih mudah dengan Sticker Search",
+        "ss_p": "Pembuat stiker WhatsApp cepat untuk pesan suara, tapi sulit untuk membingkai foto dengan rapi, memotong detik yang pas dari lagu, atau memakai ulang stiker favorit. Sticker Search mengerjakan bagian itu, gratis dan tanpa internet, serta menyimpan setiap stiker suara yang kamu buat. Aplikasinya berbahasa Inggris; nama tombolnya ditulis dalam kurung.",
+        "fig_alt": "Pembuat stiker suara di Sticker Search: stiker foto bulat dan suara yang dipotong di gelombangnya",
+        "fig_cap": "Bingkai fotonya, potong suaranya, dan dengarkan seperti yang akan diputar WhatsApp.",
+        "ss_steps": [
+            "Buka Sticker Search, masuk ke tab suara (<strong>Sounds</strong>), lalu ketuk <strong>Make a sound sticker</strong>.",
+            "Pilih foto dan bingkai sebagai lingkaran, persegi bersudut bulat, atau gambar utuh dengan garis tepi putih, atau pilih salah satu stikermu.",
+            "Tambahkan suara: rekam suaramu, pilih file audio (lagu juga bisa), atau ambil dari video. Geser bagian gelombang yang disorot untuk memilih bagian yang diputar.",
+            "Simpan ke ponsel (<strong>Save to phone</strong>) dan ikuti langkah yang ditunjukkan aplikasi di WhatsApp: Buat stiker, pilih gambar, tombol suara, file audio, lalu konfirmasi.",
+        ],
+        "ss_find": "Sticker Search juga menemukan stiker suara yang sudah ada di chatmu: ketik <code>sound</code> dan semuanya muncul bersama.",
+        "h_limits": "Batasan dan aturan", "th": ("Aturan", "Detail"),
+        "limits": [
+            ("Siapa yang bisa membuat", "Semua orang, di WhatsApp untuk Android dan iPhone, sejak 9 Desember 2026 (mungkin perlu beberapa hari sampai aktif di akunmu)."),
+            ("Durasi suara", "Hingga 5 detik untuk rekaman atau suara video, menurut berita peluncurannya. Di versi beta terlihat hingga 10 detik pada stiker dari foto. WhatsApp memotong sisanya dan kamu bisa memilih titik mulainya."),
+            ("Sumber suara", "Suaramu, file audio apa pun di ponsel, suara asli video, atau suara dan efek WhatsApp."),
+            ("Cara diputar", "Bisu sampai diketuk; lalu diputar tiga kali."),
+            ("Bisa dikirim ke", "Chat pribadi dan grup. Tidak ke saluran."),
+        ],
+        "h_apps": "Kenapa aplikasi lain tidak bisa menambahkan suara",
+        "apps": "WhatsApp menyimpan suara stiker terpisah dari file stikernya, di penyimpanan pribadinya, dan hanya pembuat stiker WhatsApp sendiri yang bisa menambahkannya. Keyboard hanya bisa memberi WhatsApp sebuah gambar, dan paket stiker tidak punya tempat untuk audio. Karena itu tidak ada aplikasi yang bisa langsung mengirim stiker bersuara; Sticker Search menyiapkan gambar dan audionya untuk pembuat stiker WhatsApp. Stiker suara yang sudah ada di WhatsApp tetap bersuara saat dikirim ulang apa adanya.",
+        "h_faq": "Pertanyaan yang sering diajukan", "h_sources": "Sumber (bahasa Inggris)",
+        "aside_alt": "Tab suara di Sticker Search, berisi stiker suara yang dibuat di aplikasi",
+        "faq": [
+            ("Apa itu stiker suara WhatsApp?", "Stiker yang membawa suara pendek. Di chat terlihat ikon speaker kecil; suaranya mati sampai stiker atau ikonnya diketuk, lalu diputar tiga kali mengikuti animasinya."),
+            ("Apakah semua orang sudah bisa membuat stiker suara di WhatsApp?", "Ya. Pada 9 Desember 2026 WhatsApp mengumumkan bahwa semua orang kini bisa membuat stiker suara, di Android dan iPhone. Perbarui WhatsApp lewat Play Store atau App Store; fitur diaktifkan bertahap, jadi bisa perlu beberapa hari sampai muncul di akunmu."),
+            ("Berapa lama suara stiker bisa diputar?", "Menurut berita peluncurannya, hingga 5 detik untuk rekaman atau suara video. Analisis versi beta oleh Android Authority menemukan hingga 10 detik pada stiker dari foto. WhatsApp memotong suara yang lebih panjang dan kamu bisa memilih titik mulainya."),
+            ("Kenapa tombol suara tidak muncul?", "WhatsApp perlu diperbarui atau fiturnya belum sampai ke akunmu. Perbarui, tutup dan buka lagi WhatsApp, lalu cek lagi beberapa hari kemudian. Tombolnya ada di bagian atas editor, setelah memilih foto atau video di Buat stiker."),
+            ("Kenapa suara stiker tidak terdengar?", "Stiker suara bisu sampai diketuk. Kalau setelah diketuk tetap tidak ada suara, naikkan volume media (bukan volume dering), cek apakah earphone Bluetooth tersambung, dan perbarui WhatsApp. Stiker dari paket atau aplikasi lain memang tidak punya suara."),
+            ("Bisakah membuat stiker suara di iPhone?", "Bisa, langsung di WhatsApp: fitur ini ada di WhatsApp untuk iPhone dan Android. Sticker Search, aplikasi gratis di halaman ini, hanya untuk Android."),
+            ("Di mana bisa mengunduh stiker suara atau paket stiker suara?", "Stiker suara asli hanya dibuat di pembuat stiker WhatsApp: buat sendiri atau simpan kiriman teman ke favorit. Paket stiker dari aplikasi lain tidak bisa membawa suara ke WhatsApp, jadi tiba tanpa suara. Video pendek bersuara bisa diubah menjadi stiker suara."),
+            ("Bisakah mengirim stiker suara ke saluran?", "Tidak. Stiker suara bisa dipakai di chat pribadi dan grup, tidak di saluran."),
+        ],
+    },
+    "ar": {
+        "path": AR_PATH, "crumb": "الملصقات الصوتية", "h1": "كيف تصنع ملصقات صوتية في واتساب",
+        "title": "كيفية عمل ملصقات صوتية في واتساب: ملصق بصوتك أو بأغنية",
+        "desc": "أصبح بإمكان الجميع صنع ملصقات واتساب بالصوت. كيف تضيف صوتك أو أغنية أو صوت فيديو إلى ملصق، وما المدة المسموح بها، وماذا تفعل إن لم يظهر زر الصوت.",
+        "card": ("صوتك أو أغنية أو صوت فيديو", "كيف تصنع ملصقات صوتية في واتساب"),
+        "answer_label": "الجواب المختصر",
+        "answer": "منذ 9 ديسمبر 2026 يستطيع الجميع صنع ملصقات صوتية في واتساب، على أندرويد وآيفون. في أي محادثة افتح الملصقات، واضغط <strong>إنشاء ملصق</strong>، واختر صورة أو فيديو، ثم اضغط زر الصوت أعلى المحرر وسجّل صوتك أو اختر ملفًا صوتيًا أو أبقِ صوت الفيديو الأصلي. يمكن أن يصل التسجيل إلى 5 ثوانٍ. ويساعدك Sticker Search، وهو تطبيق مجاني لأندرويد، على تأطير الصورة واقتطاع الجزء المناسب من الأغنية وحفظ كل ملصقاتك الصوتية.",
+        "intro": "أصبحت ملصقات واتساب تنطق. يبدو الملصق الصوتي كأي ملصق آخر مع مكبّر صوت صغير؛ وعند الضغط عليه تسمع صوتك أو ضحكة أو مقطعًا من أغنية أو مؤثرًا صوتيًا. إليك طريقة صنعه، ومن أين تحصل على المزيد، وحدوده، وما العمل إن لم يظهر زر الصوت.",
+        "h_make": "كيف تصنع ملصقًا صوتيًا في واتساب", "same_steps": "الخطوات نفسها على أندرويد وآيفون.",
+        "steps": [
+            "حدّث واتساب من Play Store أو App Store. ثم افتح أي محادثة، واضغط أيقونة الملصقات في خانة الكتابة، واختر <strong>إنشاء ملصق</strong> (Create sticker).",
+            "اختر صورة أو فيديو من المعرض. يتحول الفيديو إلى ملصق متحرك.",
+            "اضغط زر الصوت أعلى المحرر.",
+            "سجّل صوتك، أو اختر ملفًا صوتيًا من الهاتف (الأغنية تصلح)، أو أبقِ صوت الفيديو الأصلي، أو ابحث في أصوات واتساب ومؤثراته.",
+            "حدّد من أين يبدأ الصوت، ثم أكّد وأرسل الملصق. يُحفظ في ملصقاتك مع صوته.",
+        ],
+        "receiver": "يرى المستلم أيقونة صوت صغيرة. يبقى الصوت مكتومًا حتى يضغط على الملصق، ثم يُشغَّل ثلاث مرات. الملصق وصوته مشفّران تشفيرًا تامًا بين الطرفين.",
+        "h_nobutton": "لا يظهر زر الصوت؟",
+        "nobutton": [
+            "<strong>حدّث واتساب</strong> من Play Store أو App Store، ثم أغلقه تمامًا وافتحه من جديد.",
+            "<strong>انتظر بضعة أيام.</strong> يفعّل واتساب الميزات الجديدة على مراحل، لذا قد يظهر الزر بعد إعلان 9 ديسمبر ببضعة أيام حتى مع أحدث إصدار.",
+            "<strong>ابحث في المكان الصحيح.</strong> يظهر الزر في المحرر فقط، بعد اختيار صورة أو فيديو في <strong>إنشاء ملصق</strong>. لا يمكن إضافة صوت إلى ملصق موجود لديك؛ اصنعه من جديد من صورته.",
+            "<strong>ليس للقنوات.</strong> الملصقات الصوتية تعمل في المحادثات الفردية والمجموعات، لا في القنوات.",
+        ],
+        "h_nosound": "إرسال الملصق الصوتي، وإن لم يُسمع صوته",
+        "nosound": [
+            "<strong>الإرسال:</strong> بعد صنعه يبقى الملصق في درج الملصقات مع صوته، فترسله لاحقًا بضغطة واحدة كأي ملصق. ولتحتفظ بملصق صوتي أرسله صديق، اضغط عليه وأضفه إلى المفضلة.",
+            "<strong>اضغط عليه:</strong> الملصقات الصوتية لا تعمل من تلقاء نفسها؛ يُشغَّل الصوت عند الضغط على الملصق أو على أيقونة الصوت.",
+            "<strong>ارفع صوت الوسائط:</strong> يُشغَّل الصوت بمستوى صوت الوسائط لا الرنين. وتأكد أيضًا من عدم اتصال سماعات بلوتوث.",
+            "<strong>حدّث واتساب على الهاتفين:</strong> قد يعرض واتساب القديم الصورة دون صوتها.",
+        ],
+        "h_get": "من أين تحصل على ملصقات صوتية",
+        "get_p": "وحده صانع الملصقات في واتساب يستطيع إضافة صوت إلى ملصق، لذا هناك ثلاث طرق:",
+        "get": [
+            "<strong>اصنعها بنفسك</strong>، كما في الأعلى، من صورة أو فيديو.",
+            "<strong>احتفظ بما يرسله أصدقاؤك.</strong> اضغط على الملصق الصوتي في المحادثة وأضفه إلى المفضلة؛ يبقى في ملصقاتك مع صوته.",
+            "<strong>حوّل فيديو قصيرًا.</strong> اختر المقطع في إنشاء ملصق وأبقِ صوته الأصلي.",
+        ],
+        "packs": "حزم الملصقات من التطبيقات والمواقع الأخرى لا يمكنها نقل الصوت إلى واتساب (فالحزمة لا مكان فيها للصوت)، لذا تصل \"حزمة الملصقات الصوتية\" المحمّلة صامتة. وإن جاءت على شكل مقاطع فيديو، فحوّل كل مقطع إلى ملصق كما في الأعلى.",
+        "h_ss": "أسهل مع Sticker Search",
+        "ss_p": "صانع الملصقات في واتساب سريع للرسائل الصوتية، لكن من الصعب فيه تأطير صورة بإتقان، أو اقتطاع الثانية المناسبة من أغنية، أو إعادة استخدام ملصق تحبه. يتولى Sticker Search هذا الجزء مجانًا ودون إنترنت، ويحفظ كل ملصق صوتي تصنعه. واجهة التطبيق بالإنجليزية؛ أسماء الأزرار مكتوبة بين قوسين.",
+        "fig_alt": "صانع الملصقات الصوتية في Sticker Search: ملصق صورة دائري وصوت مقتطع على موجته",
+        "fig_cap": "أطّر الصورة، واقتطع الصوت، واستمع إليه كما سيشغّله واتساب.",
+        "ss_steps": [
+            "افتح Sticker Search، وانتقل إلى تبويب الأصوات (<strong>Sounds</strong>)، واضغط <strong>Make a sound sticker</strong>.",
+            "اختر صورة وأطّرها دائرةً أو مربعًا بزوايا مستديرة أو صورةً كاملة بإطار أبيض، أو اختر أحد ملصقاتك.",
+            "أضف صوتًا: سجّل صوتك، أو اختر ملفًا صوتيًا (الأغنية تصلح)، أو خذه من فيديو. اسحب الجزء المظلّل من الموجة لتختار ما يُشغَّل.",
+            "احفظه في الهاتف (<strong>Save to phone</strong>) واتبع الخطوات التي يعرضها التطبيق في واتساب: إنشاء ملصق، ثم الصورة، ثم زر الصوت، ثم الملف الصوتي، ثم التأكيد.",
+        ],
+        "ss_find": "ويعثر Sticker Search أيضًا على الملصقات الصوتية الموجودة في محادثاتك: اكتب <code>sound</code> لتظهر كلها معًا.",
+        "h_limits": "الحدود والقواعد", "th": ("القاعدة", "التفاصيل"),
+        "limits": [
+            ("من يستطيع صنعها", "الجميع، على واتساب لأندرويد وآيفون، منذ 9 ديسمبر 2026 (قد يستغرق وصولها إلى حسابك بضعة أيام)."),
+            ("مدة الصوت", "حتى 5 ثوانٍ لتسجيل أو لصوت فيديو، بحسب أخبار الإطلاق. وظهرت في النسخة التجريبية مدة تصل إلى 10 ثوانٍ لملصق من صورة. يقصّ واتساب الزائد ويتيح لك اختيار البداية."),
+            ("مصدر الصوت", "صوتك، أو أي ملف صوتي على الهاتف، أو الصوت الأصلي لفيديو، أو أصوات واتساب ومؤثراته."),
+            ("طريقة التشغيل", "مكتوم حتى الضغط عليه، ثم يُشغَّل ثلاث مرات."),
+            ("أين يمكن إرسالها", "المحادثات الفردية والمجموعات. لا القنوات."),
+        ],
+        "h_apps": "لماذا لا تستطيع التطبيقات الأخرى إضافة الصوت",
+        "apps": "يحفظ واتساب صوت الملصق منفصلًا عن ملف الملصق، في مساحة تخزينه الخاصة، ولا يضيفه إلا صانع الملصقات الخاص به. لوحة المفاتيح لا تستطيع أن تمرّر إلى واتساب سوى صورة، وحزم الملصقات لا مكان فيها للصوت. لذلك لا يستطيع أي تطبيق إرسال ملصق بصوت مباشرةً؛ يجهّز Sticker Search الصورة والصوت لصانع الملصقات في واتساب. أما الملصق الصوتي الموجود أصلًا في واتساب فيحتفظ بصوته عند إعادة إرساله كما هو.",
+        "h_faq": "أسئلة شائعة", "h_sources": "المصادر (بالإنجليزية)",
+        "aside_alt": "تبويب الأصوات في Sticker Search مع الملصقات الصوتية المصنوعة في التطبيق",
+        "faq": [
+            ("ما هي الملصقات الصوتية في واتساب؟", "ملصقات تحمل صوتًا قصيرًا. تظهر عليها في المحادثة أيقونة مكبّر صوت صغيرة؛ ويبقى الصوت مكتومًا حتى تضغط على الملصق أو الأيقونة، ثم يُشغَّل ثلاث مرات مع الحركة."),
+            ("هل يستطيع الجميع الآن صنع ملصقات صوتية في واتساب؟", "نعم. في 9 ديسمبر 2026 أعلن واتساب أن الجميع يستطيعون الآن صنع ملصقات صوتية، على أندرويد وآيفون. حدّث واتساب من Play Store أو App Store؛ تُفعَّل الميزات على مراحل، فقد يستغرق وصولها إلى حسابك بضعة أيام."),
+            ("كم يمكن أن تكون مدة صوت الملصق؟", "بحسب أخبار الإطلاق، حتى 5 ثوانٍ لتسجيل أو لصوت فيديو. ووجد تحليل Android Authority للنسخة التجريبية مدة تصل إلى 10 ثوانٍ لملصق مصنوع من صورة. يقصّ واتساب الصوت الأطول ويتيح لك اختيار نقطة البداية."),
+            ("لماذا لا يظهر زر الصوت؟", "إما أن واتساب يحتاج إلى تحديث، أو أن الميزة لم تصل إلى حسابك بعد. حدّثه، وأغلقه وافتحه من جديد، ثم تحقق مرة أخرى بعد أيام. الزر أعلى المحرر، بعد اختيار صورة أو فيديو في إنشاء ملصق."),
+            ("لماذا لا أسمع صوت الملصق؟", "الملصقات الصوتية مكتومة حتى تضغط عليها. وإن لم تسمع شيئًا بعد الضغط، فارفع صوت الوسائط (لا الرنين)، وتأكد من عدم اتصال سماعات بلوتوث، وحدّث واتساب. الملصقات القادمة من حزم أو تطبيقات أخرى لا صوت لها أصلًا."),
+            ("هل يمكن صنع ملصقات صوتية على آيفون؟", "نعم، داخل واتساب نفسه: وصلت الميزة إلى واتساب على آيفون وأندرويد. أما Sticker Search، التطبيق المجاني في هذه الصفحة، فهو لأندرويد فقط."),
+            ("من أين أحمّل ملصقات صوتية أو حزم ملصقات بالصوت؟", "الملصقات الصوتية الحقيقية تُصنع في صانع الملصقات في واتساب فقط: اصنعها بنفسك أو احفظ ما يرسله أصدقاؤك في المفضلة. حزم الملصقات من التطبيقات الأخرى لا تستطيع نقل الصوت إلى واتساب، فتصل صامتة. ويمكن تحويل فيديو قصير بصوته إلى ملصق صوتي."),
+            ("هل يمكن إرسال ملصق صوتي إلى قناة؟", "لا. تعمل الملصقات الصوتية في المحادثات الفردية والمجموعات، لا في القنوات."),
+        ],
+    },
+}
+
+
+def local_guide(lang, g):
+    """The sound sticker guide in one more language, built from LOCAL_GUIDES[lang]."""
+    def li(items):
+        return "".join(f"<li>{x}</li>" for x in items)
+    others = [(p, GUIDE_NAMES[l], SWITCH_TEXT[l]) for l, p in TRANSLATIONS[0].items() if l not in ("en", lang)]
+    body = article(
+        g["path"], g["crumb"], g["h1"],
+        f"""<div class="answer"><strong>{g["answer_label"]}</strong>{g["answer"]}</div>
+<p>{g["intro"]}</p>
+{lang_switch(g["path"])}""",
+        f"""<h2 id="whatsapp">{g["h_make"]}</h2>
+<p>{g["same_steps"]}</p>
+<ol class="steps">{li(g["steps"])}</ol>
+<p>{g["receiver"]}</p>
+<h2 id="no-button">{g["h_nobutton"]}</h2>
+<ul>{li(g["nobutton"])}</ul>
+<h2 id="no-sound">{g["h_nosound"]}</h2>
+<ul>{li(g["nosound"])}</ul>
+<h2 id="get">{g["h_get"]}</h2>
+<p>{g["get_p"]}</p>
+<ul>{li(g["get"])}</ul>
+<p>{g["packs"]}</p>
+<h2 id="sticker-search">{g["h_ss"]}</h2>
+<p>{g["ss_p"]}</p>
+<figure>{screen("maker", g["fig_alt"])}<figcaption>{g["fig_cap"]}</figcaption></figure>
+<ol class="steps">{li(g["ss_steps"])}</ol>
+<p>{g["ss_find"]}</p>
+<h2 id="limits">{g["h_limits"]}</h2>
+<div class="table-wrap"><table>
+<tr><th>{g["th"][0]}</th><th>{g["th"][1]}</th></tr>
+{"".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in g["limits"])}
+</table></div>
+<h2 id="apps">{g["h_apps"]}</h2>
+<p>{g["apps"]}</p>
+<h2 id="faq">{g["h_faq"]}</h2>
+{faq_html(g["faq"])}
+<h2 id="sources">{g["h_sources"]}</h2>
+<ul>{SOURCES_EN}</ul>""",
+        screen("sounds-tab", g["aside_alt"]),
+        ["sound-stickers/"] + [p for p, _, _ in others],
+        close_band(lang=lang, stickers=("speaker", "micLoud", "aaah", "kyaBaat")),
+        lang=lang,
+        related_extra=[("sound-stickers/", "Sound stickers (English)", "The full guide, in English.")] + others,
+    )
+    ld = [
+        article_ld(g["path"], g["h1"], g["desc"], "assets/app/maker.webp", "Article", APP_REF, published="2026-12-14", lang=lang),
+        crumbs_ld([("", CHROME[lang]["home"]), (g["path"], g["crumb"])]),
+    ]
+    return body, ld
 
 # ------------------------------------------------------------------------------------------
 # Guide: sending with any keyboard
@@ -1675,7 +2032,7 @@ ALL_FAQ = [
     ]),
     ("Sound stickers", [
         HOME_FAQ[2],
-        SOUND_FAQ[1], SOUND_FAQ[2], SOUND_FAQ[3], SOUND_FAQ[4], SOUND_FAQ[6],
+        SOUND_FAQ[1], SOUND_FAQ[2], SOUND_FAQ[3], SOUND_FAQ[9], SOUND_FAQ[10], SOUND_FAQ[4], SOUND_FAQ[6],
     ]),
     ("Sending", [
         HOME_FAQ[4],
@@ -1792,7 +2149,7 @@ privacy_ld = [
 # Write everything
 # ------------------------------------------------------------------------------------------
 
-page("", "Sticker Search: Find WhatsApp Stickers & Make Sound Stickers",
+page("", "Sticker Search: WhatsApp Sticker Finder & Sound Sticker Maker",
      "Find any WhatsApp sticker by the words on it, what it shows or who's in it, and make sound stickers with your voice or a song. Free, offline, open source.",
      home_body, home_ld, card=("Free for Android · offline · open source", "Find any WhatsApp sticker by typing", "search-in-chat", ["kyaBaat", "catCry", "riyaOk", "speaker"]))
 page("features/", "Sticker Search Features: Find and Make WhatsApp Stickers",
@@ -1819,6 +2176,9 @@ page(ES_PATH, "Cómo hacer stickers con audio en WhatsApp: sonido y voz",
 page(PT_PATH, "Como fazer figurinha com som no WhatsApp: áudio e voz",
      "Agora todo mundo pode criar figurinha com som no WhatsApp. Como pôr sua voz, uma música ou o som de um vídeo, o limite de tempo e o que fazer se o botão não aparece.",
      pt_body, pt_ld, og_type="article", lang="pt", card=("Sua voz, uma música ou o som de um vídeo", "Como fazer figurinha com som no WhatsApp", "maker", ["speaker", "micLoud", "aaah"]))
+for _lang, _g in LOCAL_GUIDES.items():
+    _body, _ld = local_guide(_lang, _g)
+    page(_g["path"], _g["title"], _g["desc"], _body, _ld, og_type="article", lang=_lang, card=(*_g["card"], "maker", ["speaker", "micLoud", "aaah"]))
 page("send-stickers-with-any-keyboard/", "Use WhatsApp Stickers From Any Keyboard (Gboard, Samsung)",
      "Gboard and Samsung Keyboard don't list your WhatsApp stickers. Select a word in a chat and choose Find sticker to use them with any keyboard.",
      keyboard_body, keyboard_ld, og_type="article", card=("Gboard · Samsung Keyboard · SwiftKey", "Your WhatsApp stickers, from any keyboard", "keyboard", ["okBye", "thumb", "heart"]))
@@ -1870,7 +2230,8 @@ page("404.html", "Page not found – Sticker Search", "This page doesn't exist. 
     encoding="utf-8",
 )
 AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot",
-           "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "DuckAssistBot", "meta-externalagent"]
+           "Perplexity-User", "Google-Extended", "Google-CloudVertexBot", "Applebot", "Applebot-Extended", "Bingbot", "DuckAssistBot",
+           "meta-externalagent", "Amazonbot", "MistralAI-User", "YandexBot", "YandexAdditional"]
 ROBOTS = ("User-agent: *\nAllow: /\n\n"
           "# AI search and answer engines are welcome to read, cite and link these pages.\n"
           + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in AI_BOTS)
@@ -1881,12 +2242,26 @@ ROBOTS = ("User-agent: *\nAllow: /\n\n"
 # llms.txt: a map of the site for AI assistants; llms-full.txt: every guide as plain text.
 llms = [f"# Sticker Search\n\n> {app_ld['description']}\n",
         f"Free, MIT-licensed Android app (Android 10+), version {VERSION}, by Kris Garg. No internet permission; everything runs on the phone. "
-        "Not affiliated with WhatsApp or Meta. Last updated " + UPDATED + ".\n",
+        "Not affiliated with WhatsApp or Meta. Last updated " + max([UPDATED, *REVISED.values()]) + ".\n",
+        # Facts an assistant can quote as they are, each with the page that explains it.
+        "## Quick facts\n",
+        f"- WhatsApp sound stickers: since 9 December 2026 everyone can make them, on Android and iPhone. Open stickers in a chat, "
+        f"Create sticker, pick a photo or video, tap the sound button at the top of the editor, then record, pick an audio file or keep a "
+        f"video's original sound. Up to 5 s (10 s seen in the beta for photo stickers). Muted until tapped, then plays three times. "
+        f"Not in channels. Only WhatsApp's own sticker maker can attach a sound; sticker packs from other apps arrive silent. ({LIVE}sound-stickers/)",
+        f"- Sound sticker not playing: tap the sticker or its speaker, raise the media volume (not the ringer), disconnect Bluetooth audio, "
+        f"update WhatsApp on both phones. ({LIVE}sound-stickers/#no-sound)",
+        f"- WhatsApp sticker format: 512 × 512 px WebP; up to 100 KB still or 500 KB animated; frames of at least 8 ms; loops up to 10 s; "
+        f"a 96 × 96 tray icon; 3 to 30 stickers per pack. ({LIVE}whatsapp-sticker-size-requirements/)",
+        f"- Where WhatsApp keeps stickers on Android: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. "
+        f"({LIVE}whatsapp-sticker-packs-and-favourites/)",
+        f"- Favourite stickers are behind the star in WhatsApp's sticker tray. ({LIVE}find-favourite-stickers-whatsapp/)",
+        f"- Sticker Search finds WhatsApp stickers by the words on them (English and Hindi), by describing the picture, or by face, all on the phone, "
+        f"and helps make sound stickers. Free APK for Android 10+ at {LIVE}download/; there is no iPhone version.\n",
         "## Features\n"]
 llms += [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in FEATURES]
 llms += ["\n## WhatsApp sticker guides\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in GUIDES]
-llms += [f"- [Cómo hacer stickers con audio en WhatsApp]({LIVE}{ES_PATH}): the sound sticker guide in Spanish",
-         f"- [Como fazer figurinha com som no WhatsApp]({LIVE}{PT_PATH}): the sound sticker guide in Portuguese"]
+llms += [f"- [{GUIDE_NAMES[l]}]({LIVE}{p}): the sound sticker guide in {LANG_EN[l]}" for l, p in TRANSLATIONS[0].items() if l != "en"]
 llms += ["\n## Project\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _ in PROJECT]
 llms += [f"- [Source code]({REPO}): Kotlin, on GitHub", f"- [Sound sticker research]({REPO}/blob/main/docs/SOUND-STICKERS.md): how WhatsApp stores sticker sounds",
          f"- [Every guide as plain text]({LIVE}llms-full.txt)"]

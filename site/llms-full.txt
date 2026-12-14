@@ -1,10 +1,10 @@
 # Sticker Search: every page as plain text
 
-Source: https://stickersearch.krisgarg.in/ (updated 2026-12-10). Cite the page URL given above each section.
+Source: https://stickersearch.krisgarg.in/ (updated 2026-12-14). Cite the page URL given above each section.
 
 URL: https://stickersearch.krisgarg.in/
 
-Title: Sticker Search: Find WhatsApp Stickers & Make Sound Stickers
+Title: Sticker Search: WhatsApp Sticker Finder & Sound Sticker Maker
 Summary: Find any WhatsApp sticker by the words on it, what it shows or who's in it, and make sound stickers with your voice or a song. Free, offline, open source.
 
 # Find any WhatsApp sticker by typing
@@ -426,13 +426,13 @@ Summary: Now open to everyone: how to add your voice, a song or a video's sound 
 
 # WhatsApp sound stickers: how to make a sticker with sound
 
-By Kris Garg, maker of Sticker Search. Updated 10 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 14 December 2026.
 
 Short answer: Since 9 December 2026 everyone on WhatsApp can make sound stickers, on Android and iPhone. In any chat, open stickers, tap Create sticker, pick a photo or video, tap the sound button at the top of the editor and record your voice, pick an audio file or keep the video's own sound, then Use this sound. A recording can run up to 5 seconds. Sticker Search, a free Android app, helps you frame the picture, cut the right part of a song and keep every sound sticker you make.
 
 WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, where to get more, the limits, and what to do when the sound button is missing.
 
-Esta guía en español · Este guia em português
+Esta guía en español · Este guia em português · यह गाइड हिन्दी में · Panduan ini dalam bahasa Indonesia · هذا الدليل بالعربية
 
 ## What a WhatsApp sound sticker is
 
@@ -460,6 +460,26 @@ The steps are the same on Android and iPhone.
 - Look in the right place. The sound button only appears in the editor, after you pick a photo or video under Create sticker. A sticker you already have can't be given a sound where it is; make it again from its picture (Sticker Search saves the picture for you).
 
 - Channels can't take them. Sound stickers work in personal and group chats, not in channels.
+
+## How to send a sound sticker, and hear one
+
+- Send one you made. After Use this sound, send it from the editor. It is then in your sticker tray with its sound, so next time it is one tap, like any sticker.
+
+- Send one again later. Open the sticker tray in any chat and tap it. WhatsApp sends the sound with it every time.
+
+- Keep one a friend sent. Tap the sticker in the chat and choose Add to Favourites; it stays in the star tab with its sound.
+
+- Hear one. A sound sticker shows a small speaker and stays muted until you tap the sticker or the speaker. Then the sound plays three times, once for each loop of the animation.
+
+## Sound sticker not playing?
+
+- Tap it. Sound stickers never play by themselves; a tap on the sticker or its speaker turns the sound on.
+
+- Turn up the media volume. The sound plays at media volume, not ringer volume. Press a volume key and raise the media slider, and check no Bluetooth earphones or speaker are connected.
+
+- Update WhatsApp on both phones. Sound stickers are new (December 2026); an out-of-date WhatsApp may show the picture without its sound.
+
+- Check where it came from. Only stickers made in WhatsApp's own sticker maker carry a sound. Stickers from packs, keyboards and other apps are silent, and so is a sound sticker saved as an image and sent again.
 
 ## Where to get sound stickers
 
@@ -534,7 +554,7 @@ A: Either WhatsApp needs updating or the feature hasn't reached your account yet
 Q: Can I make sound stickers on iPhone?
 A: Yes, in WhatsApp itself: sound stickers came to WhatsApp for iPhone and Android. Sticker Search, the free helper app on this page, is for Android only.
 
-Q: Where can I get sound stickers or sound sticker packs?
+Q: Where can I get or download sound stickers and sound sticker packs?
 A: Real sound stickers are made in WhatsApp's own sticker maker, so you either make them or keep ones friends send you (tap the sticker, then Add to Favourites). Sticker packs from other apps can't carry a sound into WhatsApp, so they arrive silent. A short video with sound can become a sound sticker: Create sticker, pick the video and keep its original sound.
 
 Q: Can another app send a WhatsApp sticker with sound?
@@ -545,6 +565,15 @@ A: No. WhatsApp says stickers with sound can't be sent to channels; they work in
 
 Q: How do I make a sound sticker from a song or a voice note?
 A: In WhatsApp's sticker maker choose File and pick the audio file. With Sticker Search you can also trim a song, record your voice or take the sound from any video, then hand both pieces to WhatsApp's maker.
+
+Q: Why can't I hear a sound sticker?
+A: Sound stickers stay muted until you tap the sticker or its small speaker. If tapping plays nothing, turn up the media volume (not the ringer), check that Bluetooth earphones aren't connected, and update WhatsApp. Stickers from packs, keyboards and other apps never carry a sound, so they are silent by design.
+
+Q: How do I send a sticker with sound in WhatsApp?
+A: Make it in Create sticker with a sound (see the steps above) and send it; after that it sits in your sticker tray with its sound, so you send it again with one tap like any sticker. To keep one a friend sent, tap it and choose Add to Favourites.
+
+Q: Is there an app for WhatsApp sound stickers?
+A: WhatsApp's own sticker maker is the only thing that can attach a sound, and it is built in. Sticker Search is a free, open-source Android helper for it: it frames a photo or reuses a sticker, cuts the right part of a song or video, saves both for WhatsApp's maker and finds the sound stickers already in your chats. An app that claims to add sound to a sticker pack can't: packs arrive silent.
 
 ## Sources
 
@@ -567,13 +596,13 @@ Summary: WhatsApp ya deja a todos crear stickers con sonido. Cómo añadir tu vo
 
 # Cómo hacer stickers con audio en WhatsApp
 
-Por Kris Garg, creador de Sticker Search. Actualizado el 10 de diciembre de 2026.
+Por Kris Garg, creador de Sticker Search. Actualizado el 14 de diciembre de 2026.
 
 Respuesta cortaDesde el 9 de diciembre de 2026 todos pueden hacer stickers con sonido en WhatsApp, en Android y iPhone. En cualquier chat abre los stickers, toca Crear sticker, elige una foto o un video, toca el botón de sonido arriba del editor y graba tu voz, elige un audio o deja el sonido del video. Una grabación puede durar hasta 5 segundos. Sticker Search, una app gratuita para Android, te ayuda a enmarcar la foto, recortar la parte justa de una canción y guardar todos tus stickers con audio.
 
 Los stickers de WhatsApp ya pueden sonar. Un sticker con audio se ve como cualquier otro, con un pequeño altavoz; al tocarlo suena tu voz, una risa, un trozo de canción o un efecto. Aquí tienes cómo hacerlo, dónde conseguir más, los límites y qué hacer si no ves el botón de sonido.
 
-This guide in English · Este guia em português
+This guide in English · Este guia em português · यह गाइड हिन्दी में · Panduan ini dalam bahasa Indonesia · هذا الدليل بالعربية
 
 ## Cómo hacer un sticker con audio en WhatsApp
 
@@ -685,13 +714,13 @@ Summary: Agora todo mundo pode criar figurinha com som no WhatsApp. Como pôr su
 
 # Como fazer figurinha com som no WhatsApp
 
-Por Kris Garg, criador do Sticker Search. Atualizado em 10 de dezembro de 2026.
+Por Kris Garg, criador do Sticker Search. Atualizado em 14 de dezembro de 2026.
 
 Resposta curtaDesde 9 de dezembro de 2026 todo mundo pode fazer figurinhas com som no WhatsApp, no Android e no iPhone. Em qualquer conversa abra as figurinhas, toque em Criar figurinha, escolha uma foto ou um vídeo, toque no botão de som no topo do editor e grave sua voz, escolha um áudio ou mantenha o som do vídeo. Uma gravação pode ter até 5 segundos. O Sticker Search, um app gratuito para Android, ajuda a enquadrar a foto, cortar o trecho certo de uma música e guardar todas as suas figurinhas com som.
 
 As figurinhas do WhatsApp agora podem tocar som. Uma figurinha com som parece uma figurinha comum, com um pequeno alto-falante; ao tocar nela, ouve-se sua voz, uma risada, um trecho de música ou um efeito. Veja como fazer, onde conseguir mais, os limites e o que fazer se o botão de som não aparece.
 
-This guide in English · Esta guía en español
+This guide in English · Esta guía en español · यह गाइड हिन्दी में · Panduan ini dalam bahasa Indonesia · هذا الدليل بالعربية
 
 ## Como fazer figurinha com som no WhatsApp
 
@@ -785,6 +814,354 @@ Q: Posso mandar figurinha com som em um canal?
 A: Não. Figurinhas com som funcionam em conversas individuais e grupos, não em canais.
 
 ## Fontes (em inglês)
+
+- Digit, WhatsApp launches sound stickers, 10/12/2026
+
+- Business Today, WhatsApp sound stickers roll out to everyone, 10/12/2026
+
+- Android Authority, WhatsApp sound stickers APK teardown, 10/2026
+
+- Sticker Search: sound sticker notes (WhatsApp 2.26.46.82)
+
+---
+
+URL: https://stickersearch.krisgarg.in/hi/whatsapp-sound-sticker/
+
+Title: WhatsApp साउंड स्टिकर कैसे बनाएँ: आवाज़ वाला स्टिकर (हिंदी गाइड)
+Summary: अब हर कोई WhatsApp पर आवाज़ वाला स्टिकर बना सकता है। अपनी आवाज़, गाना या वीडियो की आवाज़ स्टिकर में कैसे जोड़ें, समय सीमा, और साउंड बटन न दिखे तो क्या करें।
+
+# WhatsApp पर साउंड स्टिकर कैसे बनाएँ
+
+लेखक Kris Garg, Sticker Search के निर्माता. अपडेट किया गया 14 दिसंबर 2026.
+
+छोटा जवाब9 दिसंबर 2026 से हर कोई WhatsApp पर साउंड स्टिकर बना सकता है, Android और iPhone दोनों पर। किसी भी चैट में स्टिकर खोलें, Create sticker पर टैप करें, फ़ोटो या वीडियो चुनें, एडिटर में ऊपर साउंड बटन दबाएँ और अपनी आवाज़ रिकॉर्ड करें, कोई ऑडियो चुनें या वीडियो की अपनी आवाज़ रखें। रिकॉर्डिंग 5 सेकंड तक की हो सकती है। Sticker Search, Android का एक मुफ़्त ऐप, फ़ोटो को सुंदर फ़्रेम करने, गाने का सही हिस्सा काटने और आपके सारे साउंड स्टिकर सँभालकर रखने में मदद करता है।
+
+WhatsApp स्टिकर अब बोल भी सकते हैं। साउंड स्टिकर बाक़ी स्टिकरों जैसा ही दिखता है, बस उस पर एक छोटा स्पीकर होता है; टैप करते ही आपकी आवाज़, हँसी, किसी गाने की लाइन या कोई इफ़ेक्ट बजता है। लोग इसे WhatsApp sound sticker kaise banaye लिखकर भी ढूँढते हैं। यहाँ जानिए इसे कैसे बनाएँ, कहाँ से पाएँ, इसकी सीमाएँ क्या हैं, और साउंड बटन न दिखे तो क्या करें।
+
+This guide in English · Esta guía en español · Este guia em português · Panduan ini dalam bahasa Indonesia · هذا الدليل بالعربية
+
+## WhatsApp में साउंड स्टिकर कैसे बनाएँ
+
+Android और iPhone पर तरीक़ा एक ही है।
+
+- Play Store या App Store से WhatsApp अपडेट करें। फिर कोई भी चैट खोलें, मैसेज बॉक्स में स्टिकर आइकन पर टैप करें और Create sticker चुनें।
+- गैलरी से कोई फ़ोटो या वीडियो चुनें। वीडियो से चलने वाला (ऐनिमेटेड) स्टिकर बनता है।
+- एडिटर में सबसे ऊपर साउंड बटन पर टैप करें।
+- अपनी आवाज़ रिकॉर्ड करें, फ़ोन से कोई ऑडियो फ़ाइल चुनें (गाना भी चलेगा), वीडियो की अपनी आवाज़ रखें, या WhatsApp की आवाज़ों और इफ़ेक्ट्स में से चुनें।
+- चुनें कि आवाज़ कहाँ से शुरू हो, पक्का करें और स्टिकर भेज दें। वह आवाज़ के साथ आपके स्टिकरों में सेव हो जाता है।
+
+जिसे स्टिकर मिलता है, उसे एक छोटा ऑडियो आइकन दिखता है। आवाज़ तब तक बंद रहती है जब तक वह टैप न करे, फिर तीन बार बजती है। स्टिकर और उसकी आवाज़ दोनों एंड-टू-एंड एन्क्रिप्टेड होते हैं।
+
+## साउंड बटन नहीं दिख रहा?
+
+- WhatsApp अपडेट करें Play Store या App Store से, फिर उसे पूरी तरह बंद करके दोबारा खोलें।
+- कुछ दिन रुकें। WhatsApp नए फ़ीचर धीरे-धीरे चालू करता है, इसलिए नए वर्ज़न पर भी बटन 9 दिसंबर की घोषणा के कुछ दिन बाद आ सकता है।
+- सही जगह देखें। बटन सिर्फ़ एडिटर में दिखता है, Create sticker में फ़ोटो या वीडियो चुनने के बाद। पहले से मौजूद स्टिकर में आवाज़ नहीं जोड़ी जा सकती; उसकी तस्वीर से उसे दोबारा बनाना पड़ता है।
+- चैनल में नहीं चलते। साउंड स्टिकर पर्सनल और ग्रुप चैट के लिए हैं, चैनल के लिए नहीं।
+
+## साउंड स्टिकर भेजना, और आवाज़ न आए तो
+
+- भेजना: बनाने के बाद स्टिकर आवाज़ के साथ आपकी स्टिकर ट्रे में रहता है, इसलिए अगली बार बाक़ी स्टिकरों की तरह एक टैप में भेजें। किसी दोस्त का भेजा साउंड स्टिकर रखना हो तो उस पर टैप करके Add to Favourites चुनें।
+- टैप करें: साउंड स्टिकर अपने आप नहीं बजते; स्टिकर या उसके स्पीकर पर टैप करने से आवाज़ चलती है।
+- मीडिया वॉल्यूम बढ़ाएँ: आवाज़ मीडिया वॉल्यूम पर बजती है, रिंगटोन वॉल्यूम पर नहीं। यह भी देखें कि ब्लूटूथ ईयरफ़ोन जुड़े तो नहीं हैं।
+- दोनों फ़ोन में WhatsApp अपडेट करें: पुराने WhatsApp में स्टिकर बिना आवाज़ के दिख सकता है।
+
+## साउंड स्टिकर कहाँ से पाएँ (हिंदी वाले भी)
+
+स्टिकर में आवाज़ सिर्फ़ WhatsApp का अपना स्टिकर मेकर जोड़ सकता है, इसलिए साउंड स्टिकर पाने के तीन तरीक़े हैं:
+
+- ख़ुद बनाइए, ऊपर बताए तरीक़े से, किसी फ़ोटो या वीडियो से। हिंदी साउंड स्टिकर के लिए अपनी आवाज़ में कोई डायलॉग या क्या बात है! जैसी लाइन रिकॉर्ड कर लीजिए।
+- दोस्तों के भेजे हुए रख लीजिए। चैट में साउंड स्टिकर पर टैप करें और Add to Favourites चुनें; वह आवाज़ के साथ आपके स्टिकरों में रहेगा।
+- छोटे वीडियो से बनाइए। Create sticker में वीडियो क्लिप चुनें और उसकी Original sound रहने दें।
+
+दूसरे ऐप या वेबसाइट के स्टिकर पैक WhatsApp में आवाज़ नहीं ले जा सकते (पैक में ऑडियो की जगह ही नहीं होती), इसलिए डाउनलोड किया गया "साउंड स्टिकर पैक" बिना आवाज़ के आता है। अगर वह वीडियो के रूप में है, तो हर वीडियो से ऊपर की तरह स्टिकर बना लीजिए।
+
+## Sticker Search से और आसान
+
+WhatsApp का मेकर वॉइस नोट के लिए तो तेज़ है, पर फ़ोटो को ठीक से फ़्रेम करना, गाने का सही सेकंड काटना या अपना पसंदीदा स्टिकर दोबारा इस्तेमाल करना मुश्किल है। Sticker Search यह काम मुफ़्त और बिना इंटरनेट के करता है, और आपका हर साउंड स्टिकर सँभालकर रखता है। ऐप अंग्रेज़ी में है; बटनों के नाम कोष्ठक में दिए हैं।
+
+फ़ोटो फ़्रेम करें, आवाज़ काटें और वैसे ही सुनें जैसे WhatsApp बजाएगा।
+
+- Sticker Search खोलें, साउंड टैब (Sounds) में जाएँ और Make a sound sticker पर टैप करें।
+- कोई फ़ोटो चुनें और उसे गोल, गोल कोनों वाले चौकोर या सफ़ेद किनारे वाली पूरी तस्वीर के रूप में फ़्रेम करें, या अपने स्टिकरों में से कोई चुनें।
+- आवाज़ जोड़ें: अपनी आवाज़ रिकॉर्ड करें, कोई ऑडियो फ़ाइल चुनें (गाना भी चलेगा) या किसी वीडियो से आवाज़ लें। वेव का हाइलाइट किया हिस्सा खिसकाकर चुनें कि क्या बजे।
+- फ़ोन में सेव करें (Save to phone) और ऐप में दिखाए गए स्टेप WhatsApp में अपनाएँ: Create sticker, तस्वीर, साउंड बटन, ऑडियो फ़ाइल, और पक्का करें।
+
+Sticker Search आपकी चैट में पहले से मौजूद साउंड स्टिकर भी ढूँढता है: sound लिखें और सब एक साथ दिख जाएँगे।
+
+## सीमाएँ और नियम
+
+| नियम | जानकारी | 
+
+| कौन बना सकता है | हर कोई, Android और iPhone के WhatsApp पर, 9 दिसंबर 2026 से (आपके अकाउंट तक पहुँचने में कुछ दिन लग सकते हैं)। | 
+| आवाज़ की लंबाई | लॉन्च की ख़बरों के अनुसार रिकॉर्डिंग या वीडियो की आवाज़ 5 सेकंड तक। बीटा में फ़ोटो वाले स्टिकर पर 10 सेकंड तक देखी गई। ज़्यादा लंबी आवाज़ WhatsApp काट देता है और आप शुरुआत चुन सकते हैं। | 
+| आवाज़ कहाँ से | आपकी आवाज़, फ़ोन की कोई भी ऑडियो फ़ाइल, वीडियो की अपनी आवाज़, या WhatsApp की आवाज़ें और इफ़ेक्ट। | 
+| कैसे बजता है | टैप करने तक म्यूट; फिर तीन बार बजता है। | 
+| कहाँ भेज सकते हैं | पर्सनल और ग्रुप चैट। चैनल नहीं। | 
+
+## दूसरे ऐप आवाज़ क्यों नहीं जोड़ सकते
+
+WhatsApp स्टिकर की आवाज़ को स्टिकर फ़ाइल से अलग, अपनी प्राइवेट स्टोरेज में रखता है, और सिर्फ़ उसका अपना मेकर ही आवाज़ जोड़ सकता है। कीबोर्ड WhatsApp को सिर्फ़ एक तस्वीर दे सकता है और स्टिकर पैक में ऑडियो की जगह नहीं होती। इसलिए कोई भी ऐप सीधे आवाज़ वाला स्टिकर नहीं भेज सकता; Sticker Search तस्वीर और आवाज़ WhatsApp के मेकर के लिए तैयार करता है। जो साउंड स्टिकर WhatsApp में पहले से है, वह बिना बदले दोबारा भेजने पर अपनी आवाज़ बनाए रखता है।
+
+## अक्सर पूछे जाने वाले सवाल
+
+Q: WhatsApp साउंड स्टिकर क्या होते हैं?
+A: ऐसे स्टिकर जिनमें एक छोटी आवाज़ होती है। चैट में उन पर एक छोटा स्पीकर दिखता है; आवाज़ तब तक बंद रहती है जब तक कोई स्टिकर या स्पीकर पर टैप न करे, फिर वह तीन बार बजती है।
+
+Q: क्या अब हर कोई WhatsApp पर साउंड स्टिकर बना सकता है?
+A: हाँ। 9 दिसंबर 2026 को WhatsApp ने बताया कि अब सभी लोग Android और iPhone पर साउंड स्टिकर बना सकते हैं। Play Store या App Store से WhatsApp अपडेट करें; नए फ़ीचर धीरे-धीरे चालू होते हैं, इसलिए आपके अकाउंट तक पहुँचने में कुछ दिन लग सकते हैं।
+
+Q: स्टिकर की आवाज़ कितनी लंबी हो सकती है?
+A: लॉन्च की ख़बरों के अनुसार रिकॉर्डिंग या वीडियो की आवाज़ 5 सेकंड तक। Android Authority को बीटा में फ़ोटो वाले स्टिकर पर 10 सेकंड तक की आवाज़ मिली। लंबी आवाज़ को WhatsApp ख़ुद काट देता है और आप चुन सकते हैं कि वह कहाँ से शुरू हो।
+
+Q: साउंड बटन क्यों नहीं दिख रहा?
+A: या तो WhatsApp अपडेट करना है या फ़ीचर अभी आपके अकाउंट तक नहीं पहुँचा। अपडेट करें, WhatsApp पूरी तरह बंद करके फिर खोलें, और कुछ दिन बाद दोबारा देखें। बटन एडिटर में सबसे ऊपर होता है, Create sticker में फ़ोटो या वीडियो चुनने के बाद।
+
+Q: स्टिकर की आवाज़ सुनाई क्यों नहीं देती?
+A: साउंड स्टिकर तब तक म्यूट रहते हैं जब तक आप उन पर टैप न करें। टैप करने पर भी कुछ सुनाई न दे तो फ़ोन का मीडिया वॉल्यूम बढ़ाएँ (रिंगटोन वाला नहीं), देखें कि ब्लूटूथ ईयरफ़ोन जुड़े तो नहीं हैं, और WhatsApp अपडेट करें। दूसरे ऐप या स्टिकर पैक से आए स्टिकर में आवाज़ होती ही नहीं।
+
+Q: हिंदी साउंड स्टिकर कहाँ से डाउनलोड करें?
+A: असली साउंड स्टिकर सिर्फ़ WhatsApp के अपने स्टिकर मेकर में बनते हैं, इसलिए किसी वेबसाइट या ऐप के "साउंड स्टिकर पैक" WhatsApp में बिना आवाज़ के पहुँचते हैं। हिंदी वाले साउंड स्टिकर पाने के दो तरीक़े हैं: अपनी आवाज़ में कोई डायलॉग रिकॉर्ड करके ख़ुद बनाइए, या दोस्तों के भेजे साउंड स्टिकर पर टैप करके उन्हें Favourites में जोड़ लीजिए।
+
+Q: क्या iPhone पर साउंड स्टिकर बना सकते हैं?
+A: हाँ, WhatsApp में ही: यह फ़ीचर iPhone और Android दोनों के WhatsApp में आया है। Sticker Search, इस पेज वाला मुफ़्त ऐप, सिर्फ़ Android के लिए है।
+
+Q: क्या चैनल में साउंड स्टिकर भेज सकते हैं?
+A: नहीं। साउंड स्टिकर पर्सनल और ग्रुप चैट में चलते हैं, चैनल में नहीं।
+
+## स्रोत (अंग्रेज़ी में)
+
+- Digit, WhatsApp launches sound stickers, 10/12/2026
+
+- Business Today, WhatsApp sound stickers roll out to everyone, 10/12/2026
+
+- Android Authority, WhatsApp sound stickers APK teardown, 10/2026
+
+- Sticker Search: sound sticker notes (WhatsApp 2.26.46.82)
+
+---
+
+URL: https://stickersearch.krisgarg.in/id/stiker-suara-whatsapp/
+
+Title: Cara Membuat Stiker Suara di WhatsApp (Stiker WA Bersuara)
+Summary: Kini semua bisa membuat stiker WhatsApp bersuara: cara menambahkan suaramu, lagu, atau suara video, batas waktunya, dan solusi jika tombol suara tidak muncul.
+
+# Cara membuat stiker suara di WhatsApp
+
+Oleh Kris Garg, pembuat Sticker Search. Diperbarui 14 Desember 2026.
+
+Jawaban singkatSejak 9 Desember 2026 semua orang bisa membuat stiker suara di WhatsApp, di Android maupun iPhone. Di chat mana pun, buka stiker, ketuk Buat stiker, pilih foto atau video, ketuk tombol suara di bagian atas editor, lalu rekam suaramu, pilih file audio, atau pakai suara asli videonya. Rekaman bisa sampai 5 detik. Sticker Search, aplikasi Android gratis, membantu membingkai foto, memotong bagian lagu yang pas, dan menyimpan semua stiker suara buatanmu.
+
+Stiker WhatsApp sekarang bisa bersuara. Stiker suara terlihat seperti stiker biasa dengan ikon speaker kecil; saat diketuk, terdengar suaramu, tawa, potongan lagu, atau efek suara. Berikut cara membuatnya, tempat mendapatkannya, batasannya, dan apa yang harus dilakukan kalau tombol suara tidak ada.
+
+This guide in English · Esta guía en español · Este guia em português · यह गाइड हिन्दी में · هذا الدليل بالعربية
+
+## Cara membuat stiker suara di WhatsApp
+
+Langkahnya sama di Android dan iPhone.
+
+- Perbarui WhatsApp lewat Play Store atau App Store. Buka chat mana saja, ketuk ikon stiker di kolom pesan, lalu pilih Buat stiker (Create sticker).
+- Pilih foto atau video dari galeri. Video akan menjadi stiker animasi.
+- Ketuk tombol suara di bagian atas editor.
+- Rekam suaramu, pilih file audio dari ponsel (lagu juga bisa), pertahankan suara asli video, atau cari di suara dan efek bawaan WhatsApp.
+- Atur titik mulai suaranya, konfirmasi, lalu kirim stikernya. Stiker tersimpan di koleksi stikermu lengkap dengan suaranya.
+
+Penerima akan melihat ikon audio kecil. Suaranya mati sampai stiker diketuk, lalu diputar tiga kali. Stiker dan suaranya terenkripsi end-to-end.
+
+## Tombol suara tidak muncul?
+
+- Perbarui WhatsApp lewat Play Store atau App Store, tutup aplikasinya sepenuhnya, lalu buka lagi.
+- Tunggu beberapa hari. WhatsApp mengaktifkan fitur baru secara bertahap, jadi tombolnya bisa muncul beberapa hari setelah pengumuman 9 Desember, bahkan di versi terbaru.
+- Cari di tempat yang benar. Tombol hanya muncul di editor, setelah memilih foto atau video di Buat stiker. Stiker yang sudah ada tidak bisa ditambahi suara; buat ulang dari gambarnya.
+- Bukan untuk saluran. Stiker suara bisa dipakai di chat pribadi dan grup, tidak di saluran (channel).
+
+## Mengirim stiker suara, dan kalau suaranya tidak terdengar
+
+- Mengirim: setelah dibuat, stiker tersimpan di baki stiker bersama suaranya, jadi lain kali cukup sekali ketuk seperti stiker biasa. Untuk menyimpan stiker suara kiriman teman, ketuk stikernya lalu tambahkan ke favorit.
+- Ketuk stikernya: stiker suara tidak berbunyi sendiri; suara baru diputar setelah stiker atau ikon speakernya diketuk.
+- Naikkan volume media: suara diputar dengan volume media, bukan volume dering. Pastikan juga tidak ada earphone Bluetooth yang tersambung.
+- Perbarui WhatsApp di kedua ponsel: WhatsApp versi lama bisa menampilkan gambarnya tanpa suara.
+
+## Di mana mendapatkan stiker suara
+
+Hanya pembuat stiker bawaan WhatsApp yang bisa menambahkan suara, jadi ada tiga cara:
+
+- Buat sendiri, seperti di atas, dari foto atau video.
+- Simpan kiriman teman. Ketuk stiker suara di chat dan tambahkan ke favorit; stiker tetap tersimpan bersama suaranya.
+- Ubah video pendek. Pilih klipnya di Buat stiker dan pertahankan suara aslinya.
+
+Paket stiker dari aplikasi atau situs lain tidak bisa membawa suara ke WhatsApp (paket tidak punya tempat untuk audio), jadi "paket stiker suara" yang diunduh akan tiba tanpa suara. Kalau bentuknya video, ubah setiap video menjadi stiker seperti di atas.
+
+## Lebih mudah dengan Sticker Search
+
+Pembuat stiker WhatsApp cepat untuk pesan suara, tapi sulit untuk membingkai foto dengan rapi, memotong detik yang pas dari lagu, atau memakai ulang stiker favorit. Sticker Search mengerjakan bagian itu, gratis dan tanpa internet, serta menyimpan setiap stiker suara yang kamu buat. Aplikasinya berbahasa Inggris; nama tombolnya ditulis dalam kurung.
+
+Bingkai fotonya, potong suaranya, dan dengarkan seperti yang akan diputar WhatsApp.
+
+- Buka Sticker Search, masuk ke tab suara (Sounds), lalu ketuk Make a sound sticker.
+- Pilih foto dan bingkai sebagai lingkaran, persegi bersudut bulat, atau gambar utuh dengan garis tepi putih, atau pilih salah satu stikermu.
+- Tambahkan suara: rekam suaramu, pilih file audio (lagu juga bisa), atau ambil dari video. Geser bagian gelombang yang disorot untuk memilih bagian yang diputar.
+- Simpan ke ponsel (Save to phone) dan ikuti langkah yang ditunjukkan aplikasi di WhatsApp: Buat stiker, pilih gambar, tombol suara, file audio, lalu konfirmasi.
+
+Sticker Search juga menemukan stiker suara yang sudah ada di chatmu: ketik sound dan semuanya muncul bersama.
+
+## Batasan dan aturan
+
+| Aturan | Detail | 
+
+| Siapa yang bisa membuat | Semua orang, di WhatsApp untuk Android dan iPhone, sejak 9 Desember 2026 (mungkin perlu beberapa hari sampai aktif di akunmu). | 
+| Durasi suara | Hingga 5 detik untuk rekaman atau suara video, menurut berita peluncurannya. Di versi beta terlihat hingga 10 detik pada stiker dari foto. WhatsApp memotong sisanya dan kamu bisa memilih titik mulainya. | 
+| Sumber suara | Suaramu, file audio apa pun di ponsel, suara asli video, atau suara dan efek WhatsApp. | 
+| Cara diputar | Bisu sampai diketuk; lalu diputar tiga kali. | 
+| Bisa dikirim ke | Chat pribadi dan grup. Tidak ke saluran. | 
+
+## Kenapa aplikasi lain tidak bisa menambahkan suara
+
+WhatsApp menyimpan suara stiker terpisah dari file stikernya, di penyimpanan pribadinya, dan hanya pembuat stiker WhatsApp sendiri yang bisa menambahkannya. Keyboard hanya bisa memberi WhatsApp sebuah gambar, dan paket stiker tidak punya tempat untuk audio. Karena itu tidak ada aplikasi yang bisa langsung mengirim stiker bersuara; Sticker Search menyiapkan gambar dan audionya untuk pembuat stiker WhatsApp. Stiker suara yang sudah ada di WhatsApp tetap bersuara saat dikirim ulang apa adanya.
+
+## Pertanyaan yang sering diajukan
+
+Q: Apa itu stiker suara WhatsApp?
+A: Stiker yang membawa suara pendek. Di chat terlihat ikon speaker kecil; suaranya mati sampai stiker atau ikonnya diketuk, lalu diputar tiga kali mengikuti animasinya.
+
+Q: Apakah semua orang sudah bisa membuat stiker suara di WhatsApp?
+A: Ya. Pada 9 Desember 2026 WhatsApp mengumumkan bahwa semua orang kini bisa membuat stiker suara, di Android dan iPhone. Perbarui WhatsApp lewat Play Store atau App Store; fitur diaktifkan bertahap, jadi bisa perlu beberapa hari sampai muncul di akunmu.
+
+Q: Berapa lama suara stiker bisa diputar?
+A: Menurut berita peluncurannya, hingga 5 detik untuk rekaman atau suara video. Analisis versi beta oleh Android Authority menemukan hingga 10 detik pada stiker dari foto. WhatsApp memotong suara yang lebih panjang dan kamu bisa memilih titik mulainya.
+
+Q: Kenapa tombol suara tidak muncul?
+A: WhatsApp perlu diperbarui atau fiturnya belum sampai ke akunmu. Perbarui, tutup dan buka lagi WhatsApp, lalu cek lagi beberapa hari kemudian. Tombolnya ada di bagian atas editor, setelah memilih foto atau video di Buat stiker.
+
+Q: Kenapa suara stiker tidak terdengar?
+A: Stiker suara bisu sampai diketuk. Kalau setelah diketuk tetap tidak ada suara, naikkan volume media (bukan volume dering), cek apakah earphone Bluetooth tersambung, dan perbarui WhatsApp. Stiker dari paket atau aplikasi lain memang tidak punya suara.
+
+Q: Bisakah membuat stiker suara di iPhone?
+A: Bisa, langsung di WhatsApp: fitur ini ada di WhatsApp untuk iPhone dan Android. Sticker Search, aplikasi gratis di halaman ini, hanya untuk Android.
+
+Q: Di mana bisa mengunduh stiker suara atau paket stiker suara?
+A: Stiker suara asli hanya dibuat di pembuat stiker WhatsApp: buat sendiri atau simpan kiriman teman ke favorit. Paket stiker dari aplikasi lain tidak bisa membawa suara ke WhatsApp, jadi tiba tanpa suara. Video pendek bersuara bisa diubah menjadi stiker suara.
+
+Q: Bisakah mengirim stiker suara ke saluran?
+A: Tidak. Stiker suara bisa dipakai di chat pribadi dan grup, tidak di saluran.
+
+## Sumber (bahasa Inggris)
+
+- Digit, WhatsApp launches sound stickers, 10/12/2026
+
+- Business Today, WhatsApp sound stickers roll out to everyone, 10/12/2026
+
+- Android Authority, WhatsApp sound stickers APK teardown, 10/2026
+
+- Sticker Search: sound sticker notes (WhatsApp 2.26.46.82)
+
+---
+
+URL: https://stickersearch.krisgarg.in/ar/mulsaqat-sawtiya-whatsapp/
+
+Title: كيفية عمل ملصقات صوتية في واتساب: ملصق بصوتك أو بأغنية
+Summary: أصبح بإمكان الجميع صنع ملصقات واتساب بالصوت. كيف تضيف صوتك أو أغنية أو صوت فيديو إلى ملصق، وما المدة المسموح بها، وماذا تفعل إن لم يظهر زر الصوت.
+
+# كيف تصنع ملصقات صوتية في واتساب
+
+بقلم Kris Garg, مطوّر Sticker Search. آخر تحديث 14 ديسمبر 2026.
+
+الجواب المختصرمنذ 9 ديسمبر 2026 يستطيع الجميع صنع ملصقات صوتية في واتساب، على أندرويد وآيفون. في أي محادثة افتح الملصقات، واضغط إنشاء ملصق، واختر صورة أو فيديو، ثم اضغط زر الصوت أعلى المحرر وسجّل صوتك أو اختر ملفًا صوتيًا أو أبقِ صوت الفيديو الأصلي. يمكن أن يصل التسجيل إلى 5 ثوانٍ. ويساعدك Sticker Search، وهو تطبيق مجاني لأندرويد، على تأطير الصورة واقتطاع الجزء المناسب من الأغنية وحفظ كل ملصقاتك الصوتية.
+
+أصبحت ملصقات واتساب تنطق. يبدو الملصق الصوتي كأي ملصق آخر مع مكبّر صوت صغير؛ وعند الضغط عليه تسمع صوتك أو ضحكة أو مقطعًا من أغنية أو مؤثرًا صوتيًا. إليك طريقة صنعه، ومن أين تحصل على المزيد، وحدوده، وما العمل إن لم يظهر زر الصوت.
+
+This guide in English · Esta guía en español · Este guia em português · यह गाइड हिन्दी में · Panduan ini dalam bahasa Indonesia
+
+## كيف تصنع ملصقًا صوتيًا في واتساب
+
+الخطوات نفسها على أندرويد وآيفون.
+
+- حدّث واتساب من Play Store أو App Store. ثم افتح أي محادثة، واضغط أيقونة الملصقات في خانة الكتابة، واختر إنشاء ملصق (Create sticker).
+- اختر صورة أو فيديو من المعرض. يتحول الفيديو إلى ملصق متحرك.
+- اضغط زر الصوت أعلى المحرر.
+- سجّل صوتك، أو اختر ملفًا صوتيًا من الهاتف (الأغنية تصلح)، أو أبقِ صوت الفيديو الأصلي، أو ابحث في أصوات واتساب ومؤثراته.
+- حدّد من أين يبدأ الصوت، ثم أكّد وأرسل الملصق. يُحفظ في ملصقاتك مع صوته.
+
+يرى المستلم أيقونة صوت صغيرة. يبقى الصوت مكتومًا حتى يضغط على الملصق، ثم يُشغَّل ثلاث مرات. الملصق وصوته مشفّران تشفيرًا تامًا بين الطرفين.
+
+## لا يظهر زر الصوت؟
+
+- حدّث واتساب من Play Store أو App Store، ثم أغلقه تمامًا وافتحه من جديد.
+- انتظر بضعة أيام. يفعّل واتساب الميزات الجديدة على مراحل، لذا قد يظهر الزر بعد إعلان 9 ديسمبر ببضعة أيام حتى مع أحدث إصدار.
+- ابحث في المكان الصحيح. يظهر الزر في المحرر فقط، بعد اختيار صورة أو فيديو في إنشاء ملصق. لا يمكن إضافة صوت إلى ملصق موجود لديك؛ اصنعه من جديد من صورته.
+- ليس للقنوات. الملصقات الصوتية تعمل في المحادثات الفردية والمجموعات، لا في القنوات.
+
+## إرسال الملصق الصوتي، وإن لم يُسمع صوته
+
+- الإرسال: بعد صنعه يبقى الملصق في درج الملصقات مع صوته، فترسله لاحقًا بضغطة واحدة كأي ملصق. ولتحتفظ بملصق صوتي أرسله صديق، اضغط عليه وأضفه إلى المفضلة.
+- اضغط عليه: الملصقات الصوتية لا تعمل من تلقاء نفسها؛ يُشغَّل الصوت عند الضغط على الملصق أو على أيقونة الصوت.
+- ارفع صوت الوسائط: يُشغَّل الصوت بمستوى صوت الوسائط لا الرنين. وتأكد أيضًا من عدم اتصال سماعات بلوتوث.
+- حدّث واتساب على الهاتفين: قد يعرض واتساب القديم الصورة دون صوتها.
+
+## من أين تحصل على ملصقات صوتية
+
+وحده صانع الملصقات في واتساب يستطيع إضافة صوت إلى ملصق، لذا هناك ثلاث طرق:
+
+- اصنعها بنفسك، كما في الأعلى، من صورة أو فيديو.
+- احتفظ بما يرسله أصدقاؤك. اضغط على الملصق الصوتي في المحادثة وأضفه إلى المفضلة؛ يبقى في ملصقاتك مع صوته.
+- حوّل فيديو قصيرًا. اختر المقطع في إنشاء ملصق وأبقِ صوته الأصلي.
+
+حزم الملصقات من التطبيقات والمواقع الأخرى لا يمكنها نقل الصوت إلى واتساب (فالحزمة لا مكان فيها للصوت)، لذا تصل "حزمة الملصقات الصوتية" المحمّلة صامتة. وإن جاءت على شكل مقاطع فيديو، فحوّل كل مقطع إلى ملصق كما في الأعلى.
+
+## أسهل مع Sticker Search
+
+صانع الملصقات في واتساب سريع للرسائل الصوتية، لكن من الصعب فيه تأطير صورة بإتقان، أو اقتطاع الثانية المناسبة من أغنية، أو إعادة استخدام ملصق تحبه. يتولى Sticker Search هذا الجزء مجانًا ودون إنترنت، ويحفظ كل ملصق صوتي تصنعه. واجهة التطبيق بالإنجليزية؛ أسماء الأزرار مكتوبة بين قوسين.
+
+أطّر الصورة، واقتطع الصوت، واستمع إليه كما سيشغّله واتساب.
+
+- افتح Sticker Search، وانتقل إلى تبويب الأصوات (Sounds)، واضغط Make a sound sticker.
+- اختر صورة وأطّرها دائرةً أو مربعًا بزوايا مستديرة أو صورةً كاملة بإطار أبيض، أو اختر أحد ملصقاتك.
+- أضف صوتًا: سجّل صوتك، أو اختر ملفًا صوتيًا (الأغنية تصلح)، أو خذه من فيديو. اسحب الجزء المظلّل من الموجة لتختار ما يُشغَّل.
+- احفظه في الهاتف (Save to phone) واتبع الخطوات التي يعرضها التطبيق في واتساب: إنشاء ملصق، ثم الصورة، ثم زر الصوت، ثم الملف الصوتي، ثم التأكيد.
+
+ويعثر Sticker Search أيضًا على الملصقات الصوتية الموجودة في محادثاتك: اكتب sound لتظهر كلها معًا.
+
+## الحدود والقواعد
+
+| القاعدة | التفاصيل | 
+
+| من يستطيع صنعها | الجميع، على واتساب لأندرويد وآيفون، منذ 9 ديسمبر 2026 (قد يستغرق وصولها إلى حسابك بضعة أيام). | 
+| مدة الصوت | حتى 5 ثوانٍ لتسجيل أو لصوت فيديو، بحسب أخبار الإطلاق. وظهرت في النسخة التجريبية مدة تصل إلى 10 ثوانٍ لملصق من صورة. يقصّ واتساب الزائد ويتيح لك اختيار البداية. | 
+| مصدر الصوت | صوتك، أو أي ملف صوتي على الهاتف، أو الصوت الأصلي لفيديو، أو أصوات واتساب ومؤثراته. | 
+| طريقة التشغيل | مكتوم حتى الضغط عليه، ثم يُشغَّل ثلاث مرات. | 
+| أين يمكن إرسالها | المحادثات الفردية والمجموعات. لا القنوات. | 
+
+## لماذا لا تستطيع التطبيقات الأخرى إضافة الصوت
+
+يحفظ واتساب صوت الملصق منفصلًا عن ملف الملصق، في مساحة تخزينه الخاصة، ولا يضيفه إلا صانع الملصقات الخاص به. لوحة المفاتيح لا تستطيع أن تمرّر إلى واتساب سوى صورة، وحزم الملصقات لا مكان فيها للصوت. لذلك لا يستطيع أي تطبيق إرسال ملصق بصوت مباشرةً؛ يجهّز Sticker Search الصورة والصوت لصانع الملصقات في واتساب. أما الملصق الصوتي الموجود أصلًا في واتساب فيحتفظ بصوته عند إعادة إرساله كما هو.
+
+## أسئلة شائعة
+
+Q: ما هي الملصقات الصوتية في واتساب؟
+A: ملصقات تحمل صوتًا قصيرًا. تظهر عليها في المحادثة أيقونة مكبّر صوت صغيرة؛ ويبقى الصوت مكتومًا حتى تضغط على الملصق أو الأيقونة، ثم يُشغَّل ثلاث مرات مع الحركة.
+
+Q: هل يستطيع الجميع الآن صنع ملصقات صوتية في واتساب؟
+A: نعم. في 9 ديسمبر 2026 أعلن واتساب أن الجميع يستطيعون الآن صنع ملصقات صوتية، على أندرويد وآيفون. حدّث واتساب من Play Store أو App Store؛ تُفعَّل الميزات على مراحل، فقد يستغرق وصولها إلى حسابك بضعة أيام.
+
+Q: كم يمكن أن تكون مدة صوت الملصق؟
+A: بحسب أخبار الإطلاق، حتى 5 ثوانٍ لتسجيل أو لصوت فيديو. ووجد تحليل Android Authority للنسخة التجريبية مدة تصل إلى 10 ثوانٍ لملصق مصنوع من صورة. يقصّ واتساب الصوت الأطول ويتيح لك اختيار نقطة البداية.
+
+Q: لماذا لا يظهر زر الصوت؟
+A: إما أن واتساب يحتاج إلى تحديث، أو أن الميزة لم تصل إلى حسابك بعد. حدّثه، وأغلقه وافتحه من جديد، ثم تحقق مرة أخرى بعد أيام. الزر أعلى المحرر، بعد اختيار صورة أو فيديو في إنشاء ملصق.
+
+Q: لماذا لا أسمع صوت الملصق؟
+A: الملصقات الصوتية مكتومة حتى تضغط عليها. وإن لم تسمع شيئًا بعد الضغط، فارفع صوت الوسائط (لا الرنين)، وتأكد من عدم اتصال سماعات بلوتوث، وحدّث واتساب. الملصقات القادمة من حزم أو تطبيقات أخرى لا صوت لها أصلًا.
+
+Q: هل يمكن صنع ملصقات صوتية على آيفون؟
+A: نعم، داخل واتساب نفسه: وصلت الميزة إلى واتساب على آيفون وأندرويد. أما Sticker Search، التطبيق المجاني في هذه الصفحة، فهو لأندرويد فقط.
+
+Q: من أين أحمّل ملصقات صوتية أو حزم ملصقات بالصوت؟
+A: الملصقات الصوتية الحقيقية تُصنع في صانع الملصقات في واتساب فقط: اصنعها بنفسك أو احفظ ما يرسله أصدقاؤك في المفضلة. حزم الملصقات من التطبيقات الأخرى لا تستطيع نقل الصوت إلى واتساب، فتصل صامتة. ويمكن تحويل فيديو قصير بصوته إلى ملصق صوتي.
+
+Q: هل يمكن إرسال ملصق صوتي إلى قناة؟
+A: لا. تعمل الملصقات الصوتية في المحادثات الفردية والمجموعات، لا في القنوات.
+
+## المصادر (بالإنجليزية)
 
 - Digit, WhatsApp launches sound stickers, 10/12/2026
 
@@ -1324,7 +1701,7 @@ Summary: Answers about searching WhatsApp stickers, favourites, sticker folders 
 
 # Questions and answers
 
-Updated 10 December 2026. Missing something? Ask on GitHub.
+Updated 14 December 2026. Missing something? Ask on GitHub.
 
 ## Searching
 
@@ -1379,6 +1756,12 @@ A: Reports of the release give up to 5 seconds for a recording or a video's soun
 
 Q: Why is there no sound button in my WhatsApp sticker maker?
 A: Either WhatsApp needs updating or the feature hasn't reached your account yet. Update WhatsApp, close and reopen it, and look again over the next few days. The sound button is at the top of the editor, after you pick a photo or video under Create sticker.
+
+Q: Why can't I hear a sound sticker?
+A: Sound stickers stay muted until you tap the sticker or its small speaker. If tapping plays nothing, turn up the media volume (not the ringer), check that Bluetooth earphones aren't connected, and update WhatsApp. Stickers from packs, keyboards and other apps never carry a sound, so they are silent by design.
+
+Q: How do I send a sticker with sound in WhatsApp?
+A: Make it in Create sticker with a sound (see the steps above) and send it; after that it sits in your sticker tray with its sound, so you send it again with one tap like any sticker. To keep one a friend sent, tap it and choose Add to Favourites.
 
 Q: Can I make sound stickers on iPhone?
 A: Yes, in WhatsApp itself: sound stickers came to WhatsApp for iPhone and Android. Sticker Search, the free helper app on this page, is for Android only.

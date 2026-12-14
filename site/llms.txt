@@ -2,7 +2,16 @@
 
 > Search WhatsApp stickers by the text on them, what they show or who is in them, send them with any keyboard, and make sound stickers. Offline, on-device, open source.
 
-Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No internet permission; everything runs on the phone. Not affiliated with WhatsApp or Meta. Last updated 2026-12-07.
+Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No internet permission; everything runs on the phone. Not affiliated with WhatsApp or Meta. Last updated 2026-12-14.
+
+## Quick facts
+
+- WhatsApp sound stickers: since 9 December 2026 everyone can make them, on Android and iPhone. Open stickers in a chat, Create sticker, pick a photo or video, tap the sound button at the top of the editor, then record, pick an audio file or keep a video's original sound. Up to 5 s (10 s seen in the beta for photo stickers). Muted until tapped, then plays three times. Not in channels. Only WhatsApp's own sticker maker can attach a sound; sticker packs from other apps arrive silent. (https://stickersearch.krisgarg.in/sound-stickers/)
+- Sound sticker not playing: tap the sticker or its speaker, raise the media volume (not the ringer), disconnect Bluetooth audio, update WhatsApp on both phones. (https://stickersearch.krisgarg.in/sound-stickers/#no-sound)
+- WhatsApp sticker format: 512 × 512 px WebP; up to 100 KB still or 500 KB animated; frames of at least 8 ms; loops up to 10 s; a 96 × 96 tray icon; 3 to 30 stickers per pack. (https://stickersearch.krisgarg.in/whatsapp-sticker-size-requirements/)
+- Where WhatsApp keeps stickers on Android: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. (https://stickersearch.krisgarg.in/whatsapp-sticker-packs-and-favourites/)
+- Favourite stickers are behind the star in WhatsApp's sticker tray. (https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/)
+- Sticker Search finds WhatsApp stickers by the words on them (English and Hindi), by describing the picture, or by face, all on the phone, and helps make sound stickers. Free APK for Android 10+ at https://stickersearch.krisgarg.in/download/; there is no iPhone version.
 
 ## Features
 
@@ -21,8 +30,11 @@ Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No inte
 
 - [Find favourite stickers in WhatsApp](https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/): The star tab, adding and removing favourites, and keeping them.
 - [WhatsApp sticker size and format](https://stickersearch.krisgarg.in/whatsapp-sticker-size-requirements/): 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
-- [Cómo hacer stickers con audio en WhatsApp](https://stickersearch.krisgarg.in/es/stickers-con-audio/): the sound sticker guide in Spanish
-- [Como fazer figurinha com som no WhatsApp](https://stickersearch.krisgarg.in/pt/figurinhas-com-som/): the sound sticker guide in Portuguese
+- [Stickers con audio en WhatsApp](https://stickersearch.krisgarg.in/es/stickers-con-audio/): the sound sticker guide in Spanish
+- [Figurinhas com som no WhatsApp](https://stickersearch.krisgarg.in/pt/figurinhas-com-som/): the sound sticker guide in Portuguese
+- [WhatsApp साउंड स्टिकर](https://stickersearch.krisgarg.in/hi/whatsapp-sound-sticker/): the sound sticker guide in Hindi
+- [Stiker suara WhatsApp](https://stickersearch.krisgarg.in/id/stiker-suara-whatsapp/): the sound sticker guide in Indonesian
+- [الملصقات الصوتية في واتساب](https://stickersearch.krisgarg.in/ar/mulsaqat-sawtiya-whatsapp/): the sound sticker guide in Arabic
 
 ## Project
 
