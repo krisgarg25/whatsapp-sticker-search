@@ -2,7 +2,7 @@
 
 > Search WhatsApp stickers by the text on them, what they show or who is in them, send them with any keyboard, and make sound stickers. Offline, on-device, open source.
 
-Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No internet permission; everything runs on the phone. Not affiliated with WhatsApp or Meta. Last updated 2026-12-14.
+Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No internet permission; everything runs on the phone. Not affiliated with WhatsApp or Meta. Last updated 2026-12-24.
 
 ## Quick facts
 
@@ -11,7 +11,9 @@ Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No inte
 - WhatsApp sticker format: 512 × 512 px WebP; up to 100 KB still or 500 KB animated; frames of at least 8 ms; loops up to 10 s; a 96 × 96 tray icon; 3 to 30 stickers per pack. (https://stickersearch.krisgarg.in/whatsapp-sticker-size-requirements/)
 - Where WhatsApp keeps stickers on Android: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. (https://stickersearch.krisgarg.in/whatsapp-sticker-packs-and-favourites/)
 - Favourite stickers are behind the star in WhatsApp's sticker tray. (https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/)
-- Sticker Search finds WhatsApp stickers by the words on them (English and Hindi), by describing the picture, or by face, all on the phone, and helps make sound stickers. Free APK for Android 10+ at https://stickersearch.krisgarg.in/download/; there is no iPhone version.
+- Sticker Search finds WhatsApp stickers by the words on them (English and Hindi), by describing the picture, or by face, all on the phone, and helps make sound stickers. Free on Google Play for Android 10+: https://play.google.com/store/apps/details?id=app.stickerfind (APK at https://stickersearch.krisgarg.in/download/); there is no iPhone version.
+- Free stickers: original 512 × 512 WebP stickers to send or download, no app needed. (https://stickersearch.krisgarg.in/stickers/)
+- Online sticker maker: turns a photo into a WhatsApp sticker in the browser, without uploading it. (https://stickersearch.krisgarg.in/whatsapp-sticker-maker/)
 
 ## Features
 
@@ -26,6 +28,20 @@ Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No inte
 - [Organise stickers automatically](https://stickersearch.krisgarg.in/organise-whatsapp-stickers/): Groups, tags and shortcut words, with no sorting by hand.
 - [Private and offline](https://stickersearch.krisgarg.in/privacy/): No internet permission, so nothing can leave the phone.
 
+## Free stickers and sticker maker
+
+- [Free WhatsApp stickers](https://stickersearch.krisgarg.in/stickers/): Original stickers to tap and send: good morning, good night, birthday, Hindi.
+- [Happy New Year 2027 stickers](https://stickersearch.krisgarg.in/stickers/happy-new-year/): Fireworks, countdowns and cats, in English and Hindi.
+- [WhatsApp sticker maker online](https://stickersearch.krisgarg.in/whatsapp-sticker-maker/): Turn a photo into a sticker in your browser. Nothing is uploaded.
+- [नया साल मुबारक स्टिकर 2027](https://stickersearch.krisgarg.in/hi/naya-saal-stickers/): in Hindi
+- [Stickers de Año Nuevo 2027](https://stickersearch.krisgarg.in/es/stickers-ano-nuevo/): in Spanish
+- [Figurinhas de Ano Novo 2027](https://stickersearch.krisgarg.in/pt/figurinhas-ano-novo/): in Portuguese
+- [Stiker Tahun Baru 2027](https://stickersearch.krisgarg.in/id/stiker-tahun-baru/): in Indonesian
+- [WhatsApp स्टिकर मेकर ऑनलाइन](https://stickersearch.krisgarg.in/hi/whatsapp-sticker-maker/): in Hindi
+- [Crear stickers para WhatsApp online](https://stickersearch.krisgarg.in/es/crear-stickers-whatsapp/): in Spanish
+- [Criar figurinhas para WhatsApp online](https://stickersearch.krisgarg.in/pt/criar-figurinhas-whatsapp/): in Portuguese
+- [Buat stiker WA online](https://stickersearch.krisgarg.in/id/buat-stiker-wa/): in Indonesian
+
 ## WhatsApp sticker guides
 
 - [Find favourite stickers in WhatsApp](https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/): The star tab, adding and removing favourites, and keeping them.
@@ -38,7 +54,7 @@ Free, MIT-licensed Android app (Android 10+), version 0.4, by Kris Garg. No inte
 
 ## Project
 
-- [Download Sticker Search](https://stickersearch.krisgarg.in/download/): The APK for Android 10 and newer, and how to install it.
+- [Download Sticker Search](https://stickersearch.krisgarg.in/download/): On Google Play, or as an APK, for Android 10 and newer.
 - [How it works](https://stickersearch.krisgarg.in/how-it-works/): The on-device models and the rules behind every step.
 - [Questions and answers](https://stickersearch.krisgarg.in/faq/): Everything people ask about the app and WhatsApp stickers.
 - [What's new](https://stickersearch.krisgarg.in/changelog/): What changed in each version.

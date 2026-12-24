@@ -3,6 +3,14 @@
  "short_name": "Sticker Search",
  "start_url": "./",
  "display": "browser",
+ "prefer_related_applications": true,
+ "related_applications": [
+  {
+   "platform": "play",
+   "id": "app.stickerfind",
+   "url": "https://play.google.com/store/apps/details?id=app.stickerfind"
+  }
+ ],
  "background_color": "#F5EEE0",
  "theme_color": "#F5EEE0",
  "icons": [

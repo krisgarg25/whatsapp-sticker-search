@@ -25,6 +25,9 @@ h1 { font: 800 70px/1.02 "Bricolage Grotesque", sans-serif; letter-spacing: -0.0
 .s1 { left: 1068px; top: 22px; rotate: 9deg; width: 118px; height: 118px; }
 .s2 { left: 1062px; top: 498px; rotate: 6deg; }
 .s3 { left: 716px; top: 90px; rotate: -6deg; width: 104px; height: 104px; }
+.wall { position: absolute; left: 700px; top: 62px; width: 470px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.wall img { width: 100%; filter: drop-shadow(4px 5px 0 rgba(20, 49, 43, .9)); }
+.wall img:nth-child(1) { rotate: -6deg; } .wall img:nth-child(2) { rotate: 5deg; } .wall img:nth-child(3) { rotate: 4deg; } .wall img:nth-child(4) { rotate: -5deg; }
 </style>
 </head>
 <body>
@@ -42,9 +45,14 @@ window.ready = (async () => {
   const card = (await (await fetch('/store-listing/cards.json')).json())[i];
   document.getElementById('title').textContent = card.title;
   document.getElementById('kicker').textContent = card.kicker;
-  document.getElementById('screen').src = '/site/' + card.screen;
-  document.getElementById('stickers').innerHTML = card.stickers
-    .map((id, n) => `<img class="stk s${n}" src="/site/assets/stk/${id}.webp" alt="">`).join('');
+  if (card.wall) { // the free sticker pages: four stickers, no phone
+    document.querySelector('.phone').remove();
+    document.getElementById('stickers').outerHTML = '<div class="wall">' + card.wall.map((f) => `<img src="/site/assets/stickers/${f}.webp" alt="">`).join('') + '</div>';
+  } else {
+    document.getElementById('screen').src = '/site/' + card.screen;
+    document.getElementById('stickers').innerHTML = card.stickers
+      .map((id, n) => `<img class="stk s${n}" src="/site/assets/stk/${id}.webp" alt="">`).join('');
+  }
   // Long headlines step down until they fit their box.
   const h1 = document.getElementById('title');
   for (let size = 70; size > 40 && h1.scrollHeight > 300; size -= 4) h1.style.fontSize = size + 'px';

@@ -201,7 +201,7 @@
  },
  {
   "file": "download",
-  "kicker": "Android 10 and newer · free APK",
+  "kicker": "Free on Google Play · Android 10+",
   "title": "Download Sticker Search",
   "screen": "assets/app/whatsapp-sticker-search-in-chat.webp",
   "stickers": [
@@ -251,6 +251,127 @@
   "stickers": [
    "lock",
    "ghost"
+  ]
+ },
+ {
+  "file": "stickers",
+  "kicker": "Tap to send · no app · no watermark",
+  "title": "Free WhatsApp stickers",
+  "wall": [
+   "happy-new-year-2027",
+   "good-morning-coffee",
+   "good-night-cat",
+   "namaste"
+  ]
+ },
+ {
+  "file": "stickers-happy-new-year",
+  "kicker": "Fireworks · countdown · naya saal mubarak",
+  "title": "Happy New Year 2027 stickers for WhatsApp",
+  "wall": [
+   "happy-new-year-2027",
+   "hny-2027-cat",
+   "new-year-midnight-clock",
+   "naya-saal-mubarak"
+  ]
+ },
+ {
+  "file": "hi-naya-saal-stickers",
+  "kicker": "नया साल मुबारक · शुभ नव वर्ष",
+  "title": "नया साल 2027 के WhatsApp स्टिकर",
+  "wall": [
+   "naya-saal-mubarak",
+   "shubh-nav-varsh-2027",
+   "naya-saal-wahi-chai",
+   "hny-2027-cat"
+  ]
+ },
+ {
+  "file": "es-stickers-ano-nuevo",
+  "kicker": "Uvas · brindis · fuegos artificiales",
+  "title": "Stickers de Año Nuevo 2027 para WhatsApp",
+  "wall": [
+   "feliz-ano-nuevo",
+   "12-uvas-ano-nuevo",
+   "feliz-2027",
+   "new-year-cheers"
+  ]
+ },
+ {
+  "file": "pt-figurinhas-ano-novo",
+  "kicker": "Fogos · brinde · 7 ondas",
+  "title": "Figurinhas de Ano Novo 2027 para WhatsApp",
+  "wall": [
+   "feliz-ano-novo-2027",
+   "pula-7-ondas",
+   "new-year-cheers",
+   "feliz-2027"
+  ]
+ },
+ {
+  "file": "id-stiker-tahun-baru",
+  "kicker": "Kembang api · terompet · hitung mundur",
+  "title": "Stiker Tahun Baru 2027 untuk WhatsApp",
+  "wall": [
+   "selamat-tahun-baru-2027",
+   "terompet-tahun-baru",
+   "new-year-midnight-clock",
+   "bye-2026-ghost"
+  ]
+ },
+ {
+  "file": "whatsapp-sticker-maker",
+  "kicker": "In your browser · nothing uploaded",
+  "title": "WhatsApp sticker maker online",
+  "wall": [
+   "heart-eyes-cat",
+   "omg",
+   "good-morning-sunflower",
+   "bhai"
+  ]
+ },
+ {
+  "file": "hi-whatsapp-sticker-maker",
+  "kicker": "आपके ब्राउज़र में · अपलोड नहीं",
+  "title": "WhatsApp स्टिकर मेकर ऑनलाइन",
+  "wall": [
+   "heart-eyes-cat",
+   "omg",
+   "good-morning-sunflower",
+   "bhai"
+  ]
+ },
+ {
+  "file": "es-crear-stickers-whatsapp",
+  "kicker": "En tu navegador · sin subir la foto",
+  "title": "Crear stickers para WhatsApp online",
+  "wall": [
+   "heart-eyes-cat",
+   "omg",
+   "good-morning-sunflower",
+   "bhai"
+  ]
+ },
+ {
+  "file": "pt-criar-figurinhas-whatsapp",
+  "kicker": "No seu navegador · sem subir a foto",
+  "title": "Criar figurinhas para WhatsApp online",
+  "wall": [
+   "heart-eyes-cat",
+   "omg",
+   "good-morning-sunflower",
+   "bhai"
+  ]
+ },
+ {
+  "file": "id-buat-stiker-wa",
+  "kicker": "Di browsermu · tanpa unggah",
+  "title": "Buat stiker WA online",
+  "wall": [
+   "heart-eyes-cat",
+   "omg",
+   "good-morning-sunflower",
+   "bhai"
   ]
  }
 ]

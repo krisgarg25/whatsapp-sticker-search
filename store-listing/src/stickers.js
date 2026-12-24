@@ -273,6 +273,98 @@
     T('HELLO!', 50, 96, 19, { font: 'Bangers', fill: '#FFD23F', sw: 4.5, rot: -4, ls: 1 }), 0.86, -1));
   def('aaah', fit(burst(50, 50, 46, 34, 13, '#3D8BFF') + T('AAAH!', 50, 60, 30, { font: 'Bangers', fill: '#fff', sw: 5, rot: -7, ls: 1 }), 0.9, -2));
 
+  // ---- free stickers for the website (site/assets/stickers): New Year, greetings, Hindi ----
+  // A firework: spokes with a dot at each end.
+  const firework = (cx, cy, R, c, n = 10, rot = 0, c2 = c) => {
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + rot, x = Math.cos(a), y = Math.sin(a), r = i % 2 ? R * 0.78 : R;
+      s += `<path d="M${(cx + x * R * 0.32).toFixed(1)} ${(cy + y * R * 0.32).toFixed(1)} L${(cx + x * r * 0.82).toFixed(1)} ${(cy + y * r * 0.82).toFixed(1)}" stroke="${i % 2 ? c2 : c}" stroke-width="${(R * 0.13).toFixed(1)}" stroke-linecap="round"/>` +
+        `<circle cx="${(cx + x * r).toFixed(1)}" cy="${(cy + y * r).toFixed(1)}" r="${(R * 0.085).toFixed(1)}" fill="${i % 2 ? c2 : c}"/>`;
+    }
+    return s;
+  };
+  const party = [[10, 18, '#3D8BFF', 30], [85, 14, '#FF5C9A', -30], [8, 82, '#2FBF71', -40], [87, 84, '#7B5CFF', 50], [47, 8, '#FFD23F', 10], [30, 92, '#F4543B', 70]];
+  const night = (inner) => `<circle cx="50" cy="50" r="42" fill="#232866"/><circle cx="50" cy="50" r="42" fill="none" stroke="#3A4196" stroke-width="2.5"/>` + inner;
+  const deva = (s, x, y, size, fill, o = {}) => T(s, x, y, size, { font: 'Baloo 2', weight: 800, fill, sw: 4.5, ...o });
+  const sun = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">` + burst(0, 0, 26, 18, 12, '#FFB21F') +
+    `<circle r="16" fill="#FFD84D"/>` + lid(-6, -2, 3.2, true, 2) + lid(6, -2, 3.2, true, 2) + blush(-10, 4, 3) + blush(10, 4, 3) + line('M-5 4 Q0 9 5 4', 2) + `</g>`;
+  const glass = (x, y, rot, c, c2) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-9 -26 H9 L6.5 -2 Q0 5 -6.5 -2 Z" fill="#EAF3F8" stroke="#A9BCCB" stroke-width="2.2" stroke-linejoin="round"/>` +
+    `<path d="M-8 -17 H8 L6 -3 Q0 3 -6 -3 Z" fill="${c}"/><circle cx="-2" cy="-10" r="1.4" fill="${c2}"/><circle cx="3" cy="-13" r="1.2" fill="${c2}"/><circle cx="1" cy="-6" r="1.1" fill="${c2}"/>` +
+    `<path d="M0 2 V20 M-8 21 H8" stroke="#A9BCCB" stroke-width="3.2" stroke-linecap="round"/></g>`;
+  const cup = (x, y, s = 1, c = '#F4543B') => `<g transform="translate(${x} ${y}) scale(${s})">` + line('M-8 -24 q-5 -5 0 -11 M2 -24 q5 -6 0 -13 M11 -24 q-4 -5 1 -10', 3, '#AEBBCB') +
+    `<path d="M20 -10 h6 a9 9 0 0 1 0 18 h-8" fill="none" stroke="${c}" stroke-width="5"/><path d="M-20 -18 H22 V6 a15 15 0 0 1 -15 15 H-5 a15 15 0 0 1 -15 -15Z" fill="${c}"/><ellipse cx="1" cy="-18" rx="21" ry="4.5" fill="#6B3F22"/>` +
+    lid(-7, -3, 3.4, true, 2.2, '#fff') + lid(9, -3, 3.4, true, 2.2, '#fff') + line('M-3 4 Q1 8 5 4', 2.2, '#fff') + `</g>`;
+
+  // New Year, any language
+  def('ny2027', fit(firework(20, 24, 17, '#FF5C9A', 10, 0.2, '#FFD23F') + firework(80, 22, 15, '#3D8BFF', 10, 0, '#7CCBFF') + firework(52, 14, 11, '#2FBF71', 8, 0.3, '#FFD23F') +
+    T('2027', 50, 70, 35.5, { font: 'Bowlby One', fill: '#FFD23F', sw: 6, shadow: '#F4543B', dx: 2.4, dy: 3 }), 0.84, -1));
+  def('nyFeliz2027', fit(confetti(party) + T('FELIZ', 50, 43, 30, { font: 'Bangers', fill: '#fff', sw: 5.5, rot: -5, ls: 1 }) + T('2027', 50, 80, 38, { font: 'Bowlby One', fill: '#FF5C9A', sw: 6, shadow: '#7B5CFF', rot: -5, dx: 2.4, dy: 3 }), 0.86, -2));
+  def('nyClock', fit(`<circle cx="50" cy="44" r="36" fill="#F4543B"/><circle cx="50" cy="44" r="29" fill="#FFFDF8"/>` +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => { const a = (Math.PI * i) / 6; return `<circle cx="${(50 + Math.cos(a) * 24).toFixed(1)}" cy="${(44 + Math.sin(a) * 24).toFixed(1)}" r="${i % 3 ? 1.3 : 2.3}" fill="${INK}"/>`; }).join('') +
+    line('M50 44 V24 M50 44 L46.5 29', 3.2) + `<circle cx="50" cy="44" r="3" fill="#F4543B"/>` + eye(40, 47, 3.4) + eye(60, 47, 3.4) + blush(35, 54, 3.4) + blush(65, 54, 3.4) + `<path d="M44 55 h12 a6 6 0 0 1 -12 0Z" fill="#8B2635"/>` +
+    T('12:00!', 50, 96, 23, { font: 'Bangers', fill: '#FFD23F', sw: 5, rot: -3, ls: 1 }), 0.86, -1));
+  def('nyCheers', fit(confetti([[12, 14, '#3D8BFF', 30], [84, 14, '#FF5C9A', -30], [48, 6, '#2FBF71', 10]]) + burst(50, 26, 10, 4, 7, '#FFD23F', 0.2) +
+    glass(35, 48, 16, '#FFC93C', '#FFF3A6') + glass(65, 48, -16, '#FF7BA5', '#FFD9E6') + T('CHEERS!', 50, 95, 24, { font: 'Bangers', fill: '#fff', sw: 5, rot: -4, ls: 1 }), 0.86, -2));
+
+  // New Year, English
+  def('nyHappy', fit(confetti(party) + T('HAPPY', 50, 36, 27, { fill: '#FF5C9A', sw: 5, rot: -4 }) + T('NEW YEAR', 50, 61, 20.5, { fill: '#FFD23F', sw: 5, rot: -4 }) + T('2027', 50, 88, 25, { font: 'Bowlby One', fill: '#3D8BFF', sw: 5, rot: -4 }), 0.86, -2));
+  def('nyNight', night(firework(28, 28, 13, '#FF5C9A', 10, 0.1, '#FFB0CE') + firework(70, 26, 15, '#FFD23F', 10, 0.3, '#FFF3A6') + firework(50, 78, 9, '#7CCBFF', 8, 0, '#fff') +
+    T('Happy', 50, 52, 17, { fill: '#fff', sw: 0, shadow: null }) + T('New Year', 50, 67, 17, { fill: '#FFE27A', sw: 0, shadow: null })));
+  def('nyCat', fit(cat({ fur: '#F5A742', expr: 'happy', extra: partyHat(54, 33, 10, 0.95) + confetti([[8, 24, '#3D8BFF', 30], [88, 20, '#FF5C9A', -30]]) + T('HNY 2027', 50, 97, 17, { font: 'Bangers', fill: '#FFD23F', sw: 4.5, ls: 1 }) }), 0.84, 0));
+  def('nyDog', fit(dog({ extra: partyHat(46, 27, -12, 0.95) + T('NEW YEAR,', 50, 90, 14, { fill: '#fff', sw: 4.5 }) + T('SAME ME', 50, 104, 14, { fill: '#FFD23F', sw: 4.5 }) }), 0.8, -2));
+  def('nyBye', fit(`<g transform="translate(0 -8)">${REG.ghost}</g>` + line('M80 34 q9 -4 8 -14 M86 38 q12 -4 12 -18', 2.6, '#7B5CFF') + T('BYE 2026!', 50, 96, 22, { font: 'Bangers', fill: '#B9A6FF', sw: 5, rot: -4, ls: 1 }), 0.84, 1));
+  def('nyResolution', fit(face('cool', { extra: partyHat(50, 22, 14, 0.9) + T('2027: LOADING', 50, 99, 14.5, { font: 'Bangers', fill: '#7CCBFF', sw: 4.5, ls: 1 }) }), 0.82, 0));
+
+  // New Year, Hindi
+  def('nyNayaSaal', fit(burst(50, 50, 46, 35, 14, '#F4543B') + deva('नया साल', 50, 46, 21, '#FFD23F', { rot: -4 }) + deva('मुबारक!', 51, 70, 21, '#fff', { rot: -4 }), 0.9, -1));
+  def('nyShubh', fit(night(firework(24, 30, 11, '#FF5C9A', 10, 0.1, '#FFB0CE') + firework(76, 30, 11, '#7CCBFF', 10, 0.3, '#fff') + deva('शुभ', 50, 40, 18, '#FFE27A', { sw: 0, shadow: null }) + deva('नव वर्ष', 50, 59, 18, '#fff', { sw: 0, shadow: null }) +
+    T('2027', 50, 79, 17, { font: 'Bowlby One', fill: '#FF9DBE', sw: 0, shadow: null })), 1, 0));
+  def('nyChai', fit(`<g transform="translate(9 -10) scale(.82)">${chaiGlass()}</g>` + deva('नया साल,', 50, 77, 16.5, '#FFD23F') + deva('वही चाय', 50, 95, 16.5, '#fff'), 0.86, 0));
+
+  // New Year, Spanish and Portuguese
+  def('nyFelizAno', fit(firework(18, 20, 14, '#FFD23F', 10, 0.2, '#FF9C8A') + firework(82, 18, 14, '#3D8BFF', 10, 0, '#9CC4FF') + T('¡FELIZ', 50, 42, 26, { fill: '#fff', sw: 5, rot: -4 }) + T('AÑO', 50, 66, 26, { fill: '#FFD23F', sw: 5, rot: -4 }) + T('NUEVO!', 50, 91, 25, { fill: '#FF5C9A', sw: 5, rot: -4 }), 0.84, -1));
+  const grape = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#8E5BE8"/><circle cx="${x - 3}" cy="${y - 3}" r="2.2" fill="#D8C4FF"/>`;
+  def('nyUvas', fit(`<path d="M50 14 V4" stroke="#7A4B2A" stroke-width="4" stroke-linecap="round"/><path d="M52 12 C62 0 78 4 78 12 C70 20 58 20 52 12Z" fill="#2FBF71"/>` +
+    [[29, 23], [43, 21], [57, 21], [71, 23], [36, 36], [50, 35], [64, 36], [43, 49], [57, 49], [50, 62], [22, 34], [78, 34]].map(([x, y]) => grape(x, y)).join('') +
+    eye(42, 35, 4.6) + eye(58, 35, 4.6) + line('M45 43 Q50 48 55 43', 2.4) + T('¡12 UVAS!', 50, 92, 21, { font: 'Bangers', fill: '#FFD23F', sw: 5, rot: -4, ls: 1 }), 0.86, 0));
+  def('nyAnoNovo', fit(confetti(party) + T('FELIZ', 50, 36, 27, { fill: '#2FBF71', sw: 5, rot: -4 }) + T('ANO NOVO', 50, 61, 20, { fill: '#FFD23F', sw: 5, rot: -4 }) + T('2027', 50, 88, 25, { font: 'Bowlby One', fill: '#3D8BFF', sw: 5, rot: -4 }), 0.86, -2));
+  def('nyOndas', fit(night(firework(30, 26, 12, '#FFD23F', 10, 0.1, '#FFF3A6') + firework(69, 25, 12, '#FF5C9A', 10, 0.3, '#FFB0CE') +
+    `<path d="M11 66 q6.5 -7 13 0 t13 0 t13 0 t13 0 t13 0 t13 0 A42 42 0 0 1 11 66Z" fill="#3D8BFF"/><path d="M17 76 q5.5 -6 11 0 t11 0 t11 0 t11 0 t11 0 t11 0" fill="none" stroke="#BFE0FF" stroke-width="2.6" stroke-linecap="round"/>`) +
+    T('PULA 7 ONDAS', 50, 56, 13.5, { font: 'Bangers', fill: '#fff', sw: 4, ls: 0.8 }), 0.98, 0));
+
+  // New Year, Indonesian
+  def('nyTahunBaru', fit(confetti(party) + T('SELAMAT', 50, 36, 22, { fill: '#fff', sw: 5, rot: -4 }) + T('TAHUN BARU', 50, 60, 17.5, { fill: '#FFD23F', sw: 5, rot: -4 }) + T('2027', 50, 88, 26, { font: 'Bowlby One', fill: '#F4543B', sw: 5, rot: -4 }), 0.86, -2));
+  def('nyTerompet', fit(`<g transform="rotate(-24 50 44)"><path d="M18 40 L70 22 V66 L18 48Z" fill="#FFC93C" stroke="#E5A312" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 35.5 V52.5 M46 30.5 V57.5 M59 26 V62" stroke="#F4543B" stroke-width="5"/><ellipse cx="70" cy="44" rx="7" ry="22" fill="#3D8BFF"/><rect x="8" y="40" width="12" height="8" rx="3" fill="#7B5CFF"/></g>` +
+    line('M80 12 l6 -8 M88 24 l9 -4 M89 38 l9 2', 3.4, '#FF5C9A') + T('TREEET!', 50, 93, 24, { font: 'Bangers', fill: '#fff', sw: 5, rot: -4, ls: 1 }), 0.86, -1));
+
+  // Birthday stickers whose hats would touch the edge at full size
+  def('freeDogParty', fit(REG.dogParty, 0.86, 5));
+  def('freeRiyaBday', fit(REG.riyaBday, 0.9, 4));
+
+  // Good morning
+  def('gmCat', fit(cat({ fur: '#F5A742', expr: 'happy', extra: T('good morning', 50, 24, 14.5, { fill: '#FFD23F', sw: 4.5, rot: -4 }) }), 0.9, 3));
+  def('gmCoffee', fit(cup(48, 42, 1.12, '#1F9C8A') + T('GOOD', 50, 81, 15, { fill: '#fff', sw: 4.5 }) + T('MORNING', 50, 97, 17, { fill: '#FFD23F', sw: 4.5 }), 0.84, 1));
+  def('gmFlower', fit(`<path d="M50 58 V88" stroke="#2FBF71" stroke-width="5" stroke-linecap="round"/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<ellipse cx="50" cy="16" rx="7.5" ry="13" fill="${i % 2 ? '#FFC93C' : '#FFB21F'}" transform="rotate(${i * 36} 50 37)"/>`).join('') +
+    `<circle cx="50" cy="37" r="15.5" fill="#8A4B21"/>` + eye(44.5, 35, 3) + eye(55.5, 35, 3) + line('M45 42 Q50 46.5 55 42', 2, '#fff') + T('Good Morning', 50, 88, 16, { fill: '#fff', sw: 4.5 }), 0.86, 2));
+  def('gmSuprabhat', fit(sun(50, 34, 1.12) + deva('सुप्रभात', 50, 88, 25, '#FFD23F', { edge: '#B5301C', shadow: '#B5301C' }), 0.88, -2));
+  def('gmBuenosDias', fit(sun(50, 28, 0.95) + T('BUENOS', 50, 74, 22, { fill: '#fff', sw: 5 }) + T('DÍAS', 50, 97, 24, { fill: '#FFD23F', sw: 5 }), 0.84, 0));
+  def('gmBomDia', fit(cup(48, 40, 1.05, '#7B5CFF') + T('BOM DIA!', 50, 91, 24, { font: 'Bangers', fill: '#FFD23F', sw: 5, rot: -4, ls: 1 }), 0.86, 0));
+  def('gmPagi', fit(sun(50, 28, 0.95) + T('SELAMAT', 50, 74, 20, { fill: '#fff', sw: 5 }) + T('PAGI', 50, 97, 25, { fill: '#FF9C5B', sw: 5 }), 0.84, 0));
+
+  // Good night
+  def('gnBuenas', fit(`<g transform="translate(8 -8) scale(.84)">${REG.moon}</g>` + T('BUENAS', 50, 77, 20, { fill: '#fff', sw: 5 }) + T('NOCHES', 50, 97, 20, { fill: '#FFE27A', sw: 5 }), 0.86, 0));
+  def('gnBoaNoite', fit(cat({ fur: '#4C465B', dark: '#322D3F', light: '#6D667E', expr: 'sleep', extra: T('boa noite', 50, 24, 16.5, { fill: '#FFE27A', sw: 4.5, rot: -4 }) }), 0.9, 3));
+  def('gnMalam', fit(`<g transform="translate(8 -8) scale(.84)">${REG.moon}</g>` + T('SELAMAT', 50, 77, 18.5, { fill: '#fff', sw: 5 }) + T('MALAM', 50, 97, 21, { fill: '#B9C4FF', sw: 5 }), 0.86, 0));
+
+  // Hindi
+  def('hiJanamdin', fit(`<g transform="translate(9 -9) scale(.82)">${cake()}</g>` + deva('जन्मदिन', 50, 78, 17.5, '#fff') + deva('मुबारक!', 50, 96, 18, '#FFD23F'), 0.86, 0));
+  def('hiDhanyavaad', fit(`<g transform="translate(0 -4)">${REG.heart}</g>` + deva('धन्यवाद', 50, 58, 23, '#fff', { edge: '#B5301C', shadow: '#B5301C' }), 0.9, 1));
+  def('hiNamaste', fit(person('meera', 'smile', `<path d="M43 92 C42 82 45 74 50 69 C55 74 58 82 57 92Z" fill="#F1C7A4" stroke="#DDAE88" stroke-width="1.8" stroke-linejoin="round"/><path d="M50 70 V92" stroke="#DDAE88" stroke-width="1.8"/>`) + deva('नमस्ते', 50, 106, 21, '#FFD23F'), 0.82, -3));
+  def('hiTheekHai', fit(`<g transform="translate(12 -10) scale(.78)">${thumbHand(3, -1, 1, '#1F9C8A')}</g>` + deva('ठीक है!', 50, 93, 23, '#fff'), 0.88, 0));
+  def('hiJhoothe', fit(cat({ fur: '#4C465B', dark: '#322D3F', light: '#6D667E', expr: 'smug', extra: deva('चल झूठे', 50, 24, 17.5, '#FF9DBE', { rot: -4 }) }), 0.9, 3));
+  def('hiKyaHaal', fit(dog({ fur: '#FFE7B8', dark: '#C98A3E', expr: 'cool', extra: deva('क्या हाल है?', 50, 101, 16, '#FFD23F') }), 0.83, -3));
+
   const wrap = (inner, cls, box = '0 0 100 100') =>
     `<svg class="stk ${cls || ''}" viewBox="${box}" aria-hidden="true"><g filter="url(#diecut)">${inner}</g></svg>`;
 

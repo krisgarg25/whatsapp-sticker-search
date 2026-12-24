@@ -5,6 +5,8 @@ Limits are Google Play's: app name 30 characters, short description 80, full des
 
 Written for Play search as well as for people: the phrases people type when looking for this kind of app ("sticker search", "find stickers", "sticker finder", "sound stickers", "stickers with sound", "audio stickers", "sticker maker", "WhatsApp stickers", "Hindi stickers", "animated stickers") each appear where they naturally belong, early and a few times, never as a list of keywords, which Play's metadata policy forbids. WhatsApp is named only to say what the app works with, never in the app name, and the description ends with the not-affiliated line.
 
+Other languages (Hindi, Indonesian, Arabic, Spanish, Brazilian Portuguese, Turkish) are in [listing-translations.json](listing-translations.json). Each says that the app itself is in English.
+
 ## App name
 
 ```
@@ -16,7 +18,7 @@ Sticker Search: Sound Stickers
 ## Short description
 
 ```
-Find WhatsApp stickers by text, picture or face. Make your own sound stickers.
+Find WhatsApp stickers by text, picture or face. Sound sticker maker included.
 ```
 
 ## Full description

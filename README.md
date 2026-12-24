@@ -10,13 +10,14 @@
 [![Build](https://github.com/krisgarg25/whatsapp-sticker-search/actions/workflows/build.yml/badge.svg)](https://github.com/krisgarg25/whatsapp-sticker-search/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/krisgarg25/whatsapp-sticker-search?color=1F7A6D&label=release)](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/krisgarg25/whatsapp-sticker-search/total?color=1F7A6D)](https://github.com/krisgarg25/whatsapp-sticker-search/releases)
+[![Google Play](https://img.shields.io/badge/Google%20Play-install-1F7A6D?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=app.stickerfind)
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
 ![Internet permission: none](https://img.shields.io/badge/internet%20permission-none-1F7A6D)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 [![Website](https://img.shields.io/badge/website-stickersearch.krisgarg.in-1F7A6D)](https://stickersearch.krisgarg.in/)
 
-**[⬇ Download the APK](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest)** · [Website](https://stickersearch.krisgarg.in/) · [Screenshots](#screenshots) · [Features](#features) · [Sound stickers](#sound-stickers) · [How it works](#how-it-works) · [Build](#build-from-source) · [FAQ](#faq)
+**[▶ Get it on Google Play](https://play.google.com/store/apps/details?id=app.stickerfind)** · [APK](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest) · [Website](https://stickersearch.krisgarg.in/) · [Free stickers](https://stickersearch.krisgarg.in/stickers/) · [Screenshots](#screenshots) · [Features](#features) · [Sound stickers](#sound-stickers) · [How it works](#how-it-works) · [Build](#build-from-source) · [FAQ](#faq)
 
 **⭐ If Sticker Search helps you, please [star this repo](https://github.com/krisgarg25/whatsapp-sticker-search) so more people can find it!**
 
@@ -78,6 +79,10 @@ WhatsApp now has sound stickers: stickers that play a short sound when tapped. S
 
 How WhatsApp stores and sends sound stickers, and why no app can attach one, is written up in **[docs/SOUND-STICKERS.md](docs/SOUND-STICKERS.md)**, from WhatsApp's own code and the public reports. For a step-by-step version, see the guide **[How to make WhatsApp sound stickers](https://stickersearch.krisgarg.in/sound-stickers/)**.
 
+### Free stickers and an online sticker maker
+
+The website has [free WhatsApp stickers](https://stickersearch.krisgarg.in/stickers/) to send without any app ([Happy New Year 2027](https://stickersearch.krisgarg.in/stickers/happy-new-year/), good morning, good night, birthday, Hindi), and a [sticker maker](https://stickersearch.krisgarg.in/whatsapp-sticker-maker/) that turns a photo into a sticker in the browser without uploading it. The art is drawn in [store-listing/src/stickers.js](store-listing/src/stickers.js).
+
 ### Animated stickers that still move
 
 WhatsApp only plays a sticker another app hands it if the file is exactly 512 × 512 and under 500 KB, with every frame up for at least 8 ms and the whole loop no longer than 10 s. Many stickers break those rules, especially ones made in WhatsApp's own sticker maker, and then arrive frozen on the first frame or are refused.
@@ -103,7 +108,9 @@ Sticker Search fits each sticker before it goes out, by the gentlest means that 
 
 Needs Android 10 or newer. Works with WhatsApp and WhatsApp Business.
 
-**[Download the latest release](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest)** and pick the APK for your phone:
+**[Install Sticker Search from Google Play](https://play.google.com/store/apps/details?id=app.stickerfind)**. It updates by itself.
+
+Without the Play Store, download the [latest release](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest) and pick the APK for your phone:
 
 | File | For |
 | --- | --- |
@@ -112,7 +119,7 @@ Needs Android 10 or newer. Works with WhatsApp and WhatsApp Business.
 
 Open the APK on the phone to install it; Android asks you to allow installs from the app you opened it with. Each APK is about 150 MB because the AI models are inside it, which is what lets everything run offline.
 
-The app is also in closed testing on Google Play. Or [build it from source](#build-from-source).
+Google Play signs the app with its own key, so the two can't be installed over each other: pick one and stay with it. Or [build it from source](#build-from-source).
 
 ## Quick start
 
@@ -234,7 +241,7 @@ English and Hindi. Very stylised lettering can be missed.
 It is a best guess, and more often wrong on drawn stickers than on photos. Word matches are always listed first.
 
 **Is it on Google Play?**
-It is in closed testing there. The APKs on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest) are the same app.
+Yes: [Sticker Search on Google Play](https://play.google.com/store/apps/details?id=app.stickerfind), free and without ads. The APKs on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest) are the same version.
 
 **Is there an iPhone version?**
 No. Sticker Search is Android only.

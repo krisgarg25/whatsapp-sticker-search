@@ -17,6 +17,9 @@ import json
 import os
 import re
 from pathlib import Path
+from urllib.parse import quote
+
+from sticker_pages import HUB, MAKER, NEW_YEAR, SEND
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -35,7 +38,10 @@ PUBLISHED = "2026-12-02"
 # entry say so, and the rest keep their own date rather than all looking freshly edited.
 REVISED = {
     "whatsapp-sticker-packs-and-favourites/": "2026-12-10",
-    "faq/": "2026-12-14",
+    # 24 Dec 2026: the app is public on Google Play; free stickers and the online sticker maker.
+    "faq/": "2026-12-24",
+    "download/": "2026-12-24",
+    "features/": "2026-12-24",
     # 14 Dec 2026: sending and "not playing" answers, every language version linked from every other.
     "sound-stickers/": "2026-12-14",
     "es/stickers-con-audio/": "2026-12-14",
@@ -43,7 +49,14 @@ REVISED = {
     "hi/whatsapp-sound-sticker/": "2026-12-14",
     "id/stiker-suara-whatsapp/": "2026-12-14",
     "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-14",
-    "": "2026-12-14",
+    "": "2026-12-24",
+    **{p: "2026-12-24" for p in ["stickers/", *(g["path"] for g in NEW_YEAR.values()), *(g["path"] for g in MAKER.values())]},
+}
+# Pages first published after the site was, with their own date.
+FIRST_PUBLISHED = {
+    "es/stickers-con-audio/": "2026-12-10", "pt/figurinhas-com-som/": "2026-12-10",
+    "hi/whatsapp-sound-sticker/": "2026-12-14", "id/stiker-suara-whatsapp/": "2026-12-14", "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-14",
+    **{p: "2026-12-24" for p in ["stickers/", *(g["path"] for g in NEW_YEAR.values()), *(g["path"] for g in MAKER.values())]},
 }
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
           "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
@@ -76,6 +89,17 @@ SITE_NODE = {"@type": "WebSite", "@id": HOST + "#website", "name": SITE_NAME,
 APK64 = f"{REPO}/releases/download/v{VERSION}/StickerSearch-{VERSION}-arm64.apk"
 APK32 = f"{REPO}/releases/download/v{VERSION}/StickerSearch-{VERSION}-arm32.apk"
 RELEASES = f"{REPO}/releases/latest"
+PLAY = "https://play.google.com/store/apps/details?id=app.stickerfind"
+
+
+def play(place):
+    """The Play Store listing, labelled with the page and the button, for Play Console's acquisition report.
+
+    page() swaps __PAGE__ for the page's own name.
+    """
+    return PLAY + "&amp;referrer=" + quote(f"utm_source=website&utm_medium={place}&utm_campaign=", safe="") + "__PAGE__"
+
+
 # IndexNow: a key the site publishes, so Bing, Yandex, Naver, Seznam and Yep accept its URL pings.
 INDEXNOW_KEY = "5f2c8e7a41b94d0f9a3e6c1b7d8f2a40"
 
@@ -123,6 +147,8 @@ STK_ALT = {
 
 ICON = {
     "download": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.5l15.6-9.4c.4-.2.4-.8 0-1L4.9 2.1c-.4-.3-.9 0-.9.5z"/></svg>',
+    "send": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>',
     "github": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
     "search": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>',
     "star": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',
@@ -174,13 +200,19 @@ GUIDES = [
     ("find-favourite-stickers-whatsapp/", "Find favourite stickers in WhatsApp", "The star tab, adding and removing favourites, and keeping them.", "heart", "Search"),
     ("whatsapp-sticker-size-requirements/", "WhatsApp sticker size and format", "512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.", "star", "Make and send"),
 ]
+# Things to use on the site itself, with no app: free stickers, and a sticker maker in the browser.
+STICKER_PAGES = [
+    ("stickers/", "Free WhatsApp stickers", "Original stickers to tap and send: good morning, good night, birthday, Hindi.", "heart", "Free stickers"),
+    ("stickers/happy-new-year/", "Happy New Year 2027 stickers", "Fireworks, countdowns and cats, in English and Hindi.", "faceParty", "Free stickers"),
+    ("whatsapp-sticker-maker/", "WhatsApp sticker maker online", "Turn a photo into a sticker in your browser. Nothing is uploaded.", "catLove", "Free stickers"),
+]
 PROJECT = [
-    ("download/", "Download Sticker Search", "The APK for Android 10 and newer, and how to install it.", "gift"),
+    ("download/", "Download Sticker Search", "On Google Play, or as an APK, for Android 10 and newer.", "gift"),
     ("how-it-works/", "How it works", "The on-device models and the rules behind every step.", "star"),
     ("faq/", "Questions and answers", "Everything people ask about the app and WhatsApp stickers.", "thumb"),
     ("changelog/", "What's new", "What changed in each version.", "fire"),
 ]
-NAV = [("features/", "Features"), ("sound-stickers/", "Sound stickers"), ("how-it-works/", "How it works"), ("faq/", "FAQ")]
+NAV = [("stickers/", "Free stickers"), ("whatsapp-sticker-maker/", "Sticker maker"), ("sound-stickers/", "Sound stickers"), ("features/", "The app"), ("faq/", "FAQ")]
 
 BUILT = []  # (path, [image URLs]) for the sitemap
 CARDS = []  # share pictures for store-listing/render-cards.mjs to draw
@@ -226,13 +258,13 @@ def image_object(url, caption, w, h):
 
 # The words around a page (header, footer, byline) in each language a page is written in.
 CHROME = {
-    "en": {"locale": "en_US", "skip": "Skip to content", "star_label": "Star Sticker Search on GitHub", "star": "Star", "download": "Download",
+    "en": {"locale": "en_US", "skip": "Skip to content", "star_label": "Star Sticker Search on GitHub", "star": "Star", "download": "Get the app",
            "blurb": "A free, open-source WhatsApp sticker finder and sound sticker maker for Android. Everything runs on your phone.",
            "star_line": f'<a href="{REPO}">Star it on GitHub</a> if it helps you; it is how people find it.',
            "fine": f'Sticker Search is an independent app by <a href="https://github.com/krisgarg25">Kris Garg</a>. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner. Code released under the MIT licence.',
            "by": "By", "maker": "maker of Sticker Search", "updated": "Updated", "get_app": "Get the app", "keep_reading": "Keep reading",
            "close_title": "Get Sticker Search", "close_text": "Free and open source, for Android 10 and newer. No account, no ads, no internet permission.",
-           "apk": "Download the APK", "star_btn": "Star on GitHub", "close_note": f'Like it? A star on GitHub helps other people find it. <a href="{BASE}download/">Install help</a>',
+           "play": "Get it on Google Play", "star_btn": "Star on GitHub", "close_note": f'Prefer an APK? <a href="{BASE}download/">Download it here</a>. If the app helps you, a rating on Google Play or a star on GitHub helps other people find it.',
            "home": "Home"},
     "es": {"locale": "es_ES", "skip": "Ir al contenido", "star_label": "Dar una estrella a Sticker Search en GitHub", "star": "Estrella", "download": "Descargar",
            "blurb": "Buscador de stickers de WhatsApp y creador de stickers con audio, gratis y de código abierto, para Android. Todo funciona en tu teléfono.",
@@ -240,7 +272,7 @@ CHROME = {
            "fine": f'Sticker Search es una app independiente de <a href="https://github.com/krisgarg25">Kris Garg</a>. No está afiliada a WhatsApp ni a Meta, ni cuenta con su patrocinio o aprobación. WhatsApp es una marca de su propietario. Código con licencia MIT.',
            "by": "Por", "maker": "creador de Sticker Search", "updated": "Actualizado el", "get_app": "Descargar la app", "keep_reading": "Sigue leyendo",
            "close_title": "Haz tu primer sticker con audio", "close_text": "Sticker Search es gratis, de código abierto y funciona sin internet en Android 10 o superior. La app está en inglés.",
-           "apk": "Descargar el APK", "star_btn": "Estrella en GitHub", "close_note": f'¿Te gusta? Una estrella en GitHub ayuda a que otros la encuentren. <a href="{BASE}download/">Ayuda para instalar (en inglés)</a>',
+           "play": "Descargar en Google Play", "star_btn": "Estrella en GitHub", "close_note": f'¿Te gusta? Una estrella en GitHub ayuda a que otros la encuentren. <a href="{BASE}download/">Ayuda para instalar (en inglés)</a>',
            "home": "Inicio"},
     "pt": {"locale": "pt_BR", "skip": "Ir para o conteúdo", "star_label": "Dar uma estrela ao Sticker Search no GitHub", "star": "Estrela", "download": "Baixar",
            "blurb": "Buscador de figurinhas do WhatsApp e criador de figurinhas com som, grátis e de código aberto, para Android. Tudo roda no seu celular.",
@@ -248,7 +280,7 @@ CHROME = {
            "fine": f'Sticker Search é um app independente de <a href="https://github.com/krisgarg25">Kris Garg</a>. Não é afiliado, patrocinado nem aprovado pelo WhatsApp ou pela Meta. WhatsApp é marca do seu proprietário. Código sob licença MIT.',
            "by": "Por", "maker": "criador do Sticker Search", "updated": "Atualizado em", "get_app": "Baixar o app", "keep_reading": "Continue lendo",
            "close_title": "Faça sua primeira figurinha com som", "close_text": "O Sticker Search é grátis, de código aberto e funciona sem internet no Android 10 ou mais novo. O app está em inglês.",
-           "apk": "Baixar o APK", "star_btn": "Estrela no GitHub", "close_note": f'Gostou? Uma estrela no GitHub ajuda outras pessoas a encontrar o app. <a href="{BASE}download/">Ajuda para instalar (em inglês)</a>',
+           "play": "Baixar no Google Play", "star_btn": "Estrela no GitHub", "close_note": f'Gostou? Uma estrela no GitHub ajuda outras pessoas a encontrar o app. <a href="{BASE}download/">Ajuda para instalar (em inglês)</a>',
            "home": "Início"},
     "hi": {"locale": "hi_IN", "skip": "सीधे लेख पर जाएँ", "star_label": "GitHub पर Sticker Search को स्टार दें", "star": "स्टार", "download": "डाउनलोड",
            "blurb": "Android के लिए मुफ़्त और ओपन-सोर्स WhatsApp स्टिकर सर्च और साउंड स्टिकर मेकर। सब कुछ आपके फ़ोन पर ही चलता है।",
@@ -256,7 +288,7 @@ CHROME = {
            "fine": f'Sticker Search, <a href="https://github.com/krisgarg25">Kris Garg</a> का एक स्वतंत्र ऐप है। इसका WhatsApp या Meta से कोई संबंध नहीं है, न ही उनका प्रायोजन या समर्थन। WhatsApp अपने मालिक का ट्रेडमार्क है। कोड MIT लाइसेंस के तहत है।',
            "by": "लेखक", "maker": "Sticker Search के निर्माता", "updated": "अपडेट किया गया", "get_app": "ऐप पाएँ", "keep_reading": "आगे पढ़ें",
            "close_title": "अपना पहला साउंड स्टिकर बनाइए", "close_text": "Sticker Search मुफ़्त है, ओपन-सोर्स है और Android 10 या नए फ़ोन पर बिना इंटरनेट के चलता है। ऐप अंग्रेज़ी में है।",
-           "apk": "APK डाउनलोड करें", "star_btn": "GitHub पर स्टार", "close_note": f'पसंद आया? GitHub पर एक स्टार से दूसरों को यह ऐप मिलता है। <a href="{BASE}download/">इंस्टॉल करने में मदद (अंग्रेज़ी में)</a>',
+           "play": "Google Play से पाएँ", "star_btn": "GitHub पर स्टार", "close_note": f'पसंद आया? GitHub पर एक स्टार से दूसरों को यह ऐप मिलता है। <a href="{BASE}download/">इंस्टॉल करने में मदद (अंग्रेज़ी में)</a>',
            "home": "होम"},
     "id": {"locale": "id_ID", "skip": "Langsung ke isi", "star_label": "Beri bintang Sticker Search di GitHub", "star": "Bintang", "download": "Unduh",
            "blurb": "Pencari stiker WhatsApp dan pembuat stiker suara untuk Android, gratis dan open source. Semuanya berjalan di ponselmu.",
@@ -264,7 +296,7 @@ CHROME = {
            "fine": f'Sticker Search adalah aplikasi independen buatan <a href="https://github.com/krisgarg25">Kris Garg</a>. Tidak berafiliasi dengan, disponsori, atau didukung oleh WhatsApp atau Meta. WhatsApp adalah merek dagang pemiliknya. Kode berlisensi MIT.',
            "by": "Oleh", "maker": "pembuat Sticker Search", "updated": "Diperbarui", "get_app": "Unduh aplikasinya", "keep_reading": "Baca juga",
            "close_title": "Buat stiker suara pertamamu", "close_text": "Sticker Search gratis, open source, dan berjalan tanpa internet di Android 10 ke atas. Aplikasinya berbahasa Inggris.",
-           "apk": "Unduh APK", "star_btn": "Bintang di GitHub", "close_note": f'Suka? Bintang di GitHub membantu orang lain menemukannya. <a href="{BASE}download/">Bantuan instalasi (bahasa Inggris)</a>',
+           "play": "Unduh di Google Play", "star_btn": "Bintang di GitHub", "close_note": f'Suka? Bintang di GitHub membantu orang lain menemukannya. <a href="{BASE}download/">Bantuan instalasi (bahasa Inggris)</a>',
            "home": "Beranda"},
     "ar": {"locale": "ar_AR", "skip": "انتقل إلى المحتوى", "star_label": "ضع نجمة لتطبيق Sticker Search على GitHub", "star": "نجمة", "download": "تنزيل",
            "blurb": "تطبيق مجاني ومفتوح المصدر لأندرويد للبحث في ملصقات واتساب وصنع الملصقات الصوتية. كل شيء يعمل على هاتفك.",
@@ -272,21 +304,24 @@ CHROME = {
            "fine": f'Sticker Search تطبيق مستقل من تطوير <a href="https://github.com/krisgarg25">Kris Garg</a>، ولا يتبع واتساب أو Meta ولا يحظى برعايتهما أو اعتمادهما. واتساب علامة تجارية لمالكها. الشيفرة مرخّصة بموجب MIT.',
            "by": "بقلم", "maker": "مطوّر Sticker Search", "updated": "آخر تحديث", "get_app": "نزّل التطبيق", "keep_reading": "اقرأ أيضًا",
            "close_title": "اصنع أول ملصق صوتي لك", "close_text": "Sticker Search مجاني ومفتوح المصدر ويعمل دون إنترنت على أندرويد 10 أو أحدث. واجهة التطبيق بالإنجليزية.",
-           "apk": "تنزيل ملف APK", "star_btn": "نجمة على GitHub", "close_note": f'أعجبك؟ نجمة على GitHub تساعد الآخرين على إيجاده. <a href="{BASE}download/">مساعدة التثبيت (بالإنجليزية)</a>',
+           "play": "التنزيل من Google Play", "star_btn": "نجمة على GitHub", "close_note": f'أعجبك؟ نجمة على GitHub تساعد الآخرين على إيجاده. <a href="{BASE}download/">مساعدة التثبيت (بالإنجليزية)</a>',
            "home": "الرئيسية"},
 }
 # Pages written in more than one language, so each version can point to the others (hreflang).
 # Search Console (Dec 2026): India, Indonesia, Malaysia, Spain and Latin America, Syria and Egypt bring
 # most of the sound sticker guide's impressions, so it is written in each of their languages.
 TRANSLATIONS = [{"en": "sound-stickers/", "es": "es/stickers-con-audio/", "pt": "pt/figurinhas-com-som/",
-                 "hi": "hi/whatsapp-sound-sticker/", "id": "id/stiker-suara-whatsapp/", "ar": "ar/mulsaqat-sawtiya-whatsapp/"}]
+                 "hi": "hi/whatsapp-sound-sticker/", "id": "id/stiker-suara-whatsapp/", "ar": "ar/mulsaqat-sawtiya-whatsapp/"},
+                {l: g["path"] for l, g in NEW_YEAR.items()}, {l: g["path"] for l, g in MAKER.items()}]
 LANG_EN = {"es": "Spanish", "pt": "Portuguese", "hi": "Hindi", "id": "Indonesian", "ar": "Arabic"}
 LANG_NAMES = {"en": "English", "es": "Español", "pt": "Português", "hi": "हिन्दी", "id": "Bahasa Indonesia", "ar": "العربية"}
 # What each language's sound sticker guide is called, in that language (footer, related cards, llms.txt).
 GUIDE_NAMES = {"es": "Stickers con audio en WhatsApp", "pt": "Figurinhas com som no WhatsApp", "hi": "WhatsApp साउंड स्टिकर",
                "id": "Stiker suara WhatsApp", "ar": "الملصقات الصوتية في واتساب"}
-SWITCH_TEXT = {"en": "This guide in English", "es": "Esta guía en español", "pt": "Este guia em português",
-               "hi": "यह गाइड हिन्दी में", "id": "Panduan ini dalam bahasa Indonesia", "ar": "هذا الدليل بالعربية"}
+# Every page in each language, for that language's footer and "keep reading" cards.
+LOCAL_PAGES = {l: [(TRANSLATIONS[0][l], GUIDE_NAMES[l])] + [(d[l]["path"], d[l]["name"]) for d in (NEW_YEAR, MAKER) if l in d] for l in GUIDE_NAMES}
+SWITCH_TEXT = {"en": "This page in English", "es": "Esta página en español", "pt": "Esta página em português",
+               "hi": "यह पेज हिन्दी में", "id": "Halaman ini dalam bahasa Indonesia", "ar": "هذه الصفحة بالعربية"}
 
 
 def lang_switch(path):
@@ -321,7 +356,7 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
     # The page's own share picture, drawn by render-cards.mjs; the old shared one is the fallback.
     if card:
         kicker, headline, scr, stickers = card
-        CARDS.append({"file": slug, "kicker": kicker, "title": headline, "screen": shot(scr), "stickers": stickers})
+        CARDS.append({"file": slug, "kicker": kicker, "title": headline, **({"wall": stickers} if scr is None else {"screen": shot(scr), "stickers": stickers})})
         og_image, og_alt = f"assets/cards/{slug}.jpg", f"{headline}: {kicker}"
         og_w, og_h = CARD_W, CARD_H
     else:
@@ -334,6 +369,9 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
         if live not in [s for s, _ in screens]:
             screens.append((live, htmllib.unescape(alt)))
     images = [image_object(LIVE + og_image, og_alt, og_w, og_h)] + [image_object(s, a, 720, 1560) for s, a in screens]
+    # The free stickers on the page, at the size people download.
+    images += [image_object(LIVE + "assets/stickers/" + f, htmllib.unescape(a), 512, 512)
+               for f, a in re.findall(r'<img src="[^"]+/assets/stickers/([^"]+)" width="512" height="512" alt="([^"]*)"', body)]
 
     # Questions shown on the page become FAQPage data, word for word (Bing and AI answers read it).
     qas = re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", body, flags=re.S)
@@ -351,25 +389,25 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
     ld_tags = "".join(
         f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>' for d in ld
     )
-    article_meta = (f'\n<meta property="article:published_time" content="{iso(PUBLISHED)}">'
+    article_meta = (f'\n<meta property="article:published_time" content="{iso(FIRST_PUBLISHED.get(path, PUBLISHED))}">'
                     f'\n<meta property="article:modified_time" content="{iso(updated(path))}">'
                     f'\n<meta property="article:author" content="https://github.com/krisgarg25">') if og_type == "article" else ""
-    cols = {"Search": [], "Make and send": []}
-    for p, n, _, _, col in FEATURES + GUIDES:
+    cols = {"Free stickers": [], "Search": [], "Make and send": []}
+    for p, n, _, _, col in STICKER_PAGES + FEATURES + GUIDES:
         if col in cols:
             cols[col].append(f'<li><a href="{BASE}{p}">{n}</a></li>')
     project_links = "".join(f'<li><a href="{BASE}{p}">{n}</a></li>' for p, n, _, _ in PROJECT)
     if lang == "en":
-        foot_cols = f"""<div><h2>Search</h2><ul>{"".join(cols["Search"])}<li><a href="{BASE}features/">Every feature</a></li></ul></div>
+        foot_cols = f"""<div><h2>Free stickers</h2><ul>{"".join(cols["Free stickers"])}</ul></div>
+<div><h2>Search</h2><ul>{"".join(cols["Search"])}<li><a href="{BASE}features/">Every feature</a></li></ul></div>
 <div><h2>Make and send</h2><ul>{"".join(cols["Make and send"])}</ul></div>
-<div><h2>Project</h2><ul>{project_links}<li><a href="{BASE}privacy/">Privacy policy</a></li><li><a href="{REPO}">Source code on GitHub</a></li><li><a href="{REPO}/issues">Report a problem</a></li></ul></div>"""
+<div><h2>Project</h2><ul><li><a href="{play("footer")}">Sticker Search on Google Play</a></li>{project_links}<li><a href="{BASE}privacy/">Privacy policy</a></li><li><a href="{REPO}">Source code on GitHub</a></li><li><a href="{REPO}/issues">Report a problem</a></li></ul></div>"""
     else:
-        # Guides in this language, then the English pages (named as such) for everything else.
-        own = "".join(f'<li><a href="{BASE}{p}" hreflang="{l}" lang="{l}">{n}</a></li>'
-                      for l, n in GUIDE_NAMES.items() if (p := alts.get(l)))
+        # Pages in this language, then the English ones (named as such) for everything else.
+        own = "".join(f'<li><a href="{BASE}{p}">{n}</a></li>' for p, n in LOCAL_PAGES[lang])
         foot_cols = f"""<div><h2>{c["home"]}</h2><ul>{own}<li><a href="{BASE}" hreflang="en">Sticker Search (English)</a></li></ul></div>
-<div><h2>English</h2><ul>{"".join(cols["Search"][:2])}{"".join(cols["Make and send"][:2])}</ul></div>
-<div><h2>GitHub</h2><ul><li><a href="{BASE}download/" hreflang="en">Download (English)</a></li><li><a href="{BASE}privacy/" hreflang="en">Privacy policy</a></li><li><a href="{REPO}">Source code</a></li></ul></div>"""
+<div><h2>English</h2><ul>{"".join(cols["Free stickers"][:1])}{"".join(cols["Search"][:2])}{"".join(cols["Make and send"][:2])}</ul></div>
+<div><h2>Sticker Search</h2><ul><li><a href="{play("footer")}">Google Play</a></li><li><a href="{BASE}download/" hreflang="en">APK (English)</a></li><li><a href="{BASE}privacy/" hreflang="en">Privacy policy</a></li><li><a href="{REPO}">Source code</a></li></ul></div>"""
     html = f"""<!doctype html>
 <html lang="{lang}"{' dir="rtl"' if lang in RTL else ""}>
 <head>
@@ -414,7 +452,7 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
 <a class="skip" href="#main">{c["skip"]}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="{BASE}"><img src="{BASE}assets/icon-192.png" width="38" height="38" alt="">Sticker Search</a>
-<nav class="nav" aria-label="Main"><div class="nav-links">{nav}</div><a class="btn btn--star" href="{REPO}" aria-label="{c["star_label"]}">{ICON["star"]}<span>{c["star"]}</span></a><a class="btn btn--primary" href="{BASE}download/">{c["download"]}</a></nav>
+<nav class="nav" aria-label="Main"><div class="nav-links">{nav}</div><a class="btn btn--star" href="{REPO}" aria-label="{c["star_label"]}">{ICON["star"]}<span>{c["star"]}</span></a><a class="btn btn--primary" href="{play("header")}">{c["download"]}</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -432,7 +470,7 @@ def page(path, title, description, body, ld=(), current="", og_type="website", c
 </html>
 """
     out = SITE / path / "index.html" if not path.endswith(".html") else SITE / path
-    html = curly(html.replace('loading="lazy"', 'fetchpriority="high"', 1))
+    html = curly(html.replace('loading="lazy"', 'fetchpriority="high"', 1)).replace("__PAGE__", slug)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     if index:
@@ -496,10 +534,10 @@ APP_REF = {"@id": LIVE + "#app"}
 
 def related(paths, lang="en", extra=()):
     """Cards for other pages; extra = [(path, name, line)] for pages outside the English lists."""
-    items = list(extra) + [(p, n, line) for p, n, line, _, _ in FEATURES + GUIDES] + [(p, n, line) for p, n, line, _ in PROJECT]
+    items = list(extra) + [(p, n, line) for p, n, line, _, _ in STICKER_PAGES + FEATURES + GUIDES] + [(p, n, line) for p, n, line, _ in PROJECT]
     seen = set()
     items = [(p, n, line) for p, n, line in items if p in paths and not (p in seen or seen.add(p))]
-    cards = "".join(f'<a href="{BASE}{p}"><strong>{n}</strong><span>{line}</span></a>' for p, n, line in items)
+    cards = "".join(f'<a href="{BASE}{p}"><strong>{n}</strong>{f"<span>{line}</span>" if line else ""}</a>' for p, n, line in items)
     return f'<section class="related"><h2>{CHROME[lang]["keep_reading"]}</h2><div class="cards">{cards}</div></section>'
 
 
@@ -509,7 +547,7 @@ def close_band(title=None, text=None, stickers=("kyaBaat", "catCry", "speaker", 
     row = "".join(stk(s, "", 72) for s in stickers)
     return f"""<section class="close" aria-labelledby="get"><div class="wrap">
 <div><h2 id="get">{title}</h2><p>{text}</p><div class="stk-row" aria-hidden="true">{row}</div></div>
-<div><div class="actions"><a class="btn btn--primary" href="{APK64}">{ICON["download"]} {c["apk"]}</a><a class="btn" href="{REPO}">{ICON["star"]} {c["star_btn"]}</a></div>
+<div><div class="actions"><a class="btn btn--primary" href="{play("close")}">{ICON["play"]} {c["play"]}</a><a class="btn" href="{REPO}">{ICON["star"]} {c["star_btn"]}</a></div>
 <p class="close-note">{c["close_note"]}</p></div>
 </div></section>"""
 
@@ -532,7 +570,7 @@ def article(path, crumb, h1, lead_html, body_html, aside, related_paths, close=N
 </div>
 <aside class="doc-aside" aria-label="The app">
 {aside.replace('loading="lazy"', 'fetchpriority="high"')}
-<div class="aside-cta"><a class="btn btn--primary" href="{BASE}download/">{ICON["download"]} {c["get_app"]}</a></div>
+<div class="aside-cta"><a class="btn btn--primary" href="{play("aside")}">{ICON["play"]} {c["get_app"]}</a></div>
 </aside>
 </div>
 </div></article>
@@ -642,16 +680,19 @@ guide_rows = "".join(
     for p, n, line, s, _ in GUIDES
 )
 
+HOME_STICKERS = [i for f in ("happy-new-year-2027", "good-morning-coffee", "naya-saal-mubarak", "good-night-cat", "happy-birthday-cake", "namaste", "whyyy-crying-cat", "bye-2026-ghost")
+                 for i in json.loads((ROOT / "store-listing" / "free-stickers.json").read_text(encoding="utf-8")) if i["file"] == f]
+
 home_body = f"""
 <section class="hero"><div class="wrap">
 <div>
 <h1>Find any WhatsApp sticker by typing</h1>
 <p class="lead">Search by its words, its picture, or who is in it.</p>
 <div class="actions">
-<a class="btn btn--primary" href="{APK64}">{ICON["download"]} Download for Android</a>
-<a class="btn" href="{BASE}features/">See every feature</a>
+<a class="btn btn--primary" href="{play("hero")}">{ICON["play"]} Get it on Google Play</a>
+<a class="btn" href="{BASE}stickers/">Free stickers</a>
 </div>
-<p class="small-print">Free and open source. Android 10 and newer. Works offline, with no internet permission.</p>
+<p class="small-print">Free, no ads. Android 10 and newer. Works offline, with no internet permission. <a href="{BASE}features/">See every feature</a></p>
 </div>
 {demo_html()}
 </div></section>
@@ -675,7 +716,14 @@ home_body = f"""
 </div>
 </div></section>
 
-<section class="section" aria-labelledby="sound"><div class="wrap split">
+<section class="section" aria-labelledby="free"><div class="wrap">
+<div class="section-head"><h2 id="free">Free stickers to send right now</h2>
+<p>Drawn for this site. Tap one, choose WhatsApp, done. No app needed.</p></div>
+<div class="give-row">{"".join(f'<a href="{BASE}stickers/{"happy-new-year/" if i["cat"] == "new-year" else "#" + i["cat"]}"><img src="{BASE}assets/stickers/{i["file"]}.webp" width="512" height="512" alt="{esc(i["alt"])}" loading="lazy" decoding="async"></a>' for i in HOME_STICKERS)}</div>
+<div class="actions"><a class="btn" href="{BASE}stickers/">All free stickers</a><a class="btn" href="{BASE}stickers/happy-new-year/">Happy New Year 2027 stickers</a><a class="btn" href="{BASE}whatsapp-sticker-maker/">Make one from a photo</a></div>
+</div></section>
+
+<section class="section band" aria-labelledby="sound"><div class="wrap split">
 <div class="copy">
 <h2 id="sound">Make WhatsApp stickers that play sound</h2>
 <p>Since 9 December 2026 everyone on WhatsApp can make stickers with sound. Make one from any photo or sticker you already love.</p>
@@ -689,7 +737,7 @@ home_body = f"""
 {screen("maker", "The Sticker Search sound sticker maker: a round photo sticker and a recorded sound trimmed on its wave", cls="tilt-r")}
 </div></section>
 
-<section class="section band" aria-labelledby="chat"><div class="wrap split split--flip">
+<section class="section" aria-labelledby="chat"><div class="wrap split split--flip">
 <div class="copy">
 <h2 id="chat">Right inside the chat, with your own keyboard</h2>
 <p>Select a word you typed and choose Find sticker. Pick one, and it replaces the word.</p>
@@ -737,10 +785,10 @@ app_ld = {
     "applicationSubCategory": "Sticker search and sound sticker maker",
     "softwareVersion": VERSION,
     "datePublished": iso("2026-10-14"),
-    "dateModified": iso(UPDATED),
+    "dateModified": iso("2026-12-16"),
     "url": LIVE,
-    "downloadUrl": APK64,
-    "installUrl": LIVE + "download/",
+    "downloadUrl": PLAY,
+    "installUrl": PLAY,
     "releaseNotes": LIVE + "changelog/",
     "fileSize": "150MB",
     "memoryRequirements": "About 150 MB of storage",
@@ -752,7 +800,7 @@ app_ld = {
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     "author": AUTHOR,
     "image": LIVE + "assets/icon-512.png",
-    "screenshot": [LIVE + f"assets/app/{n}.webp" for n in SCREENS_ALL],
+    "screenshot": [LIVE + shot(n) for n in SCREENS_ALL],
     "featureList": [
         "Search WhatsApp stickers by the text on them, in English and Hindi",
         "Hindi typed in Latin letters matches Devanagari stickers",
@@ -767,7 +815,7 @@ app_ld = {
         "Automatic groups, tags and shortcut words",
         "Works offline with no internet permission",
     ],
-    "sameAs": [REPO],
+    "sameAs": [PLAY, REPO],
 }
 
 home_ld = [
@@ -902,7 +950,7 @@ search_body = article(
     ("Does it work with WhatsApp Business?", "Yes, with both WhatsApp and WhatsApp Business."),
 ])}""",
     screen("words-on-it", "Searching good night finds stickers with those words on them"),
-    ["find-favourite-stickers-whatsapp/", "search-stickers-by-text/", "find-stickers-by-picture/", "send-stickers-with-any-keyboard/"],
+    ["stickers/", "find-favourite-stickers-whatsapp/", "search-stickers-by-text/", "find-stickers-by-picture/", "send-stickers-with-any-keyboard/"],
 )
 search_ld = [
     article_ld("search-whatsapp-stickers/", "How to search stickers in WhatsApp", "How to use WhatsApp's own sticker search, what it can't find, and how to find any sticker by the words on it, what it shows or who is in it.", "assets/app/search-in-chat.webp", about=APP_REF),
@@ -1138,7 +1186,7 @@ sound_body = article(
 <li>WhatsApp 2.26.46.82 for Android, read on a Galaxy S25</li>
 </ul>""",
     screen("sound-group", "The Sound group, listing the sound stickers from your chats"),
-    ["fix-frozen-animated-stickers/", "send-stickers-with-any-keyboard/", "search-stickers-by-text/", "faq/"],
+    ["stickers/", "whatsapp-sticker-maker/", "fix-frozen-animated-stickers/", "send-stickers-with-any-keyboard/", "search-stickers-by-text/", "faq/"],
     close_band("Make your first sound sticker", "Sticker Search is free, open source and works offline on Android 10 and newer.", ("speaker", "micLoud", "aaah", "kyaBaat")),
 )
 sound_ld = [
@@ -1703,7 +1751,7 @@ frozen_body = article(
 <h2>Questions</h2>
 {faq_html(FROZEN_FAQ)}""",
     screen("animated", "The Animated group, with moving and sound stickers marked"),
-    ["sound-stickers/", "send-stickers-with-any-keyboard/", "how-it-works/", "faq/"],
+    ["whatsapp-sticker-maker/", "sound-stickers/", "send-stickers-with-any-keyboard/", "how-it-works/", "faq/"],
     close_band("Send animated stickers that move", "Sticker Search fits every sticker to WhatsApp's rules before it goes out. Free, offline, open source.", ("catParty", "faceLaugh", "fire", "okBye")),
 )
 frozen_ld = [
@@ -1758,7 +1806,7 @@ packs_body = article(
 <h2>Questions</h2>
 {faq_html(PACKS_FAQ)}""",
     screen("settings", "Settings listing the WhatsApp sticker folders the app reads"),
-    ["find-favourite-stickers-whatsapp/", "search-whatsapp-stickers/", "organise-whatsapp-stickers/", "whatsapp-sticker-size-requirements/"],
+    ["stickers/", "find-favourite-stickers-whatsapp/", "search-whatsapp-stickers/", "organise-whatsapp-stickers/", "whatsapp-sticker-size-requirements/"],
 )
 packs_ld = [
     article_ld("whatsapp-sticker-packs-and-favourites/", "Where WhatsApp stores stickers on Android", "WhatsApp's sticker folders on Android: WhatsApp Stickers, WhatsApp Backup Excluded Stickers and Backups/Stickers, how to open them, and keeping favourites after a chat is deleted.", "assets/app/settings.webp", about=APP_REF),
@@ -1858,7 +1906,7 @@ fav_body = article(
 <h2 id="faq">Questions</h2>
 {faq_html(FAV_FAQ)}""",
     screen("words-on-it", "Searching good night in Sticker Search finds stickers with those words on them"),
-    ["whatsapp-sticker-packs-and-favourites/", "search-whatsapp-stickers/", "organise-whatsapp-stickers/", "send-stickers-with-any-keyboard/"],
+    ["stickers/", "whatsapp-sticker-packs-and-favourites/", "search-whatsapp-stickers/", "organise-whatsapp-stickers/", "send-stickers-with-any-keyboard/"],
 )
 fav_ld = [
     article_ld("find-favourite-stickers-whatsapp/", "How to find your favourite stickers in WhatsApp", "Where WhatsApp's favourite stickers are, how to add and remove them, where they are saved, and how to keep them after a chat is deleted.", "x", "Article", APP_REF, published=UPDATED),
@@ -1924,7 +1972,7 @@ size_body = article(
 <li>Sound limits from WABetaInfo's reports on <a href="https://wabetainfo.com/whatsapp-is-rolling-out-new-sound-sticker-messages-on-android/">sound sticker messages</a>, November 2026</li>
 </ul>""",
     screen("animated", "Animated WhatsApp stickers in Sticker Search, with play and sound marks"),
-    ["fix-frozen-animated-stickers/", "sound-stickers/", "whatsapp-sticker-packs-and-favourites/", "how-it-works/"],
+    ["whatsapp-sticker-maker/", "fix-frozen-animated-stickers/", "sound-stickers/", "whatsapp-sticker-packs-and-favourites/", "how-it-works/"],
     close_band("Send stickers that always fit", "Sticker Search fits every sticker to WhatsApp's rules before it goes out. Free, offline, open source.", ("catParty", "faceLaugh", "fire", "okBye")),
 )
 size_ld = [
@@ -1939,34 +1987,44 @@ size_ld = [
 download_body = article(
     "download/", "Download",
     "Download Sticker Search for Android",
-    f"""<div class="answer"><strong>The short answer</strong>Download <a href="{APK64}">StickerSearch-{VERSION}-arm64.apk</a> (almost every phone from the last few years) or <a href="{APK32}">StickerSearch-{VERSION}-arm32.apk</a> (older 32-bit phones), open it on the phone and allow the install. It needs Android 10 or newer and is free.</div>
-<div class="actions" style="margin-bottom:var(--space-xl)"><a class="btn btn--primary" href="{APK64}">{ICON["download"]} Download {VERSION} (arm64)</a><a class="btn" href="{APK32}">Older phones (arm32)</a></div>""",
-    f"""<h2>Which file</h2>
+    f"""<div class="answer"><strong>The short answer</strong><a href="{play("answer")}">Install Sticker Search from Google Play</a>. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, the same version is here as an APK.</div>
+<div class="actions" style="margin-bottom:var(--space-xl)"><a class="btn btn--primary" href="{play("download")}">{ICON["play"]} Get it on Google Play</a><a class="btn" href="{APK64}">{ICON["download"]} APK {VERSION} (arm64)</a></div>""",
+    f"""<h2>Google Play or the APK?</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th><a href="{play("table")}">Google Play</a></th><th>APK from GitHub</th></tr>
+<tr><td>Updates</td><td>By themselves</td><td>You download each new version</td></tr>
+<tr><td>Installing</td><td>One tap</td><td>Android asks you to allow installs from your browser first</td></tr>
+<tr><td>What you get</td><td>Version {VERSION}, for your phone's processor</td><td>Version {VERSION}, and you pick the file</td></tr>
+</table></div>
+<p>Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.</p>
+<h2>First steps</h2>
+<ol class="steps">
+<li>Open Sticker Search and tap <strong>Choose sticker folder</strong>. The picker opens on WhatsApp's sticker folder: tap <strong>Use this folder</strong>, then <strong>Allow</strong>.</li>
+<li>Your stickers are read on the phone, and you can search while they come in.</li>
+<li>In a WhatsApp chat, type a word, select it and choose <strong>Find sticker</strong>. More in <a href="{BASE}search-whatsapp-stickers/">how to search WhatsApp stickers</a>.</li>
+</ol>
+<h2 id="apk">Install the APK</h2>
 <div class="table-wrap"><table>
 <tr><th>File</th><th>For</th></tr>
 <tr><td><a href="{APK64}"><code>StickerSearch-{VERSION}-arm64.apk</code></a></td><td>Almost every phone from the last few years</td></tr>
 <tr><td><a href="{APK32}"><code>StickerSearch-{VERSION}-arm32.apk</code></a></td><td>Older 32-bit phones</td></tr>
 </table></div>
-<p>Each file is about 150 MB because the AI models are inside it. That is what lets everything run offline. Older versions and the release notes are on the <a href="{REPO}/releases">GitHub releases page</a>; what changed is on <a href="{BASE}changelog/">What's new</a>.</p>
-<h2>Install it</h2>
 <ol class="steps">
-<li>Download the APK on your phone.</li>
-<li>Open it from your notifications or the Downloads app.</li>
+<li>Download the APK on your phone and open it from your notifications or the Downloads app.</li>
 <li>Android asks to allow installs from the app you opened it with (your browser or Files). Allow it, go back and tap <strong>Install</strong>.</li>
-<li>Open Sticker Search and tap <strong>Choose sticker folder</strong>, then <strong>Use this folder</strong> and <strong>Allow</strong>.</li>
 </ol>
+<p>Older versions and the release notes are on the <a href="{REPO}/releases">GitHub releases page</a>; what changed is on <a href="{BASE}changelog/">What's new</a>.</p>
 <h2>What it needs</h2>
 <ul>
-<li>Android 10 or newer, and about 150 MB of space.</li>
+<li>Android 10 or newer.</li>
 <li>WhatsApp or WhatsApp Business.</li>
-<li>No account and no internet connection. The app has no internet permission at all.</li>
+<li>About 150 MB: the AI models that read your stickers are inside the app, which is what lets everything run offline.</li>
 </ul>
-<h2>Google Play</h2>
-<p>Sticker Search is in closed testing on Google Play. Until it opens to everyone, the APK above is the way to install it.</p>
+<p>There is no iPhone version. You can still use the <a href="{BASE}stickers/">free stickers</a> on this site on any phone.</p>
 <h2>Build it yourself</h2>
 <p>The whole app is open source. The <a href="{REPO}#build-from-source">build instructions</a> are in the README.</p>""",
-    screen("search-in-chat", "Sticker Search finding birthday stickers inside a chat"),
-    ["search-whatsapp-stickers/", "sound-stickers/", "changelog/", "privacy/"],
+    screen("search-in-chat", "Sticker Search open over a WhatsApp chat"),
+    ["search-whatsapp-stickers/", "sound-stickers/", "stickers/", "how-it-works/", "faq/"],
 )
 download_ld = [
     {**app_ld, "@id": LIVE + "download/#app"},
@@ -2044,7 +2102,7 @@ ALL_FAQ = [
         HOME_FAQ[3],
         ("Why is the app about 150 MB?", "The AI models for reading text, recognising pictures and grouping faces are inside it, so everything works offline."),
         ("Which phones does it run on?", "Android 10 and newer, on arm64 or older arm32 phones. There is no iPhone version."),
-        ("Is it on Google Play?", "It is in closed testing on Google Play. Until it opens to everyone, download the APK from this site or GitHub."),
+        ("Is it on Google Play?", f'Yes. <a href="{play("faq")}">Sticker Search is on Google Play</a>, free and without ads. The same version is also on this site and GitHub as an APK.'),
     ]),
 ]
 faq_body = f"""<article class="doc"><div class="wrap">
@@ -2146,6 +2204,171 @@ privacy_ld = [
 ]
 
 # ------------------------------------------------------------------------------------------
+# Free stickers, and the online sticker maker. Words: sticker_pages.py. Stickers: free-stickers.json,
+# drawn by store-listing/render-stickers.mjs and labelled by tag_stickers.py.
+# ------------------------------------------------------------------------------------------
+
+FREE = json.loads((ROOT / "store-listing" / "free-stickers.json").read_text(encoding="utf-8"))
+MIT = f"{REPO}/blob/main/LICENSE"
+
+
+def fill(t, lang="en"):
+    """Puts this site's addresses into words from sticker_pages.py."""
+    return t.replace("{BASE}", BASE).replace("{MAKER}", BASE + MAKER[lang]["path"])
+
+
+def sticker_grid(items, lang, eager=0):
+    """Stickers with a Send button (phones that can share a file) and a Save link (everywhere)."""
+    w = SEND[lang]
+    cells = "".join(
+        f'<li><img src="{BASE}assets/stickers/{i["file"]}.webp" width="512" height="512" alt="{esc(i["alt"])}"'
+        f'{"" if n < eager else " loading=" + chr(34) + "lazy" + chr(34)} decoding="async">'
+        f'<div class="give"><button class="btn btn--send" type="button" hidden>{ICON["send"]}{w["send"]}</button>'
+        f'<a class="btn" href="{BASE}assets/stickers/{i["file"]}.webp" download>{w["save"]}</a></div></li>'
+        for n, i in enumerate(items))
+    return f'<ul class="give-grid">{cells}</ul>'
+
+
+def send_help(lang):
+    w = SEND[lang]
+    return f"""<h2 id="send">{w["how"]}</h2>
+<h3>{w["android"]}</h3>
+<ol class="steps">{"".join(f"<li>{x}</li>" for x in w["android_steps"])}</ol>
+<h3>{w["iphone"]}</h3><p>{w["iphone_text"]}</p>
+<h3>{w["web"]}</h3><p>{w["web_text"]}</p>
+<h3>{w["keep"]}</h3><p>{w["keep_text"]}</p>"""
+
+
+def give_script(lang):
+    return f'<script src="{BASE}assets/give-stickers.js" data-failed="{esc(SEND[lang]["failed"])}" defer></script>'
+
+
+def stickers_ld(path, name, desc, items, lang, trail):
+    return [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "@id": LIVE + path + "#page", "url": LIVE + path, "name": name,
+         "description": desc, "inLanguage": lang, "datePublished": iso(FIRST_PUBLISHED[path]), "dateModified": iso(updated(path)),
+         "isPartOf": {"@id": SITE_NODE["@id"]}, "author": AUTHOR, "isAccessibleForFree": True, "license": MIT,
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [
+             {"@type": "ListItem", "position": n + 1, "item": {"@id": LIVE + f"assets/stickers/{i['file']}.webp"}} for n, i in enumerate(items)]}},
+        crumbs_ld(trail),
+    ]
+
+
+def of(cat):
+    return [i for i in FREE if i["cat"] == cat]
+
+
+hub_faq = [(q, fill(a)) for q, a in HUB["faq"]]
+HUB_ITEMS = [i for i in FREE if "en" in i.get("langs", ["en"])]
+hub_body = f"""<article class="doc"><div class="wrap">
+{crumbs_html([("", "Home"), ("stickers/", "Free stickers")])}
+<h1>Free WhatsApp stickers</h1>
+<div class="prose"><p>{len(FREE)} original stickers, drawn for this site. On Android, tap <strong>Send</strong> and choose WhatsApp: they arrive as real stickers, with no app and no watermark. <a href="#send">Help for iPhone and computers</a></p></div>
+<nav class="jump" aria-label="Kinds of stickers">{"".join(f'<a class="chip" href="#{c}">{t}</a>' for c, t in HUB["chips"])}</nav>
+{"".join(f'<section class="give-sec" id="{c}"><h2>{h}</h2><p>{fill(line)}</p>{sticker_grid([i for i in of(c) if "en" in i.get("langs", ["en"])], "en", 4 if n == 0 else 0)}</section>' for n, (c, h, line) in enumerate(HUB["sections"]))}
+<div class="prose">
+{send_help("en")}
+<h2 id="faq">Questions</h2>
+{faq_html(hub_faq)}
+{related(["whatsapp-sticker-maker/", "sound-stickers/", "search-whatsapp-stickers/", "find-favourite-stickers-whatsapp/"])}
+</div>
+</div></article>
+{close_band("Never lose a sticker again", "Sticker Search finds any sticker you were ever sent, by the words on it or what it shows. Free, for Android.")}
+{give_script("en")}"""
+hub_ld = stickers_ld("stickers/", "Free WhatsApp stickers", "Original stickers for WhatsApp, free to send and download.", HUB_ITEMS, "en",
+                     [("", "Home"), ("stickers/", "Free stickers")])
+
+
+def new_year_page(lang, g):
+    path, c = g["path"], CHROME[lang]
+    items = of("new-year")
+    mine = sorted([i for i in items if lang in i["langs"]], key=lambda i: i["langs"][0] != lang)
+    # Below the page's own language: English ones for the others, and the rest for English.
+    rest = [i for i in items if i not in mine and (lang == "en" or "en" in i["langs"])]
+    trail = [("", c["home"])] + ([("stickers/", "Free stickers")] if lang == "en" else []) + [(path, g["crumb"])]
+    here = [(p, n) for p, n in LOCAL_PAGES.get(lang, []) if p != path]
+    more = (related(["stickers/", "whatsapp-sticker-maker/", "sound-stickers/", "find-favourite-stickers-whatsapp/"]) if lang == "en"
+            else related([p for p, _ in here], lang, [(p, n, "") for p, n in here]))
+    body = f"""<article class="doc"><div class="wrap">
+{crumbs_html(trail)}
+<h1>{g["h1"]}</h1>
+<div class="prose" style="margin-top:var(--space-lg)"><div class="answer">{g["lead"]}</div></div>
+<section class="give-sec give-sec--first"><h2>{g["main"]}</h2>{sticker_grid(mine, lang, 4)}</section>
+{lang_switch(path).replace('class="', 'class="after-grid ')}
+<section class="give-sec"><h2>{g["more"]}</h2><p>{g["more_text"]}</p>{sticker_grid(rest, lang)}</section>
+<div class="prose">
+<h2>{g["tip"]}</h2><p>{g["tip_text"]}</p>
+<h2>{g["own"]}</h2><p>{fill(g["own_text"], lang)}</p>
+{send_help(lang)}
+<h2 id="faq">{g["faq_h"]}</h2>
+{faq_html([(q, fill(a, lang)) for q, a in g["faq"]])}
+{more}
+</div>
+</div></article>
+{close_band(lang=lang, stickers=("faceParty", "catParty", "fire", "star"))}
+{give_script(lang)}"""
+    return body, stickers_ld(path, g["h1"], g["desc"], mine + rest, lang, trail)
+
+
+def maker_tool(lang, g):
+    u = g["ui"]
+    js = {**g["js"], "file": "sticker"}
+    colors = [("#FFFFFF", "White"), ("#FFD23F", "Yellow"), ("#FF5C9A", "Pink"), ("#7CCBFF", "Blue"), ("#2FBF71", "Green")]
+    swatches = "".join(f'<label class="swatch" style="--c:{c}"><input type="radio" name="color" value="{c}"{" checked" if i == 1 else ""}><span class="skip">{n}</span></label>'
+                       for i, (c, n) in enumerate(colors))
+    seg = lambda name, opts: "".join(f'<label><input type="radio" name="{name}" value="{v}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, (v, t) in enumerate(opts))
+    return f"""<form class="maker" id="maker" data-words="{esc(json.dumps(js, ensure_ascii=False))}" data-sample="{BASE}assets/stk/catLove.webp">
+<div class="maker-stage"><canvas id="stage" width="512" height="512" role="img" aria-label="{esc(g["name"])}"></canvas>
+<label class="btn btn--primary maker-pick"><input id="photo" type="file" accept="image/*"><span data-change="{esc(u["change"])}">{u["pick"]}</span></label>
+<p class="maker-hint">{u["hint"]}</p></div>
+<div class="maker-set">
+<fieldset><legend>{u["shape"]}</legend><div class="seg">{seg("shape", [("circle", u["circle"]), ("rounded", u["rounded"]), ("full", u["full"])])}</div></fieldset>
+<label class="row">{u["zoom"]}<input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+<label class="row row--check"><input id="edge" type="checkbox" checked>{u["edge"]}</label>
+<label class="field">{u["words"]}<input id="words" type="text" maxlength="28" autocomplete="off" placeholder="{esc(u["words_ph"])}"></label>
+<div class="two"><fieldset><legend>{u["color"]}</legend><div class="swatches">{swatches}</div></fieldset>
+<fieldset><legend>{u["place"]}</legend><div class="seg">{seg("place", [("bottom", u["bottom"]), ("top", u["top"])])}</div></fieldset></div>
+<label class="field">{u["pack"]}<input id="pack" type="text" maxlength="40" autocomplete="off" value="Sticker Search"><small>{u["pack_note"]}</small></label>
+<div class="maker-out"><button class="btn btn--primary" id="send" type="button" hidden disabled>{ICON["send"]} {u["send"]}</button><button class="btn" id="save" type="button" disabled>{ICON["download"]} {u["save"]}</button></div>
+<p class="maker-status" id="made" role="status"></p>
+</div>
+</form>"""
+
+
+def maker_page(lang, g):
+    path, c = g["path"], CHROME[lang]
+    trail = [("", c["home"]), (path, g["crumb"])]
+    here = [(p, n) for p, n in LOCAL_PAGES.get(lang, []) if p != path]
+    more = (related(["stickers/", "stickers/happy-new-year/", "sound-stickers/", "whatsapp-sticker-size-requirements/"]) if lang == "en"
+            else related([p for p, _ in here], lang, [(p, n, "") for p, n in here]))
+    parts = "".join(f"<h2>{h}</h2>" + (f'<ol class="steps">{"".join(f"<li>{x}</li>" for x in v)}</ol>' if kind == "steps" else f"<p>{fill(v, lang)}</p>")
+                    for h, kind, v in g["sections"])
+    body = f"""<article class="doc"><div class="wrap">
+{crumbs_html(trail)}
+<h1>{g["h1"]}</h1>
+<div class="prose"><p>{g["lead"]}</p></div>
+{maker_tool(lang, g)}
+<div class="prose">
+{parts}
+<h2 id="faq">{g["faq_h"]}</h2>
+{faq_html([(q, fill(a, lang)) for q, a in g["faq"]])}
+{more}
+{lang_switch(path)}
+</div>
+</div></article>
+{close_band(lang=lang)}
+<script src="{BASE}assets/sticker-maker.js" defer></script>"""
+    ld = [
+        {"@context": "https://schema.org", "@type": "WebApplication", "@id": LIVE + path + "#tool", "name": g["name"], "url": LIVE + path,
+         "description": g["desc"], "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
+         "isAccessibleForFree": True, "inLanguage": lang, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": AUTHOR,
+         "datePublished": iso(FIRST_PUBLISHED[path]), "dateModified": iso(updated(path)), "isPartOf": {"@id": SITE_NODE["@id"]}},
+        crumbs_ld(trail),
+    ]
+    return body, ld
+
+
+# ------------------------------------------------------------------------------------------
 # Write everything
 # ------------------------------------------------------------------------------------------
 
@@ -2197,9 +2420,9 @@ page("whatsapp-sticker-size-requirements/", "WhatsApp Sticker Size & Format: 512
 page("organise-whatsapp-stickers/", "Organise WhatsApp Stickers Automatically: Groups and Tags",
      "Sticker Search sorts WhatsApp stickers into groups by itself (Animals, Food, People, Animated, Sound), with your own tags and shortcut words.",
      organise_body, organise_ld, og_type="article", card=("Groups, tags and shortcut words", "Organise WhatsApp stickers automatically", "groups", ["dogCool", "catHappy", "pizza"]))
-page("download/", "Download Sticker Search for Android (Free APK)",
-     f"Download Sticker Search {VERSION} for Android 10+: the free WhatsApp sticker search and sound sticker maker. arm64 and arm32 APKs, and how to install.",
-     download_body, download_ld, card=("Android 10 and newer · free APK", "Download Sticker Search", "search-in-chat", ["gift", "kyaBaat", "speaker"]))
+page("download/", "Download Sticker Search for Android: Google Play or APK",
+     "Get Sticker Search from Google Play, or as an APK: the free WhatsApp sticker finder and sound sticker maker for Android 10 and newer. No ads, works offline.",
+     download_body, download_ld, card=("Free on Google Play · Android 10+", "Download Sticker Search", "search-in-chat", ["gift", "kyaBaat", "speaker"]))
 page("how-it-works/", "How Sticker Search Works: On-Device OCR, CLIP and Faces",
      "How Sticker Search reads, sees and groups WhatsApp stickers on the phone: ML Kit OCR, MobileCLIP, SFace, SQLite and WhatsApp's sticker rules.",
      how_body, how_ld, current="how-it-works/", og_type="article", card=("ML Kit · MobileCLIP · SFace · SQLite", "How Sticker Search works", "privacy", ["star", "lock", "catCry"]))
@@ -2212,6 +2435,19 @@ page("changelog/", "What's New in Sticker Search (Changelog)",
 page("privacy/", "Privacy Policy – Sticker Search",
      "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it.",
      privacy_body, privacy_ld, card=("No internet permission · no account", "Sticker Search privacy policy", "privacy", ["lock", "ghost"]))
+
+page("stickers/", "Free WhatsApp Stickers: Tap to Send, No App Needed",
+     f"{len(FREE)} original WhatsApp stickers, free to send or download: Happy New Year 2027, good morning, good night, birthday, Hindi and reactions. No app, no watermark.",
+     hub_body, hub_ld, current="stickers/", card=("Tap to send · no app · no watermark", "Free WhatsApp stickers", None, ["happy-new-year-2027", "good-morning-coffee", "good-night-cat", "namaste"]))
+NY_CARD = {"en": ["happy-new-year-2027", "hny-2027-cat", "new-year-midnight-clock", "naya-saal-mubarak"], "hi": ["naya-saal-mubarak", "shubh-nav-varsh-2027", "naya-saal-wahi-chai", "hny-2027-cat"],
+           "es": ["feliz-ano-nuevo", "12-uvas-ano-nuevo", "feliz-2027", "new-year-cheers"], "pt": ["feliz-ano-novo-2027", "pula-7-ondas", "new-year-cheers", "feliz-2027"],
+           "id": ["selamat-tahun-baru-2027", "terompet-tahun-baru", "new-year-midnight-clock", "bye-2026-ghost"]}
+for _lang, _g in NEW_YEAR.items():
+    _body, _ld = new_year_page(_lang, _g)
+    page(_g["path"], _g["title"], _g["desc"], _body, _ld, lang=_lang, card=(*_g["card"], None, NY_CARD[_lang]))
+for _lang, _g in MAKER.items():
+    _body, _ld = maker_page(_lang, _g)
+    page(_g["path"], _g["title"], _g["desc"], _body, _ld, current=_g["path"], lang=_lang, card=(*_g["card"], None, ["heart-eyes-cat", "omg", "good-morning-sunflower", "bhai"]))
 
 page("404.html", "Page not found – Sticker Search", "This page doesn't exist. Find WhatsApp stickers and make sound stickers with Sticker Search.",
      f"""<section class="section"><div class="wrap"><h1>That page isn't here</h1><div class="prose" style="margin-top:var(--space-lg)"><p>Try the <a href="{BASE}">home page</a>, <a href="{BASE}features/">every feature</a>, the <a href="{BASE}sound-stickers/">sound sticker guide</a> or <a href="{BASE}download/">download the app</a>.</p></div></div></section>""",
@@ -2257,9 +2493,13 @@ llms = [f"# Sticker Search\n\n> {app_ld['description']}\n",
         f"({LIVE}whatsapp-sticker-packs-and-favourites/)",
         f"- Favourite stickers are behind the star in WhatsApp's sticker tray. ({LIVE}find-favourite-stickers-whatsapp/)",
         f"- Sticker Search finds WhatsApp stickers by the words on them (English and Hindi), by describing the picture, or by face, all on the phone, "
-        f"and helps make sound stickers. Free APK for Android 10+ at {LIVE}download/; there is no iPhone version.\n",
+        f"and helps make sound stickers. Free on Google Play for Android 10+: {PLAY} (APK at {LIVE}download/); there is no iPhone version.",
+        f"- Free stickers: original 512 × 512 WebP stickers to send or download, no app needed. ({LIVE}stickers/)",
+        f"- Online sticker maker: turns a photo into a WhatsApp sticker in the browser, without uploading it. ({LIVE}whatsapp-sticker-maker/)\n",
         "## Features\n"]
 llms += [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in FEATURES]
+llms += ["\n## Free stickers and sticker maker\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in STICKER_PAGES]
+llms += [f"- [{d[l]['name']}]({LIVE}{d[l]['path']}): in {LANG_EN[l]}" for d in (NEW_YEAR, MAKER) for l in d if l != "en"]
 llms += ["\n## WhatsApp sticker guides\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in GUIDES]
 llms += [f"- [{GUIDE_NAMES[l]}]({LIVE}{p}): the sound sticker guide in {LANG_EN[l]}" for l, p in TRANSLATIONS[0].items() if l != "en"]
 llms += ["\n## Project\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _ in PROJECT]
@@ -2271,6 +2511,8 @@ llms += [f"- [Source code]({REPO}): Kotlin, on GitHub", f"- [Sound sticker resea
     + "\n\n---\n\n".join(f"URL: {u}\n\n{t}" for u, t in FULLTEXT) + "\n", encoding="utf-8")
 (SITE / "manifest.webmanifest").write_text(json.dumps({
     "name": "Sticker Search", "short_name": "Sticker Search", "start_url": "./", "display": "browser",
+    # Chrome on Android offers the Play Store app instead of a shortcut to the site.
+    "prefer_related_applications": True, "related_applications": [{"platform": "play", "id": "app.stickerfind", "url": PLAY}],
     "background_color": "#F5EEE0", "theme_color": "#F5EEE0",
     "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}],
 }, indent=1), encoding="utf-8")

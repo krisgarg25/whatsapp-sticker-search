@@ -1,6 +1,6 @@
 # Sticker Search: every page as plain text
 
-Source: https://stickersearch.krisgarg.in/ (updated 2026-12-14). Cite the page URL given above each section.
+Source: https://stickersearch.krisgarg.in/ (updated 2026-12-24). Cite the page URL given above each section.
 
 URL: https://stickersearch.krisgarg.in/
 
@@ -11,10 +11,10 @@ Summary: Find any WhatsApp sticker by the words on it, what it shows or who's in
 
 Search by its words, its picture, or who is in it.
 
-Download for Android
-- See every feature
+Get it on Google Play
+- Free stickers
 
-Free and open source. Android 10 and newer. Works offline, with no internet permission.
+Free, no ads. Android 10 and newer. Works offline, with no internet permission. See every feature
 
 ## Three ways to find it, and stickers that talk
 
@@ -45,6 +45,21 @@ Turn a photo or sticker into a WhatsApp sound sticker with your voice or a song.
 ### Moving ones keep moving
 
 Fitted to WhatsApp's 512 × 512, 500 KB rules first, so they never arrive frozen.Why stickers freeze
+
+## Free stickers to send right now
+
+Drawn for this site. Tap one, choose WhatsApp, done. No app needed.
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+All free stickers
+- Happy New Year 2027 stickers
+- Make one from a photo
 
 ## Make WhatsApp stickers that play sound
 
@@ -143,7 +158,7 @@ Search your WhatsApp stickers: Set it up once, then find any sticker from inside
 - Private and offline: No internet permission, so nothing can leave the phone.
 - Find favourite stickers in WhatsApp: The star tab, adding and removing favourites, and keeping them.
 - WhatsApp sticker size and format: 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
-- Download Sticker Search: The APK for Android 10 and newer, and how to install it.
+- Download Sticker Search: On Google Play, or as an APK, for Android 10 and newer.
 - How it works: The on-device models and the rules behind every step.
 - Questions and answers: Everything people ask about the app and WhatsApp stickers.
 - What's new: What changed in each version.
@@ -432,7 +447,7 @@ Short answer: Since 9 December 2026 everyone on WhatsApp can make sound stickers
 
 WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, where to get more, the limits, and what to do when the sound button is missing.
 
-Esta guía en español · Este guia em português · यह गाइड हिन्दी में · Panduan ini dalam bahasa Indonesia · هذا الدليل بالعربية
+Esta página en español · Esta página em português · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · هذه الصفحة بالعربية
 
 ## What a WhatsApp sound sticker is
 
@@ -602,7 +617,7 @@ Respuesta cortaDesde el 9 de diciembre de 2026 todos pueden hacer stickers con s
 
 Los stickers de WhatsApp ya pueden sonar. Un sticker con audio se ve como cualquier otro, con un pequeño altavoz; al tocarlo suena tu voz, una risa, un trozo de canción o un efecto. Aquí tienes cómo hacerlo, dónde conseguir más, los límites y qué hacer si no ves el botón de sonido.
 
-This guide in English · Este guia em português · यह गाइड हिन्दी में · Panduan ini dalam bahasa Indonesia · هذا الدليل بالعربية
+This page in English · Esta página em português · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · هذه الصفحة بالعربية
 
 ## Cómo hacer un sticker con audio en WhatsApp
 
@@ -720,7 +735,7 @@ Resposta curtaDesde 9 de dezembro de 2026 todo mundo pode fazer figurinhas com s
 
 As figurinhas do WhatsApp agora podem tocar som. Uma figurinha com som parece uma figurinha comum, com um pequeno alto-falante; ao tocar nela, ouve-se sua voz, uma risada, um trecho de música ou um efeito. Veja como fazer, onde conseguir mais, os limites e o que fazer se o botão de som não aparece.
 
-This guide in English · Esta guía en español · यह गाइड हिन्दी में · Panduan ini dalam bahasa Indonesia · هذا الدليل بالعربية
+This page in English · Esta página en español · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · هذه الصفحة بالعربية
 
 ## Como fazer figurinha com som no WhatsApp
 
@@ -838,7 +853,7 @@ Summary: अब हर कोई WhatsApp पर आवाज़ वाला �
 
 WhatsApp स्टिकर अब बोल भी सकते हैं। साउंड स्टिकर बाक़ी स्टिकरों जैसा ही दिखता है, बस उस पर एक छोटा स्पीकर होता है; टैप करते ही आपकी आवाज़, हँसी, किसी गाने की लाइन या कोई इफ़ेक्ट बजता है। लोग इसे WhatsApp sound sticker kaise banaye लिखकर भी ढूँढते हैं। यहाँ जानिए इसे कैसे बनाएँ, कहाँ से पाएँ, इसकी सीमाएँ क्या हैं, और साउंड बटन न दिखे तो क्या करें।
 
-This guide in English · Esta guía en español · Este guia em português · Panduan ini dalam bahasa Indonesia · هذا الدليل بالعربية
+This page in English · Esta página en español · Esta página em português · Halaman ini dalam bahasa Indonesia · هذه الصفحة بالعربية
 
 ## WhatsApp में साउंड स्टिकर कैसे बनाएँ
 
@@ -954,7 +969,7 @@ Jawaban singkatSejak 9 Desember 2026 semua orang bisa membuat stiker suara di Wh
 
 Stiker WhatsApp sekarang bisa bersuara. Stiker suara terlihat seperti stiker biasa dengan ikon speaker kecil; saat diketuk, terdengar suaramu, tawa, potongan lagu, atau efek suara. Berikut cara membuatnya, tempat mendapatkannya, batasannya, dan apa yang harus dilakukan kalau tombol suara tidak ada.
 
-This guide in English · Esta guía en español · Este guia em português · यह गाइड हिन्दी में · هذا الدليل بالعربية
+This page in English · Esta página en español · Esta página em português · यह पेज हिन्दी में · هذه الصفحة بالعربية
 
 ## Cara membuat stiker suara di WhatsApp
 
@@ -1070,7 +1085,7 @@ Summary: أصبح بإمكان الجميع صنع ملصقات واتساب ب�
 
 أصبحت ملصقات واتساب تنطق. يبدو الملصق الصوتي كأي ملصق آخر مع مكبّر صوت صغير؛ وعند الضغط عليه تسمع صوتك أو ضحكة أو مقطعًا من أغنية أو مؤثرًا صوتيًا. إليك طريقة صنعه، ومن أين تحصل على المزيد، وحدوده، وما العمل إن لم يظهر زر الصوت.
 
-This guide in English · Esta guía en español · Este guia em português · यह गाइड हिन्दी में · Panduan ini dalam bahasa Indonesia
+This page in English · Esta página en español · Esta página em português · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia
 
 ## كيف تصنع ملصقًا صوتيًا في واتساب
 
@@ -1585,19 +1600,41 @@ In Settings you can choose whether the sheet over a chat opens ready to type or 
 
 URL: https://stickersearch.krisgarg.in/download/
 
-Title: Download Sticker Search for Android (Free APK)
-Summary: Download Sticker Search 0.4 for Android 10+: the free WhatsApp sticker search and sound sticker maker. arm64 and arm32 APKs, and how to install.
+Title: Download Sticker Search for Android: Google Play or APK
+Summary: Get Sticker Search from Google Play, or as an APK: the free WhatsApp sticker finder and sound sticker maker for Android 10 and newer. No ads, works offline.
 
 # Download Sticker Search for Android
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 24 December 2026.
 
-Short answer: Download StickerSearch-0.4-arm64.apk (almost every phone from the last few years) or StickerSearch-0.4-arm32.apk (older 32-bit phones), open it on the phone and allow the install. It needs Android 10 or newer and is free.
+Short answer: Install Sticker Search from Google Play. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, the same version is here as an APK.
 
-Download 0.4 (arm64)
-- Older phones (arm32)
+Get it on Google Play
+- 
 
-## Which file
+APK 0.4 (arm64)
+
+## Google Play or the APK?
+
+| | Google Play | APK from GitHub | 
+
+| Updates | By themselves | You download each new version | 
+
+| Installing | One tap | Android asks you to allow installs from your browser first | 
+
+| What you get | Version 0.4, for your phone's processor | Version 0.4, and you pick the file | 
+
+Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.
+
+## First steps
+
+- Open Sticker Search and tap Choose sticker folder. The picker opens on WhatsApp's sticker folder: tap Use this folder, then Allow.
+
+- Your stickers are read on the phone, and you can search while they come in.
+
+- In a WhatsApp chat, type a word, select it and choose Find sticker. More in how to search WhatsApp stickers.
+
+## Install the APK
 
 | File | For | 
 
@@ -1605,29 +1642,21 @@ Download 0.4 (arm64)
 
 | StickerSearch-0.4-arm32.apk | Older 32-bit phones | 
 
-Each file is about 150 MB because the AI models are inside it. That is what lets everything run offline. Older versions and the release notes are on the GitHub releases page; what changed is on What's new.
-
-## Install it
-
-- Download the APK on your phone.
-
-- Open it from your notifications or the Downloads app.
+- Download the APK on your phone and open it from your notifications or the Downloads app.
 
 - Android asks to allow installs from the app you opened it with (your browser or Files). Allow it, go back and tap Install.
 
-- Open Sticker Search and tap Choose sticker folder, then Use this folder and Allow.
+Older versions and the release notes are on the GitHub releases page; what changed is on What's new.
 
 ## What it needs
 
-- Android 10 or newer, and about 150 MB of space.
+- Android 10 or newer.
 
 - WhatsApp or WhatsApp Business.
 
-- No account and no internet connection. The app has no internet permission at all.
+- About 150 MB: the AI models that read your stickers are inside the app, which is what lets everything run offline.
 
-## Google Play
-
-Sticker Search is in closed testing on Google Play. Until it opens to everyone, the APK above is the way to install it.
+There is no iPhone version. You can still use the free stickers on this site on any phone.
 
 ## Build it yourself
 
@@ -1701,7 +1730,7 @@ Summary: Answers about searching WhatsApp stickers, favourites, sticker folders 
 
 # Questions and answers
 
-Updated 14 December 2026. Missing something? Ask on GitHub.
+Updated 24 December 2026. Missing something? Ask on GitHub.
 
 ## Searching
 
@@ -1795,7 +1824,7 @@ Q: Which phones does it run on?
 A: Android 10 and newer, on arm64 or older arm32 phones. There is no iPhone version.
 
 Q: Is it on Google Play?
-A: It is in closed testing on Google Play. Until it opens to everyone, download the APK from this site or GitHub.
+A: Yes. Sticker Search is on Google Play, free and without ads. The same version is also on this site and GitHub as an APK.
 
 ## Using the pictures on this site
 
@@ -1884,3 +1913,1053 @@ Everything the app keeps is in its own storage. Clearing the app's storage in An
 ## Changes and contact
 
 Any change to this policy will be published on this page and in the project's source code. Questions: open an issue on GitHub.
+
+---
+
+URL: https://stickersearch.krisgarg.in/stickers/
+
+Title: Free WhatsApp Stickers: Tap to Send, No App Needed
+Summary: 66 original WhatsApp stickers, free to send or download: Happy New Year 2027, good morning, good night, birthday, Hindi and reactions. No app, no watermark.
+
+# Free WhatsApp stickers
+
+66 original stickers, drawn for this site. On Android, tap Send and choose WhatsApp: they arrive as real stickers, with no app and no watermark. Help for iPhone and computers
+New Year 2027
+- Good morning
+- Good night
+- Birthday
+- Hindi
+- Reactions
+
+## Happy New Year 2027 stickers
+
+More, with Hindi, Spanish, Portuguese and Indonesian ones, on the New Year stickers page.
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+
+## Good morning stickers
+
+For the family group: suns, coffee and a very happy sunflower.
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+
+## Good night stickers
+
+Moons, stars and sleepy faces, with shubh ratri (शुभ रात्रि) too.
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+
+## Happy birthday stickers
+
+Cakes, balloons and party hats, in English and Hindi.
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+
+## Hindi stickers
+
+Kya baat hai, namaste, theek hai and the things people really say.
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+
+## Reaction stickers
+
+For when typing isn't enough.
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+
+## How to send these stickers on WhatsApp
+
+### On Android
+
+- Tap Send under a sticker.
+- Choose WhatsApp in the share menu, then the chat or chats.
+- It goes as a sticker, not as a photo, because the file is already in WhatsApp's own sticker format (512 × 512 WebP).
+
+### On iPhone
+
+Touch and hold a sticker here and save it to Photos. Then open the sticker tray in WhatsApp, choose Create sticker and pick the picture.
+
+### On a computer
+
+Click Save. In WhatsApp Web, click the plus sign beside the message box, choose New sticker and open the file.
+
+### Keep a sticker for next time
+
+Tap the sticker in the chat and add it to favourites. It then stays behind the star in your sticker tray.
+
+## Questions
+
+Q: Are these stickers free?
+A: Yes. They are drawn for this site and free to send, download and reuse under the MIT licence. There is no watermark and nothing to sign up for.
+
+Q: Do I need an app to use them?
+A: No. On Android, tap Send and choose WhatsApp. On iPhone or a computer, save the sticker and add it with WhatsApp's own sticker maker.
+
+Q: Can I add them all to WhatsApp as a pack?
+A: Not from a website: WhatsApp only takes sticker packs from apps installed on the phone. Send the ones you like to yourself with Message yourself, tap each one and add it to favourites.
+
+Q: What size are the files?
+A: Each one is a 512 × 512 WebP with a clear background and well under 100 KB, which is what WhatsApp asks of a still sticker.
+
+Q: Can I make a sticker from my own photo?
+A: Yes, with the online sticker maker on this site. It works in your browser and doesn't upload the photo.
+
+Q: How do I find a sticker again later?
+A: Add it to favourites, or search for it. Sticker Search, the free Android app behind this site, finds any sticker you have sent or received by the words on it or what it shows.
+
+---
+
+URL: https://stickersearch.krisgarg.in/stickers/happy-new-year/
+
+Title: Happy New Year 2027 WhatsApp Stickers: Free, Tap to Send
+Summary: Free Happy New Year 2027 stickers for WhatsApp: fireworks, countdown, party cats and naya saal mubarak in Hindi. Tap to send, no app and no watermark.
+
+# Happy New Year 2027 stickers for WhatsApp
+
+Tap Send, choose WhatsAppOriginal New Year stickers in English and Hindi, free and without a watermark. They arrive as real stickers, with no app to install.
+
+## New Year stickers in English and Hindi
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+
+यह पेज हिन्दी में · Esta página en español · Esta página em português · Halaman ini dalam bahasa Indonesia
+
+## In other languages
+
+Friends abroad? Feliz Año Nuevo, Feliz Ano Novo and Selamat Tahun Baru.
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+- 
+
+SendSave
+
+## Get ready before midnight
+
+WhatsApp is at its busiest around midnight on 31 December. Send the stickers you want to yourself first (search for your own name in WhatsApp and open Message yourself), tap each one and add it to favourites. At midnight they are one tap away in the sticker tray, without opening this page.
+
+## Make your own
+
+Put 2027 on a family photo with the online sticker maker. The photo stays on your phone.
+
+## How to send these stickers on WhatsApp
+
+### On Android
+
+- Tap Send under a sticker.
+- Choose WhatsApp in the share menu, then the chat or chats.
+- It goes as a sticker, not as a photo, because the file is already in WhatsApp's own sticker format (512 × 512 WebP).
+
+### On iPhone
+
+Touch and hold a sticker here and save it to Photos. Then open the sticker tray in WhatsApp, choose Create sticker and pick the picture.
+
+### On a computer
+
+Click Save. In WhatsApp Web, click the plus sign beside the message box, choose New sticker and open the file.
+
+### Keep a sticker for next time
+
+Tap the sticker in the chat and add it to favourites. It then stays behind the star in your sticker tray.
+
+## Questions
+
+Q: How do I send a New Year sticker on WhatsApp?
+A: On an Android phone, tap Send under a sticker on this page, choose WhatsApp and pick the chat. On iPhone, save the picture and choose it in WhatsApp's Create sticker.
+
+Q: Are the stickers free?
+A: Yes, all of them, with no watermark. They were drawn for this site and are released under the MIT licence.
+
+Q: Can I get New Year stickers with sound?
+A: WhatsApp adds sound only in its own sticker maker: save a sticker from this page, open Create sticker in WhatsApp, choose it and tap the sound button. The sound sticker guide has every step.
+
+---
+
+URL: https://stickersearch.krisgarg.in/hi/naya-saal-stickers/
+
+Title: नया साल मुबारक स्टिकर 2027: WhatsApp के लिए मुफ़्त
+Summary: WhatsApp के लिए नया साल 2027 के मुफ़्त स्टिकर: नया साल मुबारक, शुभ नव वर्ष, वही चाय और आतिशबाज़ी। भेजें दबाइए, न ऐप चाहिए, न वॉटरमार्क।
+
+# नया साल 2027 के WhatsApp स्टिकर
+
+भेजें दबाइए, WhatsApp चुनिएहिन्दी में नए साल के स्टिकर, इसी साइट के लिए बनाए गए। मुफ़्त, बिना वॉटरमार्क और बिना कोई ऐप इंस्टॉल किए।
+
+## नया साल मुबारक, शुभ नव वर्ष
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+
+This page in English · Esta página en español · Esta página em português · Halaman ini dalam bahasa Indonesia
+
+## अंग्रेज़ी में
+
+Happy New Year वाले स्टिकर भी यहीं हैं।
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+- 
+
+भेजेंसेव करें
+
+## रात 12 बजे से पहले तैयारी
+
+31 दिसंबर की आधी रात को WhatsApp पर सबसे ज़्यादा भीड़ होती है। जो स्टिकर पसंद हों, उन्हें पहले ख़ुद को भेज लें, हर एक पर टैप करें और फ़ेवरेट में जोड़ लें। फिर 12 बजते ही वे स्टिकर ट्रे में एक टैप पर मिलेंगे।
+
+## अपना स्टिकर बनाइए
+
+परिवार की फ़ोटो पर 2027 लिखकर स्टिकर बनाइए, ऑनलाइन स्टिकर मेकर से। फ़ोटो आपके फ़ोन में ही रहती है।
+
+## ये स्टिकर WhatsApp पर कैसे भेजें
+
+### Android पर
+
+- स्टिकर के नीचे भेजें दबाएँ।
+- शेयर मेन्यू में WhatsApp चुनें, फिर चैट चुनें।
+- यह फ़ोटो नहीं, स्टिकर बनकर जाता है, क्योंकि फ़ाइल पहले से WhatsApp के स्टिकर फ़ॉर्मैट (512 × 512 WebP) में है।
+
+### iPhone पर
+
+यहाँ स्टिकर को दबाकर रखें और Photos में सेव करें। फिर WhatsApp की स्टिकर ट्रे खोलें, स्टिकर बनाने का विकल्प चुनें और यह तस्वीर चुनें।
+
+### कंप्यूटर पर
+
+सेव करें पर क्लिक करें। WhatsApp Web में मैसेज बॉक्स के पास प्लस पर क्लिक करके नया स्टिकर चुनें और यह फ़ाइल खोलें।
+
+### स्टिकर अगली बार के लिए रखें
+
+चैट में स्टिकर पर टैप करें और उसे फ़ेवरेट में जोड़ें। फिर वह स्टिकर ट्रे में स्टार के पीछे मिलेगा।
+
+## सवाल-जवाब
+
+Q: WhatsApp पर नए साल का स्टिकर कैसे भेजें?
+A: Android फ़ोन पर इस पेज में स्टिकर के नीचे भेजें दबाएँ, WhatsApp चुनें और चैट चुनें। iPhone पर तस्वीर सेव करें और WhatsApp में स्टिकर बनाते समय उसे चुनें।
+
+Q: क्या ये स्टिकर मुफ़्त हैं?
+A: हाँ, सभी मुफ़्त हैं और किसी पर वॉटरमार्क नहीं है। ये इसी साइट के लिए बनाए गए हैं और MIT लाइसेंस के तहत हैं।
+
+Q: क्या आवाज़ वाला नए साल का स्टिकर बन सकता है?
+A: हाँ, WhatsApp के अपने स्टिकर मेकर में: यहाँ से स्टिकर सेव करें, WhatsApp में स्टिकर बनाते समय उसे चुनें और साउंड बटन दबाएँ। पूरा तरीक़ा साउंड स्टिकर गाइड में है।
+
+---
+
+URL: https://stickersearch.krisgarg.in/es/stickers-ano-nuevo/
+
+Title: Stickers de Año Nuevo 2027 para WhatsApp, gratis y sin app
+Summary: Stickers de Feliz Año Nuevo 2027 para WhatsApp: fuegos artificiales, las 12 uvas, cuenta atrás y brindis. Toca y envía, gratis, sin app y sin marca de agua.
+
+# Stickers de Año Nuevo 2027 para WhatsApp
+
+Toca Enviar y elige WhatsAppStickers originales de Feliz Año Nuevo, gratis y sin marca de agua. Llegan como stickers de verdad y no hay que instalar nada.
+
+## ¡Feliz Año Nuevo!
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+
+This page in English · यह पेज हिन्दी में · Esta página em português · Halaman ini dalam bahasa Indonesia
+
+## En inglés
+
+Para los amigos de fuera, los de Happy New Year.
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+- 
+
+EnviarGuardar
+
+## Prepáralos antes de las doce
+
+WhatsApp va más cargado que nunca en la medianoche del 31 de diciembre. Envíate antes a ti mismo los stickers que quieras, toca cada uno y añádelo a favoritos. Con las uvas en la mano, los tendrás a un toque en el panel de stickers.
+
+## Haz el tuyo
+
+Pon 2027 en una foto de la familia con el creador de stickers online. La foto no sale de tu teléfono.
+
+## Cómo enviar estos stickers por WhatsApp
+
+### En Android
+
+- Toca Enviar debajo de un sticker.
+- Elige WhatsApp en el menú de compartir y después el chat o los chats.
+- Llega como sticker y no como foto, porque el archivo ya está en el formato de stickers de WhatsApp (WebP de 512 × 512).
+
+### En iPhone
+
+Mantén pulsado un sticker y guárdalo en Fotos. Después abre los stickers en WhatsApp, elige Crear sticker y selecciona la imagen.
+
+### En el ordenador
+
+Haz clic en Guardar. En WhatsApp Web, pulsa el signo más junto al mensaje, elige nuevo sticker y abre el archivo.
+
+### Guarda el sticker para la próxima vez
+
+Toca el sticker en el chat y añádelo a favoritos. Se queda en la estrella de tu panel de stickers.
+
+## Preguntas
+
+Q: ¿Cómo envío un sticker de Año Nuevo por WhatsApp?
+A: En Android, toca Enviar debajo de un sticker de esta página, elige WhatsApp y el chat. En iPhone, guarda la imagen y selecciónala en Crear sticker, dentro de WhatsApp.
+
+Q: ¿Son gratis?
+A: Sí, todos, y sin marca de agua. Están dibujados para esta web y se publican con licencia MIT.
+
+Q: ¿Puedo hacer un sticker de Año Nuevo con audio?
+A: Sí, en el creador de WhatsApp: guarda un sticker de esta página, ábrelo en Crear sticker y toca el botón de sonido. Los pasos están en la guía de stickers con audio.
+
+---
+
+URL: https://stickersearch.krisgarg.in/pt/figurinhas-ano-novo/
+
+Title: Figurinhas de Ano Novo 2027 para WhatsApp, grátis e sem app
+Summary: Figurinhas de Feliz Ano Novo 2027 para WhatsApp: fogos, contagem regressiva, brinde e pular 7 ondas. Toque e envie, grátis, sem app e sem marca d'água.
+
+# Figurinhas de Ano Novo 2027 para WhatsApp
+
+Toque em Enviar e escolha o WhatsAppFigurinhas originais de Feliz Ano Novo, grátis e sem marca d'água. Elas chegam como figurinha de verdade, sem instalar nada.
+
+## Feliz Ano Novo!
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+
+This page in English · यह पेज हिन्दी में · Esta página en español · Halaman ini dalam bahasa Indonesia
+
+## Em inglês
+
+Para os amigos de fora, as de Happy New Year.
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+- 
+
+EnviarSalvar
+
+## Deixe tudo pronto antes da virada
+
+O WhatsApp fica mais cheio do que nunca à meia-noite de 31 de dezembro. Mande antes para você mesmo as figurinhas que quiser, toque em cada uma e adicione aos favoritos. Na hora da virada elas ficam a um toque, no painel de figurinhas.
+
+## Faça a sua
+
+Coloque 2027 numa foto da família com o criador de figurinhas online. A foto não sai do seu celular.
+
+## Como enviar estas figurinhas no WhatsApp
+
+### No Android
+
+- Toque em Enviar embaixo da figurinha.
+- Escolha o WhatsApp no menu de compartilhar e depois a conversa ou as conversas.
+- Ela chega como figurinha, e não como foto, porque o arquivo já está no formato de figurinha do WhatsApp (WebP de 512 × 512).
+
+### No iPhone
+
+Toque e segure a figurinha e salve em Fotos. Depois abra as figurinhas no WhatsApp, escolha Criar figurinha e selecione a imagem.
+
+### No computador
+
+Clique em Salvar. No WhatsApp Web, clique no sinal de mais ao lado da mensagem, escolha nova figurinha e abra o arquivo.
+
+### Guarde a figurinha para a próxima vez
+
+Toque na figurinha na conversa e adicione aos favoritos. Ela fica na estrela do seu painel de figurinhas.
+
+## Perguntas
+
+Q: Como envio uma figurinha de Ano Novo no WhatsApp?
+A: No Android, toque em Enviar embaixo de uma figurinha desta página, escolha o WhatsApp e a conversa. No iPhone, salve a imagem e selecione-a em Criar figurinha, dentro do WhatsApp.
+
+Q: As figurinhas são grátis?
+A: Sim, todas, e sem marca d'água. Foram desenhadas para este site e têm licença MIT.
+
+Q: Dá para fazer figurinha de Ano Novo com som?
+A: Sim, no criador do WhatsApp: salve uma figurinha desta página, abra-a em Criar figurinha e toque no botão de som. O passo a passo está no guia de figurinhas com som.
+
+---
+
+URL: https://stickersearch.krisgarg.in/id/stiker-tahun-baru/
+
+Title: Stiker Tahun Baru 2027 untuk WhatsApp, Gratis Tanpa Aplikasi
+Summary: Stiker WA Selamat Tahun Baru 2027: kembang api, terompet, hitung mundur dan kucing pesta. Ketuk lalu kirim, gratis, tanpa aplikasi dan tanpa watermark.
+
+# Stiker Tahun Baru 2027 untuk WhatsApp
+
+Ketuk Kirim, pilih WhatsAppStiker Selamat Tahun Baru buatan sendiri, gratis dan tanpa watermark. Terkirim sebagai stiker sungguhan, tanpa memasang aplikasi.
+
+## Selamat Tahun Baru!
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+
+This page in English · यह पेज हिन्दी में · Esta página en español · Esta página em português
+
+## Dalam bahasa Inggris
+
+Ada juga yang bertuliskan Happy New Year.
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+- 
+
+KirimSimpan
+
+## Siapkan sebelum tengah malam
+
+WhatsApp paling ramai pada tengah malam 31 Desember. Kirim dulu stiker yang kamu suka ke dirimu sendiri, ketuk satu per satu, lalu tambahkan ke favorit. Saat pergantian tahun, semuanya tinggal satu ketukan di panel stiker.
+
+## Buat stikermu sendiri
+
+Tulis 2027 di foto keluarga dengan pembuat stiker online. Fotonya tetap di ponselmu.
+
+## Cara mengirim stiker ini di WhatsApp
+
+### Di Android
+
+- Ketuk Kirim di bawah stiker.
+- Pilih WhatsApp di menu berbagi, lalu pilih chatnya.
+- Stiker terkirim sebagai stiker, bukan foto, karena filenya sudah dalam format stiker WhatsApp (WebP 512 × 512).
+
+### Di iPhone
+
+Tekan lama stikernya, lalu simpan ke Foto. Setelah itu buka panel stiker di WhatsApp, pilih menu buat stiker, dan pilih gambar tadi.
+
+### Di komputer
+
+Klik Simpan. Di WhatsApp Web, klik tanda plus di samping kotak pesan, pilih stiker baru, lalu buka filenya.
+
+### Simpan stiker untuk dipakai lagi
+
+Ketuk stiker di chat, lalu tambahkan ke favorit. Stiker itu akan ada di balik tanda bintang di panel stiker.
+
+## Pertanyaan
+
+Q: Bagaimana cara mengirim stiker Tahun Baru di WhatsApp?
+A: Di Android, ketuk Kirim di bawah stiker di halaman ini, pilih WhatsApp, lalu pilih chatnya. Di iPhone, simpan gambarnya lalu pilih gambar itu saat membuat stiker di WhatsApp.
+
+Q: Apakah stikernya gratis?
+A: Ya, semuanya, dan tanpa watermark. Stiker ini digambar untuk situs ini dan berlisensi MIT.
+
+Q: Bisakah membuat stiker Tahun Baru bersuara?
+A: Bisa, di pembuat stiker WhatsApp: simpan stiker dari halaman ini, pilih saat membuat stiker, lalu ketuk tombol suara. Langkah lengkapnya ada di panduan stiker suara.
+
+---
+
+URL: https://stickersearch.krisgarg.in/whatsapp-sticker-maker/
+
+Title: WhatsApp Sticker Maker Online: Free, Photo to Sticker
+Summary: Make a WhatsApp sticker from a photo in your browser: crop it, add a white edge and words, and send it straight to a chat. Free, no app, nothing uploaded.
+
+# WhatsApp sticker maker
+
+Pick a photo, frame it, add a few words and send it to WhatsApp as a real sticker. It all happens in your browser: the photo is never uploaded.
+
+Choose a photo
+
+Drag to move, pinch or slide to zoom
+
+ShapeCircleRoundedWhole picture
+Zoom
+White edge
+Words on it
+Colour of the wordsWhiteYellowPinkBlueGreen
+PlaceBottomTop
+Pack nameWhatsApp shows this when someone taps the sticker.
+
+Send to WhatsApp
+
+Save sticker
+
+## How to make a WhatsApp sticker from a photo
+- Tap Choose a photo. A PNG with a clear background works too: pick Whole picture and the white edge follows its outline.
+- Drag the picture and zoom until the face or the joke fills the frame.
+- Add words if you like. Short ones read best at sticker size.
+- On Android, tap Send to WhatsApp, choose WhatsApp and pick the chat. It arrives as a sticker.
+
+## On iPhone or a computer
+
+On iPhone, WhatsApp's own maker is the simplest: open the sticker tray, choose Create sticker and pick a photo. On a computer, tap Save sticker, then in WhatsApp Web click the plus sign beside the message box, choose New sticker and open the file.
+
+## What the file is
+
+A 512 × 512 WebP under 100 KB with a small clear margin, as WhatsApp asks of a still sticker. The full list is in WhatsApp sticker size and format.
+
+## Want it to talk?
+
+Stickers with sound need WhatsApp's own maker for the last step. The free Sticker Search app prepares the picture and the sound on Android and shows the taps.
+
+## Questions
+
+Q: Is my photo uploaded anywhere?
+A: No. The sticker is drawn by your browser on your own phone or computer. This site has no server that could receive the photo, and no analytics.
+
+Q: Is there a watermark?
+A: No. The only label is the pack name, which WhatsApp shows when someone taps the sticker. You can change it or clear it.
+
+Q: Can I make an animated sticker here?
+A: Not here: this maker is for still pictures. In WhatsApp, choose a video in Create sticker to make an animated one.
+
+Q: Why does my sticker arrive as a photo?
+A: WhatsApp only takes a shared picture as a sticker if it is a 512 × 512 WebP. This maker saves exactly that, so send the file as it is, without editing it in between.
+
+यह पेज हिन्दी में · Esta página en español · Esta página em português · Halaman ini dalam bahasa Indonesia
+
+---
+
+URL: https://stickersearch.krisgarg.in/hi/whatsapp-sticker-maker/
+
+Title: WhatsApp स्टिकर मेकर ऑनलाइन: फ़ोटो से मुफ़्त स्टिकर बनाएँ
+Summary: अपनी फ़ोटो से ब्राउज़र में ही WhatsApp स्टिकर बनाएँ: काटें, सफ़ेद किनारा और शब्द जोड़ें, सीधे चैट में भेजें। मुफ़्त, बिना ऐप, फ़ोटो अपलोड नहीं होती।
+
+# WhatsApp स्टिकर मेकर
+
+फ़ोटो चुनिए, फ़्रेम कीजिए, कुछ शब्द लिखिए और असली स्टिकर बनाकर WhatsApp पर भेजिए। सब कुछ आपके ब्राउज़र में होता है: फ़ोटो कहीं अपलोड नहीं होती।
+
+फ़ोटो चुनें
+
+खिसकाने के लिए खींचें, ज़ूम के लिए दो उँगलियाँ या स्लाइडर
+
+आकारगोलगोल कोनेपूरी तस्वीर
+ज़ूम
+सफ़ेद किनारा
+स्टिकर पर शब्द
+शब्दों का रंगWhiteYellowPinkBlueGreen
+जगहनीचेऊपर
+पैक का नामस्टिकर पर टैप करने पर WhatsApp यह नाम दिखाता है।
+
+WhatsApp पर भेजें
+
+स्टिकर सेव करें
+
+## फ़ोटो से WhatsApp स्टिकर कैसे बनाएँ
+- फ़ोटो चुनें दबाएँ। साफ़ बैकग्राउंड वाली PNG भी चलेगी: पूरी तस्वीर चुनें, सफ़ेद किनारा उसी की बनावट पर चलेगा।
+- तस्वीर को खींचकर और ज़ूम करके चेहरा फ़्रेम में लाएँ।
+- चाहें तो हिन्दी या अंग्रेज़ी में कुछ शब्द लिखें। छोटे शब्द सबसे साफ़ दिखते हैं।
+- Android पर WhatsApp पर भेजें दबाएँ, WhatsApp चुनें और चैट चुनें। यह स्टिकर बनकर पहुँचता है।
+
+## iPhone या कंप्यूटर पर
+
+iPhone पर WhatsApp का अपना स्टिकर मेकर सबसे आसान है: स्टिकर ट्रे खोलें और फ़ोटो से स्टिकर बनाएँ। कंप्यूटर पर स्टिकर सेव करें दबाएँ, फिर WhatsApp Web में प्लस पर क्लिक करके नया स्टिकर चुनें और फ़ाइल खोलें।
+
+## आवाज़ वाला स्टिकर चाहिए?
+
+आवाज़ जोड़ने का आख़िरी क़दम WhatsApp के अपने मेकर में होता है। पूरा तरीक़ा साउंड स्टिकर गाइड में है।
+
+## सवाल-जवाब
+
+Q: क्या मेरी फ़ोटो कहीं अपलोड होती है?
+A: नहीं। स्टिकर आपका ब्राउज़र आपके ही फ़ोन या कंप्यूटर पर बनाता है। इस साइट के पास फ़ोटो लेने वाला कोई सर्वर नहीं है।
+
+Q: क्या वॉटरमार्क आता है?
+A: नहीं। सिर्फ़ पैक का नाम जुड़ता है, जो स्टिकर पर टैप करने पर दिखता है। आप उसे बदल या हटा सकते हैं।
+
+Q: मेरा स्टिकर फ़ोटो बनकर क्यों जाता है?
+A: WhatsApp शेयर की गई तस्वीर को तभी स्टिकर मानता है जब वह 512 × 512 WebP हो। यहाँ से ठीक वैसी ही फ़ाइल बनती है, इसलिए उसे बीच में एडिट किए बिना भेजें।
+
+This page in English · Esta página en español · Esta página em português · Halaman ini dalam bahasa Indonesia
+
+---
+
+URL: https://stickersearch.krisgarg.in/es/crear-stickers-whatsapp/
+
+Title: Crear stickers para WhatsApp online, gratis y sin app
+Summary: Convierte una foto en un sticker de WhatsApp desde el navegador: recórtala, ponle borde blanco y texto, y envíala al chat. Gratis, sin app y sin subir la foto.
+
+# Crear stickers para WhatsApp
+
+Elige una foto, encuádrala, escribe algo y envíala a WhatsApp como un sticker de verdad. Todo ocurre en tu navegador: la foto no se sube a ningún sitio.
+
+Elegir una foto
+
+Arrastra para mover, pellizca o desliza para ampliar
+
+FormaCírculoRedondeadoImagen entera
+Zoom
+Borde blanco
+Texto
+Color del textoWhiteYellowPinkBlueGreen
+PosiciónAbajoArriba
+Nombre del paqueteWhatsApp lo muestra cuando alguien toca el sticker.
+
+Enviar a WhatsApp
+
+Guardar sticker
+
+## Cómo hacer un sticker de WhatsApp con una foto
+- Toca Elegir una foto. También sirve un PNG con fondo transparente: elige Imagen entera y el borde blanco sigue su contorno.
+- Arrastra la imagen y amplía hasta que la cara llene el marco.
+- Escribe algo si quieres. Los textos cortos se leen mejor.
+- En Android, toca Enviar a WhatsApp, elige WhatsApp y el chat. Llega como sticker.
+
+## En iPhone o en el ordenador
+
+En iPhone lo más fácil es el creador de WhatsApp: abre los stickers, elige Crear sticker y selecciona una foto. En el ordenador, toca Guardar sticker y, en WhatsApp Web, pulsa el signo más, elige nuevo sticker y abre el archivo.
+
+## ¿Lo quieres con audio?
+
+El sonido solo se puede añadir en el creador de WhatsApp. Los pasos están en la guía de stickers con audio.
+
+## Preguntas
+
+Q: ¿Se sube mi foto a internet?
+A: No. El sticker lo dibuja tu navegador, en tu teléfono u ordenador. Esta web no tiene ningún servidor que pueda recibir la foto.
+
+Q: ¿Lleva marca de agua?
+A: No. Solo lleva el nombre del paquete, que WhatsApp muestra al tocar el sticker. Puedes cambiarlo o borrarlo.
+
+Q: ¿Por qué mi sticker llega como foto?
+A: WhatsApp solo trata una imagen compartida como sticker si es un WebP de 512 × 512. Es justo lo que se guarda aquí, así que envía el archivo tal cual, sin editarlo antes.
+
+This page in English · यह पेज हिन्दी में · Esta página em português · Halaman ini dalam bahasa Indonesia
+
+---
+
+URL: https://stickersearch.krisgarg.in/pt/criar-figurinhas-whatsapp/
+
+Title: Criar figurinhas para WhatsApp online, grátis e sem app
+Summary: Transforme uma foto em figurinha do WhatsApp no navegador: recorte, ponha borda branca e texto e envie direto na conversa. Grátis, sem app e sem subir a foto.
+
+# Criar figurinhas para WhatsApp
+
+Escolha uma foto, enquadre, escreva algo e mande no WhatsApp como figurinha de verdade. Tudo acontece no seu navegador: a foto não é enviada para nenhum site.
+
+Escolher uma foto
+
+Arraste para mover, use dois dedos ou o controle para dar zoom
+
+FormatoCírculoArredondadoImagem inteira
+Zoom
+Borda branca
+Texto
+Cor do textoWhiteYellowPinkBlueGreen
+PosiçãoEmbaixoEm cima
+Nome do pacoteO WhatsApp mostra este nome quando alguém toca na figurinha.
+
+Enviar no WhatsApp
+
+Salvar figurinha
+
+## Como fazer figurinha do WhatsApp com uma foto
+- Toque em Escolher uma foto. Um PNG com fundo transparente também serve: escolha Imagem inteira e a borda branca acompanha o contorno.
+- Arraste a imagem e dê zoom até o rosto preencher o quadro.
+- Escreva algo se quiser. Textos curtos ficam mais legíveis.
+- No Android, toque em Enviar no WhatsApp, escolha o WhatsApp e a conversa. Ela chega como figurinha.
+
+## No iPhone ou no computador
+
+No iPhone o mais simples é o criador do próprio WhatsApp: abra as figurinhas, escolha Criar figurinha e selecione uma foto. No computador, toque em Salvar figurinha e, no WhatsApp Web, clique no sinal de mais, escolha nova figurinha e abra o arquivo.
+
+## Quer com som?
+
+O som só pode ser colocado no criador do WhatsApp. O passo a passo está no guia de figurinhas com som.
+
+## Perguntas
+
+Q: Minha foto é enviada para a internet?
+A: Não. Quem desenha a figurinha é o seu navegador, no seu celular ou computador. Este site não tem servidor que possa receber a foto.
+
+Q: Tem marca d'água?
+A: Não. Só vai o nome do pacote, que o WhatsApp mostra ao tocar na figurinha. Você pode trocar ou apagar.
+
+Q: Por que minha figurinha chega como foto?
+A: O WhatsApp só trata uma imagem compartilhada como figurinha se for um WebP de 512 × 512. É exatamente o que é salvo aqui, então envie o arquivo sem editar antes.
+
+This page in English · यह पेज हिन्दी में · Esta página en español · Halaman ini dalam bahasa Indonesia
+
+---
+
+URL: https://stickersearch.krisgarg.in/id/buat-stiker-wa/
+
+Title: Buat Stiker WA Online dari Foto, Gratis Tanpa Aplikasi
+Summary: Ubah foto jadi stiker WhatsApp langsung di browser: potong, beri tepi putih dan tulisan, lalu kirim ke chat. Gratis, tanpa aplikasi, foto tidak diunggah.
+
+# Buat stiker WhatsApp
+
+Pilih foto, atur posisinya, tambahkan tulisan, lalu kirim ke WhatsApp sebagai stiker sungguhan. Semuanya berjalan di browsermu: fotonya tidak diunggah ke mana pun.
+
+Pilih foto
+
+Geser untuk memindahkan, cubit atau geser bilah untuk memperbesar
+
+BentukLingkaranSudut bulatGambar utuh
+Zoom
+Tepi putih
+Tulisan
+Warna tulisanWhiteYellowPinkBlueGreen
+PosisiBawahAtas
+Nama paketWhatsApp menampilkan nama ini saat stiker diketuk.
+
+Kirim ke WhatsApp
+
+Simpan stiker
+
+## Cara membuat stiker WA dari foto
+- Ketuk Pilih foto. PNG dengan latar transparan juga bisa: pilih Gambar utuh dan tepi putihnya mengikuti bentuk gambar.
+- Geser dan perbesar sampai wajahnya memenuhi bingkai.
+- Tambahkan tulisan kalau mau. Tulisan pendek paling mudah dibaca.
+- Di Android, ketuk Kirim ke WhatsApp, pilih WhatsApp, lalu pilih chatnya. Hasilnya terkirim sebagai stiker.
+
+## Di iPhone atau komputer
+
+Di iPhone, cara termudah adalah pembuat stiker bawaan WhatsApp: buka panel stiker, pilih menu buat stiker, lalu pilih foto. Di komputer, ketuk Simpan stiker, lalu di WhatsApp Web klik tanda plus, pilih stiker baru, dan buka filenya.
+
+## Mau yang bersuara?
+
+Suara hanya bisa ditambahkan di pembuat stiker WhatsApp. Langkahnya ada di panduan stiker suara.
+
+## Pertanyaan
+
+Q: Apakah foto saya diunggah?
+A: Tidak. Stikernya digambar oleh browser di ponsel atau komputermu sendiri. Situs ini tidak punya server yang bisa menerima foto.
+
+Q: Ada watermark?
+A: Tidak. Yang disertakan hanya nama paket, yang ditampilkan WhatsApp saat stiker diketuk. Kamu bisa mengganti atau menghapusnya.
+
+Q: Kenapa stiker saya terkirim sebagai foto?
+A: WhatsApp hanya menganggap gambar yang dibagikan sebagai stiker kalau berupa WebP 512 × 512. Itulah yang disimpan di sini, jadi kirim filenya apa adanya tanpa diedit dulu.
+
+This page in English · यह पेज हिन्दी में · Esta página en español · Esta página em português
