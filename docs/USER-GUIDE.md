@@ -11,7 +11,7 @@ Everything the app does, screen by screen. For a shorter introduction, see the [
 
 ## Set up (once)
 
-Needs Android 10 or newer. Use the `arm64` APK on current phones and the `arm32` one on older 32-bit phones. Each is about 150 MB because the models are inside it.
+Needs Android 10 or newer. Install it from [Google Play](https://play.google.com/store/apps/details?id=app.stickerfind), which picks the right version for your phone and keeps it updated. If you use the APKs from GitHub instead, take `arm64` on current phones and `arm32` on older 32-bit ones; each is about 150 MB because the models are inside it.
 
 1. Open **Sticker Search** and tap **Choose sticker folder** on the welcome screen. The folder picker opens on `Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers`; tap **Use this folder**, then **Allow**.
 2. **Turn on the sticker keyboard.** You won't type on it; it is what Android requires to put a picture into another app's message box.
