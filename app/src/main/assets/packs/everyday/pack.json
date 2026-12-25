@@ -1,0 +1,126 @@
+{
+ "id": "everyday",
+ "name": "Everyday sounds",
+ "stickers": [
+  {
+   "file": "lol",
+   "name": "Ba dum tss",
+   "emoji": [
+    "😂",
+    "🥁"
+   ],
+   "about": "LOL, with a drum roll for a joke.",
+   "ms": 1910
+  },
+  {
+   "file": "whyyy-crying-cat",
+   "name": "Sad trombone",
+   "emoji": [
+    "😭",
+    "😿"
+   ],
+   "about": "A crying cat asks why, to a sad trombone.",
+   "ms": 2567
+  },
+  {
+   "file": "nope",
+   "name": "Nope",
+   "emoji": [
+    "🙅",
+    "🚫"
+   ],
+   "about": "A stop sign that reads \"Nope\", with a buzzer.",
+   "ms": 1198
+  },
+  {
+   "file": "omg",
+   "name": "Dun dun duuun",
+   "emoji": [
+    "😱",
+    "😮"
+   ],
+   "about": "A shocked woman, with text that reads \"OMG\" and a dramatic chord.",
+   "ms": 3145
+  },
+  {
+   "file": "aaah",
+   "name": "Air horn",
+   "emoji": [
+    "😱",
+    "📢"
+   ],
+   "about": "Text that reads \"Aaah!\", with an air horn.",
+   "ms": 1728
+  },
+  {
+   "file": "kya-baat-hai",
+   "name": "Kya baat hai",
+   "emoji": [
+    "👏",
+    "🙌"
+   ],
+   "about": "Kya baat hai, with applause.",
+   "ms": 2965
+  },
+  {
+   "file": "thumbs-up",
+   "name": "Ding",
+   "emoji": [
+    "👍",
+    "✅"
+   ],
+   "about": "A thumbs up, with a cheerful ding.",
+   "ms": 1572
+  },
+  {
+   "file": "heart-eyes-cat",
+   "name": "Sparkle",
+   "emoji": [
+    "😍",
+    "😻"
+   ],
+   "about": "A cat with heart eyes and a sparkling sound.",
+   "ms": 2092
+  },
+  {
+   "file": "happy-birthday-cake",
+   "name": "Happy birthday",
+   "emoji": [
+    "🎂",
+    "🎉"
+   ],
+   "about": "A birthday cake with candles, playing the birthday song.",
+   "ms": 2989
+  },
+  {
+   "file": "chai",
+   "name": "Chai",
+   "emoji": [
+    "☕",
+    "😋"
+   ],
+   "about": "A steaming glass of chai, stirred and sipped.",
+   "ms": 2634
+  },
+  {
+   "file": "good-morning-sun",
+   "name": "Good morning",
+   "emoji": [
+    "🌞",
+    "🌅"
+   ],
+   "about": "A smiling sun says good morning, with birdsong.",
+   "ms": 2848
+  },
+  {
+   "file": "good-night-moon",
+   "name": "Good night",
+   "emoji": [
+    "🌙",
+    "😴"
+   ],
+   "about": "A crescent moon says good night, with a lullaby.",
+   "ms": 4412
+  }
+ ]
+}

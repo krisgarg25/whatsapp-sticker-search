@@ -1,12 +1,15 @@
 package app.stickerfind.ui
 
+import android.app.StatusBarManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.drawable.Icon
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.DocumentsContract
 import android.util.TypedValue
@@ -27,10 +30,14 @@ import androidx.core.view.WindowInsetsCompat
 import app.stickerfind.Outbox
 import app.stickerfind.Prefs
 import app.stickerfind.R
+import app.stickerfind.StickerTile
 import app.stickerfind.bubble.BubbleService
 import app.stickerfind.data.Repo
 import app.stickerfind.data.Sticker
+import app.stickerfind.index.Folders
 import app.stickerfind.index.Indexer
+import app.stickerfind.pack.OwnPacks
+import app.stickerfind.pack.WhatsApp
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -68,6 +75,20 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
+    private val pickMore = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        val place = Folders.place(uri)
+        val have = listOfNotNull(Prefs.treeUri(this), Prefs.packsUri(this)) + Prefs.moreFolders(this)
+        if (have.any { Folders.overlap(Folders.place(it), place) }) {
+            Toast.makeText(this, R.string.folder_already, Toast.LENGTH_LONG).show()
+            return@registerForActivityResult
+        }
+        contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        Prefs.setMoreFolders(this, Prefs.moreFolders(this) + uri)
+        Indexer.kick(this, force = true)
+        build()
+    }
+
     private val pickSaved = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri == null) return@registerForActivityResult
         // Only that one folder tells us anything; any other would just match nothing.
@@ -82,6 +103,8 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private val repoListener: () -> Unit = { if (!isDestroyed) build() }
+
+    private val toWhatsApp = AddToWhatsApp(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -169,10 +192,10 @@ class SettingsActivity : AppCompatActivity() {
             ) { Setup.openHelperSettings(this) },
             if (helper) null else row("Helper switch greyed out?", "Android blocks it for some installs. Tap the greyed-out switch once first, then see how to allow it.") { Setup.explainRestricted(this) },
             switchRow(
-                "Go back to my keyboard after sending",
-                "Only matters when you switch to the sticker keyboard yourself. Turn off to send several in a row.",
-                Prefs.returnAfterSend(this),
-            ) { Prefs.setReturnAfterSend(this, it) },
+                "Keep stickers open after sending",
+                "Send as many as you like, then tap the message box to type again. Turn off to go back to your keyboard after each one.",
+                Prefs.stayOpen(this),
+            ) { Prefs.setStayOpen(this, it) },
         )
 
         val sizes = listOf(Prefs.SMALL, Prefs.MEDIUM, Prefs.LARGE)
@@ -194,6 +217,17 @@ class SettingsActivity : AppCompatActivity() {
                 Prefs.setBubbleOn(this, it)
                 BubbleService.refresh()
             },
+            choiceRow(
+                "A tap on it opens",
+                listOf(Prefs.BUBBLE_SEARCH, Prefs.BUBBLE_STICKERS),
+                listOf("Search", "All stickers"),
+                listOf(
+                    "The search sheet, typed with your own keyboard.",
+                    "Your stickers in the keyboard's place, with the chat in full view.",
+                ),
+                Prefs.bubbleOpens(this),
+                enabled = helper && bubble,
+            ) { Prefs.setBubbleOpens(this, it) },
             choiceRow("Button size", sizes, sizeLabels, null, Prefs.bubbleSize(this), enabled = helper && bubble) {
                 Prefs.setBubbleSize(this, it)
                 BubbleService.refresh()
@@ -213,6 +247,10 @@ class SettingsActivity : AppCompatActivity() {
                 "For apps whose text-selection menu doesn't offer Find sticker.",
                 entryOn(FROM_SHARE),
             ) { setEntry(FROM_SHARE, it) },
+            row(
+                "Button in Quick Settings",
+                "Swipe down from the top of the screen and tap “Stickers”, in any app. Needs no permission.",
+            ) { addTile() },
             row("How to send a sticker", "Each way explained, with a box to try it in.") { startActivity(Intent(this, GuideActivity::class.java)) },
         )
 
@@ -354,6 +392,32 @@ class SettingsActivity : AppCompatActivity() {
                     build()
                 }
             },
+            // Two WhatsApps, two sticker folders: the first row has the one, this offers the other.
+            if (folder && WhatsApp.installed(this).size > 1 && Prefs.moreFolders(this).none { Folders.place(it).contains(WhatsApp.BUSINESS) }) {
+                row(
+                    "WhatsApp Business stickers",
+                    "The ones from your business chats. Tap, then choose “WhatsApp Business Stickers”.",
+                    good = false,
+                    offLabel = "Add",
+                ) { pickMore.launch(whatsAppFolder(this, "Media/WhatsApp Stickers", business = true)) }
+            } else {
+                null
+            },
+            *Prefs.moreFolders(this).map { uri ->
+                val prefix = uri.toString()
+                val n = everything.count { it.source == Sticker.ADDED && it.uri.startsWith(prefix) }
+                row(Folders.name(uri), if (n == 0 && running) "Reading it now…" else "$n stickers. Tap to stop showing them.", good = true) { dropFolder(uri) }
+            }.toTypedArray(),
+            row(
+                "Add another folder",
+                "Stickers from other apps, downloads or ones you made: WebP, PNG, JPEG or GIF.",
+                enabled = folder,
+                good = false,
+                offLabel = "Add",
+            ) {
+                // Otherwise Android starts where the last folder was picked, which is WhatsApp's.
+                pickMore.launch(DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Pictures"))
+            },
             if (savedOn) {
                 row(
                     "A favourite isn't showing?",
@@ -373,12 +437,34 @@ class SettingsActivity : AppCompatActivity() {
                 Prefs.setOnlySaved(this, it == "saved")
                 Repo.rechoose()
             },
-            row("Read the folders again", if (running) "Reading now…" else "New stickers are picked up by themselves; this re-reads every one.", enabled = folder && !running) {
+            switchRow(
+                "Show copies once",
+                if (Repo.copiesHidden > 0) {
+                    "WhatsApp often saves the same sticker more than once. ${Repo.copiesHidden} copies are tucked away."
+                } else {
+                    "WhatsApp often saves the same sticker more than once."
+                },
+                Prefs.showOnce(this),
+            ) {
+                Prefs.setShowOnce(this, it)
+                Repo.rechoose()
+            },
+            row("Look for new stickers now", if (running) "Reading now…" else "They are picked up by themselves; this checks your folders right away.", enabled = folder && !running) {
                 Indexer.kick(this, force = true)
-                Toast.makeText(this, "Reading your stickers again", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Checking your folders", Toast.LENGTH_SHORT).show()
                 build()
             },
         )
+
+        val own = OwnPacks.all(this)
+        if (own.isNotEmpty()) {
+            section(
+                "WhatsApp packs you made",
+                *own.map { p ->
+                    row(p.name, "${p.stickers.size} stickers, ${megabytes(OwnPacks.bytes(this, p.id))}. Tap to add it to WhatsApp again or delete it.") { packTapped(p) }
+                }.toTypedArray(),
+            )
+        }
 
         val last = Prefs.lastSend(this)
         if (last.isNotBlank()) {
@@ -706,6 +792,22 @@ class SettingsActivity : AppCompatActivity() {
 
     // ---- the system's side ----
 
+    /** Android 13 and up offers to add the button itself; before that it can only be explained. */
+    private fun addTile() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            MaterialAlertDialogBuilder(this).setTitle(R.string.tile_how_title).setMessage(R.string.tile_how_body).setPositiveButton(R.string.close, null).show()
+            return
+        }
+        getSystemService(StatusBarManager::class.java).requestAddTileService(
+            ComponentName(this, StickerTile::class.java),
+            getString(R.string.tile_label),
+            Icon.createWithResource(this, R.drawable.ic_sticker),
+            mainExecutor,
+        ) { result ->
+            if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) Toast.makeText(this, R.string.tile_there, Toast.LENGTH_LONG).show()
+        }
+    }
+
     private fun entryOn(alias: String) =
         packageManager.getComponentEnabledSetting(ComponentName(this, "$packageName.ui.$alias")) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED
 
@@ -714,6 +816,33 @@ class SettingsActivity : AppCompatActivity() {
         if (on) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
         PackageManager.DONT_KILL_APP,
     )
+
+    private fun packTapped(p: app.stickerfind.pack.Pack) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(p.name)
+            .setMessage(R.string.own_pack_manage)
+            .setNegativeButton(R.string.own_pack_delete) { _, _ ->
+                OwnPacks.delete(this, p.id)
+                build()
+            }
+            .setNeutralButton(R.string.cancel, null)
+            .setPositiveButton(R.string.pack_add) { _, _ -> toWhatsApp.add(p.id) { build() } }
+            .show()
+    }
+
+    private fun dropFolder(uri: Uri) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.folder_drop_title, Folders.name(uri)))
+            .setMessage(R.string.folder_drop_body)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.folder_drop) { _, _ ->
+                release(uri)
+                Prefs.setMoreFolders(this, Prefs.moreFolders(this) - uri)
+                Indexer.kick(this, force = true)
+                build()
+            }
+            .show()
+    }
 
     /** Gives back the lasting permission to read a folder the user no longer wants read. */
     private fun release(uri: Uri?) {
@@ -743,14 +872,7 @@ class SettingsActivity : AppCompatActivity() {
         fun isSavedFolder(uri: Uri) = Uri.decode(uri.toString()).endsWith("Backups/Stickers")
 
         /** Where the folder picker should open for [sub], a folder inside WhatsApp's own. */
-        fun whatsAppFolder(ctx: Context, sub: String): Uri {
-            fun installed(pkg: String) = try {
-                ctx.packageManager.getPackageInfo(pkg, 0)
-                true
-            } catch (e: PackageManager.NameNotFoundException) {
-                false
-            }
-            val business = !installed("com.whatsapp") && installed("com.whatsapp.w4b")
+        fun whatsAppFolder(ctx: Context, sub: String, business: Boolean = onlyBusiness(ctx)): Uri {
             val path = if (business) {
                 // WhatsApp Business names everything after itself.
                 "Android/media/com.whatsapp.w4b/WhatsApp Business/" + sub.replace("WhatsApp ", "WhatsApp Business ")
@@ -759,5 +881,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             return DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:$path")
         }
+
+        private fun onlyBusiness(ctx: Context) = WhatsApp.installed(ctx) == listOf(WhatsApp.BUSINESS)
     }
 }

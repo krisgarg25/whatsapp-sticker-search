@@ -159,8 +159,11 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp"
                                 android:text="@string/shape_rounded"
-                                app:icon="@drawable/ic_shape_rounded" />
+                                app:icon="@drawable/ic_shape_rounded"
+                                app:iconGravity="textTop" />
 
                             <Button
                                 android:id="@+id/shapeCircle"
@@ -168,8 +171,11 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp"
                                 android:text="@string/shape_circle"
-                                app:icon="@drawable/ic_shape_circle" />
+                                app:icon="@drawable/ic_shape_circle"
+                                app:iconGravity="textTop" />
 
                             <Button
                                 android:id="@+id/shapeWhole"
@@ -177,8 +183,11 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp"
                                 android:text="@string/shape_whole"
-                                app:icon="@drawable/ic_shape_whole" />
+                                app:icon="@drawable/ic_shape_whole"
+                                app:iconGravity="textTop" />
                         </com.google.android.material.button.MaterialButtonToggleGroup>
 
                         <com.google.android.material.materialswitch.MaterialSwitch
@@ -223,6 +232,8 @@
                             android:layout_height="56dp"
                             android:layout_marginStart="6dp"
                             android:layout_weight="1"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
                             android:text="@string/maker_sticker"
                             app:icon="@drawable/ic_sticker_outline" />
                     </LinearLayout>
@@ -310,6 +321,20 @@
                                 android:text="@string/maker_remove" />
                         </LinearLayout>
 
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:scrollbars="none">
+
+                            <LinearLayout
+                                android:id="@+id/effects"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal" />
+                        </HorizontalScrollView>
+
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/louder"
                             android:layout_width="match_parent"
@@ -386,6 +411,39 @@
                             app:icon="@drawable/ic_movie"
                             app:iconGravity="top"
                             app:iconPadding="4dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/speak"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="56dp"
+                            android:layout_marginStart="0dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="@string/maker_speak"
+                            app:icon="@drawable/ic_text" />
+
+                        <Button
+                            android:id="@+id/readySound"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="56dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginEnd="0dp"
+                            android:layout_weight="1"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="@string/maker_ready_sound"
+                            app:icon="@drawable/ic_graphic_eq" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

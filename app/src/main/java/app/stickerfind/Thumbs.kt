@@ -24,6 +24,7 @@ object Thumbs {
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             val w = info.size.width
             val h = info.size.height
+            refuseHuge(w, h)
             val longest = maxOf(w, h)
             if (longest > maxPx) {
                 decoder.setTargetSize(maxOf(1, w * maxPx / longest), maxOf(1, h * maxPx / longest))
@@ -31,7 +32,33 @@ object Thumbs {
         }
     } catch (e: Exception) {
         null
+    } catch (e: OutOfMemoryError) {
+        null
     }
+
+    /** A file can claim any size it likes; one bigger than any camera takes is not worth the memory. */
+    private fun refuseHuge(w: Int, h: Int) = require(w.toLong() * h <= MAX_PIXELS) { "${w}x$h is too big" }
+
+    private const val MAX_PIXELS = 64_000_000L
+
+    /**
+     * Lets go of most of the pictures held ready. The helper keeps this process alive all day, so
+     * what a sheet needed for a few seconds mustn't stay. The newest are kept: they are the first
+     * screenful the next time a sheet opens.
+     */
+    fun trim() = cache.trimToSize(KEEP_KB)
+
+    private const val KEEP_KB = 9 * 1024
+
+    private val later = Runnable { trim() }
+
+    /** [trim]s once the pictures have gone unasked for a while. */
+    private fun trimLater() {
+        main.removeCallbacks(later)
+        main.postDelayed(later, IDLE_MS)
+    }
+
+    private const val IDLE_MS = 90_000L
 
     /** Shows the sticker in [view]. Animated ones play, the way they do in WhatsApp's own picker. */
     fun into(view: ImageView, uri: String, px: Int, animated: Boolean = false) {
@@ -39,6 +66,7 @@ object Thumbs {
         // Already playing this one (a list refresh rebinds it): restarting it would stutter.
         if (view.getTag(R.id.thumb_key) == key && view.drawable is AnimatedImageDrawable) return
         view.setTag(R.id.thumb_key, key)
+        trimLater()
         val hit = cache.get(key)
         if (hit != null) {
             // The still frame goes up at once; the moving version replaces it when it's ready.
@@ -58,6 +86,7 @@ object Thumbs {
                 val moving = try {
                     ImageDecoder.decodeDrawable(ImageDecoder.createSource(app.contentResolver, Uri.parse(uri))) { decoder, info, _ ->
                         val longest = maxOf(info.size.width, info.size.height)
+                        refuseHuge(info.size.width, info.size.height)
                         if (longest > px) {
                             decoder.setTargetSize(
                                 maxOf(1, info.size.width * px / longest),
@@ -66,6 +95,8 @@ object Thumbs {
                         }
                     }
                 } catch (e: Exception) {
+                    null
+                } catch (e: OutOfMemoryError) {
                     null
                 }
                 if (moving is AnimatedImageDrawable) {

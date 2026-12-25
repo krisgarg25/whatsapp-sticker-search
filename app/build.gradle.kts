@@ -20,8 +20,8 @@ android {
         applicationId = "app.stickerfind"
         minSdk = 29
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.4"
+        versionCode = 9
+        versionName = "0.5"
     }
 
     // The bundled models are large, so build one APK per CPU type: arm64 for current phones,
@@ -35,7 +35,8 @@ android {
         }
     }
     androidResources {
-        noCompress += "onnx"
+        // Stored as they are: the models are read in place, and so are the sticker packs WhatsApp asks for.
+        noCompress += listOf("onnx", "webp", "opus")
     }
 
     signingConfigs {
@@ -50,8 +51,20 @@ android {
     }
 
     buildTypes {
+        // Shortcuts have to spell out the app they belong to, and a debug build goes by another name.
+        all { resValue("string", "package_name", "app.stickerfind") }
+        // Installs next to the copy from Google Play instead of clashing with it, so a phone that
+        // has the real app can also run a build being tried out.
+        debug {
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "package_name", "app.stickerfind.dev")
+        }
         release {
-            isMinifyEnabled = false
+            // Leaves out the library code the app never uses: a smaller download that starts faster.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
         }
     }
@@ -79,7 +92,9 @@ dependencies {
     implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
     implementation("com.google.mlkit:face-detection:16.1.7")
     // Runs the picture-search (CLIP) and face models in assets/models
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
+    // 1.22 is the first with 16 KB pages. From 1.30 it asks for internet access and brings a telemetry
+    // sender, which has no place in this app: stay below that.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
 
     testImplementation("junit:junit:4.13.2")
 }

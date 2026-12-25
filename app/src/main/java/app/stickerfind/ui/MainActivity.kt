@@ -111,6 +111,8 @@ class MainActivity : AppCompatActivity() {
     private val repoListener: () -> Unit = { render() }
     private val madeListener: () -> Unit = { if (::soundTab.isInitialized) soundTab.render() }
 
+    private val toWhatsApp = AddToWhatsApp(this)
+
     private val makeSound = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val id = result.data?.getLongExtra(SoundMakerActivity.EXTRA_MADE_ID, -1) ?: -1
         if (result.resultCode == RESULT_OK && id >= 0) {
@@ -183,6 +185,7 @@ class MainActivity : AppCompatActivity() {
         help = findViewById(R.id.help)
         welcome = findViewById(R.id.welcome)
         welcomeError = findViewById(R.id.welcomeError)
+        findViewById<View>(R.id.welcomeSounds).setOnClickListener { showTab(sounds = true) }
         library = findViewById(R.id.library)
         appBar = findViewById(R.id.appBar)
         setupCard = findViewById(R.id.setupCard)
@@ -220,6 +223,7 @@ class MainActivity : AppCompatActivity() {
                 search.setText("")
                 showTab(sounds = false)
             },
+            toWhatsApp = toWhatsApp,
         )
         onSounds = savedInstanceState?.getBoolean(STATE_SOUNDS) ?: false
         tabs.selectedItemId = if (onSounds) R.id.tab_sounds else R.id.tab_stickers
@@ -259,12 +263,34 @@ class MainActivity : AppCompatActivity() {
         searchClear.setOnClickListener { search.setText("") }
         findViewById<View>(R.id.selectionCancel).setOnClickListener { clearSelection() }
         findViewById<View>(R.id.selectionTag).setOnClickListener { tagSelected() }
+        findViewById<View>(R.id.selectionAll).setOnClickListener {
+            selected.addAll(adapter.shown.map { it.id })
+            render()
+        }
+        findViewById<View>(R.id.selectionSend).setOnClickListener {
+            val chosen = chosen()
+            if (chosen.size > SendTo.MOST) Toast.makeText(this, getString(R.string.send_most, SendTo.MOST), Toast.LENGTH_LONG).show()
+            SendTo.chats(this, chosen, pack = { MakePack.ask(this, toWhatsApp, chosen, "", ::clearSelection) })
+            clearSelection()
+        }
+        findViewById<View>(R.id.selectionPack).setOnClickListener {
+            // A search or a group says what these have in common, which is as good a name as any.
+            val name = search.text?.toString()?.trim().orEmpty().ifEmpty { cards.firstOrNull { it.key == personKey }?.name.orEmpty() }
+            MakePack.ask(this, toWhatsApp, chosen(), name, ::clearSelection)
+        }
+        findViewById<View>(R.id.personPack).setOnClickListener {
+            val person = cards.firstOrNull { it.key == personKey } ?: return@setOnClickListener
+            MakePack.ask(this, toWhatsApp, Repo.all.filter(person::has), person.name)
+        }
         findViewById<View>(R.id.personClose).setOnClickListener {
             personKey = null
             render()
         }
         personName.setOnClickListener { cards.firstOrNull { it.key == personKey }?.let(::namePerson) }
         onBackPressedDispatcher.addCallback(this, leaveSelection)
+
+        // From the shortcuts on the app's icon; an old one brought back by a rotation has been dealt with.
+        if (savedInstanceState == null) openAsAsked(intent)
 
         // Lets a computer over USB start the "get all stickers ready" run, for checking it on a real library.
         if (savedInstanceState == null && intent.getBooleanExtra(SettingsActivity.EXTRA_PREPARE, false)) {
@@ -306,6 +332,39 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openAsAsked(intent)
+    }
+
+    private var startTyping = false
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // A keyboard asked for before the window has focus doesn't come.
+        if (!hasFocus || !startTyping) return
+        startTyping = false
+        search.requestFocus()
+        search.post { imm().showSoftInput(search, 0) }
+    }
+
+    private fun openAsAsked(intent: Intent) {
+        when (intent.getStringExtra(EXTRA_OPEN)) {
+            OPEN_SEARCH -> {
+                showTab(sounds = false)
+                if (Setup.hasFolder(this)) {
+                    startTyping = true
+                    if (hasWindowFocus()) onWindowFocusChanged(true)
+                }
+            }
+            OPEN_SOUNDS -> showTab(sounds = true)
+            OPEN_MAKE -> {
+                showTab(sounds = true)
+                makeSound.launch(Intent(this, SoundMakerActivity::class.java))
+            }
+        }
+    }
+
     override fun onStart() {
         super.onStart()
         Repo.addListener(repoListener)
@@ -316,6 +375,7 @@ class MainActivity : AppCompatActivity() {
         Repo.removeListener(repoListener)
         MadeRepo.removeListener(madeListener)
         app.stickerfind.sound.Playback.stop()
+        app.stickerfind.index.CarryOnWorker.ask(this)
         super.onStop()
     }
 
@@ -340,18 +400,22 @@ class MainActivity : AppCompatActivity() {
             app.stickerfind.sound.Playback.stop()
         }
         render()
+        if (sounds) soundTab.checkWhatsApp()
     }
 
     private fun renderTabs() {
         val folder = Setup.hasFolder(this)
-        tabs.visibility = if (folder && !imeUp) View.VISIBLE else View.GONE
+        // Sound stickers need no folder, so they are there to use before one has been chosen.
+        tabs.visibility = if (imeUp) View.GONE else View.VISIBLE
+        welcome.visibility = if (!folder && !onSounds) View.VISIBLE else View.GONE
         library.visibility = if (folder && !onSounds) View.VISIBLE else View.GONE
-        sounds.visibility = if (folder && onSounds) View.VISIBLE else View.GONE
+        sounds.visibility = if (onSounds) View.VISIBLE else View.GONE
     }
 
     override fun onResume() {
         super.onResume()
         render()
+        if (onSounds) soundTab.checkWhatsApp()
         // Coming back from Android's settings, the helper reports in a moment after this screen does.
         status.postDelayed({ if (!isDestroyed) render() }, 700)
         Indexer.kick(this)
@@ -380,7 +444,6 @@ class MainActivity : AppCompatActivity() {
         val keyboard = Setup.keyboardOn(this)
         val helper = Setup.helperOn
 
-        welcome.visibility = if (folder) View.GONE else View.VISIBLE
         renderTabs()
         help.visibility = if (folder) View.VISIBLE else View.GONE
         welcomeError.text = indexState.error
@@ -410,8 +473,8 @@ class MainActivity : AppCompatActivity() {
             progress.max = indexState.total
             progress.setProgressCompat(indexState.done, true)
         }
+        if (onSounds) soundTab.render()
         if (!folder) return
-        soundTab.render()
 
         // Direct sending is optional: once both switches are on, or the user has said "not now", the card goes.
         val setUp = keyboard && helper
@@ -485,6 +548,8 @@ class MainActivity : AppCompatActivity() {
                     "Choose a different folder",
                     ::chooseFolder,
                 )
+            query.isNotEmpty() && pictures.looking(query) ->
+                show(R.drawable.ic_search, getString(R.string.looking_title), getString(R.string.looking_body, query))
             query.isNotEmpty() ->
                 show(
                     R.drawable.ic_search,
@@ -701,6 +766,14 @@ class MainActivity : AppCompatActivity() {
         render()
     }
 
+    /** The selected stickers, in the order they are shown. */
+    private fun chosen(): List<Sticker> {
+        val shown = adapter.shown.filter { it.id in selected }
+        val ids = shown.mapTo(HashSet()) { it.id }
+        // Some may have been picked under an earlier search.
+        return shown + Repo.all.filter { it.id in selected && it.id !in ids }
+    }
+
     private fun tagSelected() {
         val (box, input) = Ui.textField(this, R.string.tags_hint, "", R.string.tags_helper)
         MaterialAlertDialogBuilder(this)
@@ -743,6 +816,34 @@ class MainActivity : AppCompatActivity() {
         }
         Thumbs.into(image, s.uri, dp(180), s.animated)
         column.addView(image, LinearLayout.LayoutParams(dp(200), dp(200)).apply { gravity = Gravity.CENTER_HORIZONTAL })
+
+        lateinit var dialog: androidx.appcompat.app.AlertDialog
+        val actions = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        actions.addView(
+            MaterialButton(this).apply {
+                setText(R.string.send)
+                setIconResource(R.drawable.ic_send)
+                setOnClickListener {
+                    dialog.dismiss()
+                    SendTo.chats(this@MainActivity, listOf(s))
+                }
+            },
+        )
+        actions.addView(
+            MaterialButton(this, null, com.google.android.material.R.attr.materialIconButtonFilledTonalStyle).apply {
+                setIconResource(R.drawable.ic_share)
+                contentDescription = getString(R.string.send_other)
+                setOnClickListener {
+                    dialog.dismiss()
+                    SendTo.otherApps(this@MainActivity, listOf(s))
+                }
+            },
+            LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginStart = dp(8) },
+        )
+        column.addView(actions, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
 
         fun line(label: String, value: String) {
             if (value.isBlank()) return
@@ -788,7 +889,7 @@ class MainActivity : AppCompatActivity() {
         val (box, input) = Ui.textField(this, R.string.tags_hint, s.tags, R.string.tags_helper)
         column.addView(box, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(20) })
 
-        MaterialAlertDialogBuilder(this)
+        dialog = MaterialAlertDialogBuilder(this)
             .setView(Ui.padded(android.widget.ScrollView(this).apply { addView(column) }))
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.save) { _, _ -> Repo.setTags(listOf(s.id), input.text.toString()) }
@@ -803,12 +904,19 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val STATE_SOUNDS = "on_sounds"
+
+        /** Where a shortcut on the app's icon leads (res/xml/shortcuts.xml). */
+        const val EXTRA_OPEN = "open"
+        const val OPEN_SEARCH = "search"
+        const val OPEN_SOUNDS = "sounds"
+        const val OPEN_MAKE = "make"
     }
 
     // ---- grid ----
 
     private inner class GridAdapter : RecyclerView.Adapter<GridAdapter.Holder>() {
         private var items: List<Sticker> = emptyList()
+        val shown: List<Sticker> get() = items
         private var selectedShown: Set<Long> = emptySet()
 
         inner class Holder(

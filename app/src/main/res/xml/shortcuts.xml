@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_search"
+        android:shortcutId="search"
+        android:shortcutShortLabel="@string/shortcut_search">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="app.stickerfind.ui.MainActivity"
+            android:targetPackage="@string/package_name">
+            <extra
+                android:name="open"
+                android:value="search" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_sounds"
+        android:shortcutId="sounds"
+        android:shortcutShortLabel="@string/shortcut_sounds">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="app.stickerfind.ui.MainActivity"
+            android:targetPackage="@string/package_name">
+            <extra
+                android:name="open"
+                android:value="sounds" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_make"
+        android:shortcutId="make"
+        android:shortcutShortLabel="@string/shortcut_make">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="app.stickerfind.ui.MainActivity"
+            android:targetPackage="@string/package_name">
+            <extra
+                android:name="open"
+                android:value="make" />
+        </intent>
+    </shortcut>
+</shortcuts>

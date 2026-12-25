@@ -27,7 +27,8 @@ class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
                 null
             }
             ui.post {
-                if (v != null && wanted == q) {
+                if (wanted == q) {
+                    // Without a vector the pictures can't help this time; the word matches stand.
                     known = q
                     vector = v
                     onReady()
@@ -36,7 +37,23 @@ class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
         }
     }
 
+    /** The first letter of a search: the model starts opening now, so it is ready by the time the word is. */
+    private fun warm() {
+        if (warmed) return
+        warmed = true
+        worker.execute {
+            try {
+                Clip.warmText(app)
+            } catch (e: Throwable) {
+                // The search itself finds out, and carries on with the word matches.
+            }
+        }
+    }
+
+    private var warmed = false
+
     fun get(query: String): FloatArray? {
+        if (query.isEmpty()) warmed = false else warm()
         // Shorter than this and the picture model matches half the collection.
         if (query.length < 3) return null
         if (known == query) return vector
@@ -47,6 +64,9 @@ class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
         }
         return null
     }
+
+    /** Whether pictures matching [query] may still turn up, so it's too early to say nothing matches. */
+    fun looking(query: String) = query.length >= 3 && wanted == query && known != query
 
     fun close() {
         ui.removeCallbacks(ask)

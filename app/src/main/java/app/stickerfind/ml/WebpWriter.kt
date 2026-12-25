@@ -107,7 +107,7 @@ object WebpWriter {
             val name = tag(out, pos)
             val length = u32(out, pos + 4)
             val body = pos + 8
-            if (length < 0 || body + length > out.size) break
+            if (length < 0 || length > out.size - body) break
             when (name) {
                 "VP8X" -> {
                     out[body] = (out[body].toInt() or FLAG_ALPHA).toByte()
@@ -137,7 +137,7 @@ object WebpWriter {
         while (pos + 8 <= still.size) {
             val name = tag(still, pos)
             val length = u32(still, pos + 4)
-            if (length < 0 || pos + 8 + length > still.size) return null
+            if (length < 0 || length > still.size - pos - 8) return null
             if (name == "ALPH" || name == "VP8 " || name == "VP8L") {
                 out.write(still, pos, 8 + length)
                 if (length and 1 == 1) out.write(0)
@@ -230,13 +230,13 @@ object WebpWriter {
         while (pos + 8 <= b.size) {
             val name = tag(b, pos)
             val length = u32(b, pos + 4)
-            if (length < 0 || pos + 8 + length > b.size) break
+            if (length < 0 || length > b.size - pos - 8) break
             val padded = length + (length and 1)
             if (name == "VP8X") {
                 out.write(b, pos, 8)
                 val flags = b[pos + 8].toInt() and 0xFF
                 out.write(if (exif != null) flags or FLAG_EXIF else flags and FLAG_EXIF.inv())
-                out.write(b, pos + 9, length - 1)
+                if (length > 0) out.write(b, pos + 9, length - 1)
                 if (length and 1 == 1) out.write(0)
             } else if (name != "EXIF") {
                 out.write(b, pos, 8 + minOf(padded, b.size - pos - 8))
@@ -261,7 +261,7 @@ object WebpWriter {
         var pos = 12
         while (pos + 8 <= b.size) {
             val length = u32(b, pos + 4)
-            if (length < 0 || pos + 8 + length > b.size) return null
+            if (length < 0 || length > b.size - pos - 8) return null
             if (tag(b, pos) == name) return b.copyOfRange(pos + 8, pos + 8 + length)
             pos += 8 + length + (length and 1)
         }

@@ -15,6 +15,9 @@ import java.io.ByteArrayOutputStream
 object WebpFrames {
     private const val MAX_FRAMES = 150
 
+    /** Stickers are 512 wide. Replaying an animation takes its whole canvas in memory, so one far bigger isn't tried. */
+    private const val MAX_SIDE = 2048
+
     class Info(val width: Int, val height: Int, val frames: Int, val durationMs: Int)
 
     internal class Frame(
@@ -57,6 +60,7 @@ object WebpFrames {
                 height = 1 + u24(b, pos + 15)
             }
             chunks[name] = (chunks[name] ?: 0) + 1
+            if (length > b.size - pos - 8) break
             pos += 8 + length + (length and 1)
         }
         val size = if (width > 0) "${width}x$height, " else ""
@@ -135,9 +139,9 @@ object WebpFrames {
             val name = tag(b, pos)
             val length = u32(b, pos + 4)
             val body = pos + 8
-            if (length < 0 || body + length > b.size) break
+            if (length < 0 || length > b.size - body) break
             when (name) {
-                "VP8X" -> {
+                "VP8X" -> if (length >= 10) {
                     width = 1 + u24(b, body + 4)
                     height = 1 + u24(b, body + 7)
                 }
@@ -160,7 +164,10 @@ object WebpFrames {
             }
             pos = body + length + (length and 1)
         }
-        return if (width > 0 && height > 0 && frames.isNotEmpty()) Parsed(width, height, frames) else null
+        if (width !in 1..MAX_SIDE || height !in 1..MAX_SIDE || frames.isEmpty()) return null
+        // A frame has to lie on the canvas; Android won't play a file where one doesn't, either.
+        if (frames.any { it.x + it.w > width || it.y + it.h > height }) return null
+        return Parsed(width, height, frames)
     }
 
     /** Wraps one frame's image data in its own little WebP file so the system decoder will take it. */

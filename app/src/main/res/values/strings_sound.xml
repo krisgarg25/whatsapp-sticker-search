@@ -15,7 +15,7 @@
 
     <!-- The Sounds tab -->
     <string name="sounds_hero_title">Stickers that talk</string>
-    <string name="sounds_hero_body">Pick a photo or one of your stickers, record your voice or take a sound from a song or a video, and keep it here. In WhatsApp it plays when tapped.</string>
+    <string name="sounds_hero_body">Pick a photo or one of your stickers, record your voice or take a sound from a song or a video, and add it to WhatsApp with one tap.</string>
     <string name="sounds_make">Make a sound sticker</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">%d sound sticker in your chats</item>
@@ -27,7 +27,7 @@
     <string name="sounds_empty_title">Nothing made yet</string>
     <string name="sounds_empty_body">Your sound stickers are kept here, ready whenever you want them.</string>
     <string name="sounds_how_title">How they get into WhatsApp</string>
-    <string name="sounds_how_body">WhatsApp only lets its own sticker maker add a sound to a sticker, so no app can send one straight in. Sticker Search makes the picture and the sound to WhatsApp’s rules, saves them to your phone, and shows you the few taps in WhatsApp that put them together. After that it is one of your WhatsApp stickers, sound and all, and Search finds it under Sound.</string>
+    <string name="sounds_how_body">They travel as a sticker pack called “My sounds”. Tap “Add to WhatsApp” and they sit in WhatsApp’s own sticker tray, each with its sound. Whoever you send one to taps it to hear it. After you make more, tap “Update in WhatsApp” to take them along. Needs WhatsApp from December 2026 or newer.</string>
     <string name="sounds_tile_length">%1$s of sound</string>
     <string name="sounds_play_named">Play the sound of %1$s</string>
     <string name="sounds_tile_description">%1$s, sound sticker, %2$s</string>
@@ -48,7 +48,36 @@
     <string name="shape_whole">Whole</string>
     <string name="maker_outline">White outline</string>
     <string name="maker_crop_hint">Drag to move · pinch to zoom · double-tap to start over</string>
-    <string name="maker_sound_prompt">Record your voice, or take the sound from a song or a video. You choose which part plays.</string>
+    <string name="maker_sound_prompt">Record your voice, type words for the phone to say, or take a sound from a song or a video. You choose which part plays.</string>
+    <string name="maker_speak">Type words</string>
+    <string name="maker_ready_sound">Ready sounds</string>
+    <string name="effect_none">As it is</string>
+    <string name="effect_high">Squeaky</string>
+    <string name="effect_deep">Deep</string>
+    <string name="effect_fast">Fast</string>
+    <string name="effect_echo">Echo</string>
+    <string name="effect_robot">Robot</string>
+    <string name="effect_backwards">Backwards</string>
+
+    <!-- Words spoken by the phone -->
+    <string name="speak_title">Type what the sticker says</string>
+    <string name="speak_hint">Words to say</string>
+    <string name="speak_example">Happy birthday, Rahul!</string>
+    <string name="speak_private">Spoken by your phone’s own voice. Nothing is sent anywhere.</string>
+    <string name="speak_loading">Looking for voices…</string>
+    <string name="speak_language">Language</string>
+    <string name="speak_voice">Voice %1$d</string>
+    <string name="speak_go">Say it</string>
+    <string name="speak_working">Speaking…</string>
+    <string name="speak_failed">Your phone couldn’t say that. Try another voice.</string>
+    <string name="speak_none">Your phone has no voice that works without the internet yet. Android can download one.</string>
+    <string name="speak_get">Get a voice</string>
+    <string name="speak_from">“%1$s”</string>
+
+    <!-- The sounds that come with the app -->
+    <string name="ready_sound_title">Ready sounds</string>
+    <string name="ready_sound_use">Use</string>
+    <string name="ready_sound_use_named">Use %1$s</string>
     <string name="maker_record">Record</string>
     <string name="maker_record_again">Record again</string>
     <string name="maker_audio">Audio file</string>
@@ -116,12 +145,15 @@
     <string name="use_meta">%1$s of sound · made %2$s</string>
     <string name="use_play">Play</string>
     <string name="use_whatsapp_title">Put it in WhatsApp, with its sound</string>
-    <string name="use_whatsapp_body">WhatsApp adds sounds only in its own sticker maker. Save the picture and the sound to your phone, then a few taps in WhatsApp put them together.</string>
-    <string name="use_whatsapp_body_animated">WhatsApp adds sounds only in its own sticker maker. Save it to your phone as a video with the sound inside, then a few taps in WhatsApp turn it into a sticker that keeps the sound.</string>
-    <string name="use_whatsapp_save">Save to phone</string>
+    <string name="use_whatsapp_body">One tap, and WhatsApp asks to add it. It then sits in WhatsApp’s sticker tray, in a pack called “My sounds”.</string>
     <string name="use_saving">Saving…</string>
     <string name="use_save_failed">Couldn’t save it to your phone</string>
-    <string name="use_whatsapp_saved">Saved. Now in WhatsApp:</string>
+    <string name="use_whatsapp_body_again">Your “My sounds” pack is in WhatsApp already, without this one. One tap adds it.</string>
+    <string name="use_whatsapp_saved">Saved. Now in WhatsApp</string>
+    <string name="use_added_title">It’s in WhatsApp</string>
+    <string name="use_added_body">In any chat, open the stickers and find the “My sounds” pack.</string>
+    <string name="use_maker">Use WhatsApp’s own sticker maker</string>
+    <string name="use_maker_detail">Saves the picture and sound to your phone and shows the steps</string>
     <string name="use_open_whatsapp">Open WhatsApp</string>
     <string name="use_step_open">In any chat, open the stickers and tap “Create sticker”.</string>
     <string name="use_step_picture">Pick the photo “%1$s”. It is the newest one.</string>
@@ -136,8 +168,41 @@
     <string name="use_rename">Rename</string>
     <string name="use_delete">Delete</string>
     <string name="use_delete_title">Delete “%1$s”?</string>
-    <string name="use_delete_body">It is removed from Sticker Search. Copies already saved to your phone or added to WhatsApp stay where they are.</string>
+    <string name="use_delete_body">It is removed from Sticker Search, and from your “My sounds” pack the next time you update it in WhatsApp. Copies saved to your phone, and ones already sent, stay where they are.</string>
     <string name="use_making_video">Making the video…</string>
     <string name="use_preparing">Getting it ready…</string>
     <string name="use_share_failed">Couldn’t get it ready to share</string>
+
+    <!-- Sticker packs in WhatsApp's own tray -->
+    <string name="pack_mine">My sounds</string>
+    <string name="pack_add">Add to WhatsApp</string>
+    <string name="pack_adding">Getting it ready…</string>
+    <string name="pack_mine_out">Put these in WhatsApp</string>
+    <string name="pack_mine_out_body">They go into WhatsApp’s sticker tray together, as a pack called “My sounds”.</string>
+    <string name="pack_update">Update in WhatsApp</string>
+    <string name="pack_mine_behind">WhatsApp hasn’t got your latest</string>
+    <string name="pack_mine_behind_body">Something changed here since you added “My sounds”. One tap brings it up to date.</string>
+    <string name="pack_mine_in">These are in WhatsApp</string>
+    <string name="pack_mine_in_body">In the “My sounds” pack in WhatsApp’s sticker tray.</string>
+    <plurals name="pack_mine_few">
+        <item quantity="one">In the “My sounds” pack. WhatsApp wants at least 3 stickers in a pack, so %d of ours keeps yours company until you’ve made more.</item>
+        <item quantity="other">In the “My sounds” pack. WhatsApp wants at least 3 stickers in a pack, so %d of ours keep yours company until you’ve made more.</item>
+    </plurals>
+    <string name="pack_mine_full">In the “My sounds” pack. WhatsApp allows %1$d stickers in a pack, so it holds your newest %1$d.</string>
+    <plurals name="pack_ready_count">
+        <item quantity="one">%d sticker with sound · tap to hear it</item>
+        <item quantity="other">%d stickers with sound · tap one to hear it</item>
+    </plurals>
+    <plurals name="pack_ready_in">
+        <item quantity="one">In WhatsApp’s sticker tray · tap to hear it</item>
+        <item quantity="other">In WhatsApp’s sticker tray · tap one to hear it</item>
+    </plurals>
+    <string name="pack_choose">Add to which WhatsApp?</string>
+    <string name="pack_no_whatsapp">WhatsApp isn’t on this phone</string>
+    <string name="pack_failed">Couldn’t get the pack ready. Try again.</string>
+    <string name="pack_refused">WhatsApp didn’t accept the pack</string>
+    <string name="pack_old_title">Your WhatsApp is too old for sounds</string>
+    <string name="pack_old_body">It would add these stickers without their sounds. Update WhatsApp first and they play when tapped.</string>
+    <string name="pack_old_update">Update WhatsApp</string>
+    <string name="pack_old_anyway">Add without sound</string>
 </resources>

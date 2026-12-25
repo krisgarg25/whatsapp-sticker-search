@@ -42,7 +42,10 @@ The app reads the folders where WhatsApp keeps the stickers you have sent and re
 `index/Indexer.kt`
 
 - The folders are listed through the system folder picker's grant (`DocumentsContract`), up to three levels deep. Files are `webp`, `png`, `jpg`, `jpeg` or `gif`; anything over 4 MB is treated as a still image.
+- Folders the user added are read the same way, the newest 3,000 pictures of each.
 - Rows for files that have gone are dropped. Anything new is read once.
+- Copies are recognised by a fingerprint of the picture chunks inside the file (`data/Copies.kt`), which stays the same whatever metadata WhatsApp writes around them. A copy takes over what was read off the first one. The library shows one sticker for all of them. Resized copies this app sends are remembered in `sent_as`, since WhatsApp saves those as new files too.
+- File lengths and nesting inside a sticker are never trusted. If the app does go down while reading one, `index/Strikes.kt` remembers which, and gives up on it after three times.
 - For an animated sticker, frames from the start, middle and end are sampled, because the caption often arrives late. A 12 × 12 thumbnail of each frame tells "same picture" from "different", so a caption that sits still is only read once.
 - The middle frame, flattened onto white, stands for the whole sticker when judging what and who is in it.
 - If the picture or face model can't run on a phone, the sticker's text is indexed regardless.
@@ -52,6 +55,8 @@ Indexing is built to stay out of the way:
 - It runs at background thread priority, which keeps it on the phone's efficiency cores.
 - After each sticker it rests a third as long as the sticker took.
 - It waits while the phone reports itself warm, and stops for now if it stays warm.
+- Leaving the app hands the reading to a background job (`CarryOnWorker`), since Android freezes an app within seconds of leaving the screen. If heat, a low battery or the system stops it, it asks to be started again.
+- The picture model runs on one thread that sleeps when idle, which costs a quarter less than two.
 - Below 20% battery and not charging, it leaves the rest for next time.
 - The picture model's roughly 45 MB is released once indexing finishes.
 
@@ -124,11 +129,12 @@ Some words open a group instead of searching: `all`, a group's name (`animals`, 
 
 ## Getting a sticker into the chat
 
-There are four ways in, and Settings can switch each one off by itself:
+There are five ways in, and Settings can switch each one off by itself:
 
 | Way in | How | Needs |
 | --- | --- | --- |
 | **Find sticker** in the text-selection menu | `ACTION_PROCESS_TEXT`, handled by `ui/FindActivity.kt` | nothing |
+| **Stickers** in Quick Settings | `StickerTile.kt` | the button added once |
 | **Share** → Sticker Search | `ACTION_SEND` with `text/plain` | nothing |
 | The round button above the keyboard | an overlay drawn by `bubble/BubbleService.kt` | the helper (an accessibility service) |
 | The Sticker Search keyboard | `ime/StickerIme.kt` | the keyboard turned on |
@@ -141,7 +147,16 @@ Sending is `Outbox.kt`:
 - Animated stickers go the same way by default, so WhatsApp shows no GIF preview and doesn't ask how to send them. GIF (`ml/GifEncoder.kt`) and the plain image are fallbacks.
 - If the chat app takes none of the forms, the sticker is copied for pasting.
 
-Direct sending needs two Android features, and that is why there are two switches. Only a keyboard may put a picture into another app's message box, and only an accessibility service may switch keyboards on the user's behalf. So when you pick a sticker, `BubbleService` switches to the Sticker Search keyboard for an instant; the keyboard finds the sticker waiting in `Handoff.kt`, commits it, and switches back to your own keyboard. The helper looks at which app and keyboard are on screen and nothing else.
+Direct sending needs two Android features, and that is why there are two switches. Only a keyboard may put a picture into another app's message box, and only an accessibility service may switch keyboards on the user's behalf. So when you pick a sticker, `BubbleService` switches to the Sticker Search keyboard; the keyboard finds the sticker waiting in `Handoff.kt` and commits it. It then stays, showing the same stickers at the height of the user's own keyboard, until the user goes back to typing. The helper looks at which app and keyboard are on screen, and taps the message box if no keyboard comes up.
+
+Learned the hard way:
+
+- The sticker keyboard's window is as tall as the screen, see-through above the keys, like Gboard's. With a window only as tall as its keyboard, Android at times left it at the top of the screen after a switch.
+- Keyboards aren't switched while the sheet is opening. For a moment Android reports a keyboard as tall as the screen, the chat shrinks to nothing and its message box loses the cursor.
+- Anything asked of another app runs off the main thread, as the answer can take seconds.
+- The stickers don't move while several are being sent. The most recent would jump to the front, and the next tap would land on another one.
+
+Stickers chosen in the app's own screens (`ui/SendTo.kt`) wait in `Handoff` until a chat's message box opens. Sharing them to WhatsApp would be simpler, but it takes whatever another app shares as a photo: only a keyboard or a pack gives it a sticker.
 
 ## Fitting stickers to WhatsApp's rules
 
@@ -181,7 +196,9 @@ WhatsApp writes a small JSON object into every sticker's EXIF block. A sound sti
 - **Making** one: `sound/AudioCodec` decodes any audio or video with `MediaExtractor` and `MediaCodec` into mono 16-bit samples (`Pcm`), `Trim` is the window that plays, `Recorder` reads the microphone into memory, and `Playback` plays clips three times, as WhatsApp does. The finished clip is AAC in an `.m4a`. `StickerArt` draws a framed photo into the 512 × 512 square and writes it as a WebP of at most 100 KB; `VideoMaker` writes an H.264 + AAC MP4 of the sticker with its sound, filling YUV frames through `Image` so it works with any encoder's layout. `SoundExport` saves into Pictures, Download and Movies through `MediaStore`, which needs no permission.
 - **Storing**: a `made` table and `files/made/<id>/sticker.webp` and `sound.m4a`, managed by `MadeRepo`.
 
-No app can hand WhatsApp a sound: its message box takes images only, third-party packs have no sound, and its send-sticker command is allow-listed. [Sound stickers](SOUND-STICKERS.md) has the details and the sources.
+- **Into WhatsApp**: `pack/Packs.kt` puts everything made here into one sticker pack, "My sounds", within WhatsApp's rules (`PackRules.kt`): each sound encoded again as Opus and written by `sound/OggOpus.kt`, still stickers as two identical frames so that they can share a pack with moving ones. WhatsApp reads packs through `PackProvider`, which only WhatsApp may open. `ui/AddToWhatsApp.kt` hands a pack over and remembers which version WhatsApp took, since WhatsApp never looks for a newer one itself. The ready-made packs are in `assets/packs/`, with sounds made by `tools/make_sounds.py`.
+
+A pack is the only way in: WhatsApp's message box takes images only, and its send-sticker command is allow-listed. [Sound stickers](SOUND-STICKERS.md) has the details and the sources.
 
 ## Where things live
 

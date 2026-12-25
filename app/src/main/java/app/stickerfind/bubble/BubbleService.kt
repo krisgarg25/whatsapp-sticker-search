@@ -34,7 +34,9 @@ import app.stickerfind.data.Repo
 import app.stickerfind.data.Search
 import app.stickerfind.data.Sticker
 import app.stickerfind.ui.FindActivity
+import app.stickerfind.ui.GuideActivity
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 import kotlin.math.abs
 
 /**
@@ -53,16 +55,24 @@ class BubbleService : AccessibilityService() {
 
     private val ui = Handler(Looper.getMainLooper())
     private val io = Executors.newSingleThreadExecutor()
+
+    /**
+     * Everything that asks another app something (which app it is, where its cursor stands) runs
+     * here. The answer comes from that app's own main thread and can take seconds if it is busy;
+     * asked on ours, a slow chat app would freeze the button, the sheet and the keyboard with it.
+     */
+    private val asks = Executors.newSingleThreadExecutor()
     private val check = Runnable { update() }
     private var bubble: View? = null
     private var params: WindowManager.LayoutParams? = null
     private var keyboardTop = 0
     private var keyboardHeight = 0
+    @Volatile
     private var lastApp: String? = null
     private var glide: ValueAnimator? = null
 
     private val targets by lazy { setOf("com.whatsapp", "com.whatsapp.w4b", packageName) }
-    private val ourKeyboard by lazy { "$packageName/.ime.StickerIme" }
+    private val ourKeyboard by lazy { android.content.ComponentName(this, app.stickerfind.ime.StickerIme::class.java).flattenToShortString() }
 
     override fun onServiceConnected() {
         instance = this
@@ -73,7 +83,10 @@ class BubbleService : AccessibilityService() {
         if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             // Remember the last real app to come forward; keyboards and system panels don't count.
             val pkg = event.packageName?.toString()
-            if (pkg != null && pkg != "com.android.systemui" && !isKeyboard(pkg)) lastApp = pkg
+            if (pkg != null && pkg != "com.android.systemui" && !isKeyboard(pkg)) {
+                lastApp = pkg
+                lastScreen = event.className?.toString().orEmpty()
+            }
         }
         // Outside WhatsApp with no button up there is nothing to do, so don't even look at the windows.
         if (bubble == null && lastApp != null && lastApp !in targets) {
@@ -91,6 +104,7 @@ class BubbleService : AccessibilityService() {
         if (instance === this) instance = null
         ui.removeCallbacksAndMessages(null)
         io.shutdown()
+        asks.shutdownNow()
         hide()
         super.onDestroy()
     }
@@ -98,32 +112,68 @@ class BubbleService : AccessibilityService() {
     // ---- the button ----
 
     private fun update() {
-        val all = try {
-            windows
-        } catch (e: Exception) {
-            emptyList()
-        }
-        val keyboard = all.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
-        // The sheet has a search box of its own, so a keyboard is up over it too; no button on top of it.
-        if (keyboard == null || FindActivity.showing || currentKeyboard().startsWith("$packageName/") || !targetInFront(all)) {
+        // Known without asking anyone: no button over our own sheet or our own keyboard.
+        if (goingToSheet || FindActivity.showing || currentKeyboard().startsWith("$packageName/")) {
+            looks++
             hideSoon()
             return
         }
-        val bounds = Rect()
-        keyboard.getBoundsInScreen(bounds)
-        if (bounds.height() < dp(120)) {
+        val look = ++looks
+        ask {
+            val all = screens()
+            val keyboard = all.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+            val bounds = Rect().also { keyboard?.getBoundsInScreen(it) }
             // A thin strip at the bottom is a hardware-keyboard toolbar, not a keyboard.
-            hideSoon()
-            return
+            val there = bounds.height() >= dp(120) && targetInFront(all)
+            ui.post {
+                // Something newer has been seen since.
+                if (look != looks || instance !== this) return@post
+                if (!there) {
+                    hideSoon()
+                    return@post
+                }
+                keyboardHeight = bounds.height()
+                // Stickers chosen in the app are waiting for a chat, and this is one: show them, ready to send.
+                if (!onChatList() && Handoff.takeOffer()) {
+                    openStickers()
+                    return@post
+                }
+                warmSheet()
+                if (!Prefs.bubbleOn(this)) {
+                    hideSoon()
+                    return@post
+                }
+                cancelHide()
+                show(bounds.top)
+            }
         }
-        keyboardHeight = bounds.height()
-        warmSheet()
-        if (!Prefs.bubbleOn(this)) {
-            hideSoon()
-            return
+    }
+
+    private var looks = 0
+
+    /** Which screen of [lastApp] came forward last, by its class. */
+    @Volatile
+    private var lastScreen = ""
+
+    /** WhatsApp's first screen: a keyboard there is for looking up a chat, not for writing in one. */
+    private fun onChatList() = lastScreen.endsWith("HomeActivity")
+
+    private fun ask(what: () -> Unit) = try {
+        asks.execute {
+            try {
+                what()
+            } catch (e: Exception) {
+                // The app being asked went away, or the helper was switched off halfway through.
+            }
         }
-        cancelHide()
-        show(bounds.top)
+    } catch (e: RejectedExecutionException) {
+        // Switched off already.
+    }
+
+    private fun screens(): List<AccessibilityWindowInfo> = try {
+        windows
+    } catch (e: Exception) {
+        emptyList()
     }
 
     /**
@@ -156,7 +206,9 @@ class BubbleService : AccessibilityService() {
                 null
             } ?: continue
             sawAnyName = true
-            if ((w.isFocused || w.isActive) && pkg in targets) return true
+            // In this app itself, only on the page for trying it out.
+            if (pkg == packageName && !GuideActivity.showing) continue
+            if (pkg in targets) return true
         }
         return !sawAnyName && lastApp in targets
     }
@@ -210,6 +262,14 @@ class BubbleService : AccessibilityService() {
         var startX = 0
         var startY = 0
         var dragging = false
+        var held = false
+        // Holding the button opens the other one of its two: the search sheet, or the stickers themselves.
+        val hold = Runnable {
+            if (dragging) return@Runnable
+            held = true
+            view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+            open(if (Prefs.bubbleOpens(this) == Prefs.BUBBLE_SEARCH) Prefs.BUBBLE_STICKERS else Prefs.BUBBLE_SEARCH)
+        }
         view.setOnTouchListener { v, e ->
             when (e.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
@@ -219,23 +279,32 @@ class BubbleService : AccessibilityService() {
                     startX = p.x
                     startY = p.y
                     dragging = false
+                    held = false
+                    ui.postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong())
                 }
                 MotionEvent.ACTION_MOVE -> {
                     val dx = (e.rawX - downX).toInt()
                     val dy = (e.rawY - downY).toInt()
-                    if (abs(dx) > slop || abs(dy) > slop) dragging = true
+                    if (abs(dx) > slop || abs(dy) > slop) {
+                        dragging = true
+                        ui.removeCallbacks(hold)
+                    }
                     if (dragging) {
                         p.x = (startX + dx).coerceIn(0, screenWidth - size)
                         p.y = (startY + dy).coerceAtLeast(0)
                         wm.updateViewLayout(v, p)
                     }
                 }
+                MotionEvent.ACTION_CANCEL -> ui.removeCallbacks(hold)
                 MotionEvent.ACTION_UP -> {
-                    if (dragging) {
+                    ui.removeCallbacks(hold)
+                    if (held) {
+                        // Already acted on while the finger was still down.
+                    } else if (dragging) {
                         // Remembered relative to the keyboard, so it follows keyboards of different heights.
                         Prefs.setBubblePosition(this, p.x, (keyboardTop - p.y - size).coerceAtLeast(0))
                     } else {
-                        openSheet()
+                        open(Prefs.bubbleOpens(this))
                     }
                 }
             }
@@ -288,9 +357,29 @@ class BubbleService : AccessibilityService() {
         params = null
     }
 
+    private fun open(what: String) = if (what == Prefs.BUBBLE_STICKERS) openStickers() else openSheet()
+
+    /**
+     * The stickers in the keyboard's place, with the chat in full view: every tap sends one, for as
+     * many as the user likes. It is the sticker keyboard, brought up and put away without the user
+     * having to find Android's own switch for it.
+     */
+    private fun openStickers() {
+        if (!canSendDirectly(this)) {
+            openSheet()
+            return
+        }
+        hide()
+        noteMessageBox()
+        Handoff.visit(currentKeyboard().takeIf { it.isNotEmpty() && !it.startsWith("$packageName/") }, keyboardHeight)
+        val switched = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && softKeyboardController.switchToInputMethod(ourKeyboard)
+        if (!switched) openSheet()
+    }
+
     /** The sticker sheet, over the chat. The user searches it with their own keyboard. */
     private fun openSheet() {
         hide()
+        noteMessageBox()
         startActivity(
             Intent(this, FindActivity::class.java)
                 .setAction(FindActivity.ACTION_BROWSE)
@@ -302,33 +391,105 @@ class BubbleService : AccessibilityService() {
         )
     }
 
+    /**
+     * One thing after the other: with the sheet opening while keyboards are being swapped, Android
+     * for a moment gives out a keyboard as tall as the screen. The chat behind shrinks to nothing,
+     * its message box loses the cursor, and the sticker picked next has nowhere to go.
+     */
+    private fun openSheetWhenHome() {
+        goingToSheet = true
+        val started = SystemClock.uptimeMillis()
+        ui.postDelayed(object : Runnable {
+            override fun run() {
+                // Asked of Android itself, which answers at once.
+                val home = !currentKeyboard().startsWith("$packageName/") && screens().any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+                if (!home && SystemClock.uptimeMillis() - started < HOME_MS) {
+                    ui.postDelayed(this, 40)
+                    return
+                }
+                // And a moment for the chat to settle around it.
+                ui.postDelayed({
+                    goingToSheet = false
+                    openSheet()
+                }, 120)
+            }
+        }, FIRST_LOOK_MS)
+    }
+
+    /** The sheet is on its way, so the round button needn't show itself over the keyboard first. */
+    private var goingToSheet = false
+
     // ---- direct sending ----
 
     /**
      * Sends [s] into the chat the user just came from. Called as the sheet closes: once the chat
      * is back in front, switch to our keyboard, which finds the sticker in [Handoff] and sends it.
      */
-    private fun send(s: Sticker) {
+    private fun send(s: Sticker, look: Handoff.Look?) {
         Handoff.put(
             s,
             currentKeyboard().takeIf { it.isNotEmpty() && !it.startsWith("$packageName/") },
             keyboardHeight,
             keepKeyboard = Prefs.sheetOpens(this) == Prefs.OPEN_TYPING,
+            look = look,
         )
         val started = SystemClock.uptimeMillis()
         ui.postDelayed(object : Runnable {
             override fun run() {
                 // Switch the moment the sheet has gone rather than after a fixed wait: less of a pause.
-                if (SystemClock.uptimeMillis() - started < SETTLE_MS && sheetStillUp()) {
+                if (SystemClock.uptimeMillis() - started < SETTLE_MS && FindActivity.showing) {
                     ui.postDelayed(this, 40)
                     return
                 }
                 val switched = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && softKeyboardController.switchToInputMethod(ourKeyboard)
-                if (!switched) fallBackToClipboard()
+                if (!switched) fallBackToClipboard() else bringUp(BRING_UP_TRIES)
             }
         }, FIRST_LOOK_MS)
         // If the keyboard never got its chance (the chat lost focus, say), don't leave it hanging.
         ui.postDelayed({ if (Handoff.waiting) fallBackToClipboard() }, GIVE_UP_MS)
+    }
+
+    /**
+     * The sticker keyboard is selected and should come up in the chat by itself. Now and then
+     * Android gives the chat its focus back a moment too late and leaves the keyboard down; then
+     * tap the message box, as the user would.
+     */
+    private fun bringUp(tries: Int) {
+        if (tries == 0) return
+        ui.postDelayed({
+            if (!currentKeyboard().startsWith("$packageName/")) return@postDelayed
+            // Up isn't enough while the sticker still waits: it may be up with no box to put it in.
+            if (screens().any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } && !Handoff.waiting) return@postDelayed
+            ask(::tapMessageBox)
+            bringUp(tries - 1)
+        }, REOPEN_AFTER_MS)
+    }
+
+    /** Where the user was typing when they asked for their stickers. */
+    @Volatile
+    private var messageBox: AccessibilityNodeInfo? = null
+
+    private fun focusedBox(): AccessibilityNodeInfo? = try {
+        findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.takeIf { it.isEditable }
+    } catch (e: Exception) {
+        null
+    }
+
+    private fun noteMessageBox() = ask { focusedBox()?.let { messageBox = it } }
+
+    private fun tapMessageBox() {
+        val box = focusedBox() ?: messageBox?.takeIf { b ->
+            // Android can take the cursor out of the box while keyboards are being swapped. The box
+            // the user came from will do, provided it is still there and its app still in front.
+            try {
+                b.refresh() && b.isEditable && b.isVisibleToUser && b.packageName == rootInActiveWindow?.packageName
+            } catch (e: Exception) {
+                false
+            }
+        } ?: return
+        // For the sticker keyboard a tap there means "back to typing". This one doesn't.
+        Handoff.ownTapAt = SystemClock.uptimeMillis()
+        box.performAction(AccessibilityNodeInfo.ACTION_CLICK)
     }
 
     /**
@@ -359,30 +520,14 @@ class BubbleService : AccessibilityService() {
      */
     private fun reopenKeyboard(tries: Int) {
         ui.postDelayed({
-            val all = try {
-                windows
-            } catch (e: Exception) {
-                emptyList()
+            if (currentKeyboard().startsWith("$packageName/")) {
+                if (tries > 1) reopenKeyboard(tries - 1)
+                return@postDelayed
             }
-            when {
-                all.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } -> Unit
-                currentKeyboard().startsWith("$packageName/") -> if (tries > 1) reopenKeyboard(tries - 1)
-                else -> {
-                    val box = try {
-                        findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
-                    } catch (e: Exception) {
-                        null
-                    }
-                    if (box != null && box.isEditable) box.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                }
-            }
+            val up = screens().any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+            // Up, and with a box to type in, or none that is known of: all is well.
+            ask { if (!up || messageBox != null && focusedBox() == null) tapMessageBox() }
         }, REOPEN_AFTER_MS)
-    }
-
-    private fun sheetStillUp(): Boolean = try {
-        windows.any { it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.root?.packageName?.toString() == packageName }
-    } catch (e: Exception) {
-        false
     }
 
     private fun fallBackToClipboard() {
@@ -434,6 +579,12 @@ class BubbleService : AccessibilityService() {
         private const val WARM_EVERY_MS = 60_000L
         private const val KEYBOARDS_EVERY_MS = 60_000L
         private const val REOPEN_AFTER_MS = 450L
+
+        /** The longest to wait for the user's keyboard before opening the sheet regardless. */
+        private const val HOME_MS = 1_200L
+
+        /** How many times to look whether the sticker keyboard has come up. */
+        private const val BRING_UP_TRIES = 3
         private const val FIRST_SCREEN = 24
         private const val GIVE_UP_MS = 4_000L
         private const val HIDE_GRACE_MS = 600L
@@ -445,6 +596,9 @@ class BubbleService : AccessibilityService() {
 
         /** True while Android has the helper switched on and running. */
         val running: Boolean get() = instance != null
+
+        /** Whether the last app to come forward was a chat app; panels and keyboards over it don't count. */
+        val chatBehind: Boolean get() = instance?.let { it.lastApp in it.targets } == true
 
         /** Settings changed how the button should look: draw it again the next time it's due. */
         fun refresh() {
@@ -472,10 +626,16 @@ class BubbleService : AccessibilityService() {
         }
 
         /** Returns false if the helper has gone away, in which case the caller should copy instead. */
-        fun sendDirectly(s: Sticker): Boolean {
+        fun sendDirectly(s: Sticker, look: Handoff.Look?): Boolean {
             val service = instance ?: return false
-            service.ui.post { service.send(s) }
+            service.ui.post { service.send(s, look) }
             return true
+        }
+
+        /** The sticker keyboard is giving way to the user's: open the search sheet once that one is up. */
+        fun searchWhenHome() {
+            val service = instance ?: return
+            service.ui.post { service.openSheetWhenHome() }
         }
     }
 }

@@ -70,7 +70,8 @@ class StickerMeta(
             var pos = 12
             while (pos + 8 <= b.size) {
                 val length = u32le(b, pos + 4)
-                if (length < 0 || pos + 8 + length > b.size) return null
+                // Compared this way round: a made-up length near two billion would overflow the sum.
+                if (length < 0 || length > b.size - pos - 8) return null
                 if (tag(b, pos) == "EXIF") return b.copyOfRange(pos + 8, pos + 8 + length)
                 pos += 8 + length + (length and 1)
             }
@@ -102,7 +103,7 @@ class StickerMeta(
             fun u16(at: Int) = if (big) ((t[at].toInt() and 0xFF) shl 8) or (t[at + 1].toInt() and 0xFF) else (t[at].toInt() and 0xFF) or ((t[at + 1].toInt() and 0xFF) shl 8)
             fun u32(at: Int) = if (big) (u16(at) shl 16) or u16(at + 2) else u16(at) or (u16(at + 2) shl 16)
             val ifd = u32(4)
-            if (ifd < 8 || ifd + 2 > t.size) return null
+            if (ifd < 8 || ifd > t.size - 2) return null
             val count = u16(ifd)
             for (i in 0 until count) {
                 val e = ifd + 2 + i * 12
@@ -110,7 +111,7 @@ class StickerMeta(
                 if (u16(e) != WA_TAG) continue
                 val n = u32(e + 4)
                 val at = if (n <= 4) e + 8 else u32(e + 8)
-                if (n < 0 || at < 0 || at + n > t.size) return null
+                if (n < 0 || at < 0 || n > t.size - at) return null
                 return t.copyOfRange(at, at + n)
             }
             return null
@@ -188,8 +189,12 @@ internal object MiniJson {
         append('"')
     }
 
+    /** Nothing WhatsApp writes goes more than two deep; a file nested thousands deep is there to exhaust the stack. */
+    private const val MAX_DEPTH = 16
+
     private class Parser(val s: String) {
         var i = 0
+        private var depth = 0
 
         fun space() {
             while (i < s.length && s[i].isWhitespace()) i++
@@ -199,8 +204,10 @@ internal object MiniJson {
             space()
             require(i < s.length)
             return when (s[i]) {
-                '{' -> obj()
-                '[' -> array()
+                '{', '[' -> {
+                    require(++depth <= MAX_DEPTH)
+                    (if (s[i] == '{') obj() else array()).also { depth-- }
+                }
                 '"' -> string()
                 't' -> word("true", true)
                 'f' -> word("false", false)

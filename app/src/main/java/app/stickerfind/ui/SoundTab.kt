@@ -9,6 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -20,18 +21,22 @@ import app.stickerfind.Thumbs
 import app.stickerfind.data.Made
 import app.stickerfind.data.MadeRepo
 import app.stickerfind.data.Repo
+import app.stickerfind.pack.PackRules
+import app.stickerfind.pack.Packs
 import app.stickerfind.sound.Playback
 import java.io.File
 
 /**
- * The Sounds tab of the main screen: the way into the sound sticker maker, the sound stickers found
- * in the user's chats, and the ones made here, each a tap from playing or being used.
+ * The Sounds tab of the main screen: the way into the sound sticker maker, the ready-made packs, the
+ * sound stickers found in the user's chats, and the ones made here with the pack that takes them to
+ * WhatsApp. Each is a tap from playing or being used.
  */
 class SoundTab(
     private val activity: Activity,
     root: View,
     private val onMake: () -> Unit,
     private val onShowChatSounds: () -> Unit,
+    private val toWhatsApp: AddToWhatsApp,
 ) {
     private val chatCard: View = root.findViewById(R.id.chatSounds)
     private val chatTitle: TextView = root.findViewById(R.id.chatSoundsTitle)
@@ -40,8 +45,25 @@ class SoundTab(
     private val empty: View = root.findViewById(R.id.madeEmpty)
     private val hint: View = root.findViewById(R.id.madeHint)
     private val adapter = MadeAdapter()
+    private val mineCard: View = root.findViewById(R.id.minePack)
+    private val mineTitle: TextView = root.findViewById(R.id.minePackTitle)
+    private val mineBody: TextView = root.findViewById(R.id.minePackBody)
+    private val mineAdd: Button = root.findViewById(R.id.minePackAdd)
+    private val readyBox: LinearLayout = root.findViewById(R.id.readyPacks)
+    private val ready = ArrayList<ReadyPackCard>()
 
     init {
+        mineAdd.setOnClickListener {
+            mineAdd.isEnabled = false
+            toWhatsApp.add(Packs.MINE) {
+                mineAdd.isEnabled = true
+                checkWhatsApp()
+            }
+        }
+        for (id in readyIds()) {
+            val pack = Packs.ready(activity, id) ?: continue
+            ready.add(ReadyPackCard(activity, readyBox, pack, toWhatsApp))
+        }
         root.findViewById<View>(R.id.makeSound).setOnClickListener { onMake() }
         chatCard.setOnClickListener { onShowChatSounds() }
         val columns = maxOf(2, (activity.resources.configuration.screenWidthDp - 32) / 150)
@@ -62,11 +84,55 @@ class SoundTab(
             chatTitle.text = activity.resources.getQuantityString(R.plurals.sounds_in_chats, fromChats, fromChats)
             chatBody.setText(R.string.sounds_in_chats_body)
         }
+
+        mineCard.visibility = if (made.isEmpty()) View.GONE else View.VISIBLE
+        showMine(mineState)
+        if (made.isNotEmpty() && made != checkedFor) checkWhatsApp()
+    }
+
+    /** Asks WhatsApp which of the packs it has; one may have been added or removed there since. */
+    fun checkWhatsApp() {
+        checkedFor = MadeRepo.all
+        toWhatsApp.check(Packs.MINE, ::showMine)
+        ready.forEach { it.refresh() }
+    }
+
+    private var checkedFor: List<Made>? = null
+    private var mineState = AddToWhatsApp.State.OUT
+
+    private fun showMine(state: AddToWhatsApp.State) {
+        mineState = state
+        val added = state == AddToWhatsApp.State.IN
+        val count = MadeRepo.all.size
+        mineTitle.setText(
+            when (state) {
+                AddToWhatsApp.State.IN -> R.string.pack_mine_in
+                AddToWhatsApp.State.BEHIND -> R.string.pack_mine_behind
+                AddToWhatsApp.State.OUT -> R.string.pack_mine_out
+            },
+        )
+        mineAdd.visibility = if (added) View.GONE else View.VISIBLE
+        mineAdd.setText(if (state == AddToWhatsApp.State.BEHIND) R.string.pack_update else R.string.pack_add)
+        val missing = PackRules.MIN_STICKERS - count
+        mineBody.text = when {
+            count > PackRules.MAX_STICKERS -> activity.getString(R.string.pack_mine_full, PackRules.MAX_STICKERS)
+            missing > 0 -> activity.resources.getQuantityString(R.plurals.pack_mine_few, missing, missing)
+            added -> activity.getString(R.string.pack_mine_in_body)
+            state == AddToWhatsApp.State.BEHIND -> activity.getString(R.string.pack_mine_behind_body)
+            else -> activity.getString(R.string.pack_mine_out_body)
+        }
+    }
+
+    /** New Year stickers are only worth offering around New Year; the other pack always is. */
+    private fun readyIds(): List<String> {
+        val today = java.time.LocalDate.now()
+        val season = (today.monthValue == 12 && today.dayOfMonth >= 10) || (today.monthValue == 1 && today.dayOfMonth <= 15)
+        return if (season) listOf(Packs.NEW_YEAR, Packs.EVERYDAY) else listOf(Packs.EVERYDAY)
     }
 
     /** Opens the sheet for a sticker just made, so the next step is right there. */
     fun open(id: Long) {
-        MadeRepo.all.firstOrNull { it.id == id }?.let { SoundUseSheet.show(activity, it, playNow = true) }
+        MadeRepo.all.firstOrNull { it.id == id }?.let { SoundUseSheet.show(activity, it, playNow = true, toWhatsApp) }
     }
 
     private fun dp(v: Int) = Ui.dp(activity, v)
@@ -169,8 +235,8 @@ class SoundTab(
                 refresh(holder)
             }
             holder.card.contentDescription = activity.getString(R.string.sounds_tile_description, m.label, WaveView.seconds(m.durationMs))
-            holder.card.setOnClickListener { SoundUseSheet.show(activity, m, playNow = false) }
-            (holder.image.parent as View).setOnClickListener { SoundUseSheet.show(activity, m, playNow = false) }
+            holder.card.setOnClickListener { SoundUseSheet.show(activity, m, playNow = false, toWhatsApp) }
+            (holder.image.parent as View).setOnClickListener { SoundUseSheet.show(activity, m, playNow = false, toWhatsApp) }
         }
     }
 }

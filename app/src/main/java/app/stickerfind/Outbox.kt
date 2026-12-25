@@ -75,7 +75,7 @@ object Outbox {
     fun prepare(ctx: Context, s: Sticker, accepted: Array<String>, targetPackage: String?): Parcel? {
         val file = stage(ctx, s)
         val plain = plainMime(file)
-        val stickerTypeOk = plain == "image/webp" &&
+        val stickerTypeOk = plain in STILL_TYPES &&
             (targetPackage?.startsWith("com.whatsapp") == true || WA_STICKER in accepted)
         for (form in formsFor(s.animated, Prefs.animatedAs(ctx), plain, s.hasSound)) {
             if (form == WA_STICKER && !stickerTypeOk) continue
@@ -93,6 +93,7 @@ object Outbox {
                 null
             } ?: continue
             Log.i(TAG, "${s.name} as $form ($note): ${describe(out)}")
+            if (out != file && form == WA_STICKER) Repo.sent(s, out.readBytes())
             return Parcel(uri(ctx, out), form, out, note)
         }
         return null
@@ -103,7 +104,9 @@ object Outbox {
      * otherwise a fitted copy (see [StickerFit]), which is kept so the next send is instant.
      */
     private fun fitted(ctx: Context, s: Sticker, original: File, gentle: Boolean = false): Fitted {
-        if (!Prefs.fit(ctx) || original.extension.lowercase() != "webp") return Fitted(original, "original file")
+        val webp = original.extension.lowercase() == "webp"
+        // A PNG or JPEG only counts as a sticker once it is a WebP, whatever the fitting switch says.
+        if (webp && !Prefs.fit(ctx) || plainMime(original) !in STILL_TYPES) return Fitted(original, "original file")
         // WhatsApp finds a sound sticker's sound by the fingerprint of the file, so changing a single
         // byte would make it arrive silent. WhatsApp made these itself, to its own rules.
         if (s.hasSound) return Fitted(original, SOUND_NOTE)
@@ -115,7 +118,8 @@ object Outbox {
                 out.setLastModified(System.currentTimeMillis())
                 return Fitted(out, "fitted for WhatsApp")
             }
-            return when (val fit = StickerFit.fit(original.readBytes(), enlarge, gentle)) {
+            val fit = if (webp) StickerFit.fit(original.readBytes(), enlarge, gentle) else StickerFit.fromPicture(original.readBytes())
+            return when (fit) {
                 StickerFit.Fit.AsIs -> Fitted(original, "original file, already fits")
                 is StickerFit.Fit.Failed -> Fitted(original, "original file, couldn't be fitted (${fit.why})")
                 is StickerFit.Fit.Made -> {
@@ -128,7 +132,51 @@ object Outbox {
         }
     }
 
+    private val STILL_TYPES = setOf("image/webp", "image/png", "image/jpeg")
+
+    /** The sticker as a file another app may read, brought within WhatsApp's rules. Call off the main thread. */
+    fun forSharing(ctx: Context, s: Sticker): Uri = uri(ctx, fitted(ctx, s, stage(ctx, s)).file)
+
+    /**
+     * The sticker within WhatsApp's rules for a pack, or null if it can't be brought there. A
+     * WhatsApp sound sticker comes without its sound: that stays inside WhatsApp.
+     */
+    fun forPack(ctx: Context, s: Sticker): ByteArray? {
+        val file = stage(ctx, s)
+        val bytes = if (s.hasSound || !Prefs.fit(ctx)) {
+            when (val fit = if (file.extension.lowercase() == "webp") StickerFit.fit(file.readBytes(), enlarge = true) else StickerFit.fromPicture(file.readBytes())) {
+                StickerFit.Fit.AsIs -> file.readBytes()
+                is StickerFit.Fit.Made -> fit.bytes
+                is StickerFit.Fit.Failed -> return null
+            }
+        } else {
+            fitted(ctx, s, file).file.readBytes()
+        }
+        if (WebpFrames.isAnimated(bytes) || bytes.size <= WebpWriter.MAX_STILL_BYTES) return bytes
+        // Fine for sending, but a pack takes no still over 100 KB.
+        return (StickerFit.fromPicture(bytes) as? StickerFit.Fit.Made)?.bytes
+    }
+
     private val locks = ConcurrentHashMap<Long, Any>()
+
+    /** Tells the library of resized copies made before it kept track of them, so WhatsApp's copies of those are known too. True if there were any. */
+    fun noteFitted(ctx: Context): Boolean {
+        val known = Repo.sentFrom()
+        var any = false
+        val byId = Repo.everything.associateBy { it.id }
+        for (f in File(ctx.cacheDir, FIT_DIR).listFiles().orEmpty()) {
+            val id = Regex("^sticker(\\d+)(-exact)?\\.webp$").find(f.name)?.groupValues?.get(1)?.toLongOrNull() ?: continue
+            if (id in known) continue
+            val s = byId[id] ?: continue
+            try {
+                Repo.sent(s, f.readBytes())
+                any = true
+            } catch (e: Exception) {
+                // Gone since, or half written; it is noted when it is sent.
+            }
+        }
+        return any
+    }
 
     private fun fitFile(ctx: Context, s: Sticker, enlarge: Boolean) =
         File(File(ctx.cacheDir, FIT_DIR).apply { mkdirs() }, "sticker${s.id}${if (enlarge) "" else "-exact"}.webp")

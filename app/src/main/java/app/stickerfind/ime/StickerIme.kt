@@ -11,6 +11,7 @@ import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.StateListDrawable
 import android.inputmethodservice.InputMethodService
 import android.os.Handler
+import android.os.SystemClock
 import android.os.Looper
 import android.text.SpannableString
 import android.text.Spanned
@@ -24,6 +25,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.Window
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
@@ -85,11 +87,27 @@ class StickerIme : InputMethodService() {
     private var lettersVisible = true
     private var chipId = Chips.ALL
     private var shownKey: String? = null
+
+    /**
+     * Where each sticker stands while the same search is on screen. Sending one makes it the most
+     * recent, which would move it to the front and everything else along: with several to send,
+     * the next tap would land on a different sticker than the one aimed at.
+     */
+    private val places = HashMap<Long, Int>()
     private var chipsShown: String? = null
     private var notice: String? = null
     private var handingOff = false
     private var windowUp = false
     private var waitingToReturn = false
+
+    /**
+     * Brought up by the helper, or left up after a sticker picked in the sheet: a visit in the place
+     * of the user's own keyboard, which ends when they go back to typing or put the keyboard away.
+     */
+    private var visiting = false
+
+    /** A person chosen in the sheet narrows the stickers here too, until something else is chosen. */
+    private var only: Set<Long>? = null
 
     private lateinit var pictures: PictureLookup
 
@@ -106,9 +124,11 @@ class StickerIme : InputMethodService() {
     private lateinit var grid: RecyclerView
     private lateinit var emptyView: TextView
     private lateinit var letterRows: LinearLayout
+    private lateinit var spaceKey: TextView
     private lateinit var parkedBar: TextView
     private lateinit var keys: View
     private lateinit var cover: LinearLayout
+    private lateinit var frame: Frame
     private lateinit var coverImage: ImageView
     private var bottomInset = 0
 
@@ -150,6 +170,19 @@ class StickerIme : InputMethodService() {
     override fun onWindowHidden() {
         windowUp = false
         super.onWindowHidden()
+        // Put away, so the next tap on a message box should bring up the keyboard the user types on.
+        // A moment's grace: turning the phone takes the window down and puts it straight back.
+        if (!handingOff && !waitingToReturn) ui.postDelayed(goHomeIfAway, AWAY_MS)
+    }
+
+    private val goHomeIfAway = Runnable { if (!windowUp && !handingOff && !waitingToReturn && !Handoff.waiting) goHome() }
+
+    /** A tap on the message box means typing. */
+    @Suppress("OVERRIDE_DEPRECATION")
+    override fun onViewClicked(focusChanged: Boolean) {
+        super.onViewClicked(focusChanged)
+        val byHelper = SystemClock.uptimeMillis() - Handoff.ownTapAt < OWN_TAP_MS
+        if (visiting && !handingOff && windowUp && !byHelper) goHomeToType()
     }
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
@@ -164,8 +197,18 @@ class StickerIme : InputMethodService() {
             showCover(true)
             return
         }
+        if (Handoff.takeVisit()) beginVisit(null)
         showCover(false)
-        if (!restarting) {
+        if (visiting) {
+            // The box may have changed under the visit, to one that takes no pictures: that one is for typing.
+            if (EditorInfoCompat.getContentMimeTypes(info).isEmpty()) {
+                goHome()
+                return
+            }
+        } else if (!restarting) {
+            lettersVisible = true
+            if (built) applyLetterVisibility()
+            only = null
             query.setLength(0)
             exitTagMode()
             // A box that can't take pictures (a search bar, a password) has no use for this
@@ -175,7 +218,8 @@ class StickerIme : InputMethodService() {
                 return
             }
         }
-        shownKey = null
+        // The chat app may set its box up anew after every sticker; that is no reason to start over.
+        if (!visiting || !windowUp) shownKey = null
         refresh()
         // Stickers that arrived since last time get indexed while the user is still looking.
         Indexer.kick(this)
@@ -269,21 +313,27 @@ class StickerIme : InputMethodService() {
                     setText(R.string.sending)
                     setTextColor(pal.dim)
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                    gravity = Gravity.CENTER
                     setPadding(0, dp(8), 0, 0)
                 },
             )
         }
         keys = root
-        val frame = FrameLayout(this).apply {
+        frame = Frame(this).apply {
             setBackgroundColor(pal.bg)
             addView(root, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-            addView(cover, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(cover, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         }
 
         // Keep the bottom row clear of the gesture bar.
         ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
-            bottomInset = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
-            v.setPadding(0, 0, 0, bottomInset)
+            val bottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
+            v.setPadding(0, 0, 0, bottom)
+            if (bottom != bottomInset) {
+                bottomInset = bottom
+                // Only known once the window is up, and the grid's height counts on it.
+                if (built) v.post { applyLetterVisibility() }
+            }
             insets
         }
 
@@ -293,20 +343,80 @@ class StickerIme : InputMethodService() {
         chipsShown = null
         refresh()
         showCover(handingOff || Handoff.waiting)
-        return frame
+        return FrameLayout(this).apply {
+            addView(frame, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM))
+        }
+    }
+
+    // ---- the window ----
+    //
+    // As tall as the screen, with the keyboard at the bottom of it and the rest see-through, the way
+    // Gboard and Android's own keyboard have theirs. Going from such a window to one only as tall as
+    // its keyboard, Android at times keeps the first one's place and leaves the second at the top of
+    // the screen.
+
+    override fun setInputView(view: View) {
+        super.setInputView(view)
+        view.layoutParams = view.layoutParams.apply { height = MATCH_PARENT }
+        window.window?.findViewById<View>(android.R.id.inputArea)?.let { area ->
+            area.layoutParams = area.layoutParams.apply { height = MATCH_PARENT }
+        }
+    }
+
+    override fun onConfigureWindow(win: Window, isFullscreen: Boolean, isCandidatesOnly: Boolean) {
+        win.setLayout(MATCH_PARENT, MATCH_PARENT)
+    }
+
+    /** Which part of the window is keyboard. Everything above it belongs to the chat, touches included. */
+    override fun onComputeInsets(out: Insets) {
+        super.onComputeInsets(out)
+        if (!built || !frame.isShown || frame.height == 0) return
+        val at = IntArray(2)
+        frame.getLocationInWindow(at)
+        out.contentTopInsets = at[1]
+        out.visibleTopInsets = at[1]
+        out.touchableInsets = Insets.TOUCHABLE_INSETS_REGION
+        out.touchableRegion.set(at[0], at[1], at[0] + frame.width, at[1] + frame.height)
+    }
+
+    /**
+     * The whole keyboard at a set height, whatever is inside. While it stands in for the user's own
+     * keyboard its window must never change size: Android only moves a keyboard's window once it has
+     * drawn at its new size, and one that changed just as it came up was left at the top of the screen.
+     */
+    private class Frame(ctx: Context) : FrameLayout(ctx) {
+        /** In pixels, the strip along the bottom included; 0 leaves it to what is inside. */
+        var fixed = 0
+            set(value) {
+                if (field == value) return
+                field = value
+                requestLayout()
+            }
+
+        override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+            val most = MeasureSpec.getSize(heightMeasureSpec)
+            val height = if (fixed in 1..most) MeasureSpec.makeMeasureSpec(fixed, MeasureSpec.EXACTLY) else heightMeasureSpec
+            super.onMeasure(widthMeasureSpec, height)
+        }
+    }
+
+    /** How tall to be in place of the user's keyboard, or 0 when this keyboard is there in its own right. */
+    private fun standInHeight(): Int {
+        val here = visiting || handingOff || Handoff.waiting
+        if (!here || lettersVisible && visiting || tagTarget != null || Handoff.keyboardHeight <= 0) return 0
+        return Handoff.keyboardHeight.coerceIn(dp(ROWS_DP + GRID_DP + STRIP_DP), dp(ROWS_DP + MAX_GRID_DP + STRIP_DP))
     }
 
     private fun showCover(on: Boolean) {
         if (!built) return
+        frame.fixed = standInHeight()
         keys.visibility = if (on) View.GONE else View.VISIBLE
         cover.visibility = if (on) View.VISIBLE else View.GONE
         if (!on) {
             coverImage.setImageDrawable(null)
             return
         }
-        val natural = dp(BAR_DP + CHIPS_DP + GRID_DP + KEY_DP * 4 + 6)
-        val height = Handoff.keyboardHeight.takeIf { it > 0 }?.let { (it - bottomInset).coerceAtLeast(dp(120)) } ?: natural
-        cover.layoutParams = cover.layoutParams.apply { this.height = height }
+        cover.minimumHeight = dp(BAR_DP + CHIPS_DP + GRID_DP + KEY_DP * 4 + 6)
     }
 
     private fun buildBar(): View {
@@ -323,8 +433,10 @@ class StickerIme : InputMethodService() {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.START
             setPadding(dp(10), 0, dp(8), 0)
+            gravity = Gravity.CENTER_VERTICAL
+            setOnClickListener { searchTapped() }
         }
-        bar.addView(queryView, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        bar.addView(queryView, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f))
 
         countView = TextView(this).apply {
             setTextColor(pal.dim)
@@ -397,9 +509,10 @@ class StickerIme : InputMethodService() {
                     weight(2f),
                 )
                 addView(
-                    textKey("space", special = false) { type(' ') }.apply {
+                    textKey("space", special = false) { if (standingIn()) backToKeyboard() else type(' ') }.apply {
                         setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                         setTextColor(pal.dim)
+                        spaceKey = this
                     },
                     weight(6f),
                 )
@@ -498,8 +611,14 @@ class StickerIme : InputMethodService() {
     private fun applyLetterVisibility() {
         val show = lettersVisible || tagTarget != null
         letterRows.visibility = if (show) View.VISIBLE else View.GONE
-        val rows = if (show) 2 else 3
-        val height = dp(GRID_DP) + if (show) 0 else dp(KEY_DP) * 3
+        // Nothing to put a space in while the letters are away, so the wide key is the way back.
+        spaceKey.text = if (standingIn()) getString(R.string.ime_back) else "space"
+        spaceKey.setTextColor(if (standingIn()) pal.text else pal.dim)
+        // On a visit it stands in for the user's keyboard at the same height, so the chat doesn't jump.
+        frame.fixed = standInHeight()
+        val asTall = if (visiting && frame.fixed > 0) frame.fixed - bottomInset - dp(ROWS_DP) else 0
+        val height = if (asTall > 0) asTall else dp(GRID_DP) + if (show) 0 else dp(KEY_DP) * 3
+        val rows = if (show || height < dp(MIN_CELL_DP) * 3) 2 else 3
         if (gridFrame.layoutParams.height != height) {
             gridFrame.layoutParams = gridFrame.layoutParams.apply { this.height = height }
         }
@@ -524,6 +643,7 @@ class StickerIme : InputMethodService() {
     private fun type(ch: Char) {
         val b = buffer()
         if (ch == ' ' && (b.isEmpty() || b.last() == ' ')) return
+        if (tagTarget == null) only = null
         b.append(ch)
         refresh()
     }
@@ -536,12 +656,68 @@ class StickerIme : InputMethodService() {
     }
 
     private fun clearInput() {
+        if (tagTarget == null) only = null
+        // Nothing left to clear but the stickers waiting to be sent: not here, then.
+        if (buffer().isEmpty() && tagTarget == null) Handoff.unpark()
         buffer().setLength(0)
         refresh()
     }
 
     private fun backToKeyboard() {
-        if (!leave()) imm().showInputMethodPicker()
+        val done = if (visiting) goHomeToType() else goHome()
+        if (!done) imm().showInputMethodPicker()
+    }
+
+    // ---- visits ----
+
+    /** Settles in where the user's keyboard was, showing what the sheet was showing if it came from there. */
+    private fun beginVisit(look: Handoff.Look?) {
+        visiting = true
+        exitTagMode()
+        query.setLength(0)
+        query.append(look?.query.orEmpty())
+        chipId = look?.chipId ?: Chips.ALL
+        only = look?.only
+        lettersVisible = false
+        shownKey = null
+        if (built) {
+            applyLetterVisibility()
+            refresh()
+        }
+    }
+
+    /** Ends a visit: back to the very keyboard the user came from. */
+    /** Here on a visit, in place of the user's keyboard, with the letters put away. */
+    private fun standingIn() = visiting && !lettersVisible && tagTarget == null
+
+    /** Back to the user's keyboard to type something, so it has to come up. */
+    private fun goHomeToType(): Boolean {
+        if (!goHome()) return false
+        BubbleService.keyboardReturned()
+        return true
+    }
+
+    private fun goHome(): Boolean {
+        val back = Handoff.returnTo.takeIf { visiting }
+        visiting = false
+        if (back != null && imm().enabledInputMethodList.any { it.id == back }) {
+            switchInputMethod(back)
+            return true
+        }
+        return leave()
+    }
+
+    /** The search bar: typed with the user's own keyboard where the helper can arrange it, else with the letters here. */
+    private fun searchTapped() {
+        if (tagTarget != null || lettersVisible) return
+        if (visiting && BubbleService.running) {
+            goHome()
+            BubbleService.searchWhenHome()
+            return
+        }
+        lettersVisible = true
+        applyLetterVisibility()
+        refresh()
     }
 
     /** Back to the keyboard the user came from; if Android has no record of one, any other typing keyboard. */
@@ -594,7 +770,8 @@ class StickerIme : InputMethodService() {
         // Word matches show at once; look-alikes join them a moment after typing stops.
         val vector = if (target == null) pictures.get(q) else null
         fun find(within: Chip): List<Sticker> {
-            val pool = if (within.id == Chips.ALL) Repo.all else Repo.all.filter(within.matches)
+            var pool = if (within.id == Chips.ALL) Repo.all else Repo.all.filter(within.matches)
+            only?.let { ids -> pool = pool.filter { it.id in ids } }
             val byWords = Search.query(pool, q)
             return if (vector != null) Semantic.merge(byWords, Semantic.rank(pool, vector)) else byWords
         }
@@ -608,9 +785,15 @@ class StickerIme : InputMethodService() {
                 results = everywhere
             }
         }
+        val key = "$q|${chip.id}|${only?.hashCode()}"
+        val sameAsBefore = key == shownKey
+        if (target == null) {
+            if (sameAsBefore) results = results.sortedBy { places[it.id] ?: Int.MAX_VALUE }
+            places.clear()
+            results.forEachIndexed { i, s -> places[s.id] = i }
+        }
         adapter.submit(results)
-        val key = "$q|${chip.id}"
-        if (target == null && key != shownKey) {
+        if (target == null && !sameAsBefore) {
             grid.scrollToPosition(0)
             shownKey = key
         }
@@ -641,11 +824,13 @@ class StickerIme : InputMethodService() {
             toggleBtn.contentDescription = if (lettersVisible) "Show more stickers" else "Show letters"
         }
 
-        val parked = if (target == null) Handoff.parked() else null
-        parkedBar.visibility = if (parked == null) View.GONE else View.VISIBLE
-        if (parked != null) {
-            val name = parked.text.ifBlank { parked.tags.ifBlank { getString(R.string.send_parked_hint) } }
+        val parked = if (target == null) Handoff.parked() else emptyList()
+        parkedBar.visibility = if (parked.isEmpty()) View.GONE else View.VISIBLE
+        if (parked.size == 1) {
+            val name = parked[0].text.ifBlank { parked[0].tags.ifBlank { getString(R.string.send_parked_hint) } }
             parkedBar.text = getString(R.string.send_parked, name.take(40))
+        } else if (parked.isNotEmpty()) {
+            parkedBar.text = getString(R.string.send_parked_many, parked.size)
         }
 
         val message = when {
@@ -653,6 +838,7 @@ class StickerIme : InputMethodService() {
             Prefs.treeUri(this) == null -> "Tap to choose your sticker folder"
             Repo.all.isEmpty() -> "No stickers indexed yet. Tap to open Sticker Search."
             q.isEmpty() -> "Nothing in ${chip.label} yet"
+            pictures.looking(q) -> getString(R.string.looking_title)
             else -> "Nothing matches “$q”"
         }
         emptyView.text = message
@@ -682,6 +868,7 @@ class StickerIme : InputMethodService() {
                 }
                 if (!disabled) {
                     setOnClickListener {
+                        only = null
                         chipId = if (on) Chips.ALL else chip.id
                         refresh()
                     }
@@ -766,7 +953,8 @@ class StickerIme : InputMethodService() {
      * [handingOff] means the sticker was picked in the sheet and this keyboard was switched in
      * just to deliver it: send without any show, then give the user's keyboard straight back.
      */
-    private fun send(s: Sticker, handingOff: Boolean = false) {
+    /** [then] hears whether it went in; without one, this is a single sticker and the user is told here. */
+    private fun send(s: Sticker, handingOff: Boolean = false, then: ((Boolean) -> Unit)? = null) {
         val info = currentInputEditorInfo
         if (info == null) {
             if (handingOff) giveUp(s)
@@ -788,11 +976,13 @@ class StickerIme : InputMethodService() {
                 else -> "${parcel.note}: ${Outbox.describe(parcel.file)}. The original was ${Outbox.describe(this, s)}"
             }
             ui.post {
+                val done = parcel != null && commit(parcel, s.name)
                 when {
-                    parcel != null && commit(parcel, s.name) -> sent(s, info, accepted, parcel.mime, file, handingOff)
+                    done && parcel != null -> sent(s, info, accepted, parcel.mime, file, handingOff, last = then == null)
                     handingOff -> giveUp(s)
                     else -> flash("Couldn't send it")
                 }
+                then?.invoke(done)
             }
         }
     }
@@ -810,13 +1000,37 @@ class StickerIme : InputMethodService() {
     }
 
     private fun sendParked() {
-        val s = Handoff.parked() ?: return
-        send(s)
+        val all = Handoff.parked()
+        if (all.isEmpty()) return
+        Handoff.unpark()
+        refresh()
+        sendInTurn(all, 0)
     }
 
-    private fun sent(s: Sticker, info: EditorInfo, accepted: Array<String>, mime: String, file: String, handingOff: Boolean) {
+    /**
+     * One after the other, a moment apart. Stops the instant the user puts the keyboard away or goes
+     * elsewhere: the rest were meant for the chat that was open when they tapped.
+     */
+    private fun sendInTurn(all: List<Sticker>, at: Int) {
+        if (!windowUp || at >= all.size) return
+        val box = currentInputEditorInfo?.let { it.packageName to it.fieldId }
+        send(all[at]) { done ->
+            if (!done) return@send
+            if (at + 1 < all.size) {
+                flash(getString(R.string.sent_some, at + 1, all.size))
+                ui.postDelayed({
+                    if (currentInputEditorInfo?.let { it.packageName to it.fieldId } == box) sendInTurn(all, at + 1)
+                }, IN_TURN_MS)
+            } else {
+                flash(getString(R.string.sent_all))
+                if (!Prefs.stayOpen(this)) ui.postDelayed({ goHome() }, 400)
+            }
+        }
+    }
+
+    private fun sent(s: Sticker, info: EditorInfo, accepted: Array<String>, mime: String, file: String, handingOff: Boolean, last: Boolean) {
         Repo.markUsed(s.id)
-        Handoff.unpark()
+        Handoff.sent(s)
         // Kept so that "it arrived frozen" can be diagnosed from the settings screen.
         Prefs.setLastSend(
             this,
@@ -824,11 +1038,12 @@ class StickerIme : InputMethodService() {
                 "Sent ${if (file.isEmpty()) "as it was" else file}. That box accepts: ${accepted.joinToString(", ")}.",
         )
         if (handingOff) {
-            returnKeyboard()
+            if (Prefs.stayOpen(this)) stay() else returnKeyboard()
             return
         }
+        if (!last) return
         flash("Sent")
-        if (Prefs.returnAfterSend(this)) ui.postDelayed({ leave() }, 400)
+        if (!Prefs.stayOpen(this)) ui.postDelayed({ goHome() }, 400)
     }
 
     // ---- hand-offs from the sticker sheet ----
@@ -868,6 +1083,15 @@ class StickerIme : InputMethodService() {
         }
     }
 
+    /** The first sticker is in. Rather than handing the keyboard back, show the stickers, ready for another tap. */
+    private fun stay() {
+        handingOff = false
+        beginVisit(Handoff.look)
+        showCover(false)
+        if (!windowUp) requestShowSelf(0)
+        flash("Sent")
+    }
+
     private fun returnKeyboard() {
         handingOff = false
         // Put the keys back only once the user's keyboard has taken over, so they never flash up.
@@ -892,10 +1116,25 @@ class StickerIme : InputMethodService() {
     private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 
     private companion object {
+        /** How long after the helper's own tap on the message box one is still taken to be that tap. */
+        const val OWN_TAP_MS = 700L
+
+        /** Between stickers sent in one go, so the chat shows them in the order they were picked. */
+        const val IN_TURN_MS = 450L
+
         const val BAR_DP = 42
         const val CHIPS_DP = 34
         const val GRID_DP = 140
         const val KEY_DP = 44
+
+        /** Everything but the grid: the search bar, the groups and the bottom row. */
+        const val ROWS_DP = BAR_DP + CHIPS_DP + KEY_DP + 6
+
+        /** The most Android's own strip along the bottom takes. */
+        const val STRIP_DP = 48
         const val SHOW_WAIT_MS = 700L
+        const val AWAY_MS = 300L
+        const val MAX_GRID_DP = 320
+        const val MIN_CELL_DP = 72
     }
 }

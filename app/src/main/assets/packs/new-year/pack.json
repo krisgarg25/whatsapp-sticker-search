@@ -1,0 +1,106 @@
+{
+ "id": "new-year",
+ "name": "New Year sounds",
+ "stickers": [
+  {
+   "file": "happy-new-year-2027",
+   "name": "Happy New Year",
+   "emoji": [
+    "🎉",
+    "🥳"
+   ],
+   "about": "Happy New Year 2027 with confetti and a fanfare.",
+   "ms": 2868
+  },
+  {
+   "file": "2027-fireworks",
+   "name": "Fireworks",
+   "emoji": [
+    "🎆",
+    "🎇"
+   ],
+   "about": "2027 under fireworks that whistle and bang.",
+   "ms": 3275
+  },
+  {
+   "file": "new-year-midnight-clock",
+   "name": "Midnight",
+   "emoji": [
+    "🕛",
+    "🎉"
+   ],
+   "about": "A smiling clock strikes twelve.",
+   "ms": 4311
+  },
+  {
+   "file": "new-year-cheers",
+   "name": "Cheers",
+   "emoji": [
+    "🥂",
+    "🍾"
+   ],
+   "about": "Two glasses clink, with text that reads \"Cheers!\".",
+   "ms": 2090
+  },
+  {
+   "file": "hny-2027-cat",
+   "name": "Party cat",
+   "emoji": [
+    "🥳",
+    "🐱"
+   ],
+   "about": "A cat in a party hat blows a party horn.",
+   "ms": 1747
+  },
+  {
+   "file": "naya-saal-mubarak",
+   "name": "Naya saal mubarak",
+   "emoji": [
+    "🎉",
+    "🥁"
+   ],
+   "about": "Naya saal mubarak in Hindi, with a drum beat.",
+   "ms": 3655
+  },
+  {
+   "file": "shubh-nav-varsh-2027",
+   "name": "Shubh nav varsh",
+   "emoji": [
+    "🎆",
+    "🙏"
+   ],
+   "about": "Shubh nav varsh 2027 in Hindi, with plucked strings and a bell.",
+   "ms": 2891
+  },
+  {
+   "file": "terompet-tahun-baru",
+   "name": "Treeet",
+   "emoji": [
+    "🎺",
+    "🎉"
+   ],
+   "about": "A party horn goes treeet.",
+   "ms": 1566
+  },
+  {
+   "file": "bye-2026-ghost",
+   "name": "Bye 2026",
+   "emoji": [
+    "👻",
+    "👋"
+   ],
+   "about": "A ghost waves goodbye to 2026.",
+   "ms": 2100
+  },
+  {
+   "file": "2027-loading",
+   "name": "2027 loading",
+   "emoji": [
+    "😎",
+    "⏳"
+   ],
+   "about": "A cool emoji in a party hat, with text that reads \"2027: loading\".",
+   "ms": 1999
+  }
+ ]
+}

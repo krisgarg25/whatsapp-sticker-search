@@ -24,6 +24,9 @@
     <string name="folder_title">Start with your sticker folder</string>
     <string name="folder_body">The picker opens on WhatsApp’s sticker folder. Tap “Use this folder”, then “Allow”. Access is read-only.</string>
     <string name="folder_action">Choose sticker folder</string>
+    <string name="welcome_sounds">Or start with stickers that make a sound</string>
+    <string name="looking_title">Looking at the pictures…</string>
+    <string name="looking_body">No sticker has “%1$s” written on it. Checking what they show.</string>
     <string name="folder_private">Your stickers stay on this phone. Nothing is uploaded.</string>
 
     <!-- Setup card on the main screen -->
@@ -44,7 +47,7 @@
 
     <!-- Shown before the first trip to the helper's switch. Google Play requires this disclosure and an explicit yes. -->
     <string name="disclosure_title">How Sticker Search uses Android’s Accessibility service</string>
-    <string name="disclosure_body">The helper is an Android accessibility service called “Sticker Search button”. Sticker Search uses the AccessibilityService API for two things only:\n\n• To put the sticker you pick straight into the chat. It does this by switching to the Sticker Search keyboard for an instant and then back to yours. If your keyboard doesn’t come back up in the chat afterwards, it taps the message box for you.\n\n• To show a round button above your keyboard in WhatsApp. For that it checks which app and which keyboard are on screen.\n\nIt does not read your messages or what you type, and it does not collect or share any personal or sensitive data. The app has no internet access, so nothing can leave your phone.\n\nThe helper is optional. Without it, a sticker you pick is copied for you to paste. You can turn it off at any time in Android’s Accessibility settings.\n\nTap “Agree” to go to Android’s settings and switch it on.</string>
+    <string name="disclosure_body">The helper is an Android accessibility service called “Sticker Search button”. Sticker Search uses the AccessibilityService API for two things only:\n\n• To put the sticker you pick straight into the chat. It does this by switching to the Sticker Search keyboard, which shows your stickers so you can send more, and back to yours when you want to type. If the keyboard doesn’t come up in the chat, it taps the message box for you.\n\n• To show a round button above your keyboard in WhatsApp. For that it checks which app and which keyboard are on screen.\n\nIt does not read your messages or what you type, and it does not collect or share any personal or sensitive data. The app has no internet access, so nothing can leave your phone.\n\nThe helper is optional. Without it, a sticker you pick is copied for you to paste. You can turn it off at any time in Android’s Accessibility settings.\n\nTap “Agree” to go to Android’s settings and switch it on.</string>
     <string name="disclosure_agree">Agree</string>
     <string name="disclosure_decline">No thanks</string>
 
@@ -73,7 +76,55 @@
     <string name="people">People</string>
     <string name="people_hint">Tap to filter · hold to name</string>
     <string name="show_all">Show all</string>
-    <string name="add_tag">Add tag</string>
+    <string name="add_tag_short">Tag</string>
+    <string name="select_all">Select all shown</string>
+    <string name="send">Send</string>
+    <string name="send_other">Share to another app</string>
+    <string name="send_preparing">Getting it ready…</string>
+    <string name="send_failed">Couldn’t open the other app with that sticker</string>
+    <string name="send_most">%1$d at a time. The first %1$d are going; for more, make a pack.</string>
+    <string name="send_choose">Open a chat and tap its message box. They’ll be ready to send there.</string>
+    <string name="send_choose_switch">Open a chat, switch to the Sticker Search keyboard and tap Send.</string>
+    <string name="send_how_title">Turn on the sticker keyboard to send</string>
+    <string name="send_how_body">WhatsApp only takes stickers from a keyboard or a sticker pack. Anything shared from another app arrives as a picture.</string>
+    <string name="send_how_keyboard">Turn on</string>
+    <string name="send_how_picture">Send as picture</string>
+    <string name="send_how_pack">Make a pack</string>
+
+    <!-- A WhatsApp pack made from the user's own stickers -->
+    <string name="make_pack">Pack</string>
+    <string name="make_pack_person">Make a WhatsApp pack of them</string>
+    <string name="own_pack_title">Make a WhatsApp pack</string>
+    <plurals name="own_pack_body">
+        <item quantity="one">%d sticker goes into WhatsApp’s own sticker tray, ready to send without opening this app.</item>
+        <item quantity="other">%d stickers go into WhatsApp’s own sticker tray, ready to send without opening this app.</item>
+    </plurals>
+    <string name="own_pack_body_many">A WhatsApp pack holds %2$d stickers, so the first %2$d of these %1$d go in. They sit in WhatsApp’s own sticker tray, ready to send without opening this app.</string>
+    <string name="own_pack_name">Pack name</string>
+    <string name="own_pack_helper">Use the name of a pack you made before to add to it.</string>
+    <string name="own_pack_untitled">My stickers</string>
+    <string name="own_pack_make">Make pack</string>
+    <string name="own_pack_working">Getting the stickers ready…</string>
+    <string name="own_pack_added">“%1$s” is in WhatsApp’s sticker tray</string>
+    <string name="own_pack_few">WhatsApp needs at least 3 stickers in a pack. Pick a few more.</string>
+
+    <string name="own_pack_manage">Deleting it here frees the room its copies take. To take it out of WhatsApp too, remove it in WhatsApp: sticker tray, then +, then My stickers.</string>
+    <string name="own_pack_delete">Delete here</string>
+
+    <!-- Folders the user adds -->
+    <string name="folder_already">Stickers from that folder are already here</string>
+    <string name="folder_drop_title">Stop showing “%1$s”?</string>
+    <string name="folder_drop_body">Its stickers leave this app, along with any tags you gave them. Nothing in the folder is touched.</string>
+    <string name="folder_drop">Stop showing</string>
+
+    <!-- Quick Settings tile and long-press shortcuts -->
+    <string name="tile_label">Stickers</string>
+    <string name="tile_there">It’s already there. Swipe down twice from the top to see it.</string>
+    <string name="tile_how_title">Add the button</string>
+    <string name="tile_how_body">Swipe down twice from the top of the screen, tap the pencil, and drag “Stickers” in among the others.</string>
+    <string name="shortcut_search">Search stickers</string>
+    <string name="shortcut_sounds">Sound stickers</string>
+    <string name="shortcut_make">Make a sound sticker</string>
     <string name="tags_hint">Tags</string>
     <string name="tags_helper">Separate tags with spaces, e.g. rahul birthday</string>
     <string name="person_hint">Their name</string>
@@ -83,7 +134,7 @@
     <string name="guide_title">How to send a sticker</string>
     <string name="guide_intro">Open your stickers from inside a WhatsApp chat, any of these ways.</string>
     <string name="guide_button_title">Tap the round button</string>
-    <string name="guide_button_body">It floats above your keyboard in WhatsApp. Tap it, search with your own keyboard, then tap a sticker.</string>
+    <string name="guide_button_body">It floats above your keyboard in WhatsApp. Tap it, search with your own keyboard, then tap a sticker. Your stickers stay open so you can send more; tap the message box to type again. Hold the button to go straight to them.</string>
     <string name="guide_button_needs">Needs the helper. Tap to turn it on.</string>
     <string name="guide_button_hidden">The button is hidden. Tap to show it in Settings.</string>
     <string name="guide_select_title">Select a word</string>
@@ -106,13 +157,19 @@
     <string name="find_footer_helper_off">Stickers are copied, not sent. Tap to turn on the helper.</string>
     <string name="sending">Sending…</string>
     <string name="find_footer_direct">Tap a sticker to send it</string>
+    <string name="find_footer_anywhere">Tap a sticker, then choose the chat in WhatsApp</string>
+    <string name="ime_back">Back to keyboard</string>
+    <string name="find_footer_several">Tap to send. Your stickers stay open for more.</string>
     <string name="find_copied">Sticker copied. Paste it into the chat.</string>
     <string name="find_parked">Sticker ready. Switch to the Sticker Search keyboard and tap Send. It is also copied, so you can paste it.</string>
     <string name="send_parked">Send “%1$s”</string>
+    <string name="send_parked_many">Send %1$d stickers here</string>
+    <string name="sent_some">%1$d of %2$d</string>
+    <string name="sent_all">Sent</string>
     <string name="send_parked_hint">Your picked sticker</string>
 
     <!-- Shown by Android in its Accessibility settings -->
     <string name="bubble_label">Sticker Search button</string>
     <string name="bubble_summary">Puts the sticker you pick straight into WhatsApp, and can show a button for opening your stickers</string>
-    <string name="bubble_description">Puts a sticker you pick straight into the chat, by switching to the Sticker Search keyboard for an instant and back, then taps the message box if your keyboard didn\'t come back up. It can also show a small button above the keyboard in WhatsApp for opening your stickers; that can be turned off in Sticker Search\'s settings. It checks which app and keyboard are on screen and nothing else; the app has no internet access.</string>
+    <string name="bubble_description">Puts a sticker you pick straight into the chat, by switching to the Sticker Search keyboard and back to yours when you want to type, and taps the message box if the keyboard didn\'t come up. It can also show a small button above the keyboard in WhatsApp for opening your stickers; that can be turned off in Sticker Search\'s settings. It checks which app and keyboard are on screen and nothing else; the app has no internet access.</string>
 </resources>

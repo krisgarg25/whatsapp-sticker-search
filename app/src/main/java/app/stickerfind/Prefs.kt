@@ -40,6 +40,12 @@ object Prefs {
 
     fun setPacksUri(ctx: Context, uri: Uri?) = prefs(ctx).edit().putString("packs_uri", uri?.toString()).apply()
 
+    /** Any other folders of stickers the user has added: WhatsApp Business, downloads, ones they made. */
+    fun moreFolders(ctx: Context): List<Uri> = prefs(ctx).getStringSet("more_folders", null).orEmpty().sorted().map(Uri::parse)
+
+    fun setMoreFolders(ctx: Context, uris: Collection<Uri>) =
+        prefs(ctx).edit().putStringSet("more_folders", uris.mapTo(HashSet()) { it.toString() }).apply()
+
     /**
      * WhatsApp's backup of its own sticker collection. The files are locked, but their names say
      * which stickers WhatsApp has kept.
@@ -49,6 +55,11 @@ object Prefs {
     fun setSavedUri(ctx: Context, uri: Uri?) = prefs(ctx).edit().putString("saved_uri", uri?.toString()).apply()
 
     /** Show only the stickers WhatsApp has kept in its own collection. */
+    /** Copies of the same sticker are shown as one. */
+    fun showOnce(ctx: Context) = prefs(ctx).getBoolean("show_once", true)
+
+    fun setShowOnce(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("show_once", on).apply()
+
     fun onlySaved(ctx: Context) = prefs(ctx).getBoolean("only_saved", false)
 
     fun setOnlySaved(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("only_saved", on).apply()
@@ -61,10 +72,21 @@ object Prefs {
 
     fun setSheetOpens(ctx: Context, how: String) = prefs(ctx).edit().putString("sheet_opens", how).apply()
 
-    /** After a sticker is sent, switch straight back to the user's normal keyboard. */
-    fun returnAfterSend(ctx: Context) = prefs(ctx).getBoolean("return_after_send", true)
+    /**
+     * After a sticker goes in, the stickers stay up for another, the way WhatsApp's own tray does.
+     * Off, or for someone who chose "go back to my keyboard" in an earlier version: one, and back to typing.
+     */
+    fun stayOpen(ctx: Context) = prefs(ctx).run { getBoolean("stay_open", !getBoolean("return_after_send", false)) }
 
-    fun setReturnAfterSend(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("return_after_send", on).apply()
+    fun setStayOpen(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("stay_open", on).apply()
+
+    const val BUBBLE_SEARCH = "search"
+    const val BUBBLE_STICKERS = "stickers"
+
+    /** What a tap on the round button opens: the sheet, searched with the user's keyboard, or the stickers in the keyboard's place. */
+    fun bubbleOpens(ctx: Context): String = prefs(ctx).getString("bubble_opens", BUBBLE_SEARCH) ?: BUBBLE_SEARCH
+
+    fun setBubbleOpens(ctx: Context, what: String) = prefs(ctx).edit().putString("bubble_opens", what).apply()
 
     const val AS_GIF = "gif"
     const val AS_STICKER = "sticker"
@@ -144,6 +166,11 @@ object Prefs {
     fun facesInSheet(ctx: Context) = prefs(ctx).getBoolean("faces_in_sheet", true)
 
     fun setFacesInSheet(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("faces_in_sheet", on).apply()
+
+    /** Which version of sticker pack [id] WhatsApp last took, so it can be told when there is a newer one. */
+    fun packTaken(ctx: Context, id: String): String? = prefs(ctx).getString("pack_taken_$id", null)
+
+    fun setPackTaken(ctx: Context, id: String, version: String) = prefs(ctx).edit().putString("pack_taken_$id", version).apply()
 
     /** Whether animated stickers move while being browsed. */
     fun playInLists(ctx: Context) = prefs(ctx).getBoolean("play_in_lists", true)

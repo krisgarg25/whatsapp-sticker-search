@@ -29,6 +29,7 @@ import app.stickerfind.data.Repo
 import app.stickerfind.data.Sticker
 import app.stickerfind.ml.WebpFrames
 import app.stickerfind.sound.AudioCodec
+import app.stickerfind.sound.Effect
 import app.stickerfind.sound.Pcm
 import app.stickerfind.sound.Playback
 import app.stickerfind.sound.StickerArt
@@ -75,12 +76,21 @@ class SoundMakerActivity : AppCompatActivity() {
     private var sticker: ByteArray? = null
     private var stickerUri: String? = null
     private var animated = false
+    /** The sound as it came in; [pcm] is the same with [effect] on it, which is what is drawn, trimmed and saved. */
+    private var source: Pcm? = null
+    private var effect = Effect.NONE
+
+    /** The effect [pcm] has on it; behind [effect] for the moment a new one takes to work out. */
+    private var shown = Effect.NONE
     private var pcm: Pcm? = null
     private var loud: Pcm? = null
     private var trim = Trim(0, 0)
     private var soundFrom = ""
     private var busy = false
     private var nameTouched = false
+
+    /** The name last filled in from the sound: a new sound may replace it, a name the user or the picture gave stays. */
+    private var suggested: String? = null
 
     /** Set while a switch is changed by the code rather than the user. */
     private var quiet = false
@@ -184,9 +194,21 @@ class SoundMakerActivity : AppCompatActivity() {
         findViewById<View>(R.id.record).setOnClickListener { askToRecord() }
         findViewById<View>(R.id.pickAudio).setOnClickListener { pickAudio.launch(arrayOf("audio/*")) }
         findViewById<View>(R.id.pickVideo).setOnClickListener { pickVideo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+        findViewById<View>(R.id.speak).setOnClickListener {
+            Playback.stop()
+            SpeakSheet.show(this) { p, text ->
+                suggest(text)
+                useSound(p, getString(R.string.speak_from, text))
+            }
+        }
+        findViewById<View>(R.id.readySound).setOnClickListener {
+            Playback.stop()
+            ReadySoundSheet.show(this) { path, label -> loadSound(label, suggestName = true) { AudioCodec.decodeAsset(this, path) } }
+        }
         findViewById<View>(R.id.soundRemove).setOnClickListener {
             Playback.stop()
             pcm = null
+            source = null
             loud = null
             render()
         }
@@ -332,19 +354,28 @@ class SoundMakerActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadSound(uri: Uri, from: String, suggestName: Boolean) {
+    private fun suggest(from: String) {
+        val now = name.text?.toString().orEmpty()
+        if (nameTouched || now.isNotBlank() && now != suggested) return
+        suggested = from.trim().take(40)
+        name.setText(suggested)
+    }
+
+    private fun loadSound(uri: Uri, from: String, suggestName: Boolean) = loadSound(from, suggestName) { AudioCodec.decode(this, uri) }
+
+    private fun loadSound(from: String, suggestName: Boolean, read: () -> Pcm) {
         Playback.stop()
         working(true)
         io.execute {
             val result = try {
-                Result.success(AudioCodec.decode(this, uri))
+                Result.success(read())
             } catch (e: Throwable) {
                 Result.failure(e)
             }
             runOnUiThread {
                 working(false)
                 result.onSuccess { p ->
-                    if (suggestName && !nameTouched && name.text.isNullOrBlank()) name.setText(from.substringBeforeLast('.').take(40))
+                    if (suggestName) suggest(from.substringBeforeLast('.'))
                     useSound(p, from)
                 }.onFailure { e ->
                     toast(if (e is AudioCodec.NoSound) R.string.maker_no_sound else R.string.maker_sound_failed)
@@ -354,6 +385,10 @@ class SoundMakerActivity : AppCompatActivity() {
     }
 
     private fun useSound(p: Pcm, from: String) {
+        source = p
+        effect = Effect.NONE
+        shown = Effect.NONE
+        renderEffects()
         pcm = p
         loud = null
         soundFrom = from
@@ -368,6 +403,48 @@ class SoundMakerActivity : AppCompatActivity() {
         playPreview()
         // The editor has just appeared further down; bring it into view.
         soundEditor.post { findViewById<android.widget.ScrollView>(R.id.scroll).smoothScrollTo(0, (soundEditor.parent.parent as View).top) }
+    }
+
+    private fun renderEffects() {
+        val row = findViewById<android.widget.LinearLayout>(R.id.effects)
+        row.removeAllViews()
+        for (e in Effect.entries) row.addView(Ui.chip(this, getString(EFFECT_NAMES.getValue(e)), e == effect) { applyEffect(e) }, Ui.chipParams(this))
+    }
+
+    /** Changes the voice and plays it at once. The part chosen stays the same part of what is being said. */
+    private fun applyEffect(e: Effect) {
+        val from = source ?: return
+        val was = pcm ?: return
+        val before = shown
+        Playback.stop()
+        effect = e
+        renderEffects()
+        // A whole song takes a moment to work through.
+        io.execute {
+            val changed = e.on(from)
+            runOnUiThread {
+                // Unless another effect or sound has been chosen since.
+                if (source === from && effect == e && !isDestroyed) changedVoice(changed, was, before, e)
+            }
+        }
+    }
+
+    private fun changedVoice(changed: Pcm, was: Pcm, before: Effect, e: Effect) {
+        val back = before == Effect.BACKWARDS
+        // Seen from the original: undo the old effect's stretch, then lay the new one's on.
+        fun at(ms: Int) = (ms / before.stretch * e.stretch).toInt()
+        val whole = trim.startMs <= 0 && trim.endMs >= was.durationMs
+        trim = when {
+            whole || back != (e == Effect.BACKWARDS) -> Trim.initial(changed.durationMs, maxMs, changed.firstSoundMs())
+            else -> Trim.fitted(Trim(at(trim.startMs), at(trim.endMs)), changed.durationMs, maxMs)
+        }
+        shown = e
+        pcm = changed
+        loud = null
+        wave.trim = trim
+        wave.source = changed
+        renderSound()
+        playPreview()
     }
 
     /** The sound as it will be saved: turned up if asked. */
@@ -521,5 +598,14 @@ class SoundMakerActivity : AppCompatActivity() {
         private const val RECORD_MAX_MS = 30_000
         private const val PHOTO_PX = 2048
         private const val KEY = "maker"
+        private val EFFECT_NAMES = mapOf(
+            Effect.NONE to R.string.effect_none,
+            Effect.HIGH to R.string.effect_high,
+            Effect.DEEP to R.string.effect_deep,
+            Effect.FAST to R.string.effect_fast,
+            Effect.ECHO to R.string.effect_echo,
+            Effect.ROBOT to R.string.effect_robot,
+            Effect.BACKWARDS to R.string.effect_backwards,
+        )
     }
 }

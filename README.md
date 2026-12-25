@@ -64,7 +64,10 @@ Word matches always come first; picture matches follow. Your tags, the descripti
 
 - **Select a word** you typed in WhatsApp and choose **Find sticker** from the text menu. Matching stickers slide up over the chat, and the word is replaced by the sticker you pick.
 - **Keep your own keyboard.** Works with Gboard, Samsung Keyboard, SwiftKey or whatever you use.
-- **One tap sends.** With two optional switches on, the sticker goes straight into the chat, and a small round button above your keyboard opens your stickers. Without them the sticker is copied for you to paste.
+- **One tap sends, as many as you like.** With two optional switches on, the sticker goes straight into the chat and your stickers stay open for the next one. A small round button above your keyboard opens them. Without the switches the sticker is copied for you to paste.
+- **From the app too.** Select up to ten stickers, tap **Send**, open a chat and send them there with one tap.
+- **Your own WhatsApp packs.** Turn a selection or a person into a pack in WhatsApp's own tray.
+- **Quick Settings button** and icon shortcuts, no permission needed.
 
 ### Sound stickers
 
@@ -73,11 +76,12 @@ WhatsApp now has sound stickers: stickers that play a short sound when tapped. S
 - **Finds the ones you have.** WhatsApp marks a sound sticker inside its file; those get a 🔊 on their tile and their own **Sound** group (type `sound` or `audio`). They are sent untouched, so WhatsApp can add their sound back.
 - **Makes new ones** in the **Sounds** tab:
   1. **Picture**: a photo, framed by dragging and pinching into a circle, rounded square or whole picture with a white outline; or any sticker you already have, animated ones too.
-  2. **Sound**: record your voice, pick a song or audio file, or take the sound from a video. Drag the highlighted part of the wave to choose what plays: up to 10 s, or 5 s for an animated sticker, matching WhatsApp. Long songs get a zoomed view with an overview strip.
+  2. **Sound**: record your voice, pick a song or audio file, take the sound from a video, type words for your phone to say (offline), or use a ready sound. Add an effect: squeaky, deep, fast, echo, robot, backwards. Drag the highlighted part of the wave to choose what plays: up to 10 s, or 5 s for an animated sticker, matching WhatsApp. Long songs get a zoomed view with an overview strip.
   3. **Keep it**: your sound stickers stay in the app, ready to play (three times over, as WhatsApp does), share as a video that plays with sound anywhere, or put into WhatsApp.
-- **Into WhatsApp with their sound.** WhatsApp lets only its own sticker maker add a sound, so no app can send a new one straight in. **Save to phone** puts the picture and the sound where WhatsApp's maker finds them, and the app lists the taps with WhatsApp's own button names. From then on it is one of your WhatsApp stickers.
+- **Into WhatsApp with their sound** (from version 0.5). **Add to WhatsApp** puts everything you made into WhatsApp's own sticker tray as a pack called **My sounds**, each with its sound. After you make more, **Update in WhatsApp** takes them along. Needs WhatsApp from December 2026 or newer; for an older one the app saves the picture and the sound and lists the taps in WhatsApp's own maker.
+- **Comes with some.** **New Year sounds** and **Everyday sounds**: 22 ready-made sound stickers to hear and add with one tap.
 
-How WhatsApp stores and sends sound stickers, and why no app can attach one, is written up in **[docs/SOUND-STICKERS.md](docs/SOUND-STICKERS.md)**, from WhatsApp's own code and the public reports. For a step-by-step version, see the guide **[How to make WhatsApp sound stickers](https://stickersearch.krisgarg.in/sound-stickers/)**.
+How WhatsApp stores and sends sound stickers, and how an app hands one over, is written up in **[docs/SOUND-STICKERS.md](docs/SOUND-STICKERS.md)**, from WhatsApp's own code and the public reports. For a step-by-step version, see the guide **[How to make WhatsApp sound stickers](https://stickersearch.krisgarg.in/sound-stickers/)**.
 
 ### Free stickers and an online sticker maker
 
@@ -93,7 +97,8 @@ Sticker Search fits each sticker before it goes out, by the gentlest means that 
 
 - Automatic groups: People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated and Sound.
 - Your own tags, on one sticker or on many at once.
-- WhatsApp's own sticker packs next to the stickers from your chats.
+- WhatsApp's own sticker packs next to the stickers from your chats, plus any other folder you add.
+- Copies of the same sticker shown once.
 - A **Saved** group for the stickers WhatsApp keeps in its own collection, favourites included, kept even after the chat they came from is deleted.
 
 ### Private and offline
@@ -159,7 +164,7 @@ flowchart LR
 | Animated stickers | `WebpFrames` reads frames for late captions and GIF conversion (`GifEncoder`) |
 | Fitting to WhatsApp's rules | `StickerFit` decides what a sticker needs; `WebpWriter` checks the rules, pads and re-times in place, and assembles re-encoded frames |
 | Stickers into WhatsApp | handed over as `image/webp.wasticker`; see `Outbox` |
-| Direct sending | `BubbleService` switches to the sticker keyboard for an instant; the keyboard sends what is waiting in `Handoff`, and switches back |
+| Direct sending | `BubbleService` switches to the sticker keyboard; the keyboard sends what is waiting in `Handoff`, and stays for more until you type again |
 | Going easy on the phone | indexing runs at background priority, rests between stickers, and pauses when the phone is warm or the battery is low |
 
 [How it works](docs/HOW-IT-WORKS.md) goes through each part: reading text, ranking results, grouping faces, sound stickers, and what WhatsApp demands of a sticker.
@@ -217,10 +222,10 @@ store-listing/                Play Store text and the graphics on this page
 Install Sticker Search, choose your WhatsApp sticker folder once, then in any chat type a word, select it and choose **Find sticker**.
 
 **How do I make a WhatsApp sticker with sound?**
-Open the **Sounds** tab, pick a photo or one of your stickers, record or pick a sound, and save it. Then **Save to phone** and follow the few taps in WhatsApp's own sticker maker, which is the only place WhatsApp lets a sound be added.
+Open the **Sounds** tab, pick a photo or one of your stickers, record or pick a sound, and save it. Then tap **Add to WhatsApp**, and it is in WhatsApp's sticker tray with its sound, in a pack called **My sounds**.
 
 **Can it send a sound sticker straight into the chat with its sound?**
-A sound sticker WhatsApp already has, yes: it is sent untouched and WhatsApp adds its sound. A new one goes through WhatsApp's own sticker maker once; the app saves the pieces and shows you the taps.
+A sound sticker WhatsApp already has, yes: it is sent untouched and WhatsApp adds its sound. A new one goes into WhatsApp's sticker tray first, with one tap on **Add to WhatsApp**; you send it from there.
 
 **Does it upload my stickers anywhere?**
 No. The app has no internet permission, so it has no way to. Text recognition, picture search, face grouping and sound editing all run on the phone.

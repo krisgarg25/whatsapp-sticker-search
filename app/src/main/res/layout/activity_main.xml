@@ -269,6 +269,14 @@
                         android:text="@string/folder_action"
                         app:icon="@drawable/ic_folder" />
 
+                    <Button
+                        android:id="@+id/welcomeSounds"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/welcome_sounds" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -663,6 +671,15 @@
                         android:layout_height="wrap_content" />
 
                     <Button
+                        android:id="@+id/personPack"
+                        style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:contentDescription="@string/make_pack_person"
+                        app:icon="@drawable/ic_library_add" />
+
+                    <Button
                         android:id="@+id/personClose"
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
@@ -740,45 +757,108 @@
         <LinearLayout
             android:id="@+id/selectionBar"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="4dp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_selection_bar"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:paddingStart="4dp"
-            android:paddingEnd="8dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="6dp"
             android:visibility="gone">
 
-            <ImageButton
-                android:id="@+id/selectionCancel"
-                android:layout_width="48dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/cancel"
-                android:src="@drawable/ic_close"
-                app:tint="?attr/colorOnSurfaceInverse" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/selectionCount"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:layout_weight="1"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
-                android:textColor="?attr/colorOnSurfaceInverse" />
+                <ImageButton
+                    android:id="@+id/selectionCancel"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cancel"
+                    android:src="@drawable/ic_close"
+                    app:tint="?attr/colorOnSurfaceInverse" />
 
-            <Button
-                android:id="@+id/selectionTag"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/selectionCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurfaceInverse" />
+
+                <ImageButton
+                    android:id="@+id/selectionAll"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/select_all"
+                    android:src="@drawable/ic_select_all"
+                    app:tint="?attr/colorOnSurfaceInverse" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/add_tag"
-                android:textColor="?attr/colorOnSurface"
-                app:backgroundTint="?attr/colorPrimaryInverse"
-                app:icon="@drawable/ic_tag"
-                app:iconTint="?attr/colorOnSurface" />
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/selectionSend"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="@string/send"
+                    android:textColor="?attr/colorOnSurface"
+                    app:backgroundTint="?attr/colorPrimaryInverse"
+                    app:icon="@drawable/ic_send"
+                    app:iconPadding="6dp"
+                    app:iconTint="?attr/colorOnSurface" />
+
+                <Button
+                    android:id="@+id/selectionPack"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="@string/make_pack"
+                    android:textColor="?attr/colorOnSurface"
+                    app:backgroundTint="?attr/colorPrimaryInverse"
+                    app:icon="@drawable/ic_library_add"
+                    app:iconPadding="6dp"
+                    app:iconTint="?attr/colorOnSurface" />
+
+                <Button
+                    android:id="@+id/selectionTag"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="@string/add_tag_short"
+                    android:textColor="?attr/colorOnSurface"
+                    app:backgroundTint="?attr/colorPrimaryInverse"
+                    app:icon="@drawable/ic_tag"
+                    app:iconPadding="6dp"
+                    app:iconTint="?attr/colorOnSurface" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 

@@ -14,7 +14,7 @@ class Pending(val id: Long, val uri: String)
 /** A face group's running average, used while indexing to place new faces. */
 class Centre(val id: Long, var vector: FloatArray, var count: Int)
 
-class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
+class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 6) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -40,6 +40,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
         addSources(db)
         addKept(db)
         addSounds(db)
+        addLooks(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -51,6 +52,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
         if (oldVersion < 3) addSources(db)
         if (oldVersion < 4) addKept(db)
         if (oldVersion < 5) addSounds(db)
+        if (oldVersion < 6) addLooks(db)
     }
 
     /**
@@ -59,6 +61,59 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
      * [meta] is 1 once a file has been read for that; existing stickers are read again quickly,
      * without the text and picture work.
      */
+    private fun addLooks(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE stickers ADD COLUMN look TEXT NOT NULL DEFAULT ''")
+        // Has every file looked into once more, for its fingerprint. The slow reading isn't repeated.
+        db.execSQL("UPDATE stickers SET meta = 0")
+        db.execSQL("CREATE TABLE sent_as (look TEXT PRIMARY KEY, sticker_id INTEGER NOT NULL)")
+    }
+
+    /** Which sticker a resized copy was made of, by the look of the copy. */
+    fun sentAs(): Map<String, Long> {
+        val out = HashMap<String, Long>()
+        readableDatabase.rawQuery("SELECT look, sticker_id FROM sent_as", null).use { c -> while (c.moveToNext()) out[c.getString(0)] = c.getLong(1) }
+        return out
+    }
+
+    fun setSentAs(look: String, id: Long) {
+        writableDatabase.insertWithOnConflict(
+            "sent_as",
+            null,
+            ContentValues().apply {
+                put("look", look)
+                put("sticker_id", id)
+            },
+            SQLiteDatabase.CONFLICT_REPLACE,
+        )
+    }
+
+    /** Gives [id] what was read off a copy of the same picture, if there is one. False if there isn't. */
+    fun copyReading(id: Long): Boolean {
+        val db = writableDatabase
+        val from = db.rawQuery(
+            "SELECT o.id FROM stickers s LEFT JOIN sent_as a ON a.look = s.look JOIN stickers o ON o.id != s.id AND o.indexed = 1 " +
+                "AND (o.look = s.look OR o.id = a.sticker_id) WHERE s.id = ? AND s.look != '' LIMIT 1",
+            arrayOf(id.toString()),
+        ).use { c -> if (c.moveToFirst()) c.getLong(0) else return false }
+        db.beginTransaction()
+        try {
+            db.execSQL(
+                "UPDATE stickers SET (text, alt, labels, grp, animated, embed, indexed) = " +
+                    "(SELECT text, alt, labels, grp, animated, embed, 1 FROM stickers WHERE id = ?) WHERE id = ?",
+                arrayOf<Any>(from, id),
+            )
+            db.delete("faces", "sticker_id = ?", arrayOf(id.toString()))
+            db.execSQL(
+                "INSERT INTO faces (sticker_id, person_id, l, t, r, b) SELECT ?, person_id, l, t, r, b FROM faces WHERE sticker_id = ?",
+                arrayOf<Any>(id, from),
+            )
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+        return true
+    }
+
     private fun addSounds(db: SQLiteDatabase) {
         db.execSQL("ALTER TABLE stickers ADD COLUMN sound TEXT NOT NULL DEFAULT ''")
         db.execSQL("ALTER TABLE stickers ADD COLUMN about TEXT NOT NULL DEFAULT ''")
@@ -129,7 +184,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
 
         val out = ArrayList<Sticker>()
         db.rawQuery(
-            "SELECT id, uri, name, modified, size, text, alt, grp, tags, uses, last_used, animated, indexed, embed, source, hash, sound, about " +
+            "SELECT id, uri, name, modified, size, text, alt, grp, tags, uses, last_used, animated, indexed, embed, source, hash, sound, about, look " +
                 "FROM stickers WHERE indexed < $UNUSABLE ORDER BY modified DESC",
             null,
         ).use { c ->
@@ -158,6 +213,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
                         saved = c.getString(15) in saved,
                         sound = c.getString(16),
                         about = c.getString(17),
+                        look = c.getString(18),
                     ),
                 )
             }
@@ -236,6 +292,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
                             put("size", f.size)
                             put("indexed", 0)
                             put("hash", "")
+                            put("look", "")
                             put("meta", 0)
                             // The copy was of the old file.
                             put("kept", "")
@@ -323,8 +380,8 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
         return out
     }
 
-    /** [hash] is filled in too when given, since the file has just been read anyway. */
-    fun setMeta(id: Long, sound: String, about: String, hash: String?) {
+    /** [hash] and [look] are filled in too when given, since the file has just been read anyway. */
+    fun setMeta(id: Long, sound: String, about: String, hash: String?, look: String?) {
         writableDatabase.update(
             "stickers",
             ContentValues().apply {
@@ -332,6 +389,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 5) {
                 put("about", about)
                 put("meta", 1)
                 if (hash != null) put("hash", hash)
+                if (look != null) put("look", look)
             },
             "id = ?",
             arrayOf(id.toString()),

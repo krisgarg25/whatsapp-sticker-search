@@ -30,11 +30,18 @@ object AudioCodec {
      * The sound of [uri] as mono 16-bit samples, up to [maxMs] of it. Works for audio files and for
      * the sound track of videos. Throws [NoSound] if there isn't one, or what the codec threw.
      */
-    fun decode(ctx: Context, uri: Uri, maxMs: Int = MAX_SOURCE_MS): Pcm {
+    fun decode(ctx: Context, uri: Uri, maxMs: Int = MAX_SOURCE_MS): Pcm = decode(maxMs) { it.setDataSource(ctx, uri, null) }
+
+    /** The same for a sound that ships inside the app; [path] is where it is among the app's assets. */
+    fun decodeAsset(ctx: Context, path: String): Pcm = ctx.assets.openFd(path).use { fd ->
+        decode(MAX_SOURCE_MS) { it.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length) }
+    }
+
+    private fun decode(maxMs: Int, source: (MediaExtractor) -> Unit): Pcm {
         val extractor = MediaExtractor()
         var codec: MediaCodec? = null
         try {
-            extractor.setDataSource(ctx, uri, null)
+            source(extractor)
             val track = (0 until extractor.trackCount).firstOrNull {
                 extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
             } ?: throw NoSound()
@@ -205,6 +212,79 @@ object AudioCodec {
         check(started && tmp.length() > 0) { "nothing was written" }
         out.delete()
         check(tmp.renameTo(out)) { "couldn't move the clip into place" }
+    }
+
+    /**
+     * [pcm] as an Ogg Opus file: the sound of a sticker in a pack WhatsApp adds (see [OggOpus]).
+     * At this rate ten seconds take about 60 KB, well inside WhatsApp's 256.
+     */
+    fun encodeOpus(pcm: Pcm, bitrate: Int = 48_000): ByteArray {
+        val clip = pcm.resampled(OggOpus.RATE)
+        // A whisker under WhatsApp's ten seconds, so rounding can never tip a full-length sound over.
+        val length = minOf(clip.samples.size, OggOpus.RATE * 9_990 / 1000)
+        val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_OPUS, OggOpus.RATE, 1).apply {
+            setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
+            setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16 * 1024)
+        }
+        val codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_OPUS)
+        val packets = ArrayList<ByteArray>()
+        var config: ByteArray? = null
+        try {
+            codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            codec.start()
+            val info = MediaCodec.BufferInfo()
+            // The encoder works in 20 ms packets. A few silent ones at the end push the last of the
+            // sound out of it; the file's last timestamp then says to leave them unplayed.
+            val packet = OggOpus.RATE / 50
+            val total = (length / packet + 3) * packet
+            var fed = 0
+            var inputDone = false
+            while (true) {
+                if (!inputDone) {
+                    val i = codec.dequeueInputBuffer(TIMEOUT_US)
+                    if (i >= 0) {
+                        val buf = codec.getInputBuffer(i)!!.order(ByteOrder.LITTLE_ENDIAN)
+                        buf.clear()
+                        val pts = fed * 1_000_000L / OggOpus.RATE
+                        if (fed >= total) {
+                            codec.queueInputBuffer(i, 0, 0, pts, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                            inputDone = true
+                        } else {
+                            val chunk = ShortArray(packet)
+                            val n = (length - fed).coerceIn(0, packet)
+                            if (n > 0) System.arraycopy(clip.samples, fed, chunk, 0, n)
+                            buf.asShortBuffer().put(chunk)
+                            codec.queueInputBuffer(i, 0, packet * 2, pts, 0)
+                            fed += packet
+                        }
+                    }
+                }
+                val o = codec.dequeueOutputBuffer(info, TIMEOUT_US)
+                if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    codec.outputFormat.getByteBuffer("csd-0")?.let { b -> config = ByteArray(b.remaining()).also { b.duplicate().get(it) } }
+                } else if (o >= 0) {
+                    val buf = codec.getOutputBuffer(o)!!
+                    val bytes = ByteArray(info.size)
+                    buf.position(info.offset)
+                    buf.get(bytes)
+                    if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
+                        config = bytes
+                    } else if (bytes.isNotEmpty()) {
+                        packets.add(bytes)
+                    }
+                    codec.releaseOutputBuffer(o, false)
+                    if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
+                }
+            }
+        } finally {
+            try {
+                codec.stop()
+            } catch (e: Exception) {
+                // Never started.
+            }
+            codec.release()
+        }
+        return OggOpus.write(packets, OggOpus.preSkipOf(config), length.toLong())
     }
 
     /** A growing array of samples, without boxing every one. */

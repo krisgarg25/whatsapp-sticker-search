@@ -118,6 +118,7 @@ object Chips {
         // WhatsApp's sound stickers: they play a sound in the chat when tapped.
         if (all.any { it.hasSound }) out.add(Chip(SOUND, "Sound") { it.hasSound })
         if (all.any { it.source == Sticker.PACKS }) out.add(Chip("packs", "WhatsApp packs") { it.source == Sticker.PACKS })
+        if (all.any { it.source == Sticker.ADDED }) out.add(Chip("added", "Other folders") { it.source == Sticker.ADDED })
         if (extras) {
             out.add(Chip("tagged", "Tagged") { it.tags.isNotBlank() })
             out.add(Chip("notext", "No text") { it.indexed && it.text.isBlank() })

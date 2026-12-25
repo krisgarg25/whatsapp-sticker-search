@@ -23,6 +23,10 @@
         <intent>
             <action android:name="android.view.InputMethod" />
         </intent>
+        <!-- The phone's own voice, for stickers that say what was typed. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application
@@ -41,6 +45,9 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <activity
@@ -105,6 +112,15 @@
             </intent-filter>
         </activity-alias>
 
+        <!--
+            Google's text reader comes with a usage reporter. With no internet it could never send
+            anything, but it still queued reports and woke the phone to try. Without its sender it
+            drops them instead.
+        -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
+
         <service
             android:name=".ime.StickerIme"
             android:exported="true"
@@ -116,6 +132,18 @@
             <meta-data
                 android:name="android.view.im"
                 android:resource="@xml/method" />
+        </service>
+
+        <!-- "Stickers" in Quick Settings, for anyone who adds it there. Only Android itself may call it. -->
+        <service
+            android:name=".StickerTile"
+            android:exported="true"
+            android:icon="@drawable/ic_sticker"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
         </service>
 
         <!-- The floating button. Off until the user turns it on in Accessibility settings. -->
@@ -131,6 +159,17 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/bubble_service" />
         </service>
+
+        <!--
+            Sticker packs for WhatsApp's own tray, sounds included. Only an app holding WhatsApp's
+            permission can read them, and only the files that belong to a pack.
+        -->
+        <provider
+            android:name=".pack.PackProvider"
+            android:authorities="${applicationId}.packs"
+            android:enabled="true"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

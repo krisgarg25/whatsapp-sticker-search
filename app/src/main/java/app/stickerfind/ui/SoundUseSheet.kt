@@ -1,7 +1,6 @@
 package app.stickerfind.ui
 
 import android.app.Activity
-import android.content.Intent
 import android.graphics.BitmapFactory
 import android.os.Handler
 import android.os.Looper
@@ -22,6 +21,8 @@ import app.stickerfind.R
 import app.stickerfind.Thumbs
 import app.stickerfind.data.Made
 import app.stickerfind.data.MadeRepo
+import app.stickerfind.pack.Packs
+import app.stickerfind.pack.WhatsApp
 import app.stickerfind.sound.Playback
 import app.stickerfind.sound.SoundExport
 import app.stickerfind.sound.StickerArt
@@ -39,16 +40,14 @@ import java.util.concurrent.Executors
 
 /**
  * What can be done with a sound sticker made here. First and foremost, putting it into WhatsApp
- * with its sound: WhatsApp adds a sound to a sticker only in its own sticker maker, so the picture
- * and sound are saved where that maker can pick them, and the few taps in WhatsApp are spelt out
- * with the exact names of its buttons. Then sharing it as a video or as a sound, renaming it, or
- * deleting it.
+ * with its sound: one tap hands the "My sounds" pack to WhatsApp's sticker tray. Then taking it through WhatsApp's own sticker
+ * maker instead, sharing it as a video or as a sound, renaming it, or deleting it.
  */
 object SoundUseSheet {
     private val io = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
 
-    fun show(activity: Activity, made: Made, playNow: Boolean) {
+    fun show(activity: Activity, made: Made, playNow: Boolean, toWhatsApp: AddToWhatsApp) {
         val ctx = activity
         val dp = { v: Int -> Ui.dp(ctx, v) }
         val dim = Ui.color(ctx, com.google.android.material.R.attr.colorOnSurfaceVariant)
@@ -113,7 +112,6 @@ object SoundUseSheet {
         showPlaying()
 
         // ---- into WhatsApp ----
-        val whatsapp = whatsAppIntent(activity)
         val card = MaterialCardView(ctx, null, 0).apply {
             setCardBackgroundColor(Ui.color(ctx, com.google.android.material.R.attr.colorPrimaryContainer))
             radius = dp(24).toFloat()
@@ -125,82 +123,59 @@ object SoundUseSheet {
             setPadding(dp(20), dp(18), dp(20), dp(18))
         }
         val ink = Ui.color(ctx, com.google.android.material.R.attr.colorOnPrimaryContainer)
-        inCard.addView(
-            TextView(ctx).apply {
-                setText(R.string.use_whatsapp_title)
-                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium)
-                setTextColor(ink)
-            },
-        )
+        val cardTitle = TextView(ctx).apply {
+            setText(R.string.use_whatsapp_title)
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium)
+            setTextColor(ink)
+        }
+        inCard.addView(cardTitle)
         val body = TextView(ctx).apply {
-            setText(if (made.animated) R.string.use_whatsapp_body_animated else R.string.use_whatsapp_body)
+            setText(R.string.use_whatsapp_body)
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium)
             setTextColor(ink)
             setPadding(0, dp(4), 0, dp(12))
         }
         inCard.addView(body)
-        val steps = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            visibility = View.GONE
-        }
-        inCard.addView(steps)
         val go = MaterialButton(ctx).apply {
-            setText(R.string.use_whatsapp_save)
-            setIconResource(R.drawable.ic_save_alt)
+            setText(R.string.pack_add)
+            setIconResource(R.drawable.ic_add)
         }
         inCard.addView(go, LinearLayout.LayoutParams(MATCH_PARENT, dp(56)))
         card.addView(inCard)
         column.addView(card, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(20) })
 
-        var saved = false
+        var added = false
+        fun showAdded() {
+            added = true
+            cardTitle.setText(R.string.use_added_title)
+            body.setText(R.string.use_added_body)
+            go.isEnabled = true
+            go.setText(R.string.use_open_whatsapp)
+            go.setIconResource(R.drawable.ic_open_in_new)
+        }
+        toWhatsApp.check(Packs.MINE) {
+            when (it) {
+                AddToWhatsApp.State.IN -> showAdded()
+                AddToWhatsApp.State.BEHIND -> body.setText(R.string.use_whatsapp_body_again)
+                AddToWhatsApp.State.OUT -> Unit
+            }
+        }
         go.setOnClickListener {
-            if (saved) {
-                if (whatsapp != null) {
-                    MadeRepo.markUsed(made.id)
-                    Playback.stop()
-                    activity.startActivity(whatsapp)
-                }
+            if (added) {
+                MadeRepo.markUsed(made.id)
+                Playback.stop()
+                WhatsApp.open(ctx)?.let(activity::startActivity)
                 return@setOnClickListener
             }
             go.isEnabled = false
-            go.setText(R.string.use_saving)
-            val base = SoundExport.baseName(made.name, made.id)
-            io.execute {
-                val ok = try {
-                    val bytes = File(made.picture).readBytes()
-                    if (made.animated) {
-                        // An animated sticker gets into WhatsApp's maker as a video, with its sound inside.
-                        val video = File(SoundExport.shareDir(ctx), "$base.mp4")
-                        VideoMaker.make(bytes, File(made.sound), made.durationMs, video)
-                        SoundExport.saveVideo(ctx, base, video)
-                    } else {
-                        val bmp = StickerArt.firstFrame(bytes) ?: BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-                        SoundExport.savePicture(ctx, base, StickerArt.png(bmp))
-                    }
-                    SoundExport.saveSound(ctx, base, File(made.sound))
-                    true
-                } catch (e: Throwable) {
-                    android.util.Log.w("StickerSound", "couldn't save to the phone", e)
-                    false
-                }
-                main.post {
+            go.setText(R.string.pack_adding)
+            toWhatsApp.add(Packs.MINE) { ok ->
+                if (ok) {
+                    showAdded()
+                    card.announceForAccessibility(ctx.getString(R.string.use_added_title))
+                } else {
                     go.isEnabled = true
-                    if (!ok) {
-                        go.setText(R.string.use_whatsapp_save)
-                        Toast.makeText(ctx, R.string.use_save_failed, Toast.LENGTH_LONG).show()
-                        return@post
-                    }
-                    saved = true
-                    body.setText(R.string.use_whatsapp_saved)
-                    fillSteps(activity, steps, made, base, ink)
-                    steps.visibility = View.VISIBLE
-                    if (whatsapp != null) {
-                        go.setText(R.string.use_open_whatsapp)
-                        go.setIconResource(R.drawable.ic_open_in_new)
-                    } else {
-                        go.visibility = View.GONE
-                    }
-                    steps.announceForAccessibility(ctx.getString(R.string.use_whatsapp_saved))
+                    go.setText(R.string.pack_add)
                 }
             }
         }
@@ -248,6 +223,7 @@ object SoundUseSheet {
             column.addView(r, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         }
         column.addView(View(ctx), LinearLayout.LayoutParams(MATCH_PARENT, dp(12)))
+        row(R.drawable.ic_save_alt, R.string.use_maker, R.string.use_maker_detail) { saveForMaker(activity, made) }
         row(R.drawable.ic_movie, R.string.use_share_video, R.string.use_share_video_detail) {
             share(activity, made, video = true)
         }
@@ -262,7 +238,7 @@ object SoundUseSheet {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.save) { _, _ ->
                     val n = input.text.toString().trim().take(40)
-                    MadeRepo.rename(made.id, n)
+                    MadeRepo.rename(ctx, made.id, n)
                     title.text = n.ifBlank { ctx.getString(R.string.sounds_untitled) }
                 }
                 .show()
@@ -287,6 +263,56 @@ object SoundUseSheet {
         sheet.setOnDismissListener { if (Playback.playing == made.sound) Playback.stop() }
         sheet.show()
         if (playNow) playIt()
+    }
+
+    /**
+     * The other way into WhatsApp: through its own sticker maker, which wants the picture and the
+     * sound as files on the phone. Saves them, then spells out the taps.
+     */
+    private fun saveForMaker(activity: Activity, made: Made) {
+        val ctx = activity.applicationContext
+        val base = SoundExport.baseName(made.name, made.id)
+        Toast.makeText(activity, R.string.use_saving, Toast.LENGTH_SHORT).show()
+        io.execute {
+            val ok = try {
+                val bytes = File(made.picture).readBytes()
+                if (made.animated) {
+                    // An animated sticker gets into WhatsApp's maker as a video, with its sound inside.
+                    val video = File(SoundExport.shareDir(ctx), "$base.mp4")
+                    VideoMaker.make(bytes, File(made.sound), made.durationMs, video)
+                    SoundExport.saveVideo(ctx, base, video)
+                } else {
+                    val bmp = StickerArt.firstFrame(bytes) ?: BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                    SoundExport.savePicture(ctx, base, StickerArt.png(bmp))
+                }
+                SoundExport.saveSound(ctx, base, File(made.sound))
+                true
+            } catch (e: Throwable) {
+                android.util.Log.w("StickerSound", "couldn't save to the phone", e)
+                false
+            }
+            main.post {
+                if (activity.isFinishing || activity.isDestroyed) return@post
+                if (!ok) {
+                    Toast.makeText(activity, R.string.use_save_failed, Toast.LENGTH_LONG).show()
+                    return@post
+                }
+                val steps = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
+                fillSteps(activity, steps, made, base, Ui.color(activity, com.google.android.material.R.attr.colorOnSurface))
+                val dialog = MaterialAlertDialogBuilder(activity)
+                    .setTitle(R.string.use_whatsapp_saved)
+                    .setView(ScrollView(activity).apply { addView(Ui.padded(steps)) })
+                    .setNegativeButton(R.string.close, null)
+                WhatsApp.open(activity)?.let { open ->
+                    dialog.setPositiveButton(R.string.use_open_whatsapp) { _, _ ->
+                        MadeRepo.markUsed(made.id)
+                        Playback.stop()
+                        activity.startActivity(open)
+                    }
+                }
+                dialog.show()
+            }
+        }
     }
 
     /** The taps in WhatsApp, with the exact names of its buttons and of the files just saved. */
@@ -381,14 +407,5 @@ object SoundUseSheet {
                 activity.startActivity(SoundExport.shareIntent(activity, file, if (video) "video/mp4" else "audio/mp4", made.label))
             }
         }
-    }
-
-    /** WhatsApp, or WhatsApp Business if that is the one on the phone. */
-    private fun whatsAppIntent(activity: Activity): Intent? {
-        val pm = activity.packageManager
-        for (pkg in listOf("com.whatsapp", "com.whatsapp.w4b")) {
-            pm.getLaunchIntentForPackage(pkg)?.let { return it }
-        }
-        return null
     }
 }

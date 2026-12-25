@@ -20,6 +20,8 @@ object Models {
         val options = OrtSession.SessionOptions()
         options.setIntraOpNumThreads(threads.coerceIn(1, Runtime.getRuntime().availableProcessors()))
         options.setInterOpNumThreads(1)
+        // Threads with nothing to do sleep. By default they spin, which gains a hair of speed for a lot of battery.
+        options.addConfigEntry("session.intra_op.allow_spinning", "0")
         discardUnpackedCopies(ctx)
         return try {
             env.createSession(map(ctx, name), options)

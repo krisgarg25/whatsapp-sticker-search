@@ -86,6 +86,7 @@ class FindActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         Repo.init(this)
         showing = true
+        toWhatsApp = intent.action == ACTION_ANYWHERE && Setup.keyboardOn(this) && !(BubbleService.canSendDirectly(this) && BubbleService.chatBehind)
         // Background work stands aside while the sheet is up, so it opens and scrolls smoothly.
         Outbox.holdBackground(true)
         thumbPx = dp(Prefs.sheetCellDp(this) + 4)
@@ -267,8 +268,14 @@ class FindActivity : AppCompatActivity() {
             gravity = Gravity.CENTER
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
             setPadding(dp(8), dp(8), dp(8), dp(2))
-            if (direct) {
-                setText(R.string.find_footer_direct)
+            if (direct || toWhatsApp) {
+                setText(
+                    when {
+                        toWhatsApp -> R.string.find_footer_anywhere
+                        Prefs.stayOpen(context) -> R.string.find_footer_several
+                        else -> R.string.find_footer_direct
+                    },
+                )
                 setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
                 return@apply
             }
@@ -341,6 +348,7 @@ class FindActivity : AppCompatActivity() {
             all.isEmpty() -> "Open Sticker Search once to choose your sticker folder."
             q.isEmpty() && person != null -> "None of their stickers are in ${chip.label}"
             q.isEmpty() -> "Nothing in ${chip.label} yet"
+            pictures.looking(q) -> getString(R.string.looking_title)
             else -> "Nothing matches “$q”"
         }
 
@@ -367,15 +375,25 @@ class FindActivity : AppCompatActivity() {
         }
     }
 
+    /** No chat to put a sticker into, as far as is known, so WhatsApp asks which one it is for. */
+    private var toWhatsApp = false
+
     private fun pick(s: Sticker) {
         // Take the search word back out of the message box; the sticker replaces it.
         if (!readOnly) setResult(RESULT_OK, Intent().putExtra(Intent.EXTRA_PROCESS_TEXT, ""))
+
+        if (toWhatsApp) {
+            SendTo.chats(this, listOf(s)) { if (!isFinishing && !isDestroyed) sheet.dismiss() }
+            return
+        }
 
         // Fitting it for WhatsApp starts now, so it is under way before the keyboard asks for it.
         Outbox.warm(this, s)
 
         // With the helper and the sticker keyboard on, it goes straight into the chat as this closes.
-        if (BubbleService.canSendDirectly(this) && BubbleService.sendDirectly(s)) {
+        val people = PersonCard.build(Repo.all, Repo.people).firstOrNull { it.key == personKey }
+        val look = Handoff.Look(search.text.toString().trim(), chipId, people?.let { p -> Repo.all.filter(p::has).mapTo(HashSet()) { it.id } })
+        if (BubbleService.canSendDirectly(this) && BubbleService.sendDirectly(s, look)) {
             // Gone at once rather than sliding away: the sooner the chat is back, the sooner the sticker lands.
             sheet.window?.setWindowAnimations(0)
             sheet.dismiss() // which finishes the activity
@@ -384,7 +402,7 @@ class FindActivity : AppCompatActivity() {
         }
 
         // Otherwise it is parked for the sticker keyboard to offer as one tap, and also copied so a paste works.
-        Handoff.park(s)
+        Handoff.park(listOf(s))
         val app = applicationContext
         io.execute {
             val ok = try {
@@ -416,6 +434,9 @@ class FindActivity : AppCompatActivity() {
     companion object {
         /** Opened from the floating button rather than from selected text: just show everything. */
         const val ACTION_BROWSE = "app.stickerfind.BROWSE"
+
+        /** Opened from Quick Settings, over whatever is on screen: maybe a chat, maybe not. */
+        const val ACTION_ANYWHERE = "app.stickerfind.ANYWHERE"
 
         /** True while a sheet is on screen, so the round button knows to stay out of its way. */
         @Volatile

@@ -6,9 +6,18 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import app.stickerfind.index.IndexWorker
+import app.stickerfind.ml.Clip
 import java.util.concurrent.TimeUnit
 
 class App : Application() {
+    /** Out of sight: the pictures and models kept ready for speed are only taking up room now. */
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= TRIM_MEMORY_UI_HIDDEN) Thumbs.trim()
+        // Off the main thread: a search may be halfway through using the model.
+        if (level >= TRIM_MEMORY_BACKGROUND) Thread { Clip.releaseText() }.start()
+    }
+
     override fun onCreate() {
         super.onCreate()
         // Nothing is loaded here. Android starts this process for the helper as the phone boots,

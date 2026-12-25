@@ -60,6 +60,16 @@ class GuideActivity : AppCompatActivity() {
         setUpTryBox()
     }
 
+    override fun onStart() {
+        super.onStart()
+        showing = true
+    }
+
+    override fun onStop() {
+        showing = false
+        super.onStop()
+    }
+
     override fun onResume() {
         super.onResume()
         // The round button depends on the helper, which is switched on in Android's own settings.
@@ -123,5 +133,12 @@ class GuideActivity : AppCompatActivity() {
             }
             split.second
         }
+    }
+
+    companion object {
+        /** True while this page is on screen: the one place in the app where the round button shows, to be tried. */
+        @Volatile
+        var showing = false
+            private set
     }
 }

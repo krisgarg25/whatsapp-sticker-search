@@ -35,6 +35,8 @@ data class Sticker(
     val sound: String = "",
     /** What the sticker's maker wrote about it, and its pack's name, out of the file's own metadata. */
     val about: String = "",
+    /** What it looks like, as a fingerprint: the same for every copy of the picture; see [Copies]. */
+    val look: String = "",
 ) {
     /** A WhatsApp sound sticker: it plays a sound in the chat when tapped. */
     val hasSound: Boolean get() = sound.isNotEmpty()
@@ -51,6 +53,9 @@ data class Sticker(
          * the chat. What is shown is the copy this app took while the file was there.
          */
         const val KEPT = 2
+
+        /** From another folder the user added. */
+        const val ADDED = 3
     }
 
     /** Tags and people's names: the words the user chose, which outrank anything recognised. */

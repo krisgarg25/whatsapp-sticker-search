@@ -13,9 +13,11 @@ import android.os.SystemClock
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.util.Log
+import app.stickerfind.Outbox
 import app.stickerfind.Prefs
 import app.stickerfind.Thumbs
 import app.stickerfind.data.Centre
+import app.stickerfind.data.Copies
 import app.stickerfind.data.FaceCluster
 import app.stickerfind.data.FileEntry
 import app.stickerfind.data.Pending
@@ -74,6 +76,9 @@ object Indexer {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val busy = AtomicBoolean(false)
 
+    /** A scan is under way, from listing the folders to reading the last sticker. */
+    val working: Boolean get() = busy.get()
+
     /** Starts a gap in the past, so the first scan isn't skipped when the app opens within minutes of the phone starting. */
     @Volatile
     private var lastScan = -MIN_GAP_MS
@@ -83,6 +88,27 @@ object Indexer {
         val app = ctx.applicationContext
         if (!force && SystemClock.elapsedRealtime() - lastScan < MIN_GAP_MS) return
         scope.launch { runOnce(app) }
+    }
+
+    /**
+     * Android freezes an app soon after it leaves the screen, and reading a big folder takes minutes.
+     * A job of ours keeps it running: this stays in the job until the reading under way is done, or
+     * does the reading if there is none.
+     */
+    fun carryOn(app: Context, shouldStop: () -> Boolean) {
+        if (busy.get()) {
+            while (busy.get() && !shouldStop()) Thread.sleep(500)
+        } else {
+            runOnce(app, shouldStop)
+        }
+    }
+
+    /** How many stickers are still to be read. */
+    fun left(app: Context): Int = try {
+        Repo.init(app)
+        Repo.db.pending().size
+    } catch (e: Exception) {
+        0
     }
 
     /** Blocking. Call from a background thread. [shouldStop] is asked between stickers. */
@@ -95,7 +121,7 @@ object Indexer {
         try {
             lastScan = SystemClock.elapsedRealtime()
             scan(app, shouldStop)
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             Log.w(TAG, "scan failed", e)
             state.value = IndexState(error = e.message ?: "Indexing failed")
         } finally {
@@ -129,6 +155,18 @@ object Indexer {
                 sources.add(Sticker.PACKS)
             }
         }
+        val more = Prefs.moreFolders(app)
+        if (more.isEmpty()) {
+            if (Repo.db.deleteSource(Sticker.ADDED)) changed = true
+        } else {
+            val lists = more.map { listTree(app, it, Sticker.ADDED) }
+            for (list in lists) {
+                // A folder of photos would take hours and find no stickers; the newest few thousand will do.
+                list.orEmpty().filter { it.size in 1..MAX_FILE_BYTES }.sortedByDescending { it.modified }.take(Folders.MOST).let(found::addAll)
+            }
+            // Stickers are only dropped for being gone when every one of these folders could be looked at.
+            if (lists.none { it == null }) sources.add(Sticker.ADDED)
+        }
         if (sources.isNotEmpty() && Repo.db.syncFiles(found, sources)) changed = true
 
         // WhatsApp names each sticker in its own collection by a fingerprint of the file. Matching
@@ -148,6 +186,7 @@ object Indexer {
             changed = true
         }
         if (readMeta(app, shouldStop)) changed = true
+        if (Outbox.noteFitted(app)) changed = true
         if (changed) Repo.reload()
 
         val pending = Repo.db.pending()
@@ -160,25 +199,53 @@ object Indexer {
         val hindi = TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build())
         val centres = Repo.db.centres()
         var modelProblem: String? = null
+        val strikes = Strikes(File(app.noBackupFilesDir, "reading"))
+        val began = SystemClock.elapsedRealtime()
+        val cpuBefore = Process.getElapsedCpuTime()
+        var read = 0
+        var copied = 0
+        timings.clear()
         try {
             for ((i, p) in pending.withIndex()) {
                 if (shouldStop() || !waitUntilComfortable(app, i, pending.size)) break
                 val started = SystemClock.elapsedRealtime()
+                if (!strikes.begin(p.id)) {
+                    // The app died in the middle of this one every time it was tried: leave it be.
+                    Log.w(TAG, "giving up on ${p.uri}: it stopped the app ${Strikes.MOST} times")
+                    Repo.db.setUnusable(p.id)
+                    continue
+                }
                 try {
+                    if (Repo.db.copyReading(p.id)) {
+                        // The very same picture as one that has been read: nothing new to find in it.
+                        copied++
+                        strikes.done()
+                        state.value = IndexState(running = true, done = i + 1, total = pending.size)
+                        continue
+                    }
                     indexOne(app, p, latin, hindi, centres)?.let { modelProblem = it }
-                } catch (e: Exception) {
-                    // Not a picture we can show (WhatsApp's packs include animations in another format).
-                    Log.w(TAG, "skipping ${p.uri}: ${e.message}")
+                    read++
+                } catch (e: Throwable) {
+                    // Not a picture we can show (WhatsApp's packs include animations in another format),
+                    // or one that needs more memory than there is.
+                    Log.w(TAG, "skipping ${p.uri}: $e")
                     Repo.db.setUnusable(p.id)
                 }
+                strikes.done()
                 state.value = IndexState(running = true, done = i + 1, total = pending.size)
                 if ((i + 1) % 20 == 0) Repo.reload()
+                if ((i + 1) % 40 == 0) Log.i(TAG, "$read so far, ${Process.getElapsedCpuTime() - cpuBefore} ms of processor time; $timings")
                 // Rest after each sticker, so the processor is never flat out for minutes: on battery as long
                 // as the sticker took (half speed), on the charger a third as long.
                 val took = SystemClock.elapsedRealtime() - started
                 Thread.sleep(if (charging(app)) (took / 3).coerceIn(10, 400) else took.coerceIn(50, 1_000))
             }
         } finally {
+            Log.i(
+                TAG,
+                "read $read and copied $copied of ${pending.size} in ${SystemClock.elapsedRealtime() - began} ms, " +
+                    "${Process.getElapsedCpuTime() - cpuBefore} ms of processor time; $timings",
+            )
             latin.close()
             hindi.close()
             Clip.releaseVision()
@@ -236,8 +303,14 @@ object Indexer {
         for (p in todo) {
             if (shouldStop()) return true
             val bytes = readHead(app, Uri.parse(p.uri))
-            val meta = bytes?.let { StickerMeta.read(it) }
-            Repo.db.setMeta(p.id, meta?.soundSha.orEmpty(), meta?.searchText.orEmpty(), bytes?.let(::fingerprint))
+            val meta = try {
+                bytes?.let { StickerMeta.read(it) }
+            } catch (e: Throwable) {
+                // One file that makes no sense mustn't keep all the others from being read.
+                Log.w(TAG, "can't make out the details of ${p.uri}: $e")
+                null
+            }
+            Repo.db.setMeta(p.id, meta?.soundSha.orEmpty(), meta?.searchText.orEmpty(), bytes?.let(::fingerprint), bytes?.let(Copies::look))
         }
         if (todo.isNotEmpty()) Log.i(TAG, "read the metadata of ${todo.size} stickers")
         return todo.isNotEmpty()
@@ -281,12 +354,19 @@ object Indexer {
         centres: MutableList<Centre>,
     ): String? {
         val uri = Uri.parse(p.uri)
+        var mark = SystemClock.elapsedRealtime()
+        fun lap(what: String) {
+            val now = SystemClock.elapsedRealtime()
+            timings[what] = (timings[what] ?: 0) + now - mark
+            mark = now
+        }
         val bytes = readHead(app, uri)
         if (bytes != null) Repo.db.setHash(p.id, fingerprint(bytes))
         val animated = bytes != null && WebpFrames.isAnimated(bytes)
         // For an animation, look at the start, middle and end: the caption often arrives late.
         val frames = (if (animated) WebpFrames.sample(bytes!!) else null)
             ?: listOf(Thumbs.decode(app, uri, 640) ?: throw IOException("can't decode"))
+        lap("opening")
 
         val english = LinkedHashSet<String>()
         val hindiLines = LinkedHashSet<String>()
@@ -303,6 +383,8 @@ object Indexer {
         val hindiText = hindiLines.joinToString("\n")
         val text = (english + hindiLines).joinToString("\n")
 
+        lap("words")
+
         // The middle frame stands for the whole sticker when judging what, and who, is in it.
         val picture = flatten(frames[frames.size / 2], Color.WHITE)
         var problem: String? = null
@@ -315,6 +397,7 @@ object Indexer {
             Log.w(TAG, "picture model failed", e)
             problem = "Picture search isn't working on this phone (${e.javaClass.simpleName})"
         }
+        lap("picture")
         try {
             Repo.db.clearFaces(p.id)
             val faces = Faces.find(app, picture)
@@ -338,9 +421,13 @@ object Indexer {
             problem = problem ?: "Grouping by face isn't working on this phone (${e.javaClass.simpleName})"
         }
 
+        lap("faces")
         Repo.db.setIndexed(p.id, text, romanise(hindiText), group, animated, embed)
         return problem
     }
+
+    /** Where the time went, in milliseconds, for the log line at the end of a run. */
+    private val timings = LinkedHashMap<String, Long>()
 
     private val VAGUE_GROUPS = setOf("", "Emoji", "Words", "Things")
     private const val DARK = 0xFF202020.toInt()
@@ -366,7 +453,9 @@ object Indexer {
         // whichever the recogniser is surer about.
         val onLight = read(latin, flatten(src, Color.WHITE))
         var english = onLight
-        if (!onLight.sure) {
+        // With nothing see-through the backdrop never shows: the same picture would be read again.
+        val solid = isSolid(src)
+        if (!onLight.sure && !solid) {
             val onDark = read(latin, flatten(src, DARK))
             if (onDark.score > onLight.score) english = onDark
         }
@@ -409,6 +498,17 @@ object Indexer {
         var diff = 0
         for (i in a.indices) diff += kotlin.math.abs(a[i] - b[i])
         return diff / a.size < 4
+    }
+
+    /** Not a single see-through dot in it. */
+    private fun isSolid(bmp: Bitmap): Boolean {
+        if (!bmp.hasAlpha()) return true
+        val row = IntArray(bmp.width)
+        for (y in 0 until bmp.height) {
+            bmp.getPixels(row, 0, bmp.width, 0, y, bmp.width, 1)
+            if (row.any { it ushr 24 != 255 }) return false
+        }
+        return true
     }
 
     private fun isHindi(line: String) = line.count { it in 'ऄ'..'ह' } >= 2

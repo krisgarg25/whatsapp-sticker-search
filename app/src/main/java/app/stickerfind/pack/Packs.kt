@@ -1,0 +1,192 @@
+package app.stickerfind.pack
+
+import android.content.Context
+import android.net.Uri
+import android.util.Log
+import app.stickerfind.R
+import app.stickerfind.data.Made
+import app.stickerfind.data.MadeRepo
+import app.stickerfind.ml.WebpFrames
+import app.stickerfind.ml.WebpWriter
+import app.stickerfind.sound.AudioCodec
+import java.io.File
+import java.security.MessageDigest
+import java.util.concurrent.Executors
+
+/**
+ * The sticker packs this app offers WhatsApp: the ready-made ones that ship with it, and "My
+ * sounds", which holds the sound stickers made here and follows them as they are added, renamed
+ * and deleted. WhatsApp reads them through [PackProvider], but only when it is handed one.
+ */
+object Packs {
+    const val MINE = "my-sounds"
+    const val NEW_YEAR = "new-year"
+    const val EVERYDAY = "everyday"
+
+    private const val TAG = "StickerPack"
+    private const val ASSETS = "packs"
+
+    /** Files WhatsApp may still be reading from the version before are left this long. */
+    private const val KEEP_OLD_MS = 60 * 60_000L
+
+    private val worker = Executors.newSingleThreadExecutor()
+
+    @Volatile
+    private var shipped: Map<String, Pack> = emptyMap()
+
+    /** A pack that ships with the app. */
+    fun ready(ctx: Context, id: String): Pack? {
+        shipped[id]?.let { return it }
+        val pack = try {
+            ctx.assets.open("$ASSETS/$id/pack.json").use { Pack.fromJson(String(it.readBytes(), Charsets.UTF_8)) }
+        } catch (e: Exception) {
+            null
+        } ?: return null
+        shipped = shipped + (id to pack)
+        return pack
+    }
+
+    fun assetPath(id: String, file: String) = if (file == Pack.TRAY) "$ASSETS/$file" else "$ASSETS/$id/$file"
+
+    /** "My sounds" as last put together, or null if it never has been. */
+    fun mine(ctx: Context): Pack? = try {
+        Pack.fromJson(File(folder(ctx), LIST).readText())
+    } catch (e: Exception) {
+        null
+    }
+
+    fun mineFile(ctx: Context, file: String) = File(folder(ctx), file)
+
+    /**
+     * The pack WhatsApp is asking for. "My sounds" is put together afresh if it isn't there: after the
+     * app's data has been cleared, WhatsApp still has the pack and may go on asking about it.
+     */
+    fun find(ctx: Context, id: String): Pack? {
+        if (OwnPacks.isOwn(id)) return OwnPacks.find(ctx, id)
+        if (id != MINE) return ready(ctx, id)
+        return mine(ctx) ?: try {
+            build(ctx.applicationContext)
+        } catch (e: Exception) {
+            Log.w(TAG, "couldn't put the pack together", e)
+            null
+        }
+    }
+
+    fun all(ctx: Context): List<Pack> = listOfNotNull(mine(ctx), ready(ctx, NEW_YEAR), ready(ctx, EVERYDAY)) + OwnPacks.all(ctx)
+
+    /**
+     * Puts "My sounds" together from the sound stickers made here, newest first. Blocks while it
+     * works. Throws if a sticker can't be brought within WhatsApp's rules, rather than offering a
+     * pack that would be refused.
+     */
+    @Synchronized
+    fun build(ctx: Context): Pack {
+        MadeRepo.init(ctx)
+        val dir = folder(ctx).apply { mkdirs() }
+        val stickers = ArrayList<PackSticker>()
+        for (m in MadeRepo.all.take(PackRules.MAX_STICKERS)) {
+            try {
+                stickers.add(prepare(ctx, dir, m))
+            } catch (e: Exception) {
+                // One that can't be read any more mustn't keep the others out.
+                Log.w(TAG, "left out ${m.id}", e)
+            }
+        }
+        // WhatsApp takes no pack of fewer than three, so ready-made ones keep the first ones company.
+        ready(ctx, EVERYDAY)?.stickers.orEmpty().take(PackRules.MIN_STICKERS - stickers.size).forEach {
+            stickers.add(companion(ctx, dir, it))
+        }
+        val name = ctx.getString(R.string.pack_mine)
+        val draft = Pack(MINE, name, "", animated = true, stickers = stickers)
+        val pack = draft.copy(version = sha(draft.toJson().toByteArray()).take(16))
+        val list = File(dir, LIST)
+        val tmp = File(dir, "$LIST.tmp")
+        tmp.writeText(pack.toJson())
+        check(tmp.renameTo(list)) { "couldn't write the pack" }
+        dir.listFiles()?.forEach { f ->
+            if (f.name != LIST && !pack.holds(f.name) && System.currentTimeMillis() - f.lastModified() > KEEP_OLD_MS) f.delete()
+        }
+        return pack
+    }
+
+    /** The stickers made here have changed; if WhatsApp has been given the pack, bring it up to date. */
+    fun refresh(ctx: Context) {
+        val app = ctx.applicationContext
+        worker.execute {
+            if (mine(app) == null) return@execute
+            try {
+                build(app)
+                app.contentResolver.notifyChange(Uri.parse("content://${PackProvider.authority(app)}/metadata"), null)
+            } catch (e: Exception) {
+                Log.w(TAG, "couldn't bring the pack up to date", e)
+            }
+        }
+    }
+
+    /** How many of [pack]'s stickers are only there to make up WhatsApp's minimum of three. */
+    fun companions(pack: Pack) = pack.stickers.count { it.picture.startsWith(COMPANION) }
+
+    // ---- putting the files in place ----
+
+    private fun prepare(ctx: Context, dir: File, m: Made): PackSticker {
+        val picture = File(m.picture).readBytes()
+        val sound = File(m.sound)
+        // The names say what is inside, so an unchanged sticker is never encoded twice.
+        val key = sha(picture + sound.readBytes() + FORMAT).take(12)
+        val webp = File(dir, "${m.id}-$key.webp")
+        val opus = File(dir, "${m.id}-$key.opus")
+        if (!opus.exists()) {
+            val pcm = AudioCodec.decode(ctx, Uri.fromFile(sound), PackRules.MAX_SOUND_MS.toInt())
+            val bytes = AudioCodec.encodeOpus(pcm)
+            PackRules.soundProblem(bytes)?.let { error(it) }
+            write(opus, bytes)
+        }
+        if (!webp.exists()) write(webp, checked(moving(picture, m.durationMs)))
+        val label = m.name.trim().take(PackRules.MAX_ABOUT)
+        return PackSticker(webp.name, opus.name, m.label, label.ifEmpty { m.label }, listOf("🔊", "🎵"), m.durationMs)
+    }
+
+    private fun companion(ctx: Context, dir: File, s: PackSticker): PackSticker {
+        val webp = File(dir, COMPANION + s.picture)
+        val opus = File(dir, COMPANION + s.sound)
+        if (!webp.exists()) write(webp, checked(moving(asset(ctx, EVERYDAY, s.picture), s.ms)))
+        if (!opus.exists()) write(opus, asset(ctx, EVERYDAY, s.sound!!))
+        return s.copy(picture = webp.name, sound = opus.name)
+    }
+
+    /**
+     * [picture] as a moving sticker. The whole pack has to be moving for moving ones to be in it, so
+     * a still one becomes an animation of two frames that look the same, as long as its sound.
+     */
+    fun moving(picture: ByteArray, soundMs: Int): ByteArray {
+        if (WebpFrames.isAnimated(picture)) return picture
+        val data = WebpWriter.frameData(picture) ?: error("can't read the picture")
+        val each = soundMs.coerceIn(1_000, WebpWriter.MAX_TOTAL_MS) / 2
+        val exif = WebpWriter.chunk(picture, "EXIF")
+        return WebpWriter.assemble(WebpWriter.SIDE, WebpWriter.SIDE, listOf(WebpWriter.Frame(data, each), WebpWriter.Frame(data, each)), exif)
+    }
+
+    private fun checked(picture: ByteArray): ByteArray {
+        PackRules.pictureProblem(picture, animated = true)?.let { error(it) }
+        return picture
+    }
+
+    private fun asset(ctx: Context, id: String, file: String) = ctx.assets.open(assetPath(id, file)).use { it.readBytes() }
+
+    /** Written under another name first, so WhatsApp never finds a file half there. */
+    private fun write(file: File, bytes: ByteArray) {
+        val tmp = File(file.path + ".tmp")
+        tmp.writeBytes(bytes)
+        check(tmp.renameTo(file)) { "couldn't write ${file.name}" }
+    }
+
+    private fun folder(ctx: Context) = File(ctx.filesDir, "packs/$MINE")
+
+    private fun sha(b: ByteArray) = MessageDigest.getInstance("SHA-256").digest(b).joinToString("") { "%02x".format(it) }
+
+    private const val LIST = "pack.json"
+    private const val COMPANION = "ready-"
+
+    /** Raise this whenever the way files are written changes, so ones already on the phone are made afresh. */
+    private const val FORMAT: Byte = 2
+}

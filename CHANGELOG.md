@@ -2,6 +2,41 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
+## 0.5 — Send as many as you like, and sound stickers straight into WhatsApp (not released yet)
+
+**Sending**
+
+- **New: your stickers stay open after you send one.** They take the keyboard's place, so you can send several in a row and watch them land in the chat. Tap the message box or **Back to keyboard** to type again. Settings has a switch for the old way.
+- **New: hold the round button** to go straight to your stickers; which of the two a tap opens is up to you.
+- **New: Send from the app.** Pick one sticker or up to ten, tap **Send**, open a chat, and **Send 3 stickers here** is waiting. They arrive as real stickers.
+- **New: a WhatsApp pack from any stickers you like.** Select some, or a person, and tap **Pack**: they go into WhatsApp's own sticker tray, ready without this app.
+- **New: a Stickers button in Quick Settings**, and shortcuts when you hold the app's icon: search, sound stickers, make one.
+
+**Your library**
+
+- **New: copies are shown once.** WhatsApp often saves the same sticker several times, and also saves the resized copy of one you send. They now show as one sticker, with tags and use counts put together. (On the library this was built against: 1,109 files, 986 stickers.)
+- **New: more folders.** Add any folder of WebP, PNG, JPEG or GIF pictures, or WhatsApp Business next to WhatsApp. PNGs and JPEGs are turned into stickers when sent.
+
+**Sound stickers**
+
+- **New: type words and your phone says them**, with its own voices, offline. Hindi and other languages too, if your phone has a voice for them.
+- **New: voice effects** (squeaky, deep, fast, echo, robot, backwards) and **ready sounds** to put on your own pictures.
+- **New: Add to WhatsApp.** The sound stickers you make go into WhatsApp's own sticker tray, sound and all, as a pack called **My sounds**. No more saving two files and going through WhatsApp's sticker maker. After you make more, **Update in WhatsApp** takes them along. Needs WhatsApp from December 2026 or newer; the old way is still there for older ones.
+- **New: ready-made sound stickers.** **New Year sounds** (10 stickers) and **Everyday sounds** (12). Tap one to hear it, and add the pack with one tap.
+- The Sounds tab can be used before you choose a sticker folder.
+- Fixed: a search could say "Nothing matches" while it was still looking at the pictures. It now says that it is looking.
+- Fixed: labels on the picture-shape buttons were cut off on narrow screens.
+
+**Lighter and safer**
+
+- Reading new stickers takes about a quarter less processor time, and copies aren't read twice.
+- Reading carries on after you leave the app, a few hundred stickers at a time, and comes back until it is done. Before, Android froze it within seconds. Opening the app gets it done soonest.
+- The search model is put away after a minute without a search; it used to hold on to over 100 MB all day.
+- A damaged or malicious sticker file can no longer crash the app or stop the reading.
+- A slow chat app can no longer freeze the button or the sticker sheet.
+- The library code the app doesn't use is left out (13 MB down to 3 MB), and a text-recognition library's own statistics sender is switched off for good. It never had internet access.
+- Ready for Android phones with 16 KB memory pages.
+
 ## 0.4 — Sound stickers (2 December 2026)
 
 - **New: make sound stickers.** A new **Sounds** tab: pick a photo (framed as a circle, rounded square or whole, with a white outline) or any sticker, then record your voice, pick a song or audio file, or take the sound from a video. Trim it on its wave to WhatsApp's limits (10 s, or 5 s for animated stickers), hear it as WhatsApp plays it, and keep it.

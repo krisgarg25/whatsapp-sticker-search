@@ -39,12 +39,19 @@ object Playback {
      * Plays a saved clip [times] times. [onStop] is called once it finishes or is stopped, so a
      * button can change back from "stop" to "play".
      */
-    fun playFile(ctx: Context, file: File, times: Int = TIMES, onStop: () -> Unit = {}): Boolean {
+    fun playFile(ctx: Context, file: File, times: Int = TIMES, onStop: () -> Unit = {}): Boolean =
+        play(ctx, file.path, times, onStop) { it.setDataSource(file.path) }
+
+    /** The same for a sound that ships inside the app; [path] is where it is among the app's assets. */
+    fun playAsset(ctx: Context, path: String, times: Int = TIMES, onStop: () -> Unit = {}): Boolean =
+        play(ctx, path, times, onStop) { p -> ctx.assets.openFd(path).use { p.setDataSource(it.fileDescriptor, it.startOffset, it.length) } }
+
+    private fun play(ctx: Context, key: String, times: Int, onStop: () -> Unit, source: (MediaPlayer) -> Unit): Boolean {
         stop()
         val p = MediaPlayer()
         return try {
             p.setAudioAttributes(attributes)
-            p.setDataSource(file.path)
+            source(p)
             p.prepare()
             var left = times
             p.setOnCompletionListener {
@@ -57,7 +64,7 @@ object Playback {
                 }
             }
             player = p
-            playing = file.path
+            playing = key
             onStopped = onStop
             takeFocus(ctx)
             p.start()

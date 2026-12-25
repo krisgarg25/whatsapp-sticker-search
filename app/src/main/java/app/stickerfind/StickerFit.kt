@@ -241,12 +241,32 @@ object StickerFit {
 
     /** A still sticker of the wrong size, drawn onto the square canvas. */
     private fun still(bytes: ByteArray, enlarge: Boolean): Fit {
-        val source = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return Fit.Failed("couldn't decode")
+        val size = WebpWriter.stillSize(bytes) ?: return Fit.Failed("not a WebP")
+        // Decoding takes the whole picture in memory; nothing this big was ever a sticker.
+        if (maxOf(size.first, size.second) > MAX_SOURCE_SIDE) return Fit.Failed("${size.first}x${size.second} is too big")
+        return drawn(bytes, WebpWriter.chunk(bytes, "EXIF"), enlarge)
+    }
+
+    /** Any still picture (PNG, JPEG, a WebP that is too heavy) as a sticker within WhatsApp's limits. */
+    fun fromPicture(bytes: ByteArray): Fit = try {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        // Photos come far bigger than a sticker: read them at a size close to it.
+        var step = 1
+        while (maxOf(bounds.outWidth, bounds.outHeight) / (step * 2) >= SIDE) step *= 2
+        drawn(bytes, null, enlarge = true, step)
+    } catch (e: Throwable) {
+        Log.w(TAG, "couldn't make a sticker of it", e)
+        Fit.Failed(e.javaClass.simpleName)
+    }
+
+    private fun drawn(bytes: ByteArray, exif: ByteArray?, enlarge: Boolean, step: Int = 1): Fit {
+        val source = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = step })
+            ?: return Fit.Failed("couldn't decode")
         val frame = Bitmap.createBitmap(SIDE, SIDE, Bitmap.Config.ARGB_8888)
         frame.eraseColor(Color.TRANSPARENT)
         Canvas(frame).drawBitmap(source, null, placement(source.width, source.height, enlarge), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
         source.recycle()
-        val exif = WebpWriter.chunk(bytes, "EXIF")
         try {
             for (quality in intArrayOf(92, 85, 75, 65, 55, 45, 35, 25)) {
                 val out = WebpWriter.withExif(webp(frame, quality), exif)
@@ -268,4 +288,5 @@ object StickerFit {
 
     /** Longer animations than this are cut off, as they are everywhere else in the app. */
     private const val MAX_FRAMES = 150
+    private const val MAX_SOURCE_SIDE = 4096
 }

@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import app.stickerfind.pack.Packs
 import java.io.File
 import java.util.concurrent.CopyOnWriteArraySet
 
@@ -53,8 +54,9 @@ object MadeRepo {
         listeners.remove(l)
     }
 
-    private fun reload() {
+    private fun reload(ctx: Context) {
         all = Repo.db.loadMade().filter { File(it.picture).exists() && File(it.sound).exists() }
+        Packs.refresh(ctx)
         main.post { listeners.forEach { it() } }
     }
 
@@ -83,7 +85,7 @@ object MadeRepo {
             writeSound(sound)
             check(picture.length() > 0 && sound.length() > 0) { "empty file" }
             Repo.db.setMadeFiles(id, picture.absolutePath, sound.absolutePath)
-            reload()
+            reload(ctx)
             all.firstOrNull { it.id == id }
         } catch (e: Exception) {
             Repo.db.deleteMade(id)
@@ -92,15 +94,15 @@ object MadeRepo {
         }
     }
 
-    fun rename(id: Long, name: String) {
+    fun rename(ctx: Context, id: Long, name: String) {
         Repo.db.renameMade(id, name.trim())
-        reload()
+        reload(ctx)
     }
 
     fun delete(ctx: Context, m: Made) {
         Repo.db.deleteMade(m.id)
         File(File(ctx.filesDir, DIR), m.id.toString()).deleteRecursively()
-        reload()
+        reload(ctx)
     }
 
     fun markUsed(id: Long) {
