@@ -119,8 +119,8 @@ Without the Play Store, download the [latest release](https://github.com/krisgar
 
 | File | For |
 | --- | --- |
-| `StickerSearch-0.4-arm64.apk` | almost every phone from the last few years |
-| `StickerSearch-0.4-arm32.apk` | older 32-bit phones |
+| `StickerSearch-0.5-arm64.apk` | almost every phone from the last few years |
+| `StickerSearch-0.5-arm32.apk` | older 32-bit phones |
 
 Open the APK on the phone to install it; Android asks you to allow installs from the app you opened it with. Each APK is about 150 MB because the AI models are inside it, which is what lets everything run offline.
 

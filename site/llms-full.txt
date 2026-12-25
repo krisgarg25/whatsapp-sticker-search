@@ -1792,12 +1792,12 @@ Summary: Get Sticker Search from Google Play, or as an APK: the free WhatsApp st
 
 By Kris Garg, maker of Sticker Search. Updated 25 December 2026.
 
-Short answer: Install Sticker Search from Google Play. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, version 0.4 is here as an APK.
+Short answer: Install Sticker Search from Google Play. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, the same version is here as an APK.
 
 Get it on Google Play
 - 
 
-APK 0.4 (arm64)
+APK 0.5 (arm64)
 
 ## Google Play or the APK?
 
@@ -1807,7 +1807,7 @@ APK 0.4 (arm64)
 
 | Installing | One tap | Android asks you to allow installs from your browser first | 
 
-| What you get | Version 0.5, for your phone's processor | Version 0.4, and you pick the file | 
+| What you get | Version 0.5, for your phone's processor | Version 0.5, and you pick the file | 
 
 Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.
 
@@ -1823,9 +1823,9 @@ Pick one and stay with it. Google Play signs the app with its own key, so Androi
 
 | File | For | 
 
-| StickerSearch-0.4-arm64.apk | Almost every phone from the last few years | 
+| StickerSearch-0.5-arm64.apk | Almost every phone from the last few years | 
 
-| StickerSearch-0.4-arm32.apk | Older 32-bit phones | 
+| StickerSearch-0.5-arm32.apk | Older 32-bit phones | 
 
 - Download the APK on your phone and open it from your notifications or the Downloads app.
 
