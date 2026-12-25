@@ -67,7 +67,7 @@ Since 9 December 2026 everyone on WhatsApp can make stickers with sound. Make on
 
 - PictureA photo framed in a circle with a white outline, or any sticker.
 
-- SoundRecord your voice, pick a song, or take a video's sound.
+- SoundRecord your voice, type words for your phone to say, pick a song, or take a video's sound.
 
 - Keep itUp to 10 seconds, ready to add to WhatsApp or share.
 
@@ -78,7 +78,9 @@ How to make WhatsApp sound stickers
 
 Select a word you typed and choose Find sticker. Pick one, and it replaces the word.
 
+Your stickers stay open after that, so you can send as many as you like and watch them land. Tap the message box to type again.
 Ways to send
+- Make your own pack
 
 ## Your stickers never leave your phone.No internet permission
 
@@ -103,6 +105,7 @@ Search your WhatsApp stickers: Set it up once, then find any sticker from inside
 - Find stickers by face: Stickers grouped by who is in them. Name a friend once.
 - Make WhatsApp sound stickers: A photo or sticker plus your voice, a song or a video's sound.
 - Send stickers with any keyboard: Select a word, choose Find sticker. Gboard, Samsung, SwiftKey.
+- Make your own WhatsApp sticker pack: Pick the stickers you like, or all of one friend's, and give them a tab of their own.
 - Fix frozen animated stickers: WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
 - Where WhatsApp stores stickers: Every sticker folder on Android, Backup Excluded Stickers and packs.
 - Organise stickers automatically: Groups, tags and shortcut words, with no sorting by hand.
@@ -125,7 +128,7 @@ Q: Doesn't WhatsApp already have a sticker search?
 A: It has one, but it matches the emoji and keywords attached to sticker packs and suggests new stickers to download. It doesn't read the words written on a sticker or look at what it shows, so the stickers friends send you are hard to find with it. Sticker Search reads every sticker you have sent or received, on your phone.
 
 Q: Can I make a WhatsApp sticker with sound?
-A: Yes. In the Sounds tab pick a photo or a sticker, then record your voice, pick a song or take the sound from a video, and choose the part that plays. The app then saves both pieces and shows the taps to put them together in WhatsApp's sticker maker.
+A: Yes. In the Sounds tab pick a photo or a sticker, then record your voice, pick a song or take the sound from a video, and choose the part that plays. Tap Add to WhatsApp and it is in WhatsApp's sticker tray with its sound.
 
 Q: Is it free, and does it upload my stickers?
 A: It is free and open source, with no ads and no account. The app has no internet permission, so it cannot upload anything; all the reading and searching happens on your phone.
@@ -145,7 +148,7 @@ Summary: Every Sticker Search feature: text, picture and face search, sound stic
 
 # Every Sticker Search feature
 
-Version 0.4, updated 7 December 2026.
+Version 0.5, updated 25 December 2026.
 
 Sticker Search is a free Android app that makes your WhatsApp stickers searchable and lets you make sound stickers. Here is everything it does, with a guide for each part.
 Search your WhatsApp stickers: Set it up once, then find any sticker from inside a chat.
@@ -154,6 +157,7 @@ Search your WhatsApp stickers: Set it up once, then find any sticker from inside
 - Find stickers by face: Stickers grouped by who is in them. Name a friend once.
 - Make WhatsApp sound stickers: A photo or sticker plus your voice, a song or a video's sound.
 - Send stickers with any keyboard: Select a word, choose Find sticker. Gboard, Samsung, SwiftKey.
+- Make your own WhatsApp sticker pack: Pick the stickers you like, or all of one friend's, and give them a tab of their own.
 - Fix frozen animated stickers: WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
 - Where WhatsApp stores stickers: Every sticker folder on Android, Backup Excluded Stickers and packs.
 - Organise stickers automatically: Groups, tags and shortcut words, with no sorting by hand.
@@ -199,13 +203,15 @@ Privacy, in the app's words
 
 | Search by | Text on the sticker (English and Hindi), what it shows, who is in it, your tags, the description a sticker's maker typed in WhatsApp, and pack names | 
 
-| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker | 
+| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker; says words you type; voice effects; 22 ready-made ones; one tap into WhatsApp | 
 
-| Ways in | Find sticker in the text-selection menu, Share, a round button above the keyboard, the Sticker Search keyboard | 
+| Ways in | Find sticker in the text-selection menu, Share, a round button above the keyboard, the Sticker Search keyboard, a Quick Settings button, shortcuts on the app's icon | 
+
+| Sending | Your stickers stay open for as many as you like; up to ten picked in the app go into a chat with one tap; any selection can become a WhatsApp sticker pack of 3 to 30 | 
 
 | Animated stickers | Fitted to 512 × 512, under 500 KB, frames of at least 8 ms and loops of at most 10 s before sending; originals never changed | 
 
-| Library | Groups: People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound; tags; WhatsApp packs; Saved | 
+| Library | Groups: People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound; tags; WhatsApp packs; Saved; any other sticker folder you add; copies of the same sticker shown once | 
 
 | Privacy | No internet permission, no account, no ads, no analytics | 
 
@@ -524,7 +530,7 @@ Hear and download 22 free sound stickers here, each a picture and an MP3 to join
 
 - Turn a short video into one. Pick the clip in Create sticker and keep its Original sound.
 
-- Add a pack that has sounds. Since 10 December 2026 sticker packs from other apps can carry them. The app offers the pack, you tap Add in WhatsApp once, and it is in your sticker tray.
+- Add a pack that has sounds. Since 10 December 2026 sticker packs from other apps can carry them. The app offers the pack, you tap Add in WhatsApp once, and it is in your sticker tray. Sticker Search comes with two: New Year sounds and Everyday sounds.
 
 Not every "sound sticker pack" has sounds: one made before December 2026, or by an app that leaves them out, arrives silent. You need an up-to-date WhatsApp too. If a pack comes as videos, turn each into a sticker as above.
 
@@ -538,9 +544,9 @@ Frame the picture, trim the sound, hear it as WhatsApp will play it.
 - Choose a Photo and frame it as a circle, rounded square or whole picture with a white outline, or pick one of Your stickers (moving ones stay moving).
 - Add a sound: Record, Audio file (a song works) or From a video. Drag the highlighted part of the wave to choose what plays; turn on Make it louder for a quiet recording.
 - Tap the speaker to hear it the way WhatsApp will play it, name it and Save sound sticker.
-- Tap Save to phone, then follow the taps the app shows in WhatsApp: Create sticker, pick the picture, Add sound, File, pick the sound, Use this sound.
+- Tap Add to WhatsApp, then Add when WhatsApp asks. Everything you made is now in WhatsApp's sticker tray, each with its sound, in a pack called My sounds. After you make more, tap Update in WhatsApp.
 
-Animated stickers are saved as a short video with the sound inside, which WhatsApp's maker turns into a moving sticker and keeps as its Original sound. You can also share any sound sticker you make as a video that plays with sound in any app, share just the sound, rename or delete it.
+Moving stickers and still ones go into the same pack. With a WhatsApp from before December 2026, the app saves the picture and the sound instead and shows the taps in WhatsApp's own maker. You can also share any sound sticker you make as a video that plays with sound in any app, share just the sound, rename or delete it.
 
 Everything you make stays in the Sounds tab.
 
@@ -601,7 +607,7 @@ Q: Can I send a sound sticker to a WhatsApp channel?
 A: No. WhatsApp says stickers with sound can't be sent to channels; they work in personal and group chats.
 
 Q: How do I make a sound sticker from a song or a voice note?
-A: In WhatsApp's sticker maker choose File and pick the audio file. With Sticker Search you can also trim a song, record your voice or take the sound from any video, then hand both pieces to WhatsApp's maker.
+A: In WhatsApp's sticker maker choose File and pick the audio file. With Sticker Search you can also trim a song, record your voice or take the sound from any video, then add the finished sticker to WhatsApp with one tap.
 
 Q: Why can't I hear a sound sticker?
 A: Sound stickers stay muted until you tap the sticker or its small speaker. If tapping plays nothing, turn up the media volume (not the ringer), check that Bluetooth earphones aren't connected, and update WhatsApp. Stickers from keyboards, and from packs made without sounds, are silent by design.
@@ -610,7 +616,7 @@ Q: How do I send a sticker with sound in WhatsApp?
 A: Make it in Create sticker with a sound (see the steps above) and send it; after that it sits in your sticker tray with its sound, so you send it again with one tap like any sticker. To keep one a friend sent, tap it and choose Add to Favourites.
 
 Q: Is there an app for WhatsApp sound stickers?
-A: WhatsApp's own sticker maker can add a sound, and it is built in. Sticker Search is a free, open-source Android app that does more: it frames a photo or reuses a sticker, cuts the right part of a song or video, and finds the sound stickers already in your chats. It then saves both pieces for WhatsApp's maker.
+A: WhatsApp's own sticker maker can add a sound, and it is built in. Sticker Search is a free, open-source Android app that does more: it frames a photo or reuses a sticker, cuts the right part of a song or video, and finds the sound stickers already in your chats. One tap adds what you make to WhatsApp's sticker tray, and it comes with 22 ready-made sound stickers.
 
 ## Sources
 
@@ -691,7 +697,7 @@ Hay tres formas de siempre, y una cuarta desde el 10 de diciembre de 2026:
 
 - Convertir un video corto. Elige el clip en Crear sticker y deja su sonido original.
 
-- Añadir un paquete con sonido. Los paquetes de otras apps ya pueden llevarlo: la app te lo ofrece, lo añades una vez en WhatsApp y queda en tu bandeja de stickers.
+- Añadir un paquete con sonido. Los paquetes de otras apps ya pueden llevarlo: la app te lo ofrece, lo añades una vez en WhatsApp y queda en tu bandeja de stickers. Sticker Search trae dos: uno de Año Nuevo y otro para cada día.
 
 No todos los "paquetes de stickers con sonido" lo tienen: los que se hicieron antes de diciembre de 2026, o en apps que no lo incluyen, llegan mudos. También necesitas un WhatsApp actualizado. Si un paquete viene en forma de videos, convierte cada uno en sticker como arriba.
 
@@ -707,7 +713,7 @@ Enmarca la foto, recorta el sonido y escúchalo como lo reproducirá WhatsApp.
 
 - Añade un sonido: graba tu voz, elige un archivo de audio (una canción sirve) o sácalo de un video. Arrastra la parte marcada de la onda para elegir qué suena.
 
-- Guárdalo en el teléfono (Save to phone) y sigue los toques que muestra la app en WhatsApp: Crear sticker, la imagen, el botón de sonido, el archivo de audio y confirmar.
+- Toca Add to WhatsApp y acepta en WhatsApp. El sticker queda en tu bandeja de stickers con su sonido, en el paquete My sounds. Cuando hagas más, toca Update in WhatsApp.
 
 Sticker Search también encuentra los stickers con audio que ya tienes en tus chats: escribe sound y aparecen todos juntos.
 
@@ -827,7 +833,7 @@ Há três jeitos de sempre, e um quarto desde 10 de dezembro de 2026:
 
 - Transformar um vídeo curto. Escolha o clipe em Criar figurinha e mantenha o som original.
 
-- Adicionar um pacote com som. Os pacotes de outros apps já podem ter som: o app oferece o pacote, você adiciona uma vez no WhatsApp e ele fica na sua bandeja de figurinhas.
+- Adicionar um pacote com som. Os pacotes de outros apps já podem ter som: o app oferece o pacote, você adiciona uma vez no WhatsApp e ele fica na sua bandeja de figurinhas. O Sticker Search vem com dois: um de Ano Novo e um para o dia a dia.
 
 Nem todo "pacote de figurinhas com som" tem som: os feitos antes de dezembro de 2026, ou em apps que não incluem sons, chegam mudos. Você também precisa do WhatsApp atualizado. Se o pacote vier em forma de vídeos, transforme cada um em figurinha como acima.
 
@@ -843,7 +849,7 @@ Enquadre a foto, corte o som e ouça como o WhatsApp vai tocar.
 
 - Adicione um som: grave sua voz, escolha um arquivo de áudio (uma música serve) ou tire o som de um vídeo. Arraste a parte destacada da onda para escolher o que toca.
 
-- Salve no celular (Save to phone) e siga os toques que o app mostra no WhatsApp: Criar figurinha, a imagem, o botão de som, o arquivo de áudio e confirmar.
+- Toque em Add to WhatsApp e confirme no WhatsApp. A figurinha fica na sua bandeja de figurinhas com o som, no pacote My sounds. Quando fizer mais, toque em Update in WhatsApp.
 
 O Sticker Search também encontra as figurinhas com som que você já tem nas conversas: digite sound e todas aparecem juntas.
 
@@ -964,7 +970,7 @@ Android और iPhone पर तरीक़ा एक ही है।
 - ख़ुद बनाइए, ऊपर बताए तरीक़े से, किसी फ़ोटो या वीडियो से। हिंदी साउंड स्टिकर के लिए अपनी आवाज़ में कोई डायलॉग या क्या बात है! जैसी लाइन रिकॉर्ड कर लीजिए।
 - दोस्तों के भेजे हुए रख लीजिए। चैट में साउंड स्टिकर पर टैप करें और Add to Favourites चुनें; वह आवाज़ के साथ आपके स्टिकरों में रहेगा।
 - छोटे वीडियो से बनाइए। Create sticker में वीडियो क्लिप चुनें और उसकी Original sound रहने दें।
-- आवाज़ वाला स्टिकर पैक जोड़िए। अब दूसरे ऐप के पैक में भी आवाज़ हो सकती है: ऐप में पैक चुनें, WhatsApp में एक बार Add पर टैप करें, और वह आपके स्टिकरों में आ जाएगा।
+- आवाज़ वाला स्टिकर पैक जोड़िए। अब दूसरे ऐप के पैक में भी आवाज़ हो सकती है: ऐप में पैक चुनें, WhatsApp में एक बार Add पर टैप करें, और वह आपके स्टिकरों में आ जाएगा। Sticker Search में दो पैक पहले से हैं: नए साल का और रोज़ के लिए।
 
 हर "साउंड स्टिकर पैक" में आवाज़ नहीं होती: दिसंबर 2026 से पहले बने पैक, या ऐसे ऐप के पैक जो आवाज़ नहीं जोड़ते, बिना आवाज़ के आते हैं। WhatsApp भी अपडेट होना चाहिए। अगर पैक वीडियो के रूप में है, तो हर वीडियो से ऊपर की तरह स्टिकर बना लीजिए।
 
@@ -977,7 +983,7 @@ WhatsApp का मेकर वॉइस नोट के लिए तो त�
 - Sticker Search खोलें, साउंड टैब (Sounds) में जाएँ और Make a sound sticker पर टैप करें।
 - कोई फ़ोटो चुनें और उसे गोल, गोल कोनों वाले चौकोर या सफ़ेद किनारे वाली पूरी तस्वीर के रूप में फ़्रेम करें, या अपने स्टिकरों में से कोई चुनें।
 - आवाज़ जोड़ें: अपनी आवाज़ रिकॉर्ड करें, कोई ऑडियो फ़ाइल चुनें (गाना भी चलेगा) या किसी वीडियो से आवाज़ लें। वेव का हाइलाइट किया हिस्सा खिसकाकर चुनें कि क्या बजे।
-- फ़ोन में सेव करें (Save to phone) और ऐप में दिखाए गए स्टेप WhatsApp में अपनाएँ: Create sticker, तस्वीर, साउंड बटन, ऑडियो फ़ाइल, और पक्का करें।
+- Add to WhatsApp पर टैप करें और WhatsApp में Add चुनें। स्टिकर अपनी आवाज़ के साथ WhatsApp के स्टिकरों में, My sounds पैक में आ जाएगा। और बनाने के बाद Update in WhatsApp पर टैप करें।
 
 Sticker Search आपकी चैट में पहले से मौजूद साउंड स्टिकर भी ढूँढता है: sound लिखें और सब एक साथ दिख जाएँगे।
 
@@ -1097,7 +1103,7 @@ Ada tiga cara lama, dan cara keempat sejak 10 Desember 2026:
 - Buat sendiri, seperti di atas, dari foto atau video.
 - Simpan kiriman teman. Ketuk stiker suara di chat dan tambahkan ke favorit; stiker tetap tersimpan bersama suaranya.
 - Ubah video pendek. Pilih klipnya di Buat stiker dan pertahankan suara aslinya.
-- Tambahkan paket yang bersuara. Paket dari aplikasi lain kini bisa membawa suara: aplikasinya menawarkan paket, kamu menambahkannya sekali di WhatsApp, dan paket itu ada di daftar stikermu.
+- Tambahkan paket yang bersuara. Paket dari aplikasi lain kini bisa membawa suara: aplikasinya menawarkan paket, kamu menambahkannya sekali di WhatsApp, dan paket itu ada di daftar stikermu. Sticker Search punya dua: paket Tahun Baru dan paket sehari-hari.
 
 Tidak semua "paket stiker suara" benar-benar bersuara: paket yang dibuat sebelum Desember 2026, atau dari aplikasi yang tidak menyertakan suara, tiba tanpa suara. WhatsApp-mu juga harus versi terbaru. Kalau paketnya berupa video, ubah setiap video menjadi stiker seperti di atas.
 
@@ -1110,7 +1116,7 @@ Bingkai fotonya, potong suaranya, dan dengarkan seperti yang akan diputar WhatsA
 - Buka Sticker Search, masuk ke tab suara (Sounds), lalu ketuk Make a sound sticker.
 - Pilih foto dan bingkai sebagai lingkaran, persegi bersudut bulat, atau gambar utuh dengan garis tepi putih, atau pilih salah satu stikermu.
 - Tambahkan suara: rekam suaramu, pilih file audio (lagu juga bisa), atau ambil dari video. Geser bagian gelombang yang disorot untuk memilih bagian yang diputar.
-- Simpan ke ponsel (Save to phone) dan ikuti langkah yang ditunjukkan aplikasi di WhatsApp: Buat stiker, pilih gambar, tombol suara, file audio, lalu konfirmasi.
+- Ketuk Add to WhatsApp lalu setujui di WhatsApp. Stikernya ada di daftar stiker WhatsApp bersama suaranya, di paket My sounds. Setelah membuat lagi, ketuk Update in WhatsApp.
 
 Sticker Search juga menemukan stiker suara yang sudah ada di chatmu: ketik sound dan semuanya muncul bersama.
 
@@ -1230,7 +1236,7 @@ This page in English · Esta página en español · Esta página em português �
 - اصنعها بنفسك، كما في الأعلى، من صورة أو فيديو.
 - احتفظ بما يرسله أصدقاؤك. اضغط على الملصق الصوتي في المحادثة وأضفه إلى المفضلة؛ يبقى في ملصقاتك مع صوته.
 - حوّل فيديو قصيرًا. اختر المقطع في إنشاء ملصق وأبقِ صوته الأصلي.
-- أضف حزمة فيها أصوات. أصبح بإمكان حزم التطبيقات الأخرى أن تحمل الصوت: يعرض التطبيق الحزمة، فتضيفها مرة واحدة في واتساب وتجدها بين ملصقاتك.
+- أضف حزمة فيها أصوات. أصبح بإمكان حزم التطبيقات الأخرى أن تحمل الصوت: يعرض التطبيق الحزمة، فتضيفها مرة واحدة في واتساب وتجدها بين ملصقاتك. يأتي Sticker Search بحزمتين: واحدة لرأس السنة وأخرى لكل يوم.
 
 ليست كل "حزمة ملصقات صوتية" فيها أصوات: الحزم التي صُنعت قبل ديسمبر 2026، أو في تطبيقات لا تضيف الصوت، تصل صامتة. وتحتاج أيضًا إلى أحدث إصدار من واتساب. وإن جاءت الحزمة على شكل مقاطع فيديو، فحوّل كل مقطع إلى ملصق كما في الأعلى.
 
@@ -1243,7 +1249,7 @@ This page in English · Esta página en español · Esta página em português �
 - افتح Sticker Search، وانتقل إلى تبويب الأصوات (Sounds)، واضغط Make a sound sticker.
 - اختر صورة وأطّرها دائرةً أو مربعًا بزوايا مستديرة أو صورةً كاملة بإطار أبيض، أو اختر أحد ملصقاتك.
 - أضف صوتًا: سجّل صوتك، أو اختر ملفًا صوتيًا (الأغنية تصلح)، أو خذه من فيديو. اسحب الجزء المظلّل من الموجة لتختار ما يُشغَّل.
-- احفظه في الهاتف (Save to phone) واتبع الخطوات التي يعرضها التطبيق في واتساب: إنشاء ملصق، ثم الصورة، ثم زر الصوت، ثم الملف الصوتي، ثم التأكيد.
+- اضغط Add to WhatsApp ثم وافق في واتساب. تجد الملصق بين ملصقات واتساب مع صوته، في حزمة My sounds. وبعد أن تصنع المزيد، اضغط Update in WhatsApp.
 
 ويعثر Sticker Search أيضًا على الملصقات الصوتية الموجودة في محادثاتك: اكتب sound لتظهر كلها معًا.
 
@@ -1306,13 +1312,13 @@ Summary: Gboard and Samsung Keyboard don't list your WhatsApp stickers. Select a
 
 # How to use your WhatsApp stickers from any keyboard
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 25 December 2026.
 
 Short answer: Gboard, Samsung Keyboard and SwiftKey have sticker sections of their own, but they don't list the stickers you have in WhatsApp. With Sticker Search, type a word in a WhatsApp chat, select it and choose Find sticker from the menu that pops up (it may be under ⋮). Your matching WhatsApp stickers slide up over the chat, and the one you tap replaces the word. It works with Gboard, Samsung Keyboard, SwiftKey or any other keyboard, and there is an optional Sticker Search keyboard too.
 
 Most sticker apps ask you to switch to their keyboard. Sticker Search doesn't: it adds itself to Android's text-selection menu, so you keep typing on the keyboard you like.
 
-## Four ways to bring up your stickers
+## Five ways to bring up your stickers
 
 | Way in | How | Needs | 
 
@@ -1324,6 +1330,8 @@ Most sticker apps ask you to switch to their keyboard. Sticker Search doesn't: i
 
 | The Sticker Search keyboard | Switch to it with the globe key and pick | The keyboard switch | 
 
+| Quick Settings | Swipe down in any app and tap Stickers | The button, added once in Settings | 
+
 Each one can be switched off by itself in Settings, under Ways to open your stickers.
 
 The sheet floats over the chat; the app doesn't come to the front.
@@ -1334,21 +1342,87 @@ Out of the box, the sticker you pick is copied and you paste it. To have it go s
 
 - The sticker keyboard. You never type on it. Android only lets a keyboard put a picture into another app's message box.
 
-- The helper (Accessibility, Installed apps, Sticker Search button). Android only lets an accessibility service switch keyboards for you, so it hops to the sticker keyboard for an instant, puts the sticker in and switches back.
+- The helper (Accessibility, Installed apps, Sticker Search button). Android only lets an accessibility service switch keyboards for you, so it opens the sticker keyboard, which puts the sticker in and stays for the next one.
 
 ### Helper switch greyed out?
 
 Android blocks accessibility for apps installed outside the Play Store until you allow it. Tap the greyed-out switch once and OK the "Restricted setting" message, open the app's App info, tap ⋮, choose Allow restricted settings, then try the switch again. The app's Greyed out? button walks you through it.
 
-## Keep your keyboard up after sending
+## Send several stickers in a row
 
-With the sheet set to open "ready to type", your own keyboard stays up while you search and comes back after a sticker is sent, so you can keep chatting.
+After the first one your stickers stay open where the keyboard was, and every tap sends another. Tap the message box, or Back to keyboard, to type again. Hold the round button to go straight there. In the app you can also select up to ten stickers and tap Send: open a chat, and one tap sends them all.
 
 ## How the sticker arrives
 
 Stickers go in as real WhatsApp stickers, not photos, so there is no GIF preview and no "send as" question. Animated stickers are fitted to WhatsApp's rules first so they keep moving: see why animated stickers freeze. If a chat app won't take a sticker, Settings can send GIFs or plain images instead, and anything that can't be put in is copied for pasting.
 
 The keyboard records nothing and the helper doesn't read your messages: it only checks which app and keyboard are on screen. Both are off until you turn them on. Details in the privacy policy.
+
+---
+
+URL: https://stickersearch.krisgarg.in/make-whatsapp-sticker-pack/
+
+Title: How to Make Your Own WhatsApp Sticker Pack (Free, Android)
+Summary: Turn stickers you already have into your own WhatsApp sticker pack: pick them, name it, tap Add. Moving ones work too. 3 to 30 stickers, free.
+
+# How to make your own WhatsApp sticker pack
+
+By Kris Garg, maker of Sticker Search. Updated 25 December 2026.
+
+Short answer: In Sticker Search, hold a sticker, tap the others you want and choose Pack. Give it a name, and WhatsApp asks whether to add it. The pack then has its own tab in WhatsApp's sticker tray. It works with 3 to 30 stickers, moving ones included, and it is free. WhatsApp can also collect stickers into a pack by itself, one sticker at a time.
+
+Favourites are one long row. A pack gives the stickers you use for work, for the family group or for one friend a place of their own.
+
+## Make a pack from stickers you already have
+
+- Open Sticker Search on Android and search for the stickers: by a word, by what they show, or by who is in them.
+
+- Hold one sticker, then tap the rest. Select all takes everything the search found.
+
+- Tap Pack and type a name.
+
+- WhatsApp opens and shows the pack. Tap Add to your stickers.
+
+To add more later, select them, tap Pack and use the same name again.
+
+## A pack of one friend
+
+Tap a face in the app to see every sticker that friend is in, then the pack button beside their name. It makes a good birthday joke.
+
+## In WhatsApp itself
+
+Tap a sticker in a chat and choose Add to sticker pack, then pick a pack or start a new one. It is built in, but it goes one sticker at a time and you have to find each one first.
+
+## A pack with sound
+
+Sound stickers you make in the app go into a pack called My sounds, each with its sound. Two more come ready made: hear them on the sound stickers page.
+
+## WhatsApp's rules for a pack
+
+- 3 to 30 stickers, all animated or all still.
+
+- Each 512 × 512 pixels, WebP, up to 100 KB still or 500 KB animated.
+
+- A 96 × 96 picture for the tab in the tray.
+
+Sticker Search does all of this for you. The full list is in WhatsApp sticker size and format.
+
+## Questions
+
+Q: How many stickers can a WhatsApp pack have?
+A: 3 to 30. That is WhatsApp's rule for packs from apps. For more, make a second pack.
+
+Q: Can a pack mix animated and still stickers?
+A: WhatsApp wants a pack to be all animated or all still. Sticker Search takes care of it: next to moving stickers, a still one is turned into an animation that simply doesn't move.
+
+Q: Do I need to keep the app installed?
+A: Once added, the pack sits in WhatsApp's own sticker tray and you send from there. Keep the app if you want to add more stickers to it later.
+
+Q: Can I share my pack with a friend?
+A: Send them the stickers you like from the tray; they can add each one to their favourites. The pack itself is on your phone.
+
+Q: Why won't WhatsApp add my pack?
+A: Usually a sticker breaks a rule: it must be 512 × 512, under 100 KB still or 500 KB animated. Sticker Search fits each one before it hands the pack over, and leaves out any it can't read.
 
 ---
 
@@ -1716,9 +1790,9 @@ Summary: Get Sticker Search from Google Play, or as an APK: the free WhatsApp st
 
 # Download Sticker Search for Android
 
-By Kris Garg, maker of Sticker Search. Updated 24 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 25 December 2026.
 
-Short answer: Install Sticker Search from Google Play. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, the same version is here as an APK.
+Short answer: Install Sticker Search from Google Play. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, version 0.4 is here as an APK.
 
 Get it on Google Play
 - 
@@ -1733,7 +1807,7 @@ APK 0.4 (arm64)
 
 | Installing | One tap | Android asks you to allow installs from your browser first | 
 
-| What you get | Version 0.4, for your phone's processor | Version 0.4, and you pick the file | 
+| What you get | Version 0.5, for your phone's processor | Version 0.4, and you pick the file | 
 
 Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.
 
@@ -1886,7 +1960,7 @@ A: 100 KB for a still sticker and 500 KB for an animated one.
 ## Sound stickers
 
 Q: Can I make a WhatsApp sticker with sound?
-A: Yes. In the Sounds tab pick a photo or a sticker, then record your voice, pick a song or take the sound from a video, and choose the part that plays. The app then saves both pieces and shows the taps to put them together in WhatsApp's sticker maker.
+A: Yes. In the Sounds tab pick a photo or a sticker, then record your voice, pick a song or take the sound from a video, and choose the part that plays. Tap Add to WhatsApp and it is in WhatsApp's sticker tray with its sound.
 
 Q: Can everyone make sound stickers on WhatsApp now?
 A: Yes. On 9 December 2026 WhatsApp said that everyone can now make sound stickers, on Android and iPhone. Update WhatsApp from the Play Store or App Store; new features switch on in stages, so it can take a few days to reach your account.
@@ -1950,9 +2024,40 @@ Summary: Release notes for every version of Sticker Search, the free WhatsApp st
 
 # What's new in Sticker Search
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 25 December 2026.
 
-Latest: version 0.4Sound stickers: make your own from a photo or sticker with your voice, a song or a video's sound, and find WhatsApp's sound stickers in search.
+Latest: version 0.5Your stickers stay open so you can send as many as you like, any selection can become a WhatsApp pack, and sound stickers go into WhatsApp with one tap, 22 ready-made ones included.
+
+## 0.5 — Send as many as you like, and sound stickers straight into WhatsApp (25 December 2026)
+
+### Sending
+- New: your stickers stay open after you send one. They take the keyboard's place, so you can send several in a row and watch them land in the chat. Tap the message box or Back to keyboard to type again. Settings has a switch for the old way.
+- New: hold the round button to go straight to your stickers; which of the two a tap opens is up to you.
+- New: Send from the app. Pick one sticker or up to ten, tap Send, open a chat, and Send 3 stickers here is waiting. They arrive as real stickers.
+- New: a WhatsApp pack from any stickers you like. Select some, or a person, and tap Pack: they go into WhatsApp's own sticker tray, ready without this app.
+- New: a Stickers button in Quick Settings, and shortcuts when you hold the app's icon: search, sound stickers, make one.
+
+### Your library
+- New: copies are shown once. WhatsApp often saves the same sticker several times, and also saves the resized copy of one you send. They now show as one sticker, with tags and use counts put together. (On the library this was built against: 1,109 files, 986 stickers.)
+- New: more folders. Add any folder of WebP, PNG, JPEG or GIF pictures, or WhatsApp Business next to WhatsApp. PNGs and JPEGs are turned into stickers when sent.
+
+### Sound stickers
+- New: type words and your phone says them, with its own voices, offline. Hindi and other languages too, if your phone has a voice for them.
+- New: voice effects (squeaky, deep, fast, echo, robot, backwards) and ready sounds to put on your own pictures.
+- New: Add to WhatsApp. The sound stickers you make go into WhatsApp's own sticker tray, sound and all, as a pack called My sounds. No more saving two files and going through WhatsApp's sticker maker. After you make more, Update in WhatsApp takes them along. Needs WhatsApp from December 2026 or newer; the old way is still there for older ones.
+- New: ready-made sound stickers. New Year sounds (10 stickers) and Everyday sounds (12). Tap one to hear it, and add the pack with one tap.
+- The Sounds tab can be used before you choose a sticker folder.
+- Fixed: a search could say "Nothing matches" while it was still looking at the pictures. It now says that it is looking.
+- Fixed: labels on the picture-shape buttons were cut off on narrow screens.
+
+### Lighter and safer
+- Reading new stickers takes about a quarter less processor time, and copies aren't read twice.
+- Reading carries on after you leave the app, a few hundred stickers at a time, and comes back until it is done. Before, Android froze it within seconds. Opening the app gets it done soonest.
+- The search model is put away after a minute without a search; it used to hold on to over 100 MB all day.
+- A damaged or malicious sticker file can no longer crash the app or stop the reading.
+- A slow chat app can no longer freeze the button or the sticker sheet.
+- The library code the app doesn't use is left out (13 MB down to 3 MB), and a text-recognition library's own statistics sender is switched off for good. It never had internet access.
+- Ready for Android phones with 16 KB memory pages.
 
 ## 0.4 — Sound stickers (2 December 2026)
 - New: make sound stickers. A new Sounds tab: pick a photo (framed as a circle, rounded square or whole, with a white outline) or any sticker, then record your voice, pick a song or audio file, or take the sound from a video. Trim it on its wave to WhatsApp's limits (10 s, or 5 s for animated stickers), hear it as WhatsApp plays it, and keep it.
@@ -1981,9 +2086,9 @@ Summary: Sticker Search collects and shares no data. Everything runs on your pho
 
 # Privacy policy
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 25 December 2026.
 
-Effective 7 December 2026, for Sticker Search for Android, version 0.4 and later.
+Effective 25 December 2026, for Sticker Search for Android, version 0.5 and later.
 
 In shortSticker Search does not collect, transmit or share any data. Everything it does happens on your phone, and the app has no internet permission, so it has no way to send anything anywhere.
 
@@ -1996,6 +2101,8 @@ In shortSticker Search does not collect, transmit or share any data. Everything 
 | Photos, audio files and videos you pick | Only the ones you choose with Android's own pickers, to make a sound sticker. | The app's private storage | 
 
 | The microphone | Only while you record a sound for a sticker, and only if you allow it. | The app's private storage, once you save the recording | 
+
+| Words you type for a sticker to say | Spoken by a text-to-speech voice that is installed on your phone. Voices that need the internet are not offered. | The app's private storage, once you save the sticker | 
 
 | Your tags, names you give to faces, searches and settings | To make search work the way you set it up. | The app's private storage | 
 
@@ -2396,7 +2503,7 @@ Q: Are the stickers free?
 A: Yes, all of them, with no watermark. They were drawn for this site and are released under the MIT licence.
 
 Q: Can I get New Year stickers with sound?
-A: Yes, in WhatsApp's own sticker maker: save a sticker from this page, open Create sticker in WhatsApp, choose it and tap the sound button. The sound sticker guide has every step.
+A: Yes. The free Sticker Search app for Android comes with ten: fireworks that bang, a clock that strikes twelve and more. Open Sounds, tap one to hear it, then tap Add to WhatsApp and the whole pack is in your sticker tray. To put your own sound on a sticker, see the sound sticker guide.
 
 ---
 
@@ -2490,7 +2597,7 @@ Q: क्या ये स्टिकर मुफ़्त हैं?
 A: हाँ, सभी मुफ़्त हैं और किसी पर वॉटरमार्क नहीं है। ये इसी साइट के लिए बनाए गए हैं और MIT लाइसेंस के तहत हैं।
 
 Q: क्या आवाज़ वाला नए साल का स्टिकर बन सकता है?
-A: हाँ, WhatsApp के अपने स्टिकर मेकर में: यहाँ से स्टिकर सेव करें, WhatsApp में स्टिकर बनाते समय उसे चुनें और साउंड बटन दबाएँ। पूरा तरीक़ा साउंड स्टिकर गाइड में है।
+A: हाँ। Android के मुफ़्त ऐप Sticker Search में नए साल के दस साउंड स्टिकर पहले से हैं, जैसे आवाज़ वाली आतिशबाज़ी और बारह बजाती घड़ी। ऐप में Sounds खोलें, टैप करके सुनें, फिर Add to WhatsApp दबाएँ। अपनी आवाज़ वाला स्टिकर बनाने का तरीक़ा साउंड स्टिकर गाइड में है।
 
 ---
 
@@ -2593,7 +2700,7 @@ Q: ¿Son gratis?
 A: Sí, todos, y sin marca de agua. Están dibujados para esta web y se publican con licencia MIT.
 
 Q: ¿Puedo hacer un sticker de Año Nuevo con audio?
-A: Sí, en el creador de WhatsApp: guarda un sticker de esta página, ábrelo en Crear sticker y toca el botón de sonido. Los pasos están en la guía de stickers con audio.
+A: Sí. La app gratuita Sticker Search para Android trae diez con sonido: fuegos artificiales que suenan, un reloj que da las doce y más. Abre Sounds, toca uno para oírlo y luego Add to WhatsApp. Para ponerle tu propio audio, mira la guía de stickers con audio.
 
 ---
 
@@ -2696,7 +2803,7 @@ Q: As figurinhas são grátis?
 A: Sim, todas, e sem marca d'água. Foram desenhadas para este site e têm licença MIT.
 
 Q: Dá para fazer figurinha de Ano Novo com som?
-A: Sim, no criador do WhatsApp: salve uma figurinha desta página, abra-a em Criar figurinha e toque no botão de som. O passo a passo está no guia de figurinhas com som.
+A: Sim. O app gratuito Sticker Search para Android vem com dez com som: fogos que estouram, um relógio que bate meia-noite e mais. Abra Sounds, toque em uma para ouvir e depois em Add to WhatsApp. Para pôr o seu próprio som, veja o guia de figurinhas com som.
 
 ---
 
@@ -2796,7 +2903,7 @@ Q: Apakah stikernya gratis?
 A: Ya, semuanya, dan tanpa watermark. Stiker ini digambar untuk situs ini dan berlisensi MIT.
 
 Q: Bisakah membuat stiker Tahun Baru bersuara?
-A: Bisa, di pembuat stiker WhatsApp: simpan stiker dari halaman ini, pilih saat membuat stiker, lalu ketuk tombol suara. Langkah lengkapnya ada di panduan stiker suara.
+A: Bisa. Aplikasi gratis Sticker Search untuk Android punya sepuluh stiker Tahun Baru bersuara: kembang api yang meletus, jam yang berdentang dua belas kali, dan lainnya. Buka Sounds, ketuk untuk mendengar, lalu ketuk Add to WhatsApp. Untuk memakai suaramu sendiri, lihat panduan stiker suara.
 
 ---
 
@@ -2918,7 +3025,7 @@ On iPhone, touch and hold the picture to save it to Photos; the sound goes to Fi
 
 ## Get all 22 without saving files
 
-The free Sticker Search app for Android makes sound stickers from your own voice, a song or a video, and finds the ones already in your chats. These 22 come with its next version, as packs that go into WhatsApp with one tap.
+The free Sticker Search app for Android has every one of these inside. Open its Sounds tab and tap Add to WhatsApp: the whole pack lands in WhatsApp's own sticker tray, each sticker with its sound. It needs WhatsApp from December 2026 or newer.
 
 ## Make your own
 
@@ -3058,7 +3165,7 @@ iPhone पर तस्वीर को दबाकर रखें और Phot
 
 ## बिना फ़ाइल सेव किए सभी 22 पाएँ
 
-Android का मुफ़्त Sticker Search ऐप आपकी आवाज़, गाने या वीडियो से साउंड स्टिकर बनाता है और चैट में आए साउंड स्टिकर ढूँढता है। ये 22 स्टिकर उसके अगले वर्शन में एक टैप वाले पैक बनकर आ रहे हैं।
+Android के मुफ़्त Sticker Search ऐप में ये सभी पहले से हैं। Sounds टैब खोलें और Add to WhatsApp पर टैप करें: पूरा पैक आवाज़ के साथ WhatsApp की स्टिकर ट्रे में आ जाता है। इसके लिए दिसंबर 2026 या उसके बाद का WhatsApp चाहिए।
 
 ## अपना बनाइए
 
@@ -3195,7 +3302,7 @@ Di iPhone, tekan lama gambarnya untuk menyimpannya ke Foto; suaranya masuk ke Fi
 
 ## Ambil semuanya tanpa menyimpan file
 
-Aplikasi gratis Sticker Search untuk Android membuat stiker suara dari suaramu, lagu, atau video, dan menemukan stiker suara di chatmu. Ke-22 stiker ini hadir di versi berikutnya sebagai paket yang masuk ke WhatsApp dengan sekali ketuk.
+Aplikasi gratis Sticker Search untuk Android sudah berisi semua stiker ini. Buka tab Sounds dan ketuk Add to WhatsApp: seluruh paket masuk ke daftar stiker WhatsApp, lengkap dengan suaranya. Butuh WhatsApp versi Desember 2026 atau lebih baru.
 
 ## Buat sendiri
 
@@ -3332,7 +3439,7 @@ En iPhone, mantén pulsada la imagen para guardarla en Fotos; el sonido va a Arc
 
 ## Consíguelos todos sin guardar archivos
 
-La app gratuita Sticker Search para Android crea stickers con tu voz, una canción o un video, y encuentra los que ya tienes en tus chats. Estos 22 llegan con su próxima versión, en paquetes que se añaden a WhatsApp con un toque.
+La app gratuita Sticker Search para Android los trae todos. Abre la pestaña Sounds y toca Add to WhatsApp: el paquete entero queda en tu bandeja de stickers de WhatsApp, cada uno con su sonido. Necesita un WhatsApp de diciembre de 2026 o posterior.
 
 ## Haz los tuyos
 
@@ -3469,7 +3576,7 @@ No iPhone, toque e segure a imagem para salvar em Fotos; o som vai para Arquivos
 
 ## Pegue todas sem salvar arquivos
 
-O app gratuito Sticker Search para Android cria figurinhas com a sua voz, uma música ou um vídeo, e encontra as que já estão nas suas conversas. Estas 22 chegam na próxima versão, em pacotes que entram no WhatsApp com um toque.
+O app gratuito Sticker Search para Android já vem com todas. Abra a aba Sounds e toque em Add to WhatsApp: o pacote inteiro vai para a sua bandeja de figurinhas do WhatsApp, cada uma com o som. Precisa do WhatsApp de dezembro de 2026 ou mais novo.
 
 ## Faça as suas
 
@@ -3606,7 +3713,7 @@ This page in English · यह पेज हिन्दी में · Halaman
 
 ## احصل عليها كلها دون حفظ ملفات
 
-تطبيق Sticker Search المجاني لأندرويد يصنع ملصقات صوتية من صوتك أو من أغنية أو فيديو، ويجد الملصقات الصوتية الموجودة في محادثاتك. تأتي هذه الملصقات الـ 22 مع إصداره القادم في حزم تُضاف إلى واتساب بضغطة واحدة.
+تطبيق Sticker Search المجاني لأندرويد يضمها كلها. افتح تبويب Sounds واضغط Add to WhatsApp: تصل الحزمة كاملة إلى ملصقات واتساب، وكل ملصق مع صوته. يتطلب إصدار واتساب من ديسمبر 2026 أو أحدث.
 
 ## اصنع ملصقك
 
@@ -3666,7 +3773,7 @@ A 512 × 512 WebP under 100 KB with a small clear margin, as WhatsApp asks of a 
 
 ## Want it to talk?
 
-The free Sticker Search app prepares the picture and the sound on Android and shows the taps to put them together in WhatsApp.
+The free Sticker Search app for Android puts your voice, a song or a video's sound on a sticker, and one tap adds it to WhatsApp.
 
 ## Questions
 
@@ -3723,7 +3830,7 @@ iPhone पर WhatsApp का अपना स्टिकर मेकर स�
 
 ## आवाज़ वाला स्टिकर चाहिए?
 
-WhatsApp के अपने स्टिकर मेकर में आवाज़ जोड़ सकते हैं। पूरा तरीक़ा साउंड स्टिकर गाइड में है।
+मुफ़्त Sticker Search ऐप में तस्वीर और आवाज़ चुनें, फिर Add to WhatsApp दबाएँ। पूरा तरीक़ा साउंड स्टिकर गाइड में है।
 
 ## सवाल-जवाब
 
@@ -3777,7 +3884,7 @@ En iPhone lo más fácil es el creador de WhatsApp: abre los stickers, elige Cre
 
 ## ¿Lo quieres con audio?
 
-Puedes añadirle sonido en el creador de WhatsApp. Los pasos están en la guía de stickers con audio.
+Con la app gratuita Sticker Search eliges la imagen y el sonido y tocas Add to WhatsApp. Los pasos están en la guía de stickers con audio.
 
 ## Preguntas
 
@@ -3831,7 +3938,7 @@ No iPhone o mais simples é o criador do próprio WhatsApp: abra as figurinhas, 
 
 ## Quer com som?
 
-Dá para pôr som no criador do WhatsApp. O passo a passo está no guia de figurinhas com som.
+Com o app gratuito Sticker Search você escolhe a imagem e o som e toca em Add to WhatsApp. O passo a passo está no guia de figurinhas com som.
 
 ## Perguntas
 
@@ -3885,7 +3992,7 @@ Di iPhone, cara termudah adalah pembuat stiker bawaan WhatsApp: buka panel stike
 
 ## Mau yang bersuara?
 
-Suara bisa ditambahkan di pembuat stiker WhatsApp. Langkahnya ada di panduan stiker suara.
+Dengan aplikasi gratis Sticker Search, pilih gambar dan suaranya lalu ketuk Add to WhatsApp. Langkahnya ada di panduan stiker suara.
 
 ## Pertanyaan
 

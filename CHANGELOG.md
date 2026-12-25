@@ -2,7 +2,7 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
-## 0.5 — Send as many as you like, and sound stickers straight into WhatsApp (not released yet)
+## 0.5 — Send as many as you like, and sound stickers straight into WhatsApp (25 December 2026)
 
 **Sending**
 

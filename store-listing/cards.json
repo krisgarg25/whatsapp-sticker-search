@@ -145,6 +145,17 @@
   ]
  },
  {
+  "file": "make-whatsapp-sticker-pack",
+  "kicker": "Pick, name, add · 3 to 30 stickers",
+  "title": "Make your own WhatsApp sticker pack",
+  "screen": "assets/app/whatsapp-stickers-sorted-into-groups.webp",
+  "stickers": [
+   "gift",
+   "catParty",
+   "riyaOk"
+  ]
+ },
+ {
   "file": "fix-frozen-animated-stickers",
   "kicker": "512 × 512 · 500 KB · 8 ms · 10 s",
   "title": "Why WhatsApp animated stickers arrive frozen",
@@ -234,7 +245,7 @@
  },
  {
   "file": "changelog",
-  "kicker": "Version 0.4: sound stickers",
+  "kicker": "Version 0.5: send as many as you like",
   "title": "What's new in Sticker Search",
   "screen": "assets/app/sound-stickers-tab.webp",
   "stickers": [

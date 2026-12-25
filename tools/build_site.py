@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from release import VERSION, since
+from release import APK_VERSION, VERSION, since
 from sound_pages import NAMES as SOUND_NAMES, ORDER as SOUND_ORDER, SOUNDS
 from sticker_pages import HUB, MAKER, NEW_YEAR, SEND
 
@@ -41,8 +41,10 @@ REVISED = {
     "whatsapp-sticker-packs-and-favourites/": "2026-12-10",
     # 24 Dec 2026: the app is public on Google Play; free stickers and the online sticker maker.
     "faq/": "2026-12-24",
-    "download/": "2026-12-24",
-    "features/": "2026-12-24",
+    "download/": "2026-12-25",
+    "features/": "2026-12-25",
+    # 25 Dec 2026: version 0.5 is out.
+    **{p: "2026-12-25" for p in ["changelog/", "send-stickers-with-any-keyboard/", "make-whatsapp-sticker-pack/", "privacy/"]},
     # 25 Dec 2026: sound stickers to hear and download, in six languages, and a taste of them on each sound guide.
     "sound-stickers/": "2026-12-25",
     "es/stickers-con-audio/": "2026-12-25",
@@ -58,6 +60,7 @@ REVISED = {
 FIRST_PUBLISHED = {
     "es/stickers-con-audio/": "2026-12-10", "pt/figurinhas-com-som/": "2026-12-10",
     "hi/whatsapp-sound-sticker/": "2026-12-14", "id/stiker-suara-whatsapp/": "2026-12-14", "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-14",
+    "make-whatsapp-sticker-pack/": "2026-12-25",
     **{g["path"]: "2026-12-25" for g in SOUNDS.values()},
     **{p: "2026-12-24" for p in ["stickers/", *(g["path"] for g in NEW_YEAR.values()), *(g["path"] for g in MAKER.values())]},
 }
@@ -89,8 +92,8 @@ def iso(day):
 SITE_NAME = "Sticker Search"
 SITE_NODE = {"@type": "WebSite", "@id": HOST + "#website", "name": SITE_NAME,
              "alternateName": ["Sticker Search for WhatsApp", "WhatsApp Sticker Search"], "url": HOST}
-APK64 = f"{REPO}/releases/download/v{VERSION}/StickerSearch-{VERSION}-arm64.apk"
-APK32 = f"{REPO}/releases/download/v{VERSION}/StickerSearch-{VERSION}-arm32.apk"
+APK64 = f"{REPO}/releases/download/v{APK_VERSION}/StickerSearch-{APK_VERSION}-arm64.apk"
+APK32 = f"{REPO}/releases/download/v{APK_VERSION}/StickerSearch-{APK_VERSION}-arm32.apk"
 RELEASES = f"{REPO}/releases/latest"
 PLAY = "https://play.google.com/store/apps/details?id=app.stickerfind"
 
@@ -792,7 +795,7 @@ app_ld = {
     "applicationSubCategory": "Sticker search and sound sticker maker",
     "softwareVersion": VERSION,
     "datePublished": iso("2026-10-14"),
-    "dateModified": iso("2026-12-16"),
+    "dateModified": iso("2026-12-25"),
     "url": LIVE,
     "downloadUrl": PLAY,
     "installUrl": PLAY,
@@ -814,6 +817,10 @@ app_ld = {
         "Search stickers by describing what they show (on-device MobileCLIP)",
         "Group and search stickers by face (on-device face recognition)",
         "Make WhatsApp sound stickers from a photo or sticker with your voice, a song or a video's sound",
+        "Add sound stickers to WhatsApp's own tray with one tap, 22 ready-made ones included",
+        "Type words and the phone speaks them on a sticker, offline, with voice effects",
+        "Turn any selection of stickers into a WhatsApp sticker pack",
+        "Send several stickers in a row, or up to ten at once",
         "Find the sound stickers already in your WhatsApp chats",
         "Find sticker from the text-selection menu, with any keyboard",
         "Optional one-tap sending with a sticker keyboard and a round button",
@@ -858,7 +865,7 @@ gallery = "".join(
 features_body = f"""<article class="doc"><div class="wrap">
 {crumbs_html([("", "Home"), ("features/", "Features")])}
 <h1>Every Sticker Search feature</h1>
-<p class="byline">Version {VERSION}, updated <time datetime="{UPDATED}">{UPDATED_TEXT}</time>.</p>
+<p class="byline">Version {VERSION}, updated <time datetime="{updated("features/")}">{day_text(updated("features/"))}</time>.</p>
 <div class="prose"><p>Sticker Search is a free Android app that makes your WhatsApp stickers searchable and lets you make sound stickers. Here is everything it does, with a guide for each part.</p></div>
 <div class="index" style="margin-block:var(--space-xl) var(--space-3xl)">{index_rows}{guide_rows}{"".join(f'<a href="{BASE}{p}">{stk(s, "", 56)}<div><strong>{n}</strong><span>{line}</span></div></a>' for p, n, line, s in PROJECT)}</div>
 <h2 style="margin-bottom:var(--space-xl)">The app, screen by screen</h2>
@@ -1846,7 +1853,7 @@ pack_body = article(
     ["find-stickers-by-face/", "sound-stickers/download/", "whatsapp-sticker-size-requirements/", "whatsapp-sticker-packs-and-favourites/"],
 ) if since("0.5", True, False) else ""
 pack_ld = [
-    article_ld("make-whatsapp-sticker-pack/", "How to make your own WhatsApp sticker pack", "Turn stickers you already have into a WhatsApp sticker pack, moving ones included.", "assets/app/groups.webp", about=APP_REF),
+    article_ld("make-whatsapp-sticker-pack/", "How to make your own WhatsApp sticker pack", "Turn stickers you already have into a WhatsApp sticker pack, moving ones included.", "assets/app/groups.webp", about=APP_REF, published="2026-12-25"),
     crumbs_ld([("", "Home"), ("make-whatsapp-sticker-pack/", "Make a sticker pack")]),
 ]
 
@@ -2135,14 +2142,14 @@ size_ld = [
 download_body = article(
     "download/", "Download",
     "Download Sticker Search for Android",
-    f"""<div class="answer"><strong>The short answer</strong><a href="{play("answer")}">Install Sticker Search from Google Play</a>. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, the same version is here as an APK.</div>
-<div class="actions" style="margin-bottom:var(--space-xl)"><a class="btn btn--primary" href="{play("download")}">{ICON["play"]} Get it on Google Play</a><a class="btn" href="{APK64}">{ICON["download"]} APK {VERSION} (arm64)</a></div>""",
+    f"""<div class="answer"><strong>The short answer</strong><a href="{play("answer")}">Install Sticker Search from Google Play</a>. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, {"the same version" if APK_VERSION == VERSION else f"version {APK_VERSION}"} is here as an APK.</div>
+<div class="actions" style="margin-bottom:var(--space-xl)"><a class="btn btn--primary" href="{play("download")}">{ICON["play"]} Get it on Google Play</a><a class="btn" href="{APK64}">{ICON["download"]} APK {APK_VERSION} (arm64)</a></div>""",
     f"""<h2>Google Play or the APK?</h2>
 <div class="table-wrap"><table>
 <tr><th></th><th><a href="{play("table")}">Google Play</a></th><th>APK from GitHub</th></tr>
 <tr><td>Updates</td><td>By themselves</td><td>You download each new version</td></tr>
 <tr><td>Installing</td><td>One tap</td><td>Android asks you to allow installs from your browser first</td></tr>
-<tr><td>What you get</td><td>Version {VERSION}, for your phone's processor</td><td>Version {VERSION}, and you pick the file</td></tr>
+<tr><td>What you get</td><td>Version {VERSION}, for your phone's processor</td><td>Version {APK_VERSION}, and you pick the file</td></tr>
 </table></div>
 <p>Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.</p>
 <h2>First steps</h2>
@@ -2154,8 +2161,8 @@ download_body = article(
 <h2 id="apk">Install the APK</h2>
 <div class="table-wrap"><table>
 <tr><th>File</th><th>For</th></tr>
-<tr><td><a href="{APK64}"><code>StickerSearch-{VERSION}-arm64.apk</code></a></td><td>Almost every phone from the last few years</td></tr>
-<tr><td><a href="{APK32}"><code>StickerSearch-{VERSION}-arm32.apk</code></a></td><td>Older 32-bit phones</td></tr>
+<tr><td><a href="{APK64}"><code>StickerSearch-{APK_VERSION}-arm64.apk</code></a></td><td>Almost every phone from the last few years</td></tr>
+<tr><td><a href="{APK32}"><code>StickerSearch-{APK_VERSION}-arm32.apk</code></a></td><td>Older 32-bit phones</td></tr>
 </table></div>
 <ol class="steps">
 <li>Download the APK on your phone and open it from your notifications or the Downloads app.</li>
@@ -2314,7 +2321,7 @@ changelog_body = article(
     "What's new in Sticker Search",
     f"""<div class="answer"><strong>Latest: version {VERSION}</strong>{since("0.5", "Your stickers stay open so you can send as many as you like, any selection can become a WhatsApp pack, and sound stickers go into WhatsApp with one tap, 22 ready-made ones included.", "Sound stickers: make your own from a photo or sticker with your voice, a song or a video's sound, and find WhatsApp's sound stickers in search.")}</div>""",
     changelog_html(),
-    screen("sounds-tab", "The Sounds tab, new in version 0.4"),
+    screen("sounds-tab", "The Sounds tab in Sticker Search"),
     ["sound-stickers/", "download/", "features/", "how-it-works/"],
 )
 changelog_ld = [
@@ -2329,7 +2336,7 @@ changelog_ld = [
 privacy_body = article(
     "privacy/", "Privacy policy",
     "Privacy policy",
-    f"""<p class="byline" style="margin-top:0">Effective <time datetime="{UPDATED}">{UPDATED_TEXT}</time>, for Sticker Search for Android, version {VERSION} and later.</p>
+    f"""<p class="byline" style="margin-top:0">Effective <time datetime="{updated("privacy/")}">{day_text(updated("privacy/"))}</time>, for Sticker Search for Android, version {VERSION} and later.</p>
 <div class="answer"><strong>In short</strong>Sticker Search does not collect, transmit or share any data. Everything it does happens on your phone, and the app has no internet permission, so it has no way to send anything anywhere.</div>""",
     f"""<h2>What the app reads, and why</h2>
 <div class="table-wrap"><table>
@@ -2337,6 +2344,7 @@ privacy_body = article(
 <tr><td>The sticker folders you choose</td><td>To read the text on your stickers, work out what they show and group them by face, so you can search them. Access is read-only, through Android's folder picker.</td><td>An index in the app's private storage on your phone</td></tr>
 <tr><td>Photos, audio files and videos you pick</td><td>Only the ones you choose with Android's own pickers, to make a sound sticker.</td><td>The app's private storage</td></tr>
 <tr><td>The microphone</td><td>Only while you record a sound for a sticker, and only if you allow it.</td><td>The app's private storage, once you save the recording</td></tr>
+<tr><td>Words you type for a sticker to say</td><td>Spoken by a text-to-speech voice that is installed on your phone. Voices that need the internet are not offered.</td><td>The app's private storage, once you save the sticker</td></tr>
 <tr><td>Your tags, names you give to faces, searches and settings</td><td>To make search work the way you set it up.</td><td>The app's private storage</td></tr>
 </table></div>
 <p>Text recognition, picture search and face grouping use models built into the app and run on the phone. Nothing is uploaded, and there is no account, analytics, advertising or crash reporting.</p>
