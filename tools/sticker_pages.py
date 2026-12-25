@@ -7,6 +7,7 @@ times after WhatsApp's launch week, while "sticker download" and "WhatsApp stick
 all year, and "new year sticker" is the biggest sticker search of the year in India in its last week.
 The addresses carry no year, so the New Year pages can be brought up to date every December.
 """
+from release import since
 
 # Buttons and notes shared by every page with stickers to send.
 SEND = {
@@ -94,7 +95,8 @@ NEW_YEAR = {
         "faq": [
             ("How do I send a New Year sticker on WhatsApp?", "On an Android phone, tap Send under a sticker on this page, choose WhatsApp and pick the chat. On iPhone, save the picture and choose it in WhatsApp's Create sticker."),
             ("Are the stickers free?", "Yes, all of them, with no watermark. They were drawn for this site and are released under the MIT licence."),
-            ("Can I get New Year stickers with sound?", "WhatsApp adds sound only in its own sticker maker: save a sticker from this page, open Create sticker in WhatsApp, choose it and tap the sound button. The <a href=\"{BASE}sound-stickers/\">sound sticker guide</a> has every step."),
+            ("Can I get New Year stickers with sound?", since("0.5", "Yes. The free Sticker Search app for Android <a href=\"{BASE}download/\">comes with ten</a>: fireworks that bang, a clock that strikes twelve and more. Open Sounds, tap one to hear it, then tap Add to WhatsApp and the whole pack is in your sticker tray. To put your own sound on a sticker, see the <a href=\"{BASE}sound-stickers/\">sound sticker guide</a>.",
+                "Yes, in WhatsApp's own sticker maker: save a sticker from this page, open Create sticker in WhatsApp, choose it and tap the sound button. The <a href=\"{BASE}sound-stickers/\">sound sticker guide</a> has every step.")),
         ],
         "card": ("Fireworks · countdown · naya saal mubarak", "Happy New Year 2027 stickers for WhatsApp"),
     },
@@ -113,7 +115,8 @@ NEW_YEAR = {
         "faq": [
             ("WhatsApp पर नए साल का स्टिकर कैसे भेजें?", "Android फ़ोन पर इस पेज में स्टिकर के नीचे भेजें दबाएँ, WhatsApp चुनें और चैट चुनें। iPhone पर तस्वीर सेव करें और WhatsApp में स्टिकर बनाते समय उसे चुनें।"),
             ("क्या ये स्टिकर मुफ़्त हैं?", "हाँ, सभी मुफ़्त हैं और किसी पर वॉटरमार्क नहीं है। ये इसी साइट के लिए बनाए गए हैं और MIT लाइसेंस के तहत हैं।"),
-            ("क्या आवाज़ वाला नए साल का स्टिकर बन सकता है?", "हाँ, WhatsApp के अपने स्टिकर मेकर में: यहाँ से स्टिकर सेव करें, WhatsApp में स्टिकर बनाते समय उसे चुनें और साउंड बटन दबाएँ। पूरा तरीक़ा <a href=\"{BASE}hi/whatsapp-sound-sticker/\">साउंड स्टिकर गाइड</a> में है।"),
+            ("क्या आवाज़ वाला नए साल का स्टिकर बन सकता है?", since("0.5", "हाँ। Android के मुफ़्त ऐप Sticker Search में <a href=\"{BASE}download/\">नए साल के दस साउंड स्टिकर</a> पहले से हैं, जैसे आवाज़ वाली आतिशबाज़ी और बारह बजाती घड़ी। ऐप में Sounds खोलें, टैप करके सुनें, फिर Add to WhatsApp दबाएँ। अपनी आवाज़ वाला स्टिकर बनाने का तरीक़ा <a href=\"{BASE}hi/whatsapp-sound-sticker/\">साउंड स्टिकर गाइड</a> में है।",
+                "हाँ, WhatsApp के अपने स्टिकर मेकर में: यहाँ से स्टिकर सेव करें, WhatsApp में स्टिकर बनाते समय उसे चुनें और साउंड बटन दबाएँ। पूरा तरीक़ा <a href=\"{BASE}hi/whatsapp-sound-sticker/\">साउंड स्टिकर गाइड</a> में है।")),
         ],
         "card": ("नया साल मुबारक · शुभ नव वर्ष", "नया साल 2027 के WhatsApp स्टिकर"),
     },
@@ -132,7 +135,8 @@ NEW_YEAR = {
         "faq": [
             ("¿Cómo envío un sticker de Año Nuevo por WhatsApp?", "En Android, toca Enviar debajo de un sticker de esta página, elige WhatsApp y el chat. En iPhone, guarda la imagen y selecciónala en Crear sticker, dentro de WhatsApp."),
             ("¿Son gratis?", "Sí, todos, y sin marca de agua. Están dibujados para esta web y se publican con licencia MIT."),
-            ("¿Puedo hacer un sticker de Año Nuevo con audio?", "Sí, en el creador de WhatsApp: guarda un sticker de esta página, ábrelo en Crear sticker y toca el botón de sonido. Los pasos están en la <a href=\"{BASE}es/stickers-con-audio/\">guía de stickers con audio</a>."),
+            ("¿Puedo hacer un sticker de Año Nuevo con audio?", since("0.5", "Sí. La app gratuita Sticker Search para Android <a href=\"{BASE}download/\">trae diez con sonido</a>: fuegos artificiales que suenan, un reloj que da las doce y más. Abre Sounds, toca uno para oírlo y luego Add to WhatsApp. Para ponerle tu propio audio, mira la <a href=\"{BASE}es/stickers-con-audio/\">guía de stickers con audio</a>.",
+                "Sí, en el creador de WhatsApp: guarda un sticker de esta página, ábrelo en Crear sticker y toca el botón de sonido. Los pasos están en la <a href=\"{BASE}es/stickers-con-audio/\">guía de stickers con audio</a>.")),
         ],
         "card": ("Uvas · brindis · fuegos artificiales", "Stickers de Año Nuevo 2027 para WhatsApp"),
     },
@@ -151,7 +155,8 @@ NEW_YEAR = {
         "faq": [
             ("Como envio uma figurinha de Ano Novo no WhatsApp?", "No Android, toque em Enviar embaixo de uma figurinha desta página, escolha o WhatsApp e a conversa. No iPhone, salve a imagem e selecione-a em Criar figurinha, dentro do WhatsApp."),
             ("As figurinhas são grátis?", "Sim, todas, e sem marca d'água. Foram desenhadas para este site e têm licença MIT."),
-            ("Dá para fazer figurinha de Ano Novo com som?", "Sim, no criador do WhatsApp: salve uma figurinha desta página, abra-a em Criar figurinha e toque no botão de som. O passo a passo está no <a href=\"{BASE}pt/figurinhas-com-som/\">guia de figurinhas com som</a>."),
+            ("Dá para fazer figurinha de Ano Novo com som?", since("0.5", "Sim. O app gratuito Sticker Search para Android <a href=\"{BASE}download/\">vem com dez com som</a>: fogos que estouram, um relógio que bate meia-noite e mais. Abra Sounds, toque em uma para ouvir e depois em Add to WhatsApp. Para pôr o seu próprio som, veja o <a href=\"{BASE}pt/figurinhas-com-som/\">guia de figurinhas com som</a>.",
+                "Sim, no criador do WhatsApp: salve uma figurinha desta página, abra-a em Criar figurinha e toque no botão de som. O passo a passo está no <a href=\"{BASE}pt/figurinhas-com-som/\">guia de figurinhas com som</a>.")),
         ],
         "card": ("Fogos · brinde · 7 ondas", "Figurinhas de Ano Novo 2027 para WhatsApp"),
     },
@@ -170,7 +175,8 @@ NEW_YEAR = {
         "faq": [
             ("Bagaimana cara mengirim stiker Tahun Baru di WhatsApp?", "Di Android, ketuk Kirim di bawah stiker di halaman ini, pilih WhatsApp, lalu pilih chatnya. Di iPhone, simpan gambarnya lalu pilih gambar itu saat membuat stiker di WhatsApp."),
             ("Apakah stikernya gratis?", "Ya, semuanya, dan tanpa watermark. Stiker ini digambar untuk situs ini dan berlisensi MIT."),
-            ("Bisakah membuat stiker Tahun Baru bersuara?", "Bisa, di pembuat stiker WhatsApp: simpan stiker dari halaman ini, pilih saat membuat stiker, lalu ketuk tombol suara. Langkah lengkapnya ada di <a href=\"{BASE}id/stiker-suara-whatsapp/\">panduan stiker suara</a>."),
+            ("Bisakah membuat stiker Tahun Baru bersuara?", since("0.5", "Bisa. Aplikasi gratis Sticker Search untuk Android <a href=\"{BASE}download/\">punya sepuluh stiker Tahun Baru bersuara</a>: kembang api yang meletus, jam yang berdentang dua belas kali, dan lainnya. Buka Sounds, ketuk untuk mendengar, lalu ketuk Add to WhatsApp. Untuk memakai suaramu sendiri, lihat <a href=\"{BASE}id/stiker-suara-whatsapp/\">panduan stiker suara</a>.",
+                "Bisa, di pembuat stiker WhatsApp: simpan stiker dari halaman ini, pilih saat membuat stiker, lalu ketuk tombol suara. Langkah lengkapnya ada di <a href=\"{BASE}id/stiker-suara-whatsapp/\">panduan stiker suara</a>.")),
         ],
         "card": ("Kembang api · terompet · hitung mundur", "Stiker Tahun Baru 2027 untuk WhatsApp"),
     },
@@ -197,7 +203,8 @@ MAKER = {
                 "On Android, tap <strong>Send to WhatsApp</strong>, choose WhatsApp and pick the chat. It arrives as a sticker."]),
             ("On iPhone or a computer", "text", "On iPhone, WhatsApp's own maker is the simplest: open the sticker tray, choose <strong>Create sticker</strong> and pick a photo. On a computer, tap <strong>Save sticker</strong>, then in WhatsApp Web click the plus sign beside the message box, choose <strong>New sticker</strong> and open the file."),
             ("What the file is", "text", "A 512 × 512 WebP under 100 KB with a small clear margin, as WhatsApp asks of a still sticker. The full list is in <a href=\"{BASE}whatsapp-sticker-size-requirements/\">WhatsApp sticker size and format</a>."),
-            ("Want it to talk?", "text", "Stickers with sound need WhatsApp's own maker for the last step. The free <a href=\"{BASE}sound-stickers/\">Sticker Search app</a> prepares the picture and the sound on Android and shows the taps."),
+            ("Want it to talk?", "text", since("0.5", "The free <a href=\"{BASE}sound-stickers/\">Sticker Search app</a> for Android puts your voice, a song or a video's sound on a sticker, and one tap adds it to WhatsApp.",
+                "The free <a href=\"{BASE}sound-stickers/\">Sticker Search app</a> prepares the picture and the sound on Android and shows the taps to put them together in WhatsApp.")),
         ],
         "faq": [
             ("Is my photo uploaded anywhere?", "No. The sticker is drawn by your browser on your own phone or computer. This site has no server that could receive the photo, and no analytics."),
@@ -226,7 +233,8 @@ MAKER = {
                 "चाहें तो हिन्दी या अंग्रेज़ी में कुछ शब्द लिखें। छोटे शब्द सबसे साफ़ दिखते हैं।",
                 "Android पर <strong>WhatsApp पर भेजें</strong> दबाएँ, WhatsApp चुनें और चैट चुनें। यह स्टिकर बनकर पहुँचता है।"]),
             ("iPhone या कंप्यूटर पर", "text", "iPhone पर WhatsApp का अपना स्टिकर मेकर सबसे आसान है: स्टिकर ट्रे खोलें और फ़ोटो से स्टिकर बनाएँ। कंप्यूटर पर <strong>स्टिकर सेव करें</strong> दबाएँ, फिर WhatsApp Web में प्लस पर क्लिक करके नया स्टिकर चुनें और फ़ाइल खोलें।"),
-            ("आवाज़ वाला स्टिकर चाहिए?", "text", "आवाज़ जोड़ने का आख़िरी क़दम WhatsApp के अपने मेकर में होता है। पूरा तरीक़ा <a href=\"{BASE}hi/whatsapp-sound-sticker/\">साउंड स्टिकर गाइड</a> में है।"),
+            ("आवाज़ वाला स्टिकर चाहिए?", "text", since("0.5", "मुफ़्त Sticker Search ऐप में तस्वीर और आवाज़ चुनें, फिर Add to WhatsApp दबाएँ। पूरा तरीक़ा <a href=\"{BASE}hi/whatsapp-sound-sticker/\">साउंड स्टिकर गाइड</a> में है।",
+                "WhatsApp के अपने स्टिकर मेकर में आवाज़ जोड़ सकते हैं। पूरा तरीक़ा <a href=\"{BASE}hi/whatsapp-sound-sticker/\">साउंड स्टिकर गाइड</a> में है।")),
         ],
         "faq": [
             ("क्या मेरी फ़ोटो कहीं अपलोड होती है?", "नहीं। स्टिकर आपका ब्राउज़र आपके ही फ़ोन या कंप्यूटर पर बनाता है। इस साइट के पास फ़ोटो लेने वाला कोई सर्वर नहीं है।"),
@@ -254,7 +262,8 @@ MAKER = {
                 "Escribe algo si quieres. Los textos cortos se leen mejor.",
                 "En Android, toca <strong>Enviar a WhatsApp</strong>, elige WhatsApp y el chat. Llega como sticker."]),
             ("En iPhone o en el ordenador", "text", "En iPhone lo más fácil es el creador de WhatsApp: abre los stickers, elige <strong>Crear sticker</strong> y selecciona una foto. En el ordenador, toca <strong>Guardar sticker</strong> y, en WhatsApp Web, pulsa el signo más, elige nuevo sticker y abre el archivo."),
-            ("¿Lo quieres con audio?", "text", "El sonido solo se puede añadir en el creador de WhatsApp. Los pasos están en la <a href=\"{BASE}es/stickers-con-audio/\">guía de stickers con audio</a>."),
+            ("¿Lo quieres con audio?", "text", since("0.5", "Con la app gratuita Sticker Search eliges la imagen y el sonido y tocas Add to WhatsApp. Los pasos están en la <a href=\"{BASE}es/stickers-con-audio/\">guía de stickers con audio</a>.",
+                "Puedes añadirle sonido en el creador de WhatsApp. Los pasos están en la <a href=\"{BASE}es/stickers-con-audio/\">guía de stickers con audio</a>.")),
         ],
         "faq": [
             ("¿Se sube mi foto a internet?", "No. El sticker lo dibuja tu navegador, en tu teléfono u ordenador. Esta web no tiene ningún servidor que pueda recibir la foto."),
@@ -282,7 +291,8 @@ MAKER = {
                 "Escreva algo se quiser. Textos curtos ficam mais legíveis.",
                 "No Android, toque em <strong>Enviar no WhatsApp</strong>, escolha o WhatsApp e a conversa. Ela chega como figurinha."]),
             ("No iPhone ou no computador", "text", "No iPhone o mais simples é o criador do próprio WhatsApp: abra as figurinhas, escolha <strong>Criar figurinha</strong> e selecione uma foto. No computador, toque em <strong>Salvar figurinha</strong> e, no WhatsApp Web, clique no sinal de mais, escolha nova figurinha e abra o arquivo."),
-            ("Quer com som?", "text", "O som só pode ser colocado no criador do WhatsApp. O passo a passo está no <a href=\"{BASE}pt/figurinhas-com-som/\">guia de figurinhas com som</a>."),
+            ("Quer com som?", "text", since("0.5", "Com o app gratuito Sticker Search você escolhe a imagem e o som e toca em Add to WhatsApp. O passo a passo está no <a href=\"{BASE}pt/figurinhas-com-som/\">guia de figurinhas com som</a>.",
+                "Dá para pôr som no criador do WhatsApp. O passo a passo está no <a href=\"{BASE}pt/figurinhas-com-som/\">guia de figurinhas com som</a>.")),
         ],
         "faq": [
             ("Minha foto é enviada para a internet?", "Não. Quem desenha a figurinha é o seu navegador, no seu celular ou computador. Este site não tem servidor que possa receber a foto."),
@@ -310,7 +320,8 @@ MAKER = {
                 "Tambahkan tulisan kalau mau. Tulisan pendek paling mudah dibaca.",
                 "Di Android, ketuk <strong>Kirim ke WhatsApp</strong>, pilih WhatsApp, lalu pilih chatnya. Hasilnya terkirim sebagai stiker."]),
             ("Di iPhone atau komputer", "text", "Di iPhone, cara termudah adalah pembuat stiker bawaan WhatsApp: buka panel stiker, pilih menu buat stiker, lalu pilih foto. Di komputer, ketuk <strong>Simpan stiker</strong>, lalu di WhatsApp Web klik tanda plus, pilih stiker baru, dan buka filenya."),
-            ("Mau yang bersuara?", "text", "Suara hanya bisa ditambahkan di pembuat stiker WhatsApp. Langkahnya ada di <a href=\"{BASE}id/stiker-suara-whatsapp/\">panduan stiker suara</a>."),
+            ("Mau yang bersuara?", "text", since("0.5", "Dengan aplikasi gratis Sticker Search, pilih gambar dan suaranya lalu ketuk Add to WhatsApp. Langkahnya ada di <a href=\"{BASE}id/stiker-suara-whatsapp/\">panduan stiker suara</a>.",
+                "Suara bisa ditambahkan di pembuat stiker WhatsApp. Langkahnya ada di <a href=\"{BASE}id/stiker-suara-whatsapp/\">panduan stiker suara</a>.")),
         ],
         "faq": [
             ("Apakah foto saya diunggah?", "Tidak. Stikernya digambar oleh browser di ponsel atau komputermu sendiri. Situs ini tidak punya server yang bisa menerima foto."),
