@@ -14,3 +14,6 @@ store-listing/node_modules/
 store-listing/*.mp4
 .DS_Store
 Thumbs.db
+
+# Translated store screenshots: rendered by store-listing/render.mjs --lang, 30 MB in all
+store-listing/out/*/

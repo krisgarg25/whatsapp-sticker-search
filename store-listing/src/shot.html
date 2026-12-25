@@ -15,6 +15,11 @@
   const id = new URLSearchParams(location.search).get('id');
   const asset = ASSETS.find((a) => a.id === id);
   if (asset) document.body.innerHTML = Stickers.defs() + asset.html();
+  // &slice=3 slides a panorama along so that its fourth screenshot is the one in the window.
+  const slice = Number(new URLSearchParams(location.search).get('slice') || 0);
+  // Only that one and its neighbours are drawn: eight phones in 3D are more than the browser paints at once.
+  if (asset && asset.slices) document.querySelectorAll('.panel').forEach((p, i) => { if (Math.abs(i - slice) > 1) p.remove(); });
+  if (slice) document.querySelector('.stage').style.left = `${-slice * asset.w / asset.slices.length}px`;
 
   // A headline line that is too long for its stage shrinks the whole headline, rather than wrapping.
   function fitHeadlines() {
@@ -27,6 +32,7 @@
   window.ready = (async () => {
     await document.fonts.ready;
     await Promise.all([...document.fonts].map((f) => f.load().catch(() => null)));
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
     fitHeadlines();
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   })();

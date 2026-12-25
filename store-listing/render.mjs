@@ -1,6 +1,7 @@
 // Renders every store graphic to out/ at the exact size Google Play asks for.
 //   node render.mjs            all of them
 //   node render.mjs phone-03   only the ones whose name contains this
+//   node render.mjs phone-panorama --lang hi   the phone screenshots in Hindi (also es, pt, id, tr), into out/hi/
 //   node render.mjs --page stickers.html 1640 1500 sheet.png   any page in src/, for checking artwork
 import http from 'node:http';
 import fs from 'node:fs';
@@ -39,7 +40,21 @@ const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('  page error:', e.message));
 page.on('requestfailed', (r) => console.error('  failed to load:', r.url()));
 
-async function shoot(url, width, height, file, scale = 1) {
+/** Every 2 x 2 dots become one. */
+function halve(png) {
+  const half = new PNG({ width: png.width / 2, height: png.height / 2 });
+  for (let y = 0; y < half.height; y++) {
+    for (let x = 0; x < half.width; x++) {
+      const to = (y * half.width + x) * 4;
+      const a = (y * 2 * png.width + x * 2) * 4;
+      const b = a + png.width * 4;
+      for (let c = 0; c < 4; c++) half.data[to + c] = (png.data[a + c] + png.data[a + 4 + c] + png.data[b + c] + png.data[b + 4 + c] + 2) >> 2;
+    }
+  }
+  return half;
+}
+
+async function shoot(url, width, height, file, scale = 1, smaller = false) {
   await page.setViewport({ width, height, deviceScaleFactor: scale });
   await page.goto(url, { waitUntil: 'networkidle0' });
   // Sticker lettering is drawn as SVG text, which doesn't ask for its font until it is laid out.
@@ -52,32 +67,43 @@ async function shoot(url, width, height, file, scale = 1) {
   });
   const shot = await page.screenshot({ type: 'png', clip: { x: 0, y: 0, width, height } });
   // Play wants 24-bit PNGs: no alpha channel, even an unused one.
-  const png = PNG.sync.read(Buffer.from(shot));
+  const taken = PNG.sync.read(Buffer.from(shot));
+  const png = smaller ? halve(taken) : taken;
   fs.writeFileSync(file, PNG.sync.write(png, { colorType: 2, inputHasAlpha: true }));
   console.log(`${path.relative(root, file)}  ${png.width} x ${png.height}`);
 }
 
 const args = process.argv.slice(2);
+// --lang hi renders the phone screenshots in that language, into out/hi/.
+const at = args.indexOf('--lang');
+const lang = at >= 0 ? args.splice(at, 2)[1] : '';
 fs.mkdirSync(out, { recursive: true });
 if (args[0] === '--page') {
   await shoot(base + args[1], Number(args[2]), Number(args[3]), path.join(out, args[4]));
 } else {
   await page.goto(base + 'shot.html?list', { waitUntil: 'networkidle0' });
-  const assets = await page.evaluate(() => window.ASSETS.map(({ id, file, w, h, scale, slices }) => ({ id, file, w, h, scale, slices })));
+  const assets = await page.evaluate(() => window.ASSETS.map(({ id, file, w, h, scale, slices, smaller }) => ({ id, file, w, h, scale, slices, smaller })));
   for (const a of assets) {
     if (args[0] && !a.file.includes(args[0]) && !(a.slices || []).some((f) => f.includes(args[0]))) continue;
-    await shoot(`${base}shot.html?id=${a.id}`, a.w, a.h, path.join(out, a.file), a.scale);
-    // A panorama is cut into its screenshots, side by side, each the width of one.
-    if (a.slices) {
-      const whole = PNG.sync.read(fs.readFileSync(path.join(out, a.file)));
-      const w = whole.width / a.slices.length;
-      a.slices.forEach((name, i) => {
-        const part = new PNG({ width: w, height: whole.height });
-        PNG.bitblt(whole, part, i * w, 0, w, whole.height, 0, 0);
-        fs.writeFileSync(path.join(out, name), PNG.sync.write(part, { colorType: 2, inputHasAlpha: true }));
-        console.log(`out/${name}  ${w} x ${whole.height}`);
-      });
+    if (!a.slices) {
+      await shoot(`${base}shot.html?id=${a.id}`, a.w, a.h, path.join(out, a.file), a.scale, a.smaller);
+      continue;
     }
+    // A panorama is photographed one screenshot at a time, at twice the size and then scaled down,
+    // which keeps the edges of the tilted phones smooth. The whole is put together from the parts.
+    const w = a.w / a.slices.length;
+    const whole = new PNG({ width: a.w, height: a.h });
+    const dir = path.join(out, lang);
+    fs.mkdirSync(dir, { recursive: true });
+    for (const [i, name] of a.slices.entries()) {
+      const file = path.join(dir, lang ? name.replace('phone-', `${lang}-phone-`) : name);
+      if (!args[0] || name.includes(args[0]) || a.file.includes(args[0]) || !fs.existsSync(file)) {
+        await shoot(`${base}shot.html?id=${a.id}&slice=${i}&lang=${lang}`, w, a.h, file, 2, true);
+      }
+      PNG.bitblt(PNG.sync.read(fs.readFileSync(file)), whole, 0, 0, w, a.h, i * w, 0);
+    }
+    if (!lang) fs.writeFileSync(path.join(out, a.file), PNG.sync.write(whole, { colorType: 2, inputHasAlpha: true }));
+    console.log(`out/${a.file}  ${a.w} x ${a.h}`);
   }
 }
 

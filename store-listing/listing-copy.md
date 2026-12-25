@@ -24,7 +24,7 @@ Find WhatsApp stickers by text, picture or face. Sound sticker maker included.
 ## Full description
 
 ```
-Sticker Search finds the right WhatsApp sticker in seconds. Search your stickers by the words on them, by what they show, or by who is in them, and send it without leaving the chat. Now you can also make sound stickers: stickers that play your voice, a song or any sound when they are tapped.
+Sticker Search finds the right WhatsApp sticker in seconds. Search your stickers by the words on them, by what they show, or by who is in them, and send as many as you like without leaving the chat. You can also make sound stickers: stickers that play your voice, a song or any sound when they are tapped.
 
 SEARCH STICKERS THREE WAYS
 
@@ -34,35 +34,32 @@ SEARCH STICKERS THREE WAYS
 
 MAKE STICKERS WITH SOUND
 
-• Pick a photo and frame it as a round, rounded or whole sticker with a white outline, or use any sticker you already have, animated ones too.
-• Record your voice, pick a song or audio file, or take the sound from a video.
-• Drag to choose the part that plays: up to 10 seconds, or 5 for an animated sticker, the same as WhatsApp.
-• Keep them in the app to play, share as a video, or put into WhatsApp with their sound in a few taps.
+• Pick a photo, or use any sticker you already have, animated ones too.
+• Record your voice, pick a song, take the sound from a video, or type words and your phone says them.
+• Make it squeaky, deep, fast, echoing, robotic or backwards.
+• Tap "Add to WhatsApp" and your sound stickers are in WhatsApp's own sticker tray, sound and all.
+• Start with 22 ready-made sound stickers, including Happy New Year 2027.
 
-FIND SOUND STICKERS IN YOUR CHATS
+SEND AS MANY AS YOU LIKE
 
-WhatsApp's sound stickers get a speaker mark and their own Sound group. They are sent untouched, so WhatsApp can play their sound.
+• Your stickers stay open after you send one. Keep tapping, then tap the message box to type again.
+• Pick up to ten in the app and send them to a chat with one tap.
+• Open your stickers from the round button above your keyboard, from Quick Settings, or by selecting a word and choosing "Find sticker". You keep your own keyboard.
 
-SEARCH INSIDE THE CHAT, WITH YOUR OWN KEYBOARD
+MAKE YOUR OWN WHATSAPP STICKER PACK
 
-• Type a word in WhatsApp, select it and choose "Find sticker".
-• Or tap the small round button above your keyboard to open your stickers.
-• Tap a sticker and it goes straight into the chat.
+Select the stickers you like, or all the stickers of one friend, and turn them into a sticker pack in WhatsApp's own tray.
 
 A STICKER ORGANIZER THAT SORTS ITSELF
 
 • Automatic groups: People, Animals, Food, Emoji, Words, Animated, Sound and more.
-• Your own tags, on one sticker or many at once.
-• WhatsApp's sticker packs and your saved favourites, kept even if their chat is deleted.
-
-ANIMATED STICKERS THAT STILL MOVE
-
-Animated stickers sent from other apps often arrive frozen. Sticker Search fits each one to WhatsApp's rules first, so it plays as it should. Your originals are never changed.
+• WhatsApp often saves the same sticker several times. Copies show once.
+• Your own tags, WhatsApp's sticker packs, your saved favourites and any other sticker folder you add.
+• Animated stickers are fitted to WhatsApp's rules first, so they don't arrive frozen.
 
 PRIVATE AND OFFLINE
 
 • Works completely offline. The app has no internet permission, so nothing can leave your phone.
-• Your stickers, tags, sounds and searches stay on your device.
 • No account, no sign-in, no ads.
 • The app only reads the sticker folders you choose. It never changes or deletes them.
 • The microphone is used only while you record a sound, and only if you allow it.
@@ -77,16 +74,28 @@ Works with WhatsApp and WhatsApp Business.
 
 ACCESSIBILITY SERVICE
 
-The optional "Sticker Search button" accessibility service is used only to put the sticker you pick into the chat (by switching to the Sticker Search keyboard for a moment and back) and to show the round button above your keyboard. It checks which app and keyboard are on screen, nothing else. It does not read your typing or chats, and collects and shares nothing. The app works without it.
+The optional "Sticker Search button" accessibility service is used only to put the sticker you pick into the chat (by switching to the Sticker Search keyboard, and back to yours when you want to type) and to show the round button above your keyboard. It checks which app and keyboard are on screen, nothing else. It does not read your typing or chats, and collects and shares nothing. The app works without it.
 
 GOOD TO KNOW
 
 • Needs Android 10 or newer.
-• The download is large because the models that read your stickers are inside it, which is what lets it work offline.
+• The download is large because the models that read your stickers are inside it. That is what lets it work offline.
 • Very stylised lettering can be missed, and picture search is a best guess.
-• WhatsApp lets only its own sticker maker add a sound, so a new sound sticker goes in through it. The app shows you the taps.
+• Adding sound stickers needs WhatsApp from December 2026 or newer.
+• Search tag in WhatsApp's sticker store: WAStickerApps
 
 Sticker Search is an independent app. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner.
+```
+
+## Release notes (0.5)
+
+```
+Your stickers now stay open: send as many as you like, then tap the message box to type.
+Select stickers and send them together, or turn them into your own WhatsApp pack.
+Add sound stickers to WhatsApp with one tap. 22 ready-made ones, New Year 2027 included.
+Type words and your phone says them on a sticker. Voice effects too.
+Copies of the same sticker show once. Add any sticker folder.
+Uses less memory and battery.
 ```
 
 ## Release notes (0.4)

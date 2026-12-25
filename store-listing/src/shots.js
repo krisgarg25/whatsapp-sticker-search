@@ -3,7 +3,7 @@
  * composed from a headline, the app's screens and loose stickers.
  */
 (function () {
-  const { library, chat, section, card, sw, chips, faceMark, logoMark, ic, maker, soundCard } = UI;
+  const { library, chat, section, card, sw, chips, tile, faces, faceMark, logoMark, ic, maker, soundCard, selBar, speakCard } = UI;
 
   // ---- composition helpers ----
   const fl = (id, x, y, size, rot = 0, z = 2, cls = '') =>
@@ -34,180 +34,268 @@
 
   // ---- the phone screenshots: one panorama, photographed as eight 1080 x 1920 slices ----
   //
-  // Side by side in the Play Store they read as one picture: the colours flow into each other
-  // along wavy, die-cut edges, a dashed sticker trail runs the whole way across, and a sticker sits
-  // on every join, half in one screenshot and half in the next.
+  // Side by side in the Play Store they read as one picture. The recipe:
+  //   the background flows from one into the next, never stopping at a join;
+  //   the first says what the app is, the second shows its main job, the third the thing people
+  //   will talk about, the rest what other sticker apps don't have;
+  //   one sentence each and nothing more to read; every phone at an angle of its own, with parts of
+  //   the app hovering over its screen; and glossy objects and stickers for fun.
   const W = 1080;
   const H = 1920;
-  const THEMES = ['t-teal', 't-cream', 't-ink', 't-sun', 't-mint', 't-teal', 't-cream', 't-ink'];
-  const BG = { 't-teal': '#1F7A6D', 't-cream': '#F5EEE0', 't-ink': '#0D2420', 't-sun': '#FFCB3D', 't-mint': '#BFEDE3' };
-
-  // Each join: straight through the headlines (so no colour cuts into text), then a lazy S below.
-  const JOINS = [[0, 170, -150], [0, -160, 140], [0, 190, -120], [0, -170, 160], [0, 150, -170], [0, -140, 150], [0, 160, -130]];
-  const joinPath = (k) => {
-    const X = (k + 1) * W;
-    const [a, b, c] = JOINS[k];
-    return `M${X + a} 0 L${X + a} 560 C${X + a} 820 ${X + b} 900 ${X + b} 1160 S${X + c} 1680 ${X + c} ${H}`;
+  const THEMES = ['t-teal', 't-mint', 't-sun', 't-teal', 't-cream', 't-mint', 't-sun', 't-ink'];
+  const N = THEMES.length;
+  // Each colour from top to bottom, and the two tints its edge is layered with.
+  const FILL = {
+    't-teal': ['#1A8172', '#0C5349'], 't-mint': ['#E3F8F2', '#A9E4D6'], 't-sun': ['#FFD54F', '#FFB01A'],
+    't-cream': ['#FFF8E8', '#F3E1BC'], 't-ink': ['#12352F', '#071512'],
   };
+
+  // Each join: straight through the headlines (so no colour cuts into text), then a long sweep below
+  // that carries one screenshot's colour deep into the next.
+  const JOINS = [[-6, 330, -260], [4, -340, 230], [-4, 360, -300], [6, -300, 320], [-6, 340, -240], [4, -360, 260], [-4, 300, -330]];
   const background = () => {
-    let svg = `<svg class="pano-bg" width="${W * 8}" height="${H}" viewBox="0 0 ${W * 8} ${H}"><rect width="${W * 8}" height="${H}" fill="${BG[THEMES[0]]}"/>`;
-    for (let k = 0; k < 7; k++) {
-      // A soft shadow under each edge, then the next colour, then a white die-cut line on top.
-      svg += `<path d="${joinPath(k)} L${W * 8} ${H} L${W * 8} 0 Z" fill="rgba(0,0,0,.16)" transform="translate(-10 0)"/>`;
-      svg += `<path d="${joinPath(k)} L${W * 8} ${H} L${W * 8} 0 Z" fill="${BG[THEMES[k + 1]]}"/>`;
-      svg += `<path d="${joinPath(k)}" fill="none" stroke="#fff" stroke-width="9" stroke-opacity=".85"/>`;
+    const full = W * N;
+    let defs = '';
+    let svg = '';
+    Object.entries(FILL).forEach(([t, [a, b]]) => {
+      defs += `<linearGradient id="g-${t}" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+    });
+    defs += `<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>` +
+      `<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26"/></filter>`;
+    svg += `<rect width="${full}" height="${H}" fill="url(#g-${THEMES[0]})"/>`;
+    const close = ` L${full + 40} ${H + 20} L${full + 40} -20 Z`;
+    for (let k = 0; k < N - 1; k++) {
+      const t = THEMES[k + 1];
+      // Two bands of the next colour running ahead of it, each with a shadow of its own, then the colour itself.
+      [[-120, 34, .42], [-58, 16, .68], [0, 0, 1]].forEach(([dx, sway, o]) => {
+        const d = bandPath(k, dx, sway);
+        svg += `<path d="${d}${close}" fill="#04211C" opacity=".20" filter="url(#soft)" transform="translate(-16 14)"/>`;
+        svg += `<path d="${d}${close}" fill="url(#g-${t})" opacity="${o}"/>`;
+        svg += `<path d="${d}" fill="none" stroke="url(#sheen)" stroke-width="${o === 1 ? 5 : 3}" opacity=".8"/>`;
+      });
     }
     // Soft light where each phone sits.
     THEMES.forEach((t, i) => {
-      svg += `<radialGradient id="glow${i}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="${t === 't-ink' || t === 't-teal' ? '.12' : '.38'}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
-        `<ellipse cx="${i * W + 540}" cy="1300" rx="620" ry="700" fill="url(#glow${i})"/>`;
+      defs += `<radialGradient id="glow${i}"><stop offset="0" stop-color="#fff" stop-opacity="${t === 't-ink' || t === 't-teal' ? '.20' : '.55'}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
+      svg += `<ellipse cx="${i * W + 540}" cy="1180" rx="640" ry="620" fill="url(#glow${i})"/>`;
     });
-    return svg + `</svg>`;
+    return `<svg class="pano-bg" width="${full}" height="${H}" viewBox="0 0 ${full} ${H}"><defs>${defs}</defs>${svg}</svg>`;
   };
-  // A dashed cut line wandering across all eight, behind the phones.
-  const trail = () => {
-    let d = `M-40 1230`;
-    for (let x = 0; x <= W * 8 + 80; x += 120) d += ` L${x} ${(1240 + 300 * Math.sin(x / 640) + 90 * Math.sin(x / 233)).toFixed(0)}`;
-    return `<svg class="trail" width="${W * 8}" height="${H}" viewBox="0 0 ${W * 8} ${H}">` +
-      `<path d="${d}" stroke="rgba(0,0,0,.14)" stroke-width="12" stroke-dasharray="34 26" transform="translate(0 5)"/>` +
-      `<path d="${d}" stroke="#fff" stroke-width="10" stroke-dasharray="34 26" stroke-opacity=".8"/></svg>`;
+  // A band leaves its colour's edge below the headline, so the top of each screenshot stays one colour.
+  const bandPath = (k, dx, sway) => {
+    const X = (k + 1) * W;
+    const [a, b, c] = JOINS[k];
+    const x1 = X + b + dx * 1.2 + sway;
+    const x2 = X + c + dx * 1.6 - sway;
+    return `M${X + a} -20 L${X + a} 520 C${X + a} 900 ${x1} 860 ${x1} 1230 S${x2} 1640 ${x2} ${H + 20}`;
   };
-  // A sticker on join k, centred on it.
-  const seam = (k, id, y, size, rot) =>
-    `<div class="fl seam" style="left:${(k + 1) * W - size / 2}px;top:${y}px;width:${size}px;height:${size}px;transform:rotate(${rot}deg)">${Stickers.svg(id)}</div>`;
+
+  /**
+   * A phone in space. x, y: where its middle is; s: its size; rx, ry, rz: how it is turned.
+   * pops: parts of the app hovering [z] above the screen, at x, y, w (h) in the phone's own pixels.
+   */
+  const phone3d = (screen, { x, y, s = 2.2, rx = 0, ry = 0, rz = 0, pops = [], z = 4, out = '' }) => {
+    let rig = `<i class="cast" style="transform:translateZ(-70px)"></i>`;
+    for (let i = 14; i >= 1; i--) rig += `<i class="edge" style="transform:translateZ(-${(i * 0.95).toFixed(2)}px)"></i>`;
+    rig += `<div class="phone ${out}">${screen}</div><i class="gloss" style="transform:translateZ(.6px)"></i>`;
+    for (const p of pops) {
+      const h = p.h ? `height:${p.h}px;` : '';
+      rig += `<i class="pshade" style="left:${p.x + 8}px;top:${p.y + 16}px;width:${p.w}px;height:${p.h || 50}px;transform:translateZ(3px) rotate(${p.rot || 0}deg)"></i>` +
+        `<div class="pop ui ${p.dark ? 'dark' : 'light'} ${p.cls || ''}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;${h}transform:translateZ(${p.z || 60}px) rotate(${p.rot || 0}deg)">${p.html}</div>`;
+    }
+    return `<div class="scene" style="left:${x}px;top:${y}px;z-index:${z}"><div class="rig" style="zoom:${s};transform:rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)">${rig}</div></div>`;
+  };
+  const popSearch = (q, x, y, w, z, dark) => ({ x, y, w, h: 52, z, dark, cls: dark ? '' : 'white', html: `<div class="a-search">${ic('search', 22)}<div class="a-q"><span class="q">${q}</span><i class="caret"></i></div><span class="a-clear">${ic('close')}</span></div>` });
+  const popTile = (id, x, y, w, z, rot = 0, dark = false) => ({ x, y, w, h: w, z, rot, dark, html: `<div class="tile">${Stickers.svg(id)}</div>` });
+  const prop = (name, x, y, size, rot = 0, zi = 6, cls = '') =>
+    `<img class="prop ${cls}" src="props/${name}.png" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;transform:rotate(${rot}deg);z-index:${zi}">`;
   const panel = (i, inner, style = '') => `<div class="panel ${THEMES[i]}" style="left:${i * W}px;${style}">${inner}</div>`;
 
+  // What each one says, in each of the listing's languages. One sentence; [brackets] mark the word
+  // that becomes a label. The app itself is in English, so its screens stay as they are; [say] is
+  // what someone typed for the sticker to say.
+  const TEXT = {
+    en: { say: 'Happy birthday,<br>Rahul!', lines: [
+      ['Find any', 'WhatsApp sticker', 'in [seconds]'], ['Type it, or just', '[describe] it'], ['Make stickers', 'that [talk]'], ['Send as many', 'as you [like]'],
+      ['Every sticker', 'of a [friend]'], ['Turn them into', 'your own [pack]'], ['Animated ones', 'arrive [moving]'], ['[Nothing] leaves', 'your phone'] ] },
+    hi: { say: 'जन्मदिन मुबारक,<br>राहुल!', lines: [
+      ['कोई भी WhatsApp', 'स्टिकर, कुछ ही', '[सेकंड] में'], ['लिखकर ढूँढिए,', 'या बस [बताइए]'], ['[बोलने] वाले', 'स्टिकर बनाइए'], ['जितने चाहें,', 'उतने [भेजिए]'],
+      ['एक [दोस्त] के', 'सारे स्टिकर'], ['अपना ख़ुद का', '[पैक] बनाइए'], ['चलने वाले स्टिकर', '[चलते] पहुँचें'], ['फ़ोन से बाहर', '[कुछ नहीं] जाता'] ] },
+    es: { say: '¡Feliz cumple,<br>Leo!', lines: [
+      ['Encuentra tu', 'sticker de WhatsApp', 'en [segundos]'], ['Escríbelo, o solo', '[descríbelo]'], ['Crea stickers', 'que [hablan]'], ['Envía todos los', 'que [quieras]'],
+      ['Todos los stickers', 'de un [amigo]'], ['Crea tu propio', '[paquete]'], ['Los animados llegan', 'en [movimiento]'], ['[Nada] sale de', 'tu teléfono'] ] },
+    pt: { say: 'Feliz aniversário,<br>Léo!', lines: [
+      ['Ache sua figurinha', 'do WhatsApp em', '[segundos]'], ['Digite, ou apenas', '[descreva]'], ['Crie figurinhas', 'que [falam]'], ['Envie quantas', 'você [quiser]'],
+      ['Todas as figurinhas', 'de um [amigo]'], ['Crie o seu', 'próprio [pacote]'], ['As animadas chegam', 'em [movimento]'], ['[Nada] sai do', 'seu celular'] ] },
+    id: { say: 'Selamat ulang<br>tahun, Budi!', lines: [
+      ['Temukan stiker', 'WhatsApp dalam', 'hitungan [detik]'], ['Ketik, atau', '[jelaskan] saja'], ['Buat stiker', 'yang [berbicara]'], ['Kirim sebanyak', 'yang kamu [mau]'],
+      ['Semua stiker', '[temanmu]'], ['Jadikan [paket]', 'stikermu sendiri'], ['Yang bergerak', 'tetap [bergerak]'], ['[Tak ada] yang', 'keluar dari ponselmu'] ] },
+    tr: { say: 'İyi ki doğdun,<br>Can!', lines: [
+      ['WhatsApp çıkartmanı', '[saniyeler]', 'içinde bul'], ['Yaz, ya da sadece', '[tarif et]'], ['[Konuşan]', 'çıkartmalar yap'], ['[İstediğin]', 'kadar gönder'],
+      ['Bir [arkadaşının]', 'tüm çıkartmaları'], ['Kendi [paketini]', 'yap'], ['Hareketli olanlar', '[hareketli] ulaşır'], ['Telefonundan', '[hiçbir şey] çıkmaz'] ] },
+  };
+  const LANG = TEXT[new URLSearchParams(location.search).get('lang')] ? new URLSearchParams(location.search).get('lang') : 'en';
+  const HEADLINES = TEXT[LANG].lines;
+
   const PANELS = [
-    // 1. The whole idea in one picture: your stickers, searchable, inside the chat.
-    () => copy(['Stop scrolling.', 'Start [searching].'], 'Find the right WhatsApp sticker in seconds, without leaving the chat.') +
-      phone(chat({
-        name: 'Riya', who: 'riya',
-        messages: [{ from: 'in', text: 'it’s my birthday today!!' }, { from: 'out', text: 'wait, I have the perfect sticker' }],
-        sheetOpts: { query: 'birthday', chipList: CHIPS, tiles: ['cakeHbd', 'happyBirthday', 'riyaBday', 'balloonsHbd', 'catParty', 'faceParty', 'gift', 'dogParty', 'cake'] },
-      }), { y: 620 }) +
-      fl('happyBirthday', 780, 400, 286, 11, 4) +
-      fl('catParty', -60, 1236, 270, -13, 4),
+    // 1. The app in one sentence, and in one picture: your stickers, searchable, inside the chat.
+    () => phone3d(chat({
+      name: 'Riya', who: 'riya',
+      messages: [{ from: 'in', text: 'it’s my birthday today!!' }, { from: 'out', text: 'wait, I have the perfect sticker' }],
+      sheetOpts: { query: 'birthday', chipList: CHIPS, tiles: ['cakeHbd', { id: 'happyBirthday', out: true }, 'riyaBday', 'balloonsHbd', 'catParty', { id: 'faceParty', out: true }, 'gift', 'dogParty', 'cake'], footer: 'Tap to send. Your stickers stay open for more.' },
+    }), {
+      x: 560, y: 1400, s: 2.42, rx: 14, ry: -20, rz: 7, out: 'out-search',
+      pops: [popSearch('birthday', 4, 318, 372, 70), popTile('happyBirthday', 126, 430, 130, 92, -5), popTile('faceParty', 250, 536, 116, 70, 5)],
+    }) +
+      prop('magnifier', 730, 470, 330, 6, 7) +
+      fl('catParty', -70, 1180, 260, -14, 7) +
+      fl('balloonsHbd', 40, 560, 170, -10, 2, 'soft'),
 
-    // 2. Words on the sticker.
-    () => copy(['Type the', '[words] on it'], 'It reads the text on every sticker, in English and in Hindi.') +
-      phone(library({
-        status: STATUS, query: 'good night', chipList: CHIPS,
-        tiles: ['goodNight', 'catNight', 'arjunNight', 'faceNight', 'goodNightStars', 'shubhRatri', 'catSleep', 'moon', 'dogSleep', 'riya_yawn', 'faceSleep', 'star'],
-      }), { y: 620 }) +
-      fl('shubhRatri', 770, 250, 290, 9, 4),
+    // 2. The main job: search by words, or by what is in the picture.
+    () => phone3d(library({
+      dark: true, status: STATUS, query: 'crying cat', chipList: CHIPS,
+      tiles: [{ id: 'catCry', out: true }, 'catSob', 'catCryGrey', 'catWhy', { id: 'catSobBlack', out: true }, 'catShock', 'dogSad', 'riyaNo', 'catSmug', 'kabir_cry', 'catSleep', 'nani_cry'],
+    }), {
+      x: 540, y: 1330, s: 2.36, rx: 12, ry: 22, rz: -8, out: 'out-search',
+      pops: [popSearch('crying cat', -8, 118, 392, 76, true), popTile('catCry', 14, 212, 128, 112, 5, true), popTile('catSobBlack', 138, 350, 112, 70, -4, true)],
+    }) +
+      prop('star', 60, 470, 210, -14, 3) +
+      fl('shubhRatri', 800, 1530, 260, 10, 7) +
+      fl('chaiText', 840, 500, 190, 12, 2, 'soft'),
 
-    // 3. What the sticker shows.
-    () => copy(['Or just', '[describe] it'], 'Search by what a sticker shows. No tagging needed.') +
-      phone(library({
-        dark: true, status: STATUS, query: 'crying cat', chipList: CHIPS,
-        tiles: ['catCry', 'catSob', 'catCryGrey', 'catWhy', 'catSobBlack', 'catShock', 'dogSad', 'riyaNo', 'catSmug', 'kabir_cry', 'catSleep', 'nani_cry'],
-      }), { y: 780 }) +
-      mag(`<div class="a-search" style="margin:0">${ic('search', 22)}<div class="a-q"><span class="q">crying cat</span><i class="caret"></i></div><span class="a-clear">${ic('close')}</span></div>`,
-        { x: 84, y: 632, w: 328, s: 2.86, dark: true, rot: -3 }) +
-      fl('catCry', 806, 356, 250, 12, 4),
+    // 3. The one people tell their friends about.
+    () => phone3d(maker({ who: 'riya', shape: 'Circle' }), {
+      x: 520, y: 1380, s: 2.4, rx: 13, ry: -22, rz: -7, out: 'out-sound',
+      pops: [{ x: 4, y: 440, w: 372, h: 150, z: 84, html: soundCard({ len: '4.7 s of up to 10 s', range: '1.2 s to 5.9 s · your recording' }) }],
+    }) +
+      `<div class="say" style="left:470px;top:590px;transform:rotate(5deg);z-index:8">${TEXT[LANG].say}</div>` +
+      prop('mic', 6, 500, 400, -4, 7) +
+      prop('bubble', 792, 1600, 280, 6, 8) +
+      fl('aaah', -40, 1660, 230, -10, 7),
 
-    // 4. New: make stickers that talk.
-    () => copy(['Make stickers', 'that [talk]'], 'Add your voice, a bit of a song, or the sound from any video.', '', 820) +
-      phone(maker({ who: 'riya', shape: 'Circle' }), { y: 640 }) +
-      mag(soundCard({ len: '4.7 s of up to 10 s', range: '1.2 s to 5.9 s · your recording' }), { x: 40, y: 1540, w: 330, s: 2.45, rot: 1.5 }) +
-      fl('aaah', 800, 300, 250, 11, 4),
+    // 4. Your stickers stay open.
+    () => phone3d(chat({
+      name: 'Arjun', who: 'arjun',
+      messages: [{ from: 'in', text: 'how was the match??' }, { from: 'out', sticker: 'arjunBhai' }, { from: 'out', sticker: 'fire' }],
+      ime: { chipList: CHIPS, waiting: 'Send 3 stickers here', tiles: ['kyaBaat', 'arjunBhai', 'fire', 'faceCool', 'lol', 'riyaOk', 'haha', 'catHappy', 'thumb', 'areWah'], h: 316 },
+    }), {
+      x: 580, y: 1330, s: 2.3, rx: 12, ry: 20, rz: 6, out: 'out-wait',
+      pops: [{ x: 6, y: 496, w: 368, h: 40, z: 84, html: `<div class="im-wait">Send 3 stickers here</div>` }],
+    }) +
+      prop('plane', 10, 440, 350, -10, 7) +
+      fl('faceCool', 20, 1590, 250, -12, 7),
 
     // 5. Who is in it.
-    () => copy(['Or tap', 'a [face]'], 'See every sticker a friend is in. Name them once.') +
-      phone(library({
-        status: STATUS, people: PEOPLE, person: { who: 'riya', title: 'Riya · 14 stickers' }, chipList: CHIPS,
-        tiles: [
-          { id: 'riya_laugh', tag: 'Riya' }, { id: 'riyaParty', tag: 'Riya' }, { id: 'riyaOk', tag: 'Riya' },
-          { id: 'riya_shock', tag: 'Riya' }, { id: 'riya_love', tag: 'Riya' }, { id: 'riya_cry', tag: 'Riya' },
-          { id: 'riya_cool', tag: 'Riya' }, { id: 'riya_wink', tag: 'Riya' }, { id: 'riya_yawn', tag: 'Riya' },
-        ],
-      }), { y: 572 }) +
-      fl('riyaOk', 760, 232, 300, 9, 4),
+    () => phone3d(library({
+      status: STATUS, people: PEOPLE, person: { who: 'riya', title: 'Riya · 14 stickers' }, chipList: CHIPS,
+      tiles: ['riya_laugh', 'riyaParty', 'riya_love', 'riya_shock', 'riyaOk', 'riya_cry', 'riya_cool', 'riya_wink', 'riya_yawn'].map((id) => ({ id, tag: 'Riya', out: id === 'riyaOk' })),
+    }), {
+      x: 530, y: 1350, s: 2.4, rx: 13, ry: -21, rz: -6, out: 'out-faces',
+      pops: [{ x: 0, y: 214, w: 380, h: 104, z: 80, html: faces(PEOPLE, 'riya', 'Name?') }, { x: 132, y: 498, w: 118, h: 118, z: 66, rot: 5, html: `<div class="tile">${Stickers.svg('riyaOk')}</div>` }],
+    }) +
+      prop('heart', 740, 470, 290, 8, 7) +
+      fl('riyaOmg', 836, 1660, 250, 9, 7),
 
-    // 6. Opening it from the chat, with your own keyboard still up.
-    () => phone(chat({
-      name: 'Riya', who: 'riya', kb: true, toolbar: true, bubble: true,
-      messages: [
-        { from: 'out', sticker: 'naniBless' },
-        { from: 'in', text: 'it’s nani’s birthday tomorrow' },
-        { from: 'out', text: 'omg yes' },
-        { from: 'in', text: 'send her the cake one' },
+    // 6. A WhatsApp pack out of anything in the library.
+    () => phone3d(library({
+      status: STATUS, query: 'good night', chipList: CHIPS, selected: 5,
+      tiles: [...['goodNight', 'catNight', 'arjunNight', 'faceNight', 'goodNightStars'].map((id) => ({ id, selected: true, out: id === 'catNight' || id === 'faceNight' })), 'shubhRatri', 'catSleep', 'moon', 'dogSleep', 'riya_yawn', 'faceSleep', 'star'],
+    }), {
+      x: 500, y: 1240, s: 2.14, rx: 32, ry: 14, rz: -15, out: 'out-sel',
+      pops: [{ x: 0, y: 646, w: 380, h: 100, z: 70, html: selBar(5) }, popTile('catNight', 130, 236, 124, 96, -6), popTile('faceNight', 8, 366, 116, 66, 5)],
+    }) +
+      prop('bolt', 770, 480, 280, 8, 7) +
+      fl('goodNightStars', 24, 500, 210, -12, 6) +
+      fl('dogSleep', 20, 1610, 250, -8, 7),
+
+    // 7. Moving ones that still move.
+    () => phone3d(library({
+      status: STATUS, chipList: ['All', 'Saved', 'Animated', 'Sound', 'Arjun', 'Riya', 'People'], chipOn: 'Animated',
+      tiles: [
+        { id: 'catParty', anim: true }, { id: 'faceLaugh', out: true }, { id: 'riya_laugh', anim: true },
+        { id: 'kabirLol', anim: true }, { id: 'haha', sound: true }, { id: 'dogHappy', out: true },
+        { id: 'fire', out: true }, { id: 'riyaOk', anim: true }, { id: 'star', anim: true },
+        { id: 'dogParty', anim: true }, { id: 'faceParty', anim: true }, { id: 'balloons', anim: true },
       ],
-      box: { selected: 'birthday' },
-    }), { x: 30, y: -200, s: 1.9 }) +
-      note('select a word,<br>then pick<br>Find sticker', 744, 352, -5, 58) +
-      arrow('M318 34 C230 6 110 30 34 110 M34 110 l10 -46 M34 110 l46 -12', 474, 474, 330, 130) +
-      note('or just tap the<br>round button', 726, 760, 3, 58) +
-      arrow('M96 112 C90 70 62 38 18 22 M18 22 l42 2 M18 22 l24 36', 690, 640, 120, 130) +
-      copy(['Keep your own', '[keyboard]'], 'Works with whichever one you already type on.', 'top:1416px'),
-
-    // 7. Animated stickers that still move when they arrive; sound ones get their own group.
-    () => copy(['Animated ones', 'arrive [moving]'], 'Fitted to WhatsApp’s rules first. Sound stickers get their own group.', '', 700) +
-      phone(library({
-        status: STATUS, chipList: ['All', 'Saved', 'Animated', 'Sound', 'Arjun', 'Riya', 'People'], chipOn: 'Animated',
-        tiles: [
-          { id: 'catParty', anim: true }, { id: 'faceLaugh', sound: true }, { id: 'dogHappy', anim: true },
-          { id: 'kabirLol', anim: true }, { id: 'haha', sound: true }, { id: 'fire', anim: true },
-          { id: 'heart', anim: true }, { id: 'riyaOk', anim: true }, { id: 'star', anim: true },
-        ],
-      }), { y: 620 }) +
-      mag(card([{
-        title: 'Fit stickers to WhatsApp’s rules',
-        summary: 'WhatsApp only plays a sticker from another app if it is exactly 512 × 512 and under 500 KB. This fixes them before sending; your originals aren’t touched.',
-        end: sw(true),
-      }]), { x: 150, y: 1520, w: 340, s: 2.14, rot: -2 }) +
-      fl('faceLaugh', 806, 396, 236, 10, 4),
+    }), {
+      x: 530, y: 1400, s: 2.42, rx: 13, ry: -20, rz: 8,
+      pops: [popTile('faceLaugh', 128, 222, 126, 60, -4), popTile('dogHappy', 242, 340, 126, 92, 6), popTile('fire', 14, 462, 116, 74, -6)],
+    }) +
+      prop('play', 40, 470, 270, -6, 7) +
+      fl('catParty', 800, 500, 240, 14, 7),
 
     // 8. Privacy, in the app's own words.
-    () => copy(['[Nothing] leaves', 'your phone'], 'No internet permission. No account. No uploads.') +
-      mag(section('Privacy', [
+    () => phone3d(UI.screen(
+      `<div class="a-top mk-top">${ic('back')}<div class="a-id"><div class="a-title">Settings</div></div></div><div class="mk-body">` +
+      section('Privacy', [
         { title: 'Everything stays on this phone', summary: 'Your stickers, the words and faces found in them, your tags, your sounds and what you search for are all kept here.' },
         { title: 'No internet access', summary: 'The app doesn’t have Android’s internet permission, so it has no way to send anything anywhere.' },
         { title: 'Microphone only when you record', summary: 'It listens only while you record a sound for a sticker, and only if you allow it.' },
-      ]), { x: 100, y: 660, w: 352, s: 2.5, dark: true, rot: 0, lift: true }) +
-      fl('lock', 742, 472, 320, 10, 6) +
-      `<div class="brandline" style="left:200px;top:1760px;font-size:58px">${logoMark(92)}<span>Sticker Search</span></div>`,
+      ]) + `</div>`, { dark: true }), {
+      x: 540, y: 1330, s: 2.36, rx: 12, ry: 21, rz: -7, out: 'out-row',
+      pops: [{ x: 0, y: 262, w: 380, h: 118, z: 90, dark: true, html: `<div style="background:var(--sc-highest);border-radius:24px">${card([{ title: 'No internet access', summary: 'The app doesn’t have Android’s internet permission, so it has no way to send anything anywhere.' }])}</div>` }],
+    }) +
+      prop('lock', 640, 1230, 430, 6, 8) +
+      `<div class="brandline" style="left:300px;top:1750px;font-size:64px;z-index:9;filter:drop-shadow(0 6px 18px #04120f)">${logoMark(96)}<span>Sticker Search</span></div>`,
   ];
 
   const SLICES = [
-    'phone-01-search-in-chat-1080x1920.png',
-    'phone-02-words-on-it-1080x1920.png',
-    'phone-03-describe-it-1080x1920.png',
-    'phone-04-stickers-that-talk-1080x1920.png',
-    'phone-05-tap-a-face-1080x1920.png',
-    'phone-06-your-own-keyboard-1080x1920.png',
-    'phone-07-animated-1080x1920.png',
+    'phone-01-find-in-seconds-1080x1920.png',
+    'phone-02-type-or-describe-1080x1920.png',
+    'phone-03-stickers-that-talk-1080x1920.png',
+    'phone-04-send-many-1080x1920.png',
+    'phone-05-stickers-of-a-friend-1080x1920.png',
+    'phone-06-your-own-pack-1080x1920.png',
+    'phone-07-arrive-moving-1080x1920.png',
     'phone-08-private-1080x1920.png',
   ];
 
-  add('phones', 'phone-panorama-8640x1920.png', W * 8, H, () =>
-    `<div class="stage pano">` + background() + `<div class="pano-dots"></div>` + trail() +
-    PANELS.map((p, i) => panel(i, p())).join('') +
-    seam(0, 'kyaBaat', 1130, 290, -9) +
-    seam(1, 'bahutBadhiya', 1430, 290, 8) +
-    seam(2, 'speaker', 990, 300, -8) +
-    seam(3, 'micLoud', 1520, 290, 9) +
-    seam(4, 'arjunBhai', 1060, 290, -10) +
-    seam(5, 'catParty', 1040, 270, 9) +
-    seam(6, 'okBye', 1520, 250, -8) +
+  // On a join, half in one screenshot and half in the next.
+  const seam = (k, id, y, size, rot) =>
+    `<div class="fl seam" style="left:${(k + 1) * W - size / 2}px;top:${y}px;width:${size}px;height:${size}px;transform:rotate(${rot}deg)">${Stickers.svg(id)}</div>`;
+  const seamProp = (k, name, y, size, rot) => prop(name, (k + 1) * W - size / 2, y, size, rot, 9);
+
+  add('phones', 'phone-panorama-8640x1920.png', W * N, H, () =>
+    `<div class="stage pano lang-${LANG}">` + background() +
+    PANELS.map((p, i) => panel(i, copy(HEADLINES[i]) + p())).join('') +
+    seam(0, 'heart', 930, 230, -9) +
+    seam(1, 'bahutBadhiya', 1120, 270, 8) +
+    seamProp(2, 'note', 960, 310, 4) +
+    seam(3, 'haha', 1330, 250, -9) +
+    seam(4, 'speaker', 640, 240, 9) +
+    seam(5, 'cakeHbd', 1120, 260, 8) +
+    seam(6, 'faceLaugh', 1180, 230, -9) +
     `</div>`);
   ASSETS[ASSETS.length - 1].slices = SLICES;
 
-  // The feature graphic: the banner across the top of the listing.
+  // The feature graphic: the banner across the top of the listing. Its colours sweep like the panorama's.
   const banner = (cls = '') =>
     `<div class="stage feature ${cls} t-teal">` +
+    `<svg class="feat-bg" width="1024" height="520" viewBox="0 0 1024 520"><defs>` +
+    `<linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A8172"/><stop offset="1" stop-color="#0C5349"/></linearGradient>` +
+    `<linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54F"/><stop offset="1" stop-color="#FFB01A"/></linearGradient>` +
+    `<filter id="fs" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter></defs>` +
+    `<rect width="1024" height="520" fill="url(#f1)"/>` +
+    [[-46, .35], [-22, .6], [0, 1]].map(([dx, o]) => {
+      const d = `M${650 + dx} -10 C${560 + dx} 120 ${700 + dx * 1.4} 200 ${612 + dx * 1.4} 330 S${540 + dx * 2} 460 ${560 + dx * 2} 540 L1040 540 L1040 -10 Z`;
+      return `<path d="${d}" fill="#04211C" opacity=".22" filter="url(#fs)" transform="translate(-8 6)"/><path d="${d}" fill="url(#f2)" opacity="${o}"/>`;
+    }).join('') + `</svg>` +
     `<div class="brandline">${faceMark(40)}<span>Sticker Search</span></div>` +
-    copy(['Find the', 'right [sticker]', 'in seconds.']) +
-    fl('lol', 548, 22, 150, -12, 3) +
-    fl('chaiText', 866, 8, 160, 10, 3) +
-    fl('catCry', 668, 70, 236, -5, 4) +
-    fl('riyaOk', 858, 196, 178, 9, 3) +
-    fl('kyaBaat', 520, 196, 156, -8, 3) +
-    fl('speaker', 896, 372, 118, 10, 5) +
-    mag(`<div class="a-search" style="margin:0;background:#fff">${ic('search', 22)}<div class="a-q"><span class="q">crying cat</span><i class="caret"></i></div></div>`,
-      { x: 556, y: 338, w: 300, s: 1.28, rot: -4 }) +
+    copy(['Find any', 'sticker', 'in [seconds]']) +
+    phone3d(library({
+      status: STATUS, query: 'crying cat', chipList: CHIPS,
+      tiles: [{ id: 'catCry', out: true }, 'catSob', 'catCryGrey', 'catWhy', { id: 'catSobBlack', out: true }, 'catShock', 'dogSad', 'riyaNo', 'catSmug'],
+    }), {
+      x: 796, y: 400, s: 0.86, rx: 14, ry: -20, rz: 7, out: 'out-search',
+      pops: [popSearch('crying cat', -34, 112, 400, 84), popTile('catCry', 10, 204, 136, 110, -5), popTile('catSobBlack', 136, 338, 118, 66, 4)],
+    }) +
+    prop('magnifier', 556, 66, 150, 4, 7) +
+    prop('mic', 540, 296, 176, 8, 7) +
+    fl('lol', 906, 300, 122, 10, 7) +
+    fl('kyaBaat', 916, 12, 108, 10, 3) +
     `</div>`;
-  add('feature', 'feature-graphic-1024x500.png', 1024, 500, () => banner());
+  add('feature', 'feature-graphic-1024x500.png', 1024, 500, () => banner(), 2);
+  ASSETS[ASSETS.length - 1].smaller = true;
 
   // The same banner at GitHub's 2:1, for the repository's social preview (Settings > Social preview).
   add('social', 'github-social-preview-1280x640.png', 1024, 512, () => banner('social'), 1.25);

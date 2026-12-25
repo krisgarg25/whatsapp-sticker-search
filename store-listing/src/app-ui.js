@@ -4,6 +4,13 @@
  */
 (function () {
   const ICON = {
+    keyboard: 'M20,5H4C2.9,5 2.01,5.9 2.01,7L2,17c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V7C22,5.9 21.1,5 20,5zM11,8h2v2h-2V8zM11,11h2v2h-2V11zM8,8h2v2H8V8zM8,11h2v2H8V11zM7,13H5v-2h2V13zM7,10H5V8h2V10zM16,17H8v-2h8V17zM16,13h-2v-2h2V13zM16,10h-2V8h2V10zM19,13h-2v-2h2V13zM19,10h-2V8h2V10z',
+    up: 'M12,8l-6,6 1.41,1.41L12,10.83l4.59,4.58L18,14z',
+    packAdd: 'M4,6H2v14c0,1.1 0.9,2 2,2h14v-2H4V6zM20,2H8c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V4c0,-1.1 -0.9,-2 -2,-2zM19,11h-4v4h-2v-4H9V9h4V5h2v4h4v2z',
+    selAll: 'M3,5h2V3c-1.1,0 -2,0.9 -2,2zM3,13h2v-2H3v2zM7,21h2v-2H7v2zM3,9h2V7H3v2zM13,3h-2v2h2V3zM19,3v2h2c0,-1.1 -0.9,-2 -2,-2zM5,21v-2H3c0,1.1 0.9,2 2,2zM3,17h2v-2H3v2zM9,3H7v2h2V3zM11,21h2v-2h-2v2zM19,13h2v-2h-2v2zM19,21c1.1,0 2,-0.9 2,-2h-2v2zM19,9h2V7h-2v2zM19,17h2v-2h-2v2zM15,21h2v-2h-2v2zM15,5h2V3h-2v2zM7,17h10V7H7v10zM9,9h6v6H9V9z',
+    tagIc: 'M17.63,5.84C17.27,5.33 16.67,5 16,5L5,5.01C3.9,5.01 3,5.9 3,7v10c0,1.1 0.9,1.99 2,1.99L16,19c0.67,0 1.27,-0.33 1.63,-0.84L22,12l-4.37,-6.16z',
+    sendIc: 'M2.01,21L23,12 2.01,3 2,10l15,2 -15,2z',
+    text: 'M2.5,4v3h5v12h3V7h5V4h-13zM21.5,9h-9v3h3v7h3v-7h3V9z',
     search: 'M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z',
     lock: 'M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zM12,17c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zM15.1,8H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z',
     help: 'M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z',
@@ -49,6 +56,7 @@
 
   const tile = (t) => {
     const s = typeof t === 'string' ? { id: t } : t;
+    if (s.out) return `<div class="cell"><div class="tile gap${s.selected ? ' sel' : ''}"></div></div>`;
     return `<div class="cell"><div class="tile${s.selected ? ' sel' : ''}">${Stickers.svg(s.id)}</div>` +
       (s.tag ? `<span class="tagl">${esc(s.tag)}</span>` : '') +
       (s.sound ? `<span class="moving snd">${ic('volume', 12)}</span>` : s.anim ? `<span class="moving">${ic('play', 12)}</span>` : '') + `</div>`;
@@ -65,7 +73,7 @@
     `<div class="screen ui ${dark ? 'dark' : 'light'} ${cls}">${statusBar()}${inner}<i class="a-nav"></i></div>`;
 
   /** The main screen: search on top, then what narrows it, then the stickers. */
-  function library({ dark, status, query, people, person, chipList, chipOn = 'All', tiles }) {
+  function library({ dark, status, query, people, person, chipList, chipOn = 'All', tiles, selected }) {
     return screen(
       `<div class="a-top">${logoMark(36)}<div class="a-id"><div class="a-title">Sticker Search</div><div class="a-sub">${esc(status)}</div></div>` +
       `<span class="a-ib">${ic('help')}</span><span class="a-ib">${ic('settings')}</span></div>` +
@@ -73,7 +81,7 @@
       (people ? `<div class="a-people-h"><span class="sec">People</span><span class="hint">Tap to filter · hold to name</span></div>` + faces(people, person && person.who, 'Name?') : '') +
       `<div class="a-chips">${chips(chipList, chipOn)}</div>` +
       (person ? `<div class="a-personbar"><span class="pt">${esc(person.title)}</span><span class="btn tonal">Rename</span><span class="btn text">Show all</span></div>` : '') +
-      `<div class="a-grid">${tiles.map(tile).join('')}</div>`,
+      `<div class="a-grid">${tiles.map(tile).join('')}</div>` + (selected ? selBar(selected) : ''),
       { dark });
   }
 
@@ -100,7 +108,7 @@
    * the chat belongs to another app and is only there to show where the stickers open.
    * messages: [{ from: 'in' | 'out', text } | { from, sticker }]
    */
-  function chat({ dark, name, who, messages, box, toolbar, bubble, sheetOpts, kb }) {
+  function chat({ dark, name, who, messages, box, toolbar, bubble, sheetOpts, kb, ime }) {
     const msgs = messages.map((m) => m.sticker
       ? `<div class="msg-stk ${m.from}">${Stickers.svg(m.sticker)}</div>`
       : `<div class="msg ${m.from}">${esc(m.text)}</div>`).join('');
@@ -113,9 +121,9 @@
       `<div class="c-input"><div class="c-box">${boxText}</div><span class="c-send">${ic('send', 22)}</span>` +
       (toolbar ? `<div class="seltb"><span>Cut</span><span>Copy</span><span>Paste</span><span class="mine">Find sticker</span>${ic('more', 20)}</div>` : '') +
       (bubble ? `<span class="bubble">${faceMark(30)}</span>` : '') + `</div>` +
-      (kb ? keyboard() : '') +
+      (kb ? keyboard() : '') + (ime ? panel(ime) : '') +
       (sheetOpts ? `<i class="scrim"></i>` + sheet({ ...sheetOpts, keyboard: kb }) : ''),
-      { dark, cls: 'chat' + (kb ? ' has-kb' : '') + (sheetOpts ? ' has-sheet' : '') + (toolbar ? ' has-toolbar' : '') });
+      { dark, cls: 'chat' + (kb || ime ? ' has-kb' : '') + (sheetOpts ? ' has-sheet' : '') + (toolbar ? ' has-toolbar' : '') });
   }
 
   /** A sound's wave: bars, with the chosen part [a, b) (fractions) picked out. */
@@ -168,11 +176,27 @@
       { dark, cls: 'sounds' });
   }
 
+  /** The sticker keyboard, in the place of the user's own: search, groups (or what waits to be sent), stickers, the way back. */
+  function panel({ query, count = '986', chipList, chipOn = 'All', tiles, waiting, h = 300 }) {
+    return `<div class="ime" style="height:${h}px"><div class="im-bar">${ic('search', 20)}<div class="im-q">${typed(query, 'Search your stickers')}</div><span class="im-n">${esc(count)}</span>${ic('up', 24)}</div>` +
+      (waiting ? `<div class="im-wait">${esc(waiting)}</div>` : `<div class="im-chips">${chips(chipList, chipOn)}</div>`) +
+      `<div class="im-grid">${tiles.map(tile).join('')}</div>` +
+      `<div class="im-keys"><span class="s">${ic('keyboard', 22)}</span><span class="w">Back to keyboard</span><span class="s">${ic('close', 22)}</span></div></div>`;
+  }
+
+  /** What shows once stickers are selected on the main screen. */
+  const selBar = (n) => `<div class="selbar"><div class="sb-top">${ic('close', 24)}<span>${n} selected</span>${ic('selAll', 24)}</div>` +
+    `<div class="sb-btns"><span>${ic('sendIc', 20)}Send</span><span>${ic('packAdd', 20)}Pack</span><span>${ic('tagIc', 20)}Tag</span></div></div>`;
+
+  /** "Type words": the phone says what is typed. */
+  const speakCard = (words, lang = 'English (India)') => `<div class="speak"><div class="sp-h">Type what the sticker says</div><div class="sp-box"><i>Words to say</i>${esc(words)}<b class="caret"></b></div>` +
+    `<div class="sp-row"><span>${esc(lang)}</span><span>Voice 1</span></div><div class="mk-save">${ic('volume', 20)}Say it</div></div>`;
+
   const sw = (on = true) => `<span class="sw${on ? ' on' : ''}"><i></i></span>`;
   const row = ({ title, summary, end = '' }) =>
     `<div class="s-row"><div class="s-tx"><div class="s-t">${esc(title)}</div>${summary ? `<div class="s-s">${esc(summary)}</div>` : ''}</div>${end}</div>`;
   const card = (rows) => `<div class="s-card">${rows.map(row).join('')}</div>`;
   const section = (title, rows) => `<div class="s-sec">${esc(title)}</div>${card(rows)}`;
 
-  window.UI = { ic, faceMark, logoMark, library, chat, sheet, section, card, row, sw, chips, tile, faces, esc, maker, soundsTab, soundCard, wave, photoSticker };
+  window.UI = { ic, faceMark, logoMark, library, chat, sheet, section, card, row, sw, chips, tile, faces, esc, maker, panel, selBar, speakCard, typed, screen, soundsTab, soundCard, wave, photoSticker };
 })();
