@@ -50,6 +50,9 @@ import app.stickerfind.data.Semantic
 import app.stickerfind.data.Sticker
 import app.stickerfind.index.IndexState
 import app.stickerfind.index.Indexer
+import app.stickerfind.ui.help.DemoView
+import app.stickerfind.ui.help.HelpSheet
+import app.stickerfind.ui.help.Topic
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -75,7 +78,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var moreSteps: LinearLayout
     private lateinit var guideCard: View
     private lateinit var starCard: View
+    private lateinit var support: SupportCard
     private lateinit var search: EditText
+    private lateinit var searchBar: View
+    private lateinit var searchInfo: ImageView
     private lateinit var searchClear: View
     private lateinit var peopleSection: View
     private lateinit var peopleList: RecyclerView
@@ -125,7 +131,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private val adsListener: () -> Unit = {
-        adapter.placeAd()
+        adapter.placeAds()
         if (::soundTab.isInitialized) soundTab.renderAd()
     }
     private val madeListener: () -> Unit = { if (::soundTab.isInitialized) soundTab.render() }
@@ -188,10 +194,14 @@ class MainActivity : AppCompatActivity() {
         pictures = PictureLookup(this) { render() }
 
         val root = findViewById<View>(R.id.root)
+        val head = findViewById<View>(R.id.head)
+        androidx.core.view.WindowInsetsControllerCompat(window, root).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            // The teal band runs up behind the clock.
+            head.setPadding(0, bars.top, 0, 0)
+            v.setPadding(bars.left, 0, bars.right, maxOf(bars.bottom, ime.bottom))
             // The tabs step aside while typing, so the keyboard does not push them up into the results.
             val up = ime.bottom > bars.bottom
             if (up != imeUp) {
@@ -217,6 +227,8 @@ class MainActivity : AppCompatActivity() {
         guideCard = findViewById(R.id.guideCard)
         starCard = findViewById(R.id.starCard)
         search = findViewById(R.id.search)
+        searchBar = findViewById(R.id.searchBar)
+        searchInfo = findViewById(R.id.searchInfo)
         searchClear = findViewById(R.id.searchClear)
         peopleSection = findViewById(R.id.peopleSection)
         peopleList = findViewById(R.id.people)
@@ -270,15 +282,11 @@ class MainActivity : AppCompatActivity() {
             Prefs.setGuideSeen(this, true)
             render()
         }
-        findViewById<View>(R.id.starDismiss).setOnClickListener { starDone() }
-        findViewById<View>(R.id.starRate).setOnClickListener {
-            starDone()
-            Links.rate(this)
-        }
-        findViewById<View>(R.id.starGithub).setOnClickListener {
-            starDone()
-            Links.star(this)
-        }
+        support = SupportCard(this, starCard, onUse = ::starDone, onClose = ::starDone)
+        findViewById<DemoView>(R.id.guideCardDemo).scene = Topic.BUTTON.scene
+        HelpSheet.wire(this, searchInfo, Topic.SEARCH)
+        HelpSheet.wire(this, findViewById(R.id.peopleInfo), Topic.PEOPLE)
+        HelpSheet.wire(this, findViewById(R.id.setupInfo), Topic.BUTTON)
         findViewById<View>(R.id.setupSkip).setOnClickListener {
             Prefs.setSetupSkipped(this, true)
             render()
@@ -287,7 +295,7 @@ class MainActivity : AppCompatActivity() {
             Prefs.setMoreSkipped(this, true)
             render()
         }
-        findViewById<View>(R.id.searchBar).setOnClickListener {
+        searchBar.setOnClickListener {
             search.requestFocus()
             imm().showSoftInput(search, 0)
         }
@@ -332,14 +340,16 @@ class MainActivity : AppCompatActivity() {
         justBegun = savedInstanceState?.getBoolean(STATE_BEGUN) ?: !Setup.hasFolder(this)
         grid.layoutManager = GridLayoutManager(this, columns).apply {
             spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
-                override fun getSpanSize(position: Int) = if (position == adapter.adAt) columns else 1
+                override fun getSpanSize(position: Int) = if (adapter.isAd(position)) columns else 1
             }
         }
         grid.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(list: RecyclerView, state: Int) {
                 // An ad that came while its spot was on screen goes in once the user has moved on.
-                if (state == RecyclerView.SCROLL_STATE_IDLE) list.post { adapter.placeAd() }
+                if (state == RecyclerView.SCROLL_STATE_IDLE) list.post { adapter.placeAds() }
             }
+
+            override fun onScrolled(list: RecyclerView, dx: Int, dy: Int) = adapter.wantNext()
         })
         grid.adapter = adapter
         grid.itemAnimator = null
@@ -453,9 +463,10 @@ class MainActivity : AppCompatActivity() {
     /** Asks for the ad this screen has room for, so that it is there before its spot is scrolled to. */
     private fun wantAds() {
         if (onSounds) {
-            Ads.want(this, Ads.Place.SOUNDS)
-        } else if (Setup.hasFolder(this) && AdSpot.of(Repo.all.size, columns) >= 0) {
-            Ads.want(this, Ads.Place.STICKERS)
+            Ads.want(this, Ads.Place.SOUNDS, soundTab.adSpots())
+        } else if (Setup.hasFolder(this)) {
+            // The first one; the rest follow as the list is scrolled.
+            Ads.want(this, Ads.Place.STICKERS, minOf(1, AdSpot.spots(Repo.all.size, columns)))
         }
     }
 
@@ -481,6 +492,7 @@ class MainActivity : AppCompatActivity() {
         tabs.visibility = if (imeUp) View.GONE else View.VISIBLE
         welcome.visibility = if (!folder && !onSounds) View.VISIBLE else View.GONE
         library.visibility = if (folder && !onSounds) View.VISIBLE else View.GONE
+        searchBar.visibility = library.visibility
         sounds.visibility = if (onSounds) View.VISIBLE else View.GONE
     }
 
@@ -541,7 +553,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-        status.setTextColor(Ui.color(this, if (problem) androidx.appcompat.R.attr.colorError else com.google.android.material.R.attr.colorOnSurfaceVariant))
+        status.setTextColor(getColor(if (problem) R.color.sun else R.color.on_header_dim))
         progress.visibility = if (indexState.running) View.VISIBLE else View.GONE
         if (indexState.running && indexState.total > 0) {
             progress.max = indexState.total
@@ -567,6 +579,7 @@ class MainActivity : AppCompatActivity() {
         val showStar = !showSetup && !showMore && !showGuide && Prefs.adsAsked(this) && !Prefs.starAsked(this) &&
             Repo.everything.sumOf { it.uses } >= SENT_ENOUGH
         starCard.visibility = if (showStar) View.VISIBLE else View.GONE
+        if (showStar) support.play()
 
         cards = PersonCard.build(all, Repo.people)
         val person = cards.firstOrNull { it.key == personKey }
@@ -581,13 +594,14 @@ class MainActivity : AppCompatActivity() {
 
         val chips = Chips.build(all, Repo.people, extras = true)
         val chip = chips.firstOrNull { it.id == chipId } ?: chips.first().also { chipId = it.id }
-        renderChips(chips, chip.id)
+        renderChips(chips, chip.id, all)
 
         var pool = if (chip.id == Chips.ALL) all else all.filter(chip.matches)
         if (person != null) pool = pool.filter(person::has)
 
         val query = search.text?.toString().orEmpty().trim()
         searchClear.visibility = if (search.text.isNullOrEmpty()) View.GONE else View.VISIBLE
+        searchInfo.visibility = if (search.text.isNullOrEmpty()) View.VISIBLE else View.GONE
         val shown = if (query.isEmpty()) {
             pool
         } else {
@@ -595,8 +609,8 @@ class MainActivity : AppCompatActivity() {
             val vector = pictures.get(query)
             if (vector != null) Semantic.merge(byWords, Semantic.rank(pool, vector)) else byWords
         }
-        // Only in the whole list: someone searching or in a group is after something.
-        adapter.submit(shown, room = query.isEmpty() && chip.id == Chips.ALL && person == null)
+        // Ads only where someone is browsing. Who searches is after something, and gets just that.
+        adapter.submit(shown, room = query.isEmpty())
         renderEmpty(shown.isEmpty(), all.isEmpty(), query, chip.id != Chips.ALL || person != null)
 
         selected.retainAll(all.mapTo(HashSet()) { it.id })
@@ -619,20 +633,20 @@ class MainActivity : AppCompatActivity() {
         }
         when {
             noStickers && indexState.running ->
-                show(R.drawable.ic_sticker_outline, getString(R.string.reading_title), getString(R.string.reading_body))
+                show(R.drawable.art_heart_cat, getString(R.string.reading_title), getString(R.string.reading_body))
             noStickers ->
                 show(
-                    R.drawable.ic_folder,
+                    R.drawable.art_smug_cat,
                     "No stickers in that folder yet",
                     "Stickers you send or receive in WhatsApp show up here by themselves.",
                     "Choose a different folder",
                     ::chooseFolder,
                 )
             query.isNotEmpty() && pictures.looking(query) ->
-                show(R.drawable.ic_search, getString(R.string.looking_title), getString(R.string.looking_body, query))
+                show(R.drawable.art_heart_cat, getString(R.string.looking_title), getString(R.string.looking_body, query))
             query.isNotEmpty() ->
                 show(
-                    R.drawable.ic_search,
+                    R.drawable.art_crying_cat,
                     "Nothing matches “$query”",
                     if (narrowed) "Try searching all your stickers instead of just this group." else "Try another word, or describe what the sticker shows.",
                     if (narrowed) "Search everything" else "Clear search",
@@ -646,7 +660,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             else ->
-                show(R.drawable.ic_sticker_outline, "Nothing here yet", "No stickers fall into this group.", "Show all") {
+                show(R.drawable.art_smug_cat, "Nothing here yet", "No stickers fall into this group.", "Show all") {
                     chipId = Chips.ALL
                     personKey = null
                     render()
@@ -654,7 +668,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun renderChips(chips: List<app.stickerfind.data.Chip>, selectedId: String) {
+    private fun renderChips(chips: List<app.stickerfind.data.Chip>, selectedId: String, all: List<Sticker>) {
         val signature = chips.joinToString("|") { it.id } + ">" + selectedId
         if (signature == chipsShown) return
         chipsShown = signature
@@ -662,13 +676,15 @@ class MainActivity : AppCompatActivity() {
         for (c in chips) {
             val on = c.id == selectedId
             filters.addView(
-                Ui.chip(this, c.label, on) {
+                // Each group shows what is in it: its first sticker, in small.
+                Ui.pictureChip(this, c.label, on, if (c.id == Chips.ALL) null else all.firstOrNull(c.matches)?.uri) {
                     chipId = if (on) Chips.ALL else c.id
                     render()
                 },
-                Ui.chipParams(this),
+                LinearLayout.LayoutParams(WRAP_CONTENT, dp(40)).apply { marginEnd = dp(8) },
             )
         }
+        filters.addView(HelpSheet.button(this, Topic.GROUPS), LinearLayout.LayoutParams(dp(44), dp(44)))
         // A chosen group may sit off the end of the row; bring it into view.
         val at = chips.indexOfFirst { it.id == selectedId }
         filters.post {
@@ -888,96 +904,9 @@ class MainActivity : AppCompatActivity() {
         input.requestFocus()
     }
 
-    private fun showDetails(s: Sticker) {
-        val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val image = ImageView(this).apply {
-            setPadding(dp(16), dp(16), dp(16), dp(16))
-            setBackgroundResource(R.drawable.bg_tile)
-        }
-        Thumbs.into(image, s.uri, dp(180), s.animated)
-        column.addView(image, LinearLayout.LayoutParams(dp(200), dp(200)).apply { gravity = Gravity.CENTER_HORIZONTAL })
-
-        lateinit var dialog: androidx.appcompat.app.AlertDialog
-        val actions = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-        }
-        actions.addView(
-            MaterialButton(this).apply {
-                setText(R.string.send)
-                setIconResource(R.drawable.ic_send)
-                setOnClickListener {
-                    dialog.dismiss()
-                    SendTo.chats(this@MainActivity, listOf(s))
-                }
-            },
-        )
-        actions.addView(
-            MaterialButton(this, null, com.google.android.material.R.attr.materialIconButtonFilledTonalStyle).apply {
-                setIconResource(R.drawable.ic_share)
-                contentDescription = getString(R.string.send_other)
-                setOnClickListener {
-                    dialog.dismiss()
-                    SendTo.otherApps(this@MainActivity, listOf(s))
-                }
-            },
-            LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginStart = dp(8) },
-        )
-        column.addView(actions, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
-
-        fun line(label: String, value: String) {
-            if (value.isBlank()) return
-            column.addView(
-                TextView(this).apply {
-                    text = label
-                    setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
-                    setTextColor(Ui.color(context, com.google.android.material.R.attr.colorOnSurfaceVariant))
-                    setPadding(0, dp(14), 0, 0)
-                },
-            )
-            column.addView(
-                TextView(this).apply {
-                    text = value.trim().replace('\n', ' ')
-                    setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
-                    setTextIsSelectable(true)
-                },
-            )
-        }
-        line("Text on it", s.text)
-        if (s.indexed && s.text.isBlank()) line("Text on it", "None found")
-        line("Also found by", s.alt)
-        line(
-            "Group",
-            listOf(s.group, if (s.animated) getString(R.string.animated) else "", if (s.hasSound) getString(R.string.sound_group) else "")
-                .filter { it.isNotBlank() }.joinToString(" · "),
-        )
-        line("People", s.people)
-        line("About it", s.about)
-        if (s.hasSound) {
-            line(
-                getString(R.string.sound_detail_label),
-                getString(
-                    when {
-                        s.saved -> R.string.sound_detail_saved
-                        Prefs.savedUri(this) == null -> R.string.sound_detail_unknown
-                        else -> R.string.sound_detail_unsaved
-                    },
-                ),
-            )
-        }
-
-        val (box, input) = Ui.textField(this, R.string.tags_hint, s.tags, R.string.tags_helper)
-        column.addView(box, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(20) })
-
-        dialog = MaterialAlertDialogBuilder(this)
-            .setView(Ui.padded(android.widget.ScrollView(this).apply { addView(column) }))
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.save) { _, _ -> Repo.setTags(listOf(s.id), input.text.toString()) }
-            // Any sticker can become the picture of a new sound sticker.
-            .setNeutralButton(R.string.details_add_sound) { _, _ ->
-                makeSound.launch(Intent(this, SoundMakerActivity::class.java).putExtra(SoundMakerActivity.EXTRA_STICKER_ID, s.id))
-            }
-            .show()
+    private fun showDetails(s: Sticker) = StickerSheet.show(this, s) {
+        // Any sticker can become the picture of a new sound sticker.
+        makeSound.launch(Intent(this, SoundMakerActivity::class.java).putExtra(SoundMakerActivity.EXTRA_STICKER_ID, s.id))
     }
 
     private fun dp(v: Int) = Ui.dp(this, v)
@@ -1006,43 +935,59 @@ class MainActivity : AppCompatActivity() {
         val shown: List<Sticker> get() = items
         private var selectedShown: Set<Long> = emptySet()
 
-        /** Whether this list is one an ad may stand in, and the ad standing in it. */
+        /** Whether this list is one ads may stand in, and how many do. */
         private var room = false
-        private var ad: NativeAd? = null
+        private var placed = 0
 
-        /** Where the ad is among the stickers, or -1. */
-        val adAt: Int get() = if (ad == null || !room) -1 else AdSpot.of(items.size, columns)
+        /** The ad each placed spot was last given, to notice when it gets another. */
+        private val given = HashMap<Int, NativeAd?>()
 
-        private fun sticker(position: Int): Sticker {
-            val at = adAt
-            return items[if (at in 0 until position) position - 1 else position]
+        private fun spots() = if (room) AdSpot.spots(items.size, columns) else 0
+
+        fun isAd(position: Int) = AdSpot.spotAt(position, placed, columns) >= 0
+
+        private fun sticker(position: Int) = items[position - AdSpot.before(position, placed, columns)]
+
+        /** Asks for the ads the user is scrolling towards, a spot ahead of time. */
+        fun wantNext() {
+            val spots = spots()
+            if (spots == 0) return
+            val last = (grid.layoutManager as GridLayoutManager).findLastVisibleItemPosition()
+            Ads.want(this@MainActivity, Ads.Place.STICKERS, minOf(spots, AdSpot.before(last, Int.MAX_VALUE, columns) + 2))
         }
 
-        /** Puts in, changes or takes out the ad without disturbing what the user is looking at. */
-        fun placeAd() {
-            val now = Ads.at(this@MainActivity, Ads.Place.STICKERS)
-            if (now === ad) return
-            val was = adAt
-            if (now == null) {
-                ad = null
-                if (was >= 0) notifyItemRemoved(was)
+        /** Puts in, changes or takes out ads without disturbing what the user is looking at. */
+        @SuppressLint("NotifyDataSetChanged")
+        fun placeAds() {
+            val can = minOf(spots(), Ads.filled(this@MainActivity, Ads.Place.STICKERS))
+            if (can < placed) {
+                placed = can
+                notifyDataSetChanged()
                 return
             }
-            if (was >= 0) {
-                ad = now
-                notifyItemChanged(was)
-                return
+            for (spot in 0 until placed) {
+                if (given.containsKey(spot) && given[spot] !== ad(spot)) notifyItemChanged(AdSpot.position(spot, columns))
             }
-            val at = if (room) AdSpot.of(items.size, columns) else -1
             val lm = grid.layoutManager as GridLayoutManager
-            if (at >= 0 && !AdSpot.mayAppear(at, lm.findFirstVisibleItemPosition(), lm.findLastVisibleItemPosition())) return
-            ad = now
-            if (at >= 0) notifyItemInserted(at)
+            var first = lm.findFirstVisibleItemPosition()
+            var last = lm.findLastVisibleItemPosition()
+            while (placed < can) {
+                val at = AdSpot.position(placed, columns)
+                if (!AdSpot.mayAppear(at, first, last)) return
+                placed++
+                notifyItemInserted(at)
+                if (at < first) {
+                    first++
+                    last++
+                }
+            }
         }
+
+        private fun ad(spot: Int) = Ads.at(this@MainActivity, Ads.Place.STICKERS, spot)
 
         inner class AdHolder(val card: AdCard) : RecyclerView.ViewHolder(card.view)
 
-        override fun getItemViewType(position: Int) = if (position == adAt) AD else STICKER
+        override fun getItemViewType(position: Int) = if (isAd(position)) AD else STICKER
 
         inner class Holder(
             val cell: SquareFrameLayout,
@@ -1058,12 +1003,15 @@ class MainActivity : AppCompatActivity() {
             val same = list.size == items.size && list.indices.all { list[it] === items[it] }
             if (same && room == this.room && selectedShown == selected) return
             items = list
+            // A list that was already on screen keeps the ads it has; others join as they come into reach.
+            val kept = if (this.room) placed else Int.MAX_VALUE
             this.room = room
+            placed = minOf(spots(), Ads.filled(this@MainActivity, Ads.Place.STICKERS), kept)
             selectedShown = HashSet(selected)
             notifyDataSetChanged()
         }
 
-        override fun getItemCount() = items.size + if (adAt >= 0) 1 else 0
+        override fun getItemCount() = items.size + placed
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
             val ctx = parent.context
@@ -1074,7 +1022,8 @@ class MainActivity : AppCompatActivity() {
             }
             val image = ImageView(ctx).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
-                setPadding(dp(8), dp(8), dp(8), dp(8))
+                setPadding(dp(9), dp(9), dp(9), dp(9))
+                foreground = Ui.tileRipple(ctx)
             }
             val tag = TextView(ctx).apply {
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
@@ -1129,6 +1078,9 @@ class MainActivity : AppCompatActivity() {
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             if (holder is AdHolder) {
+                val spot = AdSpot.spotAt(position, placed, columns)
+                val ad = ad(spot)
+                given[spot] = ad
                 ad?.let(holder.card::show)
                 return
             }

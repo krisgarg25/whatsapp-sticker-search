@@ -104,7 +104,7 @@ Sticker Search fits each sticker before it goes out, by the gentlest means that 
 ### Private and offline
 
 - **Your stickers never leave the phone.** Nor do your searches, tags, recordings or the names you give people.
-- **Ads are optional.** Since 0.6 the app asks once. Say yes and there is one ad in the sticker list and one at the end of the Sounds tab, from Google AdMob, which gets your advertising ID and IP address. Say no and Google's ad library is never started, so the app makes no connection at all. There are never ads in the keyboard, the search sheet or a chat.
+- **Ads are optional.** Since 0.6 the app asks once. Say yes and there is an ad now and then in the sticker list, about two screens apart, and in the Sounds tab. They come from Google AdMob, which gets your advertising ID and IP address. Say no and Google's ad library is never started, so the app makes no connection at all. There are never ads in the keyboard, the search sheet or a chat.
 - Your stickers, the text and faces found in them, your tags, sounds and searches stay on the phone.
 - No account, no sign-in, no analytics.
 - The app only reads the sticker folders you choose, and never changes or deletes what is in them.

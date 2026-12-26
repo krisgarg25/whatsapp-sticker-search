@@ -7,15 +7,42 @@ import org.junit.Test
 
 class AdSpotTest {
     @Test
-    fun `one ad after six full rows`() {
-        assertEquals(24, AdSpot.of(stickers = 500, columns = 4))
-        assertEquals(18, AdSpot.of(stickers = 18, columns = 3))
+    fun `first after six full rows, then every ten`() {
+        // Three across: after 18 stickers, then after every 30 more.
+        assertEquals(18, AdSpot.position(0, columns = 3))
+        assertEquals(18 + 30 + 1, AdSpot.position(1, columns = 3))
+        assertEquals(18 + 60 + 2, AdSpot.position(2, columns = 3))
     }
 
     @Test
-    fun `a short list has none`() {
-        assertEquals(-1, AdSpot.of(stickers = 23, columns = 4))
-        assertEquals(-1, AdSpot.of(stickers = 0, columns = 4))
+    fun `a short list has none, and none is ever the last thing in a list`() {
+        assertEquals(0, AdSpot.spots(stickers = 0, columns = 3))
+        assertEquals(0, AdSpot.spots(stickers = 18, columns = 3))
+        assertEquals(1, AdSpot.spots(stickers = 19, columns = 3))
+        assertEquals(1, AdSpot.spots(stickers = 48, columns = 3))
+        assertEquals(2, AdSpot.spots(stickers = 49, columns = 3))
+        assertEquals(33, AdSpot.spots(stickers = 1000, columns = 3))
+    }
+
+    @Test
+    fun `every sticker is in the grid exactly once, in order, whatever number of ads is placed`() {
+        for (columns in 3..5) for (stickers in listOf(10, 19, 60, 333)) for (placed in 0..AdSpot.spots(stickers, columns)) {
+            val seen = ArrayList<Int>()
+            var ads = 0
+            for (position in 0 until stickers + placed) {
+                val spot = AdSpot.spotAt(position, placed, columns)
+                if (spot >= 0) {
+                    assertEquals(ads++, spot)
+                    assertEquals(position, AdSpot.position(spot, columns))
+                    // Always at the start of a row, or it would leave a hole in the one before.
+                    assertEquals(0, seen.size % columns)
+                } else {
+                    seen.add(position - AdSpot.before(position, placed, columns))
+                }
+            }
+            assertEquals(placed, ads)
+            assertEquals((0 until stickers).toList(), seen)
+        }
     }
 
     @Test

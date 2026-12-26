@@ -42,6 +42,12 @@
         <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
         <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
         <item name="android:enforceNavigationBarContrast">false</item>
+
+        <item name="materialButtonStyle">@style/Widget.App.Button</item>
+
+        <!-- Titles in the brand's own letters: screen titles, dialogs, and the headings of cards. -->
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.App.ScreenTitle</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.App.DialogTitle</item>
     </style>
 
     <!-- A see-through host for the "Find sticker" bottom sheet, so the chat stays visible behind it. -->
@@ -52,29 +58,43 @@
         <item name="android:backgroundDimEnabled">false</item>
     </style>
 
-    <!-- Type. The system font throughout, with weight doing the work of telling a title from its detail. -->
+    <!-- Type. Bricolage Grotesque, the letters of the website and the store page, for titles; the system font for reading. -->
     <style name="TextAppearance.App.Brand" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textSize">20sp</item>
-        <item name="fontFamily">sans-serif-medium</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+    </style>
+
+    <style name="TextAppearance.App.ScreenTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/bricolage_bold</item>
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+    </style>
+
+    <style name="TextAppearance.App.DialogTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/bricolage_bold</item>
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+        <item name="android:textSize">22sp</item>
     </style>
 
     <style name="TextAppearance.App.Hero" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="fontFamily">sans-serif-medium</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
+        <item name="android:fontFamily">@font/bricolage_bold</item>
         <item name="android:letterSpacing">-0.01</item>
     </style>
 
     <style name="TextAppearance.App.CardTitle" parent="TextAppearance.Material3.TitleMedium">
-        <item name="fontFamily">sans-serif-medium</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+        <item name="android:textSize">18sp</item>
     </style>
 
     <!-- The small heading above a group of things: a settings section, the row of faces. -->
     <style name="TextAppearance.App.Section" parent="TextAppearance.Material3.LabelLarge">
-        <item name="android:textColor">?attr/colorPrimary</item>
-        <item name="fontFamily">sans-serif-medium</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     <style name="Widget.App.Card" parent="Widget.Material3.CardView.Filled">
@@ -82,6 +102,21 @@
         <item name="cardCornerRadius">24dp</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- The icon beside its words, not away at the edge of a wide button. -->
+    <style name="Widget.App.Button" parent="Widget.Material3.Button">
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <style name="Widget.App.TabIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/sun</item>
+    </style>
+
+    <!-- On the teal band at the top. -->
+    <style name="Widget.App.HeaderButton" parent="Widget.Material3.Button.IconButton">
+        <item name="iconTint">@color/on_header</item>
+        <item name="rippleColor">#33FFFFFF</item>
     </style>
 
     <style name="Widget.App.IconButton" parent="Widget.Material3.Button.IconButton">

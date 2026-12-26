@@ -17,6 +17,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -27,6 +28,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import app.stickerfind.Outbox
 import app.stickerfind.Prefs
 import app.stickerfind.R
@@ -39,6 +41,8 @@ import app.stickerfind.index.Folders
 import app.stickerfind.index.Indexer
 import app.stickerfind.pack.OwnPacks
 import app.stickerfind.pack.WhatsApp
+import app.stickerfind.ui.help.HelpSheet
+import app.stickerfind.ui.help.Topic
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -116,15 +120,22 @@ class SettingsActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Ui.color(context, com.google.android.material.R.attr.colorSurface))
         }
-        root.addView(
-            MaterialToolbar(this).apply {
-                setTitle(R.string.settings)
-                setNavigationIcon(R.drawable.ic_back)
-                setNavigationContentDescription(R.string.back)
-                setNavigationOnClickListener { finish() }
-            },
-            LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT),
-        )
+        val head = FrameLayout(this).apply {
+            setBackgroundResource(R.drawable.bg_header)
+            addView(
+                MaterialToolbar(context).apply {
+                    setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                    setTitle(R.string.settings)
+                    setTitleTextColor(getColor(R.color.on_header))
+                    setNavigationIcon(R.drawable.ic_back)
+                    setNavigationIconTint(getColor(R.color.on_header))
+                    setNavigationContentDescription(R.string.back)
+                    setNavigationOnClickListener { finish() }
+                },
+                FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT),
+            )
+        }
+        root.addView(head, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), 0, dp(16), dp(32))
@@ -135,9 +146,11 @@ class SettingsActivity : AppCompatActivity() {
         }
         root.addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         setContentView(root)
+        WindowInsetsControllerCompat(window, root).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            head.setPadding(0, bars.top, 0, dp(8))
+            v.setPadding(bars.left, 0, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
 
@@ -177,10 +190,10 @@ class SettingsActivity : AppCompatActivity() {
 
         val keyboard = Setup.keyboardOn(this)
         val helper = Setup.helperOn
-        column.addView(sendingCard(keyboard, helper), LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(8) })
+        column.addView(sendingCard(keyboard, helper), LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(16) })
 
         section(
-            "Sending",
+            R.drawable.ic_send, Topic.BUTTON, "Sending",
             row(
                 "Sticker keyboard",
                 if (keyboard) "You never type on it. It is how Android lets a sticker into a chat." else "Needed to put a sticker straight into a chat. You never type on it.",
@@ -203,7 +216,7 @@ class SettingsActivity : AppCompatActivity() {
         val sizeLabels = listOf("Small", "Medium", "Large")
         val bubble = Prefs.bubbleOn(this)
         section(
-            "Ways to open your stickers",
+            R.drawable.ic_sticker, Topic.HOLD, "Ways to open your stickers",
             switchRow(
                 "Round button above the keyboard",
                 when {
@@ -252,11 +265,11 @@ class SettingsActivity : AppCompatActivity() {
                 "Button in Quick Settings",
                 "Swipe down from the top of the screen and tap “Stickers”, in any app. Needs no permission.",
             ) { addTile() },
-            row("How to send a sticker", "Each way explained, with a box to try it in.") { startActivity(Intent(this, GuideActivity::class.java)) },
+            row("How to use the app", "Every feature as a short demo, and a box to try it in.") { startActivity(Intent(this, GuideActivity::class.java)) },
         )
 
         section(
-            "Sticker sheet",
+            R.drawable.ic_search, Topic.SEARCH, "Sticker sheet",
             choiceRow(
                 "Opens",
                 listOf(Prefs.OPEN_TYPING, Prefs.OPEN_BROWSING),
@@ -293,7 +306,7 @@ class SettingsActivity : AppCompatActivity() {
         val asSticker = Prefs.animatedAs(this) == Prefs.AS_STICKER
         val prepared = Outbox.fittedBytes(this)
         section(
-            "Animated stickers",
+            R.drawable.ic_play, Topic.FIT, "Animated stickers",
             choiceRow("Send as", forms, formLabels, formNotes, Prefs.animatedAs(this)) { Prefs.setAnimatedAs(this, it) },
             switchRow(
                 "Fit stickers to WhatsApp's rules",
@@ -344,7 +357,7 @@ class SettingsActivity : AppCompatActivity() {
         val packsOn = Prefs.packsUri(this) != null
         val savedOn = Prefs.savedUri(this) != null
         section(
-            "Your stickers",
+            R.drawable.ic_folder, Topic.GROUPS, "Your stickers",
             row(
                 "Stickers from your chats",
                 if (folder) "$chats stickers you've sent or received. Tap to choose a different folder." else "Not chosen yet. Tap to choose the “WhatsApp Stickers” folder.",
@@ -460,7 +473,7 @@ class SettingsActivity : AppCompatActivity() {
         val own = OwnPacks.all(this)
         if (own.isNotEmpty()) {
             section(
-                "WhatsApp packs you made",
+            R.drawable.ic_library_add, Topic.PACK, "WhatsApp packs you made",
                 *own.map { p ->
                     row(p.name, "${p.stickers.size} stickers, ${megabytes(OwnPacks.bytes(this, p.id))}. Tap to add it to WhatsApp again or delete it.") { packTapped(p) }
                 }.toTypedArray(),
@@ -470,7 +483,7 @@ class SettingsActivity : AppCompatActivity() {
         val last = Prefs.lastSend(this)
         if (last.isNotBlank()) {
             section(
-                "If a sticker arrived looking wrong",
+            R.drawable.ic_help, null, "If a sticker arrived looking wrong",
                 row("What was sent last", "$last\n\nTap to copy.") {
                     (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Last send", last))
                     Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show()
@@ -478,10 +491,10 @@ class SettingsActivity : AppCompatActivity() {
             )
         }
         section(
-            "Ads",
+            R.drawable.ic_bolt, null, "Ads",
             switchRow(
                 "Show ads",
-                "Optional. One in your sticker list and one at the end of the Sounds tab. Never in chats, the sticker keyboard or the search sheet.",
+                "Optional. Now and then among your stickers and in the Sounds tab. Never in chats, the sticker keyboard, the search sheet or search results.",
                 Prefs.adsOn(this),
                 rebuild = true,
             ) { Ads.turn(this, it) },
@@ -491,21 +504,16 @@ class SettingsActivity : AppCompatActivity() {
                 null
             },
         )
+        val support = layoutInflater.inflate(R.layout.view_support, column, false)
+        SupportCard(this, support, onUse = { Prefs.setStarAsked(this, true) })
+        column.addView(support, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(28) })
         section(
-            "Help others find Sticker Search",
-            row("Rate on Google Play", "Tell people what you think of it.") {
-                Prefs.setStarAsked(this, true)
-                Links.rate(this)
-            },
-            row("Star on GitHub", "Sticker Search is free and open source. Have a look at how it works.") {
-                Prefs.setStarAsked(this, true)
-                Links.star(this)
-            },
+            R.drawable.ic_heart, null, "Tell others, or tell me",
             row("Share the app", "Send a friend the link.") { Links.share(this) },
             row("Report a problem", "Or ask for something you miss, on GitHub.") { Links.report(this) },
         )
         section(
-            "Privacy",
+            R.drawable.ic_lock, null, "Privacy",
             row(
                 "Your stickers stay on this phone",
                 "Your stickers, the words and faces found in them, your tags and what you search for are all kept here and nowhere else.",
@@ -631,12 +639,37 @@ class SettingsActivity : AppCompatActivity() {
 
     // ---- rows ----
 
-    private fun section(title: String, vararg rows: View?) {
-        column.addView(
+    /** A group of rows under its name, with an "i" where there is a demo of what they are about. */
+    private fun section(icon: Int, help: Topic?, title: String, vararg rows: View?) {
+        val heading = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(44)
+        }
+        heading.addView(
+            ImageView(this).apply {
+                setImageResource(icon)
+                setColorFilter(color(com.google.android.material.R.attr.colorOnPrimaryContainer))
+                setBackgroundResource(R.drawable.bg_icon_circle)
+                setPadding(dp(7), dp(7), dp(7), dp(7))
+            },
+            LinearLayout.LayoutParams(dp(34), dp(34)),
+        )
+        heading.addView(
             TextView(this).apply {
                 text = title
                 setTextAppearance(R.style.TextAppearance_App_Section)
-                setPadding(dp(8), dp(24), dp(8), dp(8))
+                ViewCompat.setAccessibilityHeading(this, true)
+            },
+            LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { marginStart = dp(12) },
+        )
+        if (help != null) heading.addView(HelpSheet.button(this, help), LinearLayout.LayoutParams(dp(44), dp(44)))
+        column.addView(
+            heading,
+            LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply {
+                topMargin = dp(24)
+                bottomMargin = dp(8)
+                marginStart = dp(4)
             },
         )
         val inner = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }

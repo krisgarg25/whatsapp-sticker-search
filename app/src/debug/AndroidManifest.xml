@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Lays the help demos out frame by frame, for checking them. Debug builds only. -->
+        <activity
+            android:name="app.stickerfind.ui.help.SceneBoard"
+            android:exported="true"
+            android:theme="@style/Theme.StickerSearch" />
+    </application>
+</manifest>

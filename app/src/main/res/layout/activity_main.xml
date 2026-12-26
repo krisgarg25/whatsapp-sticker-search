@@ -7,11 +7,19 @@
     android:background="?attr/colorSurface"
     android:orientation="vertical">
 
-    <!-- Brand bar: who we are, how the library is doing, and the two ways out of this screen. -->
+    <!-- The teal band: who we are, how the library is doing, the two ways out, and the search box. -->
+    <LinearLayout
+        android:id="@+id/head"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header"
+        android:orientation="vertical">
+
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
+        android:minHeight="68dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -31,10 +39,14 @@
             android:orientation="vertical">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/app_name"
-                android:textAppearance="@style/TextAppearance.App.Brand" />
+                android:textAppearance="@style/TextAppearance.App.Brand"
+                android:textColor="@color/on_header"
+                android:textSize="22sp" />
 
             <TextView
                 android:id="@+id/status"
@@ -43,12 +55,12 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="?attr/colorOnSurfaceVariant" />
+                android:textColor="@color/on_header_dim" />
         </LinearLayout>
 
         <Button
             android:id="@+id/help"
-            style="@style/Widget.App.IconButton"
+            style="@style/Widget.App.HeaderButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@string/how_to_use"
@@ -57,7 +69,7 @@
 
         <Button
             android:id="@+id/settings"
-            style="@style/Widget.App.IconButton"
+            style="@style/Widget.App.HeaderButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@string/settings"
@@ -71,8 +83,67 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
         android:visibility="gone"
+        app:indicatorColor="@color/sun"
+        app:trackColor="#33FFFFFF"
         app:trackCornerRadius="2dp" />
+
+        <LinearLayout
+            android:id="@+id/searchBar"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_header_field"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="4dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_search"
+                app:tint="?attr/colorOnSurfaceVariant" />
+
+            <EditText
+                android:id="@+id/search"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/search_hint"
+                android:imeOptions="actionSearch|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="12dp"
+                android:paddingEnd="8dp"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColorHint="?attr/colorOnSurfaceVariant" />
+
+            <ImageButton
+                android:id="@+id/searchClear"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/clear_search"
+                android:src="@drawable/ic_close"
+                android:visibility="gone"
+                app:tint="?attr/colorOnSurfaceVariant" />
+
+            <!-- What can be typed here; gives way to the cross while there is something to clear. -->
+            <ImageView
+                android:id="@+id/searchInfo"
+                android:layout_width="44dp"
+                android:layout_height="44dp" />
+        </LinearLayout>
+    </LinearLayout>
 
     <!-- Welcome: the whole screen until there is a sticker folder to read. -->
     <ScrollView
@@ -91,6 +162,13 @@
             android:paddingTop="24dp"
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
+
+            <!-- What it is all about, before a word is read. -->
+            <app.stickerfind.ui.StickerFan
+                android:id="@+id/welcomeArt"
+                android:layout_width="match_parent"
+                android:layout_height="148dp"
+                android:layout_marginBottom="20dp" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -313,54 +391,6 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <LinearLayout
-            android:id="@+id/searchBar"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/bg_search"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="4dp">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_search"
-                app:tint="?attr/colorOnSurfaceVariant" />
-
-            <EditText
-                android:id="@+id/search"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@null"
-                android:hint="@string/search_hint"
-                android:imeOptions="actionSearch|flagNoExtractUi"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:maxLines="1"
-                android:paddingStart="12dp"
-                android:paddingEnd="8dp"
-                android:textAppearance="?attr/textAppearanceBodyLarge"
-                android:textColorHint="?attr/colorOnSurfaceVariant" />
-
-            <ImageButton
-                android:id="@+id/searchClear"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/clear_search"
-                android:src="@drawable/ic_close"
-                android:visibility="gone"
-                app:tint="?attr/colorOnSurfaceVariant" />
-        </LinearLayout>
-
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -381,6 +411,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:paddingTop="12dp"
                     app:layout_scrollFlags="scroll">
 
                     <com.google.android.material.card.MaterialCardView
@@ -414,6 +445,11 @@
                                     android:layout_weight="1"
                                     android:text="@string/setup_title"
                                     android:textAppearance="@style/TextAppearance.App.CardTitle" />
+
+                                <ImageView
+                                    android:id="@+id/setupInfo"
+                                    android:layout_width="44dp"
+                                    android:layout_height="40dp" />
 
                                 <TextView
                                     android:id="@+id/setupCount"
@@ -532,7 +568,7 @@
                         android:layout_marginEnd="16dp"
                         android:layout_marginBottom="12dp"
                         android:visibility="gone"
-                        app:cardBackgroundColor="?attr/colorSecondaryContainer">
+                        app:cardBackgroundColor="?attr/colorSurfaceContainerLow">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -540,20 +576,20 @@
                             android:gravity="center_vertical"
                             android:minHeight="72dp"
                             android:orientation="horizontal"
-                            android:paddingStart="16dp"
+                            android:paddingStart="10dp"
                             android:paddingEnd="4dp">
 
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:importantForAccessibility="no"
-                                android:src="@drawable/ic_bolt"
-                                app:tint="?attr/colorOnSecondaryContainer" />
+                            <app.stickerfind.ui.help.DemoView
+                                android:id="@+id/guideCardDemo"
+                                android:layout_width="124dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginBottom="10dp" />
 
                             <LinearLayout
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="16dp"
+                                android:layout_marginStart="14dp"
                                 android:layout_weight="1"
                                 android:orientation="vertical"
                                 android:paddingTop="12dp"
@@ -563,15 +599,14 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:text="@string/guide_card_title"
-                                    android:textAppearance="?attr/textAppearanceTitleSmall"
-                                    android:textColor="?attr/colorOnSecondaryContainer" />
+                                    android:textAppearance="@style/TextAppearance.App.CardTitle" />
 
                                 <TextView
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:text="@string/guide_card_body"
                                     android:textAppearance="?attr/textAppearanceBodySmall"
-                                    android:textColor="?attr/colorOnSecondaryContainer" />
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
                             </LinearLayout>
 
                             <ImageButton
@@ -581,94 +616,20 @@
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:contentDescription="@string/close"
                                 android:src="@drawable/ic_close"
-                                app:tint="?attr/colorOnSecondaryContainer" />
+                                app:tint="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
                     <!-- Asked once, of people who have sent a good few stickers. -->
-                    <com.google.android.material.card.MaterialCardView
+                    <include
                         android:id="@+id/starCard"
-                        style="@style/Widget.App.Card"
+                        layout="@layout/view_support"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
-                        android:layout_marginBottom="12dp"
-                        android:visibility="gone"
-                        app:cardBackgroundColor="?attr/colorSecondaryContainer">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="4dp"
-                            android:paddingBottom="12dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="24dp"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_star"
-                                    app:tint="?attr/colorOnSecondaryContainer" />
-
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="16dp"
-                                    android:layout_weight="1"
-                                    android:text="@string/star_title"
-                                    android:textAppearance="?attr/textAppearanceTitleSmall"
-                                    android:textColor="?attr/colorOnSecondaryContainer" />
-
-                                <ImageButton
-                                    android:id="@+id/starDismiss"
-                                    android:layout_width="48dp"
-                                    android:layout_height="48dp"
-                                    android:background="?attr/selectableItemBackgroundBorderless"
-                                    android:contentDescription="@string/close"
-                                    android:src="@drawable/ic_close"
-                                    app:tint="?attr/colorOnSecondaryContainer" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="40dp"
-                                android:layout_marginEnd="12dp"
-                                android:text="@string/star_body"
-                                android:textAppearance="?attr/textAppearanceBodySmall"
-                                android:textColor="?attr/colorOnSecondaryContainer" />
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="40dp"
-                                android:layout_marginTop="8dp"
-                                android:orientation="horizontal">
-
-                                <Button
-                                    android:id="@+id/starRate"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/star_rate" />
-
-                                <Button
-                                    android:id="@+id/starGithub"
-                                    style="@style/Widget.Material3.Button.TextButton"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="4dp"
-                                    android:text="@string/star_github" />
-                            </LinearLayout>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
+                        android:layout_marginBottom="16dp"
+                        android:visibility="gone" />
 
                     <!-- One face per person found; tap to see their stickers, hold to give them a name. -->
                     <LinearLayout
@@ -681,17 +642,27 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:baselineAligned="true"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:paddingStart="20dp"
                             android:paddingEnd="20dp">
 
                             <TextView
-                                android:layout_width="0dp"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
+                                android:accessibilityHeading="true"
                                 android:text="@string/people"
                                 android:textAppearance="@style/TextAppearance.App.Section" />
+
+                            <ImageView
+                                android:id="@+id/peopleInfo"
+                                android:layout_width="44dp"
+                                android:layout_height="40dp" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -716,7 +687,7 @@
                 <HorizontalScrollView
                     android:id="@+id/filterScroll"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="52dp"
                     android:clipToPadding="false"
                     android:paddingStart="16dp"
                     android:paddingEnd="10dp"
@@ -796,27 +767,24 @@
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:paddingStart="40dp"
-                    android:paddingTop="40dp"
+                    android:paddingTop="28dp"
                     android:paddingEnd="40dp"
                     android:paddingBottom="24dp"
                     android:visibility="gone">
 
                     <ImageView
                         android:id="@+id/emptyIcon"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:background="@drawable/bg_icon_circle"
-                        android:importantForAccessibility="no"
-                        android:padding="18dp"
-                        app:tint="?attr/colorOnPrimaryContainer" />
+                        android:layout_width="132dp"
+                        android:layout_height="132dp"
+                        android:importantForAccessibility="no" />
 
                     <TextView
                         android:id="@+id/emptyTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="12dp"
                         android:gravity="center"
-                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+                        android:textAppearance="@style/TextAppearance.App.CardTitle" />
 
                     <TextView
                         android:id="@+id/emptyBody"
@@ -904,11 +872,11 @@
                     android:paddingStart="8dp"
                     android:paddingEnd="8dp"
                     android:text="@string/send"
-                    android:textColor="?attr/colorOnSurface"
-                    app:backgroundTint="?attr/colorPrimaryInverse"
+                    android:textColor="@color/on_sun"
+                    app:backgroundTint="@color/sun"
                     app:icon="@drawable/ic_send"
                     app:iconPadding="6dp"
-                    app:iconTint="?attr/colorOnSurface" />
+                    app:iconTint="@color/on_sun" />
 
                 <Button
                     android:id="@+id/selectionPack"
@@ -921,11 +889,11 @@
                     android:paddingStart="8dp"
                     android:paddingEnd="8dp"
                     android:text="@string/make_pack"
-                    android:textColor="?attr/colorOnSurface"
-                    app:backgroundTint="?attr/colorPrimaryInverse"
+                    android:textColor="@color/on_sun"
+                    app:backgroundTint="@color/sun"
                     app:icon="@drawable/ic_library_add"
                     app:iconPadding="6dp"
-                    app:iconTint="?attr/colorOnSurface" />
+                    app:iconTint="@color/on_sun" />
 
                 <Button
                     android:id="@+id/selectionTag"
@@ -938,11 +906,11 @@
                     android:paddingStart="8dp"
                     android:paddingEnd="8dp"
                     android:text="@string/add_tag_short"
-                    android:textColor="?attr/colorOnSurface"
-                    app:backgroundTint="?attr/colorPrimaryInverse"
+                    android:textColor="@color/on_sun"
+                    app:backgroundTint="@color/sun"
                     app:icon="@drawable/ic_tag"
                     app:iconPadding="6dp"
-                    app:iconTint="?attr/colorOnSurface" />
+                    app:iconTint="@color/on_sun" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
@@ -954,8 +922,10 @@
         android:id="@+id/tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorSurfaceContainer"
+        android:background="?attr/colorSurfaceContainerLow"
         android:visibility="gone"
+        app:itemActiveIndicatorStyle="@style/Widget.App.TabIndicator"
+        app:itemIconTint="@color/tab_icon"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/main_tabs" />
 </LinearLayout>

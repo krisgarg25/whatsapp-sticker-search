@@ -69,9 +69,9 @@
     <string name="reading_body">They appear here as each one is read. It all happens on this phone; nothing is uploaded. You can leave the app; it carries on.</string>
 
     <!-- Main screen -->
-    <string name="guide_card_title">How to send a sticker</string>
-    <string name="guide_card_body">Three ways to open your stickers inside WhatsApp</string>
-    <string name="search_hint">Search words, tags, what it shows</string>
+    <string name="guide_card_title">See how it works</string>
+    <string name="guide_card_body">Short demos of everything it can do</string>
+    <string name="search_hint">Search your stickers</string>
     <string name="clear_search">Clear search</string>
     <string name="people">People</string>
     <string name="people_hint">Tap to filter · hold to name</string>
@@ -131,18 +131,8 @@
     <string name="animated">Animated</string>
 
     <!-- How to use -->
-    <string name="guide_title">How to send a sticker</string>
-    <string name="guide_intro">Open your stickers from inside a WhatsApp chat, any of these ways.</string>
-    <string name="guide_button_title">Tap the round button</string>
-    <string name="guide_button_body">It floats above your keyboard in WhatsApp. Tap it, search with your own keyboard, then tap a sticker. Your stickers stay open so you can send more; tap the message box to type again. Hold the button to go straight to them.</string>
-    <string name="guide_button_needs">Needs the helper. Tap to turn it on.</string>
-    <string name="guide_button_hidden">The button is hidden. Tap to show it in Settings.</string>
-    <string name="guide_select_title">Select a word</string>
-    <string name="guide_select_body">Type a word in the chat, select it and choose “Find sticker” (it may be under ⋮). The word is replaced by the sticker you pick. Works with any keyboard.</string>
-    <string name="guide_keyboard_title">Switch to the sticker keyboard</string>
-    <string name="guide_keyboard_body">Use the globe or keyboard key to switch, then search and tap. Hold a sticker to tag it.</string>
-    <string name="guide_words_title">Shortcut words</string>
-    <string name="guide_words_body">“all”, a group such as “animals”, “people” or “gifs”, or a name you have given someone, opens that whole group.</string>
+    <string name="guide_title">How to use</string>
+    <string name="guide_button_show">Show the round button</string>
     <string name="try_title">Try it here first</string>
     <string name="try_body">This box takes stickers the same way WhatsApp’s message box does.</string>
     <string name="try_hint">Type a word, then select it</string>
@@ -176,8 +166,8 @@
     <!-- Ads. The question is asked once; the switch is in Settings. AdMob forbids asking people to look at or tap ads to help out. -->
     <string name="ads_title">Are ads OK with you?</string>
     <string name="ads_intro">Ads are optional. Sticker Search is free either way, and everything in it works the same.</string>
-    <string name="ads_where_title">Two quiet places</string>
-    <string name="ads_where_body">One ad in your sticker list, after the first few rows, and one at the end of the Sounds tab. Still pictures only.</string>
+    <string name="ads_where_title">Now and then, while you browse</string>
+    <string name="ads_where_body">Between your stickers, about two screens apart, and in the Sounds tab. Still pictures only, never in search results.</string>
     <string name="ads_never_title">Never in your chats</string>
     <string name="ads_never_body">Not in WhatsApp, not in the sticker keyboard or the search sheet, and nothing that covers the screen.</string>
     <string name="ads_data_title">What Google gets</string>
@@ -190,9 +180,12 @@
     <string name="ad_icon">Advertiser’s icon</string>
 
     <!-- Shown once, to people who have sent a good few stickers -->
-    <string name="star_title">Help others find Sticker Search</string>
-    <string name="star_body">It’s made by one person and open source. A rating or a star is how new people come across it.</string>
-    <string name="star_rate">Rate it</string>
-    <string name="star_github">Star on GitHub</string>
+    <string name="star_title">Made by one person, free for everyone</string>
+    <string name="star_body">A rating or a star is how others find it.</string>
+    <string name="star_rate">Rate on\nGoogle Play</string>
+    <string name="star_github">Star on\nGitHub</string>
     <string name="share_text">Sticker Search finds any WhatsApp sticker by its words, what it shows or who’s in it: %1$s</string>
+    <string name="details_share">Share</string>
+    <string name="details_also">Also found by: %1$s</string>
+    <string name="details_tags">Your tags</string>
 </resources>

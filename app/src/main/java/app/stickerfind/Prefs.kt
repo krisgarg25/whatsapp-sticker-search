@@ -172,13 +172,19 @@ object Prefs {
 
     fun setPackTaken(ctx: Context, id: String, version: String) = prefs(ctx).edit().putString("pack_taken_$id", version).apply()
 
-    /** Whether the user has answered the question about ads. Until then there are none. */
-    fun adsAsked(ctx: Context) = prefs(ctx).contains("ads")
+    /**
+     * What the question about ads promised when it was answered. In 0.6 it was one ad in the sticker
+     * list; since 0.7 they come now and then, so a yes from before is asked for once more. A no stays a no.
+     */
+    private const val ADS_TERMS = 2
+
+    /** Whether the user has answered the question about ads as it is asked now. Until they first do, there are none. */
+    fun adsAsked(ctx: Context) = prefs(ctx).contains("ads") && (!adsOn(ctx) || prefs(ctx).getInt("ads_terms", 1) >= ADS_TERMS)
 
     /** The user said yes to ads. Off unless they did. */
     fun adsOn(ctx: Context) = prefs(ctx).getBoolean("ads", false)
 
-    fun setAdsOn(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("ads", on).apply()
+    fun setAdsOn(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("ads", on).putInt("ads_terms", ADS_TERMS).apply()
 
     /** The card asking for a star or a rating has been used or closed. It is shown once, ever. */
     fun starAsked(ctx: Context) = prefs(ctx).getBoolean("star_asked", false)

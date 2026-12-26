@@ -2,9 +2,27 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
-## 0.6.1 — The button waits for the keyboard (not released yet)
+## 0.7 — A new look, and a guide you can watch (not released yet)
 
-- Fixed: on some phones the round button first showed up over the keys while the keyboard was still sliding in, then climbed to its place. It now appears once, where it belongs.
+**The look**
+
+- **New: the app looks like its stickers.** Teal and cream with a sunny yellow, livelier titles, mint tiles that let stickers stand out, and sticker art where there used to be empty screens. By day and by night.
+- **Groups show what is in them:** each has a small picture of its first sticker.
+- **A sticker opens larger,** with Send, Share and Add a sound right under it, and what the app knows about it below.
+- **Rating the app or starring it on GitHub** has a card worth looking at, in Settings any time.
+
+**The guide**
+
+- **New: “i” buttons.** Next to a feature, one opens a short moving demo of it, three steps and, where there is something to switch on, the button for that.
+- **How to use is new:** the ways to send from a chat play on a small phone, with a box to try them. Below it is a card for each thing the app can do, and quick answers for when something isn’t right.
+
+**Ads, for those who said yes**
+
+- They now come now and then in the sticker list, about two screens apart, instead of once, and also in long groups and the Sounds tab. Never in search results, the sticker keyboard, the search sheet or a chat. If you said yes before, the app asks again; if you said no, nothing changes.
+
+**Fixed**
+
+- On some phones the round button first showed up over the keys while the keyboard was still sliding in, then climbed to its place. It now appears once, where it belongs.
 
 ## 0.6 — A smoother button, and optional ads (26 December 2026)
 

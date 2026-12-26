@@ -1,14 +1,39 @@
 package app.stickerfind.ads
 
-/** Where the one ad goes in the sticker grid, and when it is time for another. */
+/**
+ * Where ads go in a grid of stickers, and when it is time for another. The first comes after
+ * [ROWS] full rows, then one every [EVERY]: about two screens of stickers for each ad.
+ *
+ * Places are counted in "spots" from 0. Positions are the grid's own, in which a placed ad takes
+ * up one as well.
+ */
 object AdSpot {
-    /** Full rows of stickers before it: about a screenful, so it is met by scrolling, never on opening. */
+    /** Full rows before the first: about a screenful, so it is met by scrolling, never on opening. */
     const val ROWS = 6
 
-    /** The ad's position in a grid of [stickers] in [columns], or -1 for a list too short to interrupt. */
-    fun of(stickers: Int, columns: Int): Int {
-        val at = ROWS * columns
-        return if (stickers >= at) at else -1
+    /** Full rows between one ad and the next. */
+    const val EVERY = 10
+
+    /** How many ads a list of [stickers] in [columns] has room for. None may be the last thing in it. */
+    fun spots(stickers: Int, columns: Int): Int {
+        val first = ROWS * columns
+        return if (stickers <= first) 0 else 1 + (stickers - first - 1) / (EVERY * columns)
+    }
+
+    /** The grid position of spot number [spot]. */
+    fun position(spot: Int, columns: Int) = ROWS * columns + spot * (EVERY * columns + 1)
+
+    /** Which of the first [placed] spots is at [position], or -1 for a sticker. */
+    fun spotAt(position: Int, placed: Int, columns: Int): Int {
+        val past = position - ROWS * columns
+        val step = EVERY * columns + 1
+        return if (past >= 0 && past % step == 0 && past / step < placed) past / step else -1
+    }
+
+    /** How many of the first [placed] ads stand before [position]. */
+    fun before(position: Int, placed: Int, columns: Int): Int {
+        val past = position - ROWS * columns
+        return if (past <= 0) 0 else minOf(placed, 1 + (past - 1) / (EVERY * columns + 1))
     }
 
     /**

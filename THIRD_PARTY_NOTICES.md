@@ -31,6 +31,7 @@ Apple's own repository and model pages now list the MobileCLIP checkpoints under
 | --- | --- | --- |
 | [ML Kit](https://developers.google.com/ml-kit) text recognition (Latin, Devanagari) and face detection | Reading text, finding faces | [ML Kit Terms of Service](https://developers.google.com/ml-kit/terms) |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Running the models above | MIT |
+| [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) | The letters of the app’s titles | [SIL Open Font License 1.1](licenses/OFL-bricolage-grotesque.txt) |
 | [Google Mobile Ads SDK](https://developers.google.com/admob/android/next-gen/quick-start) and [User Messaging Platform](https://developers.google.com/admob/android/privacy) | Ads, for people who say yes, and Google's consent form | [Android SDK licence](https://developer.android.com/studio/terms.html), with [Google's AdMob policies](https://support.google.com/admob/answer/6128543) |
 | [AndroidX](https://developer.android.com/jetpack/androidx) and [Material Components for Android](https://github.com/material-components/material-components-android) | App framework and UI | Apache 2.0 |
 | [Kotlin](https://github.com/JetBrains/kotlin) and [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) | Language and concurrency | Apache 2.0 |

@@ -11,7 +11,7 @@
     <color name="icon_background">#1F7A6D</color>
 
     <!-- A mid-tone behind every sticker, so white lettering shows up as well as black does. -->
-    <color name="tile">#C5CDCA</color>
+    <color name="tile">#BAD4CB</color>
 
     <color name="primary">#1A6B5E</color>
     <color name="on_primary">#FFFFFF</color>
@@ -21,43 +21,54 @@
 
     <color name="secondary">#4A635D</color>
     <color name="on_secondary">#FFFFFF</color>
-    <color name="secondary_container">#D3EBE4</color>
+    <color name="secondary_container">#D3EDE5</color>
     <color name="on_secondary_container">#06201B</color>
 
     <!-- The warm accent: things still to do, and things worth a second look. -->
-    <color name="tertiary">#96492B</color>
+    <color name="tertiary">#7A5800</color>
     <color name="on_tertiary">#FFFFFF</color>
-    <color name="tertiary_container">#FFDBCF</color>
-    <color name="on_tertiary_container">#380D00</color>
+    <color name="tertiary_container">#FFCB3D</color>
+    <color name="on_tertiary_container">#2B1F00</color>
 
     <color name="error">#BA1A1A</color>
     <color name="on_error">#FFFFFF</color>
     <color name="error_container">#FFDAD6</color>
     <color name="on_error_container">#410002</color>
 
-    <color name="surface">#F6FAF8</color>
-    <color name="on_surface">#171D1B</color>
-    <color name="surface_variant">#DAE5E1</color>
-    <color name="on_surface_variant">#3F4946</color>
-    <color name="outline">#6F7976</color>
-    <color name="outline_variant">#BEC9C5</color>
-    <color name="surface_dim">#D6DBD9</color>
-    <color name="surface_bright">#F6FAF8</color>
-    <color name="surface_container_lowest">#FFFFFF</color>
-    <color name="surface_container_low">#EFF4F2</color>
-    <color name="surface_container">#E9EFEC</color>
-    <color name="surface_container_high">#E3E9E6</color>
-    <color name="surface_container_highest">#DDE4E1</color>
-    <color name="inverse_surface">#2B3230</color>
-    <color name="inverse_on_surface">#ECF2EF</color>
+    <color name="surface">#F8F2E6</color>
+    <color name="on_surface">#14312B</color>
+    <color name="surface_variant">#E9DFCB</color>
+    <color name="on_surface_variant">#4C5D57</color>
+    <color name="outline">#7F8D85</color>
+    <color name="outline_variant">#DDD2BC</color>
+    <color name="surface_dim">#E3D9C5</color>
+    <color name="surface_bright">#FFFDF8</color>
+    <color name="surface_container_lowest">#FFFDF8</color>
+    <color name="surface_container_low">#FFFBF3</color>
+    <color name="surface_container">#F2EADA</color>
+    <color name="surface_container_high">#EDE4D2</color>
+    <color name="surface_container_highest">#E6DCC8</color>
+    <color name="inverse_surface">#14312B</color>
+    <color name="inverse_on_surface">#F5EEE0</color>
 
     <!-- The sticker keyboard, which is drawn outside any activity theme. -->
-    <color name="ime_background">#E3E9E6</color>
-    <color name="ime_key">#FFFFFF</color>
-    <color name="ime_key_special">#CBD4D0</color>
-    <color name="ime_key_pressed">#B5BFBB</color>
-    <color name="ime_text">#171D1B</color>
-    <color name="ime_dim">#66706D</color>
+    <color name="ime_background">#EFE7D8</color>
+    <color name="ime_key">#FFFDF8</color>
+    <color name="ime_key_special">#DDD3C0</color>
+    <color name="ime_key_pressed">#CCC1AA</color>
+    <color name="ime_text">#14312B</color>
+    <color name="ime_dim">#5F6E68</color>
+
+    <!-- The band across the top of the app, and what is written on it. -->
+    <color name="header">#1F7A6D</color>
+    <color name="on_header">#FFFDF8</color>
+    <color name="on_header_dim">#D5EDE6</color>
+    <color name="header_field">#FFFDF8</color>
+
+    <!-- The sunny yellow of the store page and the website: for things worth a smile. The same by day and by night. -->
+    <color name="sun">#FFCB3D</color>
+    <color name="sun_deep">#F2B71C</color>
+    <color name="on_sun">#14312B</color>
 
     <bool name="light_system_bars">true</bool>
 </resources>

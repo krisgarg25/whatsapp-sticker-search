@@ -26,6 +26,8 @@ import app.stickerfind.data.Repo
 import app.stickerfind.pack.PackRules
 import app.stickerfind.pack.Packs
 import app.stickerfind.sound.Playback
+import app.stickerfind.ui.help.HelpSheet
+import app.stickerfind.ui.help.Topic
 import java.io.File
 
 /**
@@ -54,7 +56,9 @@ class SoundTab(
     private val readyBox: LinearLayout = root.findViewById(R.id.readyPacks)
     private val ready = ArrayList<ReadyPackCard>()
     private val adBox: FrameLayout = root.findViewById(R.id.soundsAd)
-    private var adCard: AdCard? = null
+    private val adMid: FrameLayout = root.findViewById(R.id.soundsAdMid)
+    private val adCards = HashMap<FrameLayout, AdCard>()
+    private val page = root as androidx.core.widget.NestedScrollView
 
     init {
         mineAdd.setOnClickListener {
@@ -70,6 +74,9 @@ class SoundTab(
         }
         root.findViewById<View>(R.id.makeSound).setOnClickListener { onMake() }
         chatCard.setOnClickListener { onShowChatSounds() }
+        HelpSheet.wire(activity, root.findViewById(R.id.soundsInfo), Topic.SOUND, Ui.color(activity, com.google.android.material.R.attr.colorOnPrimaryContainer))
+        HelpSheet.wire(activity, root.findViewById(R.id.madeInfo), Topic.SOUND)
+        page.setOnScrollChangeListener { _: android.view.View, _: Int, _: Int, _: Int, _: Int -> if (adMid.visibility == View.GONE) renderMid() }
         val columns = maxOf(2, (activity.resources.configuration.screenWidthDp - 32) / 150)
         grid.layoutManager = GridLayoutManager(activity, columns)
         grid.adapter = adapter
@@ -94,21 +101,33 @@ class SoundTab(
         if (made.isNotEmpty() && made != checkedFor) checkWhatsApp()
     }
 
-    /** The ad at the very end. It has nothing under it to push along, so it can come in whenever it is ready. */
+    /** The end of the page always has room for one; the middle only when there is plenty of the user's own below it. */
+    fun adSpots() = if (MadeRepo.all.size >= ENOUGH_MADE) 2 else 1
+
+    /** The one at the very end has nothing under it to push along, so it can come in whenever it is ready. */
     fun renderAd() {
-        val ad = Ads.at(activity, Ads.Place.SOUNDS)
+        put(adBox, Ads.at(activity, Ads.Place.SOUNDS, 0))
+        renderMid()
+    }
+
+    /** The one in the middle comes in only while its place is out of sight, so nothing moves under a finger. */
+    private fun renderMid() {
+        val ad = if (adSpots() > 1) Ads.at(activity, Ads.Place.SOUNDS, 1) else null
+        val below = readyBox.bottom >= page.scrollY + page.height
+        val above = readyBox.bottom < page.scrollY
+        if (ad == null || adMid.visibility == View.VISIBLE || below || above) put(adMid, ad)
+    }
+
+    private fun put(place: FrameLayout, ad: com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd?) {
         if (ad == null) {
-            adBox.removeAllViews()
-            adCard = null
-            adBox.visibility = View.GONE
+            place.removeAllViews()
+            adCards.remove(place)
+            place.visibility = View.GONE
             return
         }
-        val card = adCard ?: AdCard(activity, adBox).also {
-            adCard = it
-            adBox.addView(it.view)
-        }
+        val card = adCards.getOrPut(place) { AdCard(activity, place).also { place.addView(it.view) } }
         card.show(ad)
-        adBox.visibility = View.VISIBLE
+        place.visibility = View.VISIBLE
     }
 
     /** Asks WhatsApp which of the packs it has; one may have been added or removed there since. */
@@ -157,6 +176,11 @@ class SoundTab(
     }
 
     private fun dp(v: Int) = Ui.dp(activity, v)
+
+    private companion object {
+        /** Sounds made here before a second ad has room above them. */
+        const val ENOUGH_MADE = 4
+    }
 
     private inner class MadeAdapter : RecyclerView.Adapter<MadeAdapter.Holder>() {
         private var items: List<Made> = emptyList()

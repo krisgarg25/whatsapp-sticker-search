@@ -192,6 +192,10 @@ class StickerIme : InputMethodService() {
 
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
+        // Android's own two buttons under the keys: dark on the light keyboard, light on the dark one.
+        window?.window?.let {
+            androidx.core.view.WindowInsetsControllerCompat(it, it.decorView).isAppearanceLightNavigationBars = resources.getBoolean(R.bool.light_system_bars)
+        }
         // Here only to deliver a sticker picked in the sheet: no need to set the keyboard up.
         if (handingOff || takeHandoff(info) || Handoff.waiting) {
             showCover(true)

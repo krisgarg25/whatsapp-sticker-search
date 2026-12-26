@@ -48,10 +48,52 @@ object Ui {
         setTextColor(color(ctx, if (on) com.google.android.material.R.attr.colorOnPrimary else com.google.android.material.R.attr.colorOnSurfaceVariant))
         background = rounded(
             color(ctx, if (on) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorSurfaceContainerHigh),
-            dp(ctx, 18),
+            dp(ctx, 20),
         )
         isSelected = on
         setOnClickListener { onClick() }
+    }
+
+    /** A filter pill with a small [picture] of what it leads to. */
+    fun pictureChip(ctx: Context, label: String, on: Boolean, picture: String?, onClick: () -> Unit): View {
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = rounded(color(ctx, if (on) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorSurfaceContainerLow), dp(ctx, 20))
+            foreground = android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x22808080),
+                null,
+                rounded(android.graphics.Color.WHITE, dp(ctx, 20)),
+            )
+            isSelected = on
+            contentDescription = label
+            setPadding(dp(ctx, if (picture == null) 18 else 6), 0, dp(ctx, 16), 0)
+            setOnClickListener { onClick() }
+        }
+        if (picture != null) {
+            row.addView(
+                android.widget.ImageView(ctx).apply {
+                    scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+                    setPadding(dp(ctx, 3), dp(ctx, 3), dp(ctx, 3), dp(ctx, 3))
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(ctx.getColor(R.color.tile))
+                    }
+                    app.stickerfind.Thumbs.into(this, picture, dp(ctx, 28))
+                },
+                LinearLayout.LayoutParams(dp(ctx, 30), dp(ctx, 30)).apply { marginEnd = dp(ctx, 8) },
+            )
+        }
+        row.addView(
+            TextView(ctx).apply {
+                text = label
+                maxLines = 1
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                setTextColor(color(ctx, if (on) com.google.android.material.R.attr.colorOnPrimary else com.google.android.material.R.attr.colorOnSurface))
+            },
+        )
+        return row
     }
 
     /**
@@ -74,7 +116,7 @@ object Ui {
     fun tileRipple(ctx: Context) = android.graphics.drawable.RippleDrawable(
         android.content.res.ColorStateList.valueOf(color(ctx, com.google.android.material.R.attr.colorOnSurface) and 0x00FFFFFF or 0x29000000),
         null,
-        rounded(android.graphics.Color.WHITE, dp(ctx, 16)),
+        rounded(android.graphics.Color.WHITE, dp(ctx, 20)),
     )
 
     fun soundBadgeParams(ctx: Context) = FrameLayout.LayoutParams(dp(ctx, 20), dp(ctx, 20)).apply {

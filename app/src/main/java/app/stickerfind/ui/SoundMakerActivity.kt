@@ -150,10 +150,14 @@ class SoundMakerActivity : AppCompatActivity() {
         MadeRepo.init(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_sound_maker)
+        val head = findViewById<View>(R.id.head)
+        androidx.core.view.WindowInsetsControllerCompat(window, head).isAppearanceLightStatusBars = false
+        app.stickerfind.ui.help.HelpSheet.wire(this, findViewById(R.id.makerInfo), app.stickerfind.ui.help.Topic.SOUND, getColor(R.color.on_header))
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root)) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            head.setPadding(head.paddingLeft, bars.top, head.paddingRight, head.paddingBottom)
+            v.setPadding(bars.left, 0, bars.right, maxOf(bars.bottom, ime.bottom))
             WindowInsetsCompat.CONSUMED
         }
 

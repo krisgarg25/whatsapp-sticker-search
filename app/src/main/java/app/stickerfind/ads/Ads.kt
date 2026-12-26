@@ -23,7 +23,7 @@ import java.util.EnumMap
 import java.util.EnumSet
 
 /**
- * The app's few ads: one in the sticker list, one under the sounds, both only in the app itself.
+ * The app's few ads: now and then in the sticker list, and in the Sounds tab, both only in the app itself.
  * Never in the keyboard, the sheet or anywhere over a chat; Google Play forbids ads over other
  * apps, and that is where people are busy.
  *
@@ -34,17 +34,18 @@ import java.util.EnumSet
  * Main thread only, except where noted.
  */
 object Ads {
-    enum class Place(val unit: Int) {
-        STICKERS(R.string.ad_unit_stickers),
-        SOUNDS(R.string.ad_unit_sounds),
+    /** [most] is how many different ads a place holds before the first one comes round again. */
+    enum class Place(val unit: Int, val most: Int) {
+        STICKERS(R.string.ad_unit_stickers, 10),
+        SOUNDS(R.string.ad_unit_sounds, 2),
     }
 
     private class Held(val ad: NativeAd, val at: Long)
 
     private val ui = Handler(Looper.getMainLooper())
-    private val held = EnumMap<Place, Held>(Place::class.java)
+    private val held = EnumMap<Place, ArrayList<Held>>(Place::class.java)
     private val loading = EnumSet.noneOf(Place::class.java)
-    private val wanted = EnumSet.noneOf(Place::class.java)
+    private val wanted = EnumMap<Place, Int>(Place::class.java)
     private val failedAt = EnumMap<Place, Long>(Place::class.java)
     private val listeners = LinkedHashSet<() -> Unit>()
 
@@ -62,13 +63,26 @@ object Ads {
         listeners.remove(l)
     }
 
-    /** The ad to show at [place] now, if the user wants ads and one has arrived. */
-    fun at(ctx: Context, place: Place): NativeAd? = if (Prefs.adsOn(ctx)) held[place]?.ad else null
+    /**
+     * The ad for spot number [spot] at [place], if the user wants ads and it has arrived. Every spot
+     * gets one of its own until [Place.most] are in; from then on they come round again.
+     */
+    fun at(ctx: Context, place: Place, spot: Int): NativeAd? {
+        val all = held[place]
+        if (all.isNullOrEmpty() || !Prefs.adsOn(ctx)) return null
+        return (if (all.size >= place.most) all[spot % all.size] else all.getOrNull(spot))?.ad
+    }
 
-    /** Asks for an ad for [place], unless a recent one is already there. Cheap to call often. */
-    fun want(activity: Activity, place: Place) {
-        if (!Prefs.adsOn(activity)) return
-        wanted.add(place)
+    /** How many spots at [place] can be filled now. */
+    fun filled(ctx: Context, place: Place): Int {
+        val n = held[place]?.size ?: 0
+        return if (!Prefs.adsOn(ctx)) 0 else if (n >= place.most) Int.MAX_VALUE else n
+    }
+
+    /** Asks for ads for the first [spots] spots at [place], one after another. Cheap to call often. */
+    fun want(activity: Activity, place: Place, spots: Int) {
+        if (!Prefs.adsOn(activity) || spots <= 0) return
+        wanted[place] = maxOf(wanted[place] ?: 0, minOf(spots, place.most))
         start(activity)
         load(activity.applicationContext, place)
     }
@@ -77,7 +91,7 @@ object Ads {
         Prefs.setAdsOn(ctx, on)
         if (!on) {
             wanted.clear()
-            val old = held.values.map { it.ad }
+            val old = held.values.flatten().map { it.ad }
             held.clear()
             // Off the screen first, then thrown away.
             tell()
@@ -150,7 +164,7 @@ object Ads {
                 )
                 ui.post {
                     ready = true
-                    wanted.toList().forEach { load(app, it) }
+                    wanted.keys.toList().forEach { load(app, it) }
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "ads won't start", e)
@@ -162,7 +176,10 @@ object Ads {
     private fun load(app: Context, place: Place) {
         val now = SystemClock.elapsedRealtime()
         if (!ready || place in loading || !Prefs.adsOn(app) || !consent(app).canRequestAds()) return
-        if (!AdSpot.due(now, held[place]?.at, failedAt[place])) return
+        val all = held.getOrPut(place) { ArrayList() }
+        // The next one still missing, or else one that has gone stale.
+        val at = if (all.size < (wanted[place] ?: 0)) all.size else all.indexOfFirst { AdSpot.due(now, it.at, null) }
+        if (at < 0 || !AdSpot.due(now, all.getOrNull(at)?.at, failedAt[place])) return
         loading.add(place)
         val request = NativeAdRequest.Builder(app.getString(place.unit), listOf(NativeAd.NativeAdType.NATIVE)).build()
         NativeAdLoader.load(
@@ -178,9 +195,12 @@ object Ads {
                             return@post
                         }
                         failedAt.remove(place)
-                        val old = held.put(place, Held(nativeAd, SystemClock.elapsedRealtime()))
+                        val list = held.getOrPut(place) { ArrayList() }
+                        val fresh = Held(nativeAd, SystemClock.elapsedRealtime())
+                        val old = if (at < list.size) list.set(at, fresh) else null.also { list.add(fresh) }
                         tell()
                         old?.ad?.destroy()
+                        load(app, place)
                     }
                 }
 

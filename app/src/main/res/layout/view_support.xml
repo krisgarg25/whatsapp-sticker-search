@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rate the app, or star it on GitHub: shown once on the main screen, and always there in Settings. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sun"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="124dp"
+            android:accessibilityHeading="true"
+            android:text="@string/star_title"
+            android:textAppearance="@style/TextAppearance.App.Hero"
+            android:lineHeight="26sp"
+            android:textColor="@color/on_sun"
+            android:textSize="22sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="124dp"
+            android:text="@string/star_body"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/on_sun" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/supportRate"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_support_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="104dp"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:id="@+id/supportStars"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:gravity="center"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="@string/star_rate"
+                    android:textAppearance="@style/TextAppearance.App.CardTitle"
+                    android:textColor="@color/on_sun"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/supportGithub"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_support_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="104dp"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <FrameLayout
+                    android:layout_width="56dp"
+                    android:layout_height="40dp"
+                    android:importantForAccessibility="noHideDescendants">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_github"
+                        app:tint="@color/on_sun" />
+
+                    <ImageView
+                        android:id="@+id/supportGithubStar"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="end|bottom"
+                        android:src="@drawable/ic_star"
+                        app:tint="@color/sun_deep" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="@string/star_github"
+                    android:textAppearance="@style/TextAppearance.App.CardTitle"
+                    android:textColor="@color/on_sun"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/supportArt"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:layout_gravity="end|top"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="22dp"
+        android:importantForAccessibility="no"
+        android:rotation="8"
+        android:src="@drawable/art_thank_you" />
+
+    <ImageButton
+        android:id="@+id/supportClose"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="end|top"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/close"
+        android:src="@drawable/ic_close"
+        android:visibility="gone"
+        app:tint="@color/on_sun" />
+</FrameLayout>

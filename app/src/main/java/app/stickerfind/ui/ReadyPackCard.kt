@@ -38,7 +38,7 @@ class ReadyPackCard(
     init {
         val dim = Ui.color(activity, com.google.android.material.R.attr.colorOnSurfaceVariant)
         val card = MaterialCardView(activity).apply {
-            setCardBackgroundColor(Ui.color(activity, com.google.android.material.R.attr.colorSurfaceContainer))
+            setCardBackgroundColor(Ui.color(activity, com.google.android.material.R.attr.colorSurfaceContainerLow))
             radius = dp(24).toFloat()
             cardElevation = 0f
             strokeWidth = 0
@@ -50,7 +50,7 @@ class ReadyPackCard(
         column.addView(
             TextView(activity).apply {
                 text = pack.name
-                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium)
+                setTextAppearance(R.style.TextAppearance_App_CardTitle)
                 setPadding(dp(16), 0, dp(16), 0)
                 androidx.core.view.ViewCompat.setAccessibilityHeading(this, true)
             },
