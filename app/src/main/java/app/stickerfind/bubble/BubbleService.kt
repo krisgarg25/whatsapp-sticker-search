@@ -21,8 +21,11 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import android.view.inputmethod.InputMethodManager
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.Toast
 import app.stickerfind.Handoff
@@ -71,6 +74,9 @@ class BubbleService : AccessibilityService() {
     private var lastApp: String? = null
     private var glide: ValueAnimator? = null
 
+    /** A finger is on the button: it goes where the finger goes, whatever the keyboard does meanwhile. */
+    private var touched = false
+
     private val targets by lazy { setOf("com.whatsapp", "com.whatsapp.w4b", packageName) }
     private val ourKeyboard by lazy { android.content.ComponentName(this, app.stickerfind.ime.StickerIme::class.java).flattenToShortString() }
 
@@ -105,7 +111,7 @@ class BubbleService : AccessibilityService() {
         ui.removeCallbacksAndMessages(null)
         io.shutdown()
         asks.shutdownNow()
-        hide()
+        hide(fade = false)
         super.onDestroy()
     }
 
@@ -187,7 +193,7 @@ class BubbleService : AccessibilityService() {
 
     private fun cancelHide() = ui.removeCallbacks(hideLater)
 
-    private val hideLater = Runnable { hide() }
+    private val hideLater = Runnable { if (!touched) hide() }
 
     /**
      * Whether a chat app we care about is the one being typed into. Phones differ in which window
@@ -216,15 +222,22 @@ class BubbleService : AccessibilityService() {
     @SuppressLint("ClickableViewAccessibility")
     private fun show(top: Int) {
         keyboardTop = top
+        if (touched) return
         val size = dp(Prefs.bubbleDp(this))
+        // Its window is a little larger than the button, so the shadow and the bounce aren't cut off,
+        // and a small button is still easy to hit.
+        val pad = dp(PAD_DP)
+        val whole = size + 2 * pad
         // A new size in settings means a new button; the one on screen can't be resized in place.
-        if (params?.width != null && params?.width != size) hide()
+        if (params?.width != null && params?.width != whole) hide(fade = false)
         val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        val screenWidth = resources.displayMetrics.widthPixels
+        // Asked for each time: the phone may have been turned since.
+        fun screenWidth() = resources.displayMetrics.widthPixels
         // By default: right-hand side, far enough above the keyboard to clear WhatsApp's message bar.
         val lift = Prefs.bubbleLift(this).takeIf { it >= 0 } ?: dp(64)
-        val x = (Prefs.bubbleX(this).takeIf { it >= 0 } ?: (screenWidth - size - dp(8))).coerceIn(0, screenWidth - size)
-        val y = (top - lift - size).coerceAtLeast(0)
+        // Kept as the button's own place; the window starts [pad] before it.
+        val x = (Prefs.bubbleX(this).takeIf { it >= 0 } ?: (screenWidth() - size - dp(8))).coerceIn(0, screenWidth() - size) - pad
+        val y = (top - lift - size).coerceAtLeast(0) - pad
 
         params?.let { p ->
             // Glide to the new spot instead of jumping; tiny shifts while the keyboard settles are ignored.
@@ -240,11 +253,16 @@ class BubbleService : AccessibilityService() {
                 shape = GradientDrawable.OVAL
                 setColor(getColor(R.color.brand))
             }
-            elevation = dp(6).toFloat()
+            elevation = dp(4).toFloat()
+        }
+        val box = FrameLayout(this).apply {
+            clipToPadding = false
+            clipChildren = false
+            addView(view, FrameLayout.LayoutParams(size, size, Gravity.CENTER))
         }
         val p = WindowManager.LayoutParams(
-            size,
-            size,
+            whole,
+            whole,
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
@@ -268,12 +286,15 @@ class BubbleService : AccessibilityService() {
             if (dragging) return@Runnable
             held = true
             view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+            touched = false
             open(if (Prefs.bubbleOpens(this) == Prefs.BUBBLE_SEARCH) Prefs.BUBBLE_STICKERS else Prefs.BUBBLE_SEARCH)
         }
-        view.setOnTouchListener { v, e ->
+        box.setOnTouchListener { v, e ->
             when (e.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     glide?.cancel()
+                    touched = true
+                    press(view, true)
                     downX = e.rawX
                     downY = e.rawY
                     startX = p.x
@@ -283,26 +304,43 @@ class BubbleService : AccessibilityService() {
                     ui.postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong())
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    val dx = (e.rawX - downX).toInt()
-                    val dy = (e.rawY - downY).toInt()
-                    if (abs(dx) > slop || abs(dy) > slop) {
+                    if (!dragging && !held && (abs(e.rawX - downX) > slop || abs(e.rawY - downY) > slop)) {
                         dragging = true
                         ui.removeCallbacks(hold)
+                        // Counted from here, or the button would leap by the distance it took to notice the drag.
+                        downX = e.rawX
+                        downY = e.rawY
                     }
                     if (dragging) {
-                        p.x = (startX + dx).coerceIn(0, screenWidth - size)
-                        p.y = (startY + dy).coerceAtLeast(0)
-                        wm.updateViewLayout(v, p)
+                        val nx = (startX + (e.rawX - downX).toInt()).coerceIn(-pad, screenWidth() - size - pad)
+                        val ny = (startY + (e.rawY - downY).toInt()).coerceAtLeast(-pad)
+                        if ((nx != p.x || ny != p.y) && v.isAttachedToWindow) {
+                            p.x = nx
+                            p.y = ny
+                            wm.updateViewLayout(v, p)
+                        }
                     }
                 }
-                MotionEvent.ACTION_CANCEL -> ui.removeCallbacks(hold)
+                MotionEvent.ACTION_CANCEL -> {
+                    ui.removeCallbacks(hold)
+                    touched = false
+                    if (bubble === v) press(view, false)
+                    settle()
+                }
                 MotionEvent.ACTION_UP -> {
                     ui.removeCallbacks(hold)
+                    touched = false
+                    if (bubble === v) press(view, false)
                     if (held) {
                         // Already acted on while the finger was still down.
                     } else if (dragging) {
                         // Remembered relative to the keyboard, so it follows keyboards of different heights.
-                        Prefs.setBubblePosition(this, p.x, (keyboardTop - p.y - size).coerceAtLeast(0))
+                        val lifted = (keyboardTop - p.y - pad - size).coerceAtLeast(0)
+                        Prefs.setBubblePosition(this, p.x + pad, lifted)
+                        // Let go over the keyboard, it slides back up to the edge rather than cover the keys.
+                        glideTo(p.x, keyboardTop - lifted - size - pad)
+                        // The keyboard may have gone while the finger was down.
+                        settle()
                     } else {
                         open(Prefs.bubbleOpens(this))
                     }
@@ -313,13 +351,30 @@ class BubbleService : AccessibilityService() {
 
         try {
             view.alpha = 0f
-            wm.addView(view, p)
-            view.animate().alpha(1f).setDuration(FADE_MS).start()
-            bubble = view
+            view.scaleX = SMALL
+            view.scaleY = SMALL
+            wm.addView(box, p)
+            view.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(ARRIVE_MS).setInterpolator(OvershootInterpolator(1.4f)).start()
+            bubble = box
             params = p
         } catch (e: Exception) {
             // Some phones refuse overlays for a moment during transitions; the next window change retries.
         }
+    }
+
+    /** The button gives a little under the finger, so a touch is felt to have landed. */
+    private fun press(view: View, down: Boolean) {
+        val to = if (down) PRESSED else 1f
+        view.animate().alpha(1f).scaleX(to).scaleY(to)
+            .setDuration(if (down) 90L else 220L)
+            .setInterpolator(if (down) DecelerateInterpolator() else OvershootInterpolator(2f))
+            .start()
+    }
+
+    /** Has another look once a finger has let go, for whatever was put off while it was down. */
+    private fun settle() {
+        ui.removeCallbacks(check)
+        ui.postDelayed(check, SETTLE_EVENTS_MS)
     }
 
     /** Moves the button to ([x], [y]) over a short ease, so a keyboard sliding in doesn't make it hop. */
@@ -327,13 +382,22 @@ class BubbleService : AccessibilityService() {
         val p = params ?: return
         val view = bubble ?: return
         val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        if (p.x == x && p.y == y) return
+        // Already on its way there: starting over would make it stutter.
+        if (glide?.isRunning == true && glideX == x && glideY == y) return
         glide?.cancel()
-        glide = ValueAnimator.ofInt(p.y, y).apply {
+        glideX = x
+        glideY = y
+        val fromX = p.x
+        val fromY = p.y
+        glide = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = MOVE_MS
-            interpolator = DecelerateInterpolator()
+            interpolator = DecelerateInterpolator(1.8f)
             addUpdateListener { a ->
-                p.x = x
-                p.y = a.animatedValue as Int
+                if (view !== bubble) return@addUpdateListener
+                val t = a.animatedValue as Float
+                p.x = fromX + ((x - fromX) * t).toInt()
+                p.y = fromY + ((y - fromY) * t).toInt()
                 try {
                     wm.updateViewLayout(view, p)
                 } catch (e: Exception) {
@@ -344,17 +408,51 @@ class BubbleService : AccessibilityService() {
         }
     }
 
-    private fun hide() {
+    private var glideX = 0
+    private var glideY = 0
+
+    /** Takes the button away: shrinking out of sight, or with no [fade] at once. */
+    private fun hide(fade: Boolean = true) {
         cancelHide()
         glide?.cancel()
-        val view = bubble ?: return
+        touched = false
+        val box = bubble
+        val p = params
+        bubble = null
+        params = null
+        // One still on its way out makes room at once for the next.
+        dropLeaving()
+        if (box == null) return
+        leaving = box
+        if (!fade || p == null) {
+            dropLeaving()
+            return
+        }
         try {
-            (getSystemService(Context.WINDOW_SERVICE) as WindowManager).removeView(view)
+            // It can't be tapped while it goes; the tap is for what is underneath.
+            p.flags = p.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+            (getSystemService(Context.WINDOW_SERVICE) as WindowManager).updateViewLayout(box, p)
+        } catch (e: Exception) {
+            dropLeaving()
+            return
+        }
+        (box as FrameLayout).getChildAt(0).animate().alpha(0f).scaleX(SMALL).scaleY(SMALL)
+            .setDuration(LEAVE_MS).setInterpolator(AccelerateInterpolator())
+            .start()
+        // By the clock, not the animation's end: an animation can be cut short, and a button must never be left behind.
+        ui.postDelayed({ if (leaving === box) dropLeaving() }, LEAVE_MS + 20)
+    }
+
+    private var leaving: View? = null
+
+    private fun dropLeaving() {
+        val box = leaving ?: return
+        leaving = null
+        try {
+            (getSystemService(Context.WINDOW_SERVICE) as WindowManager).removeViewImmediate(box)
         } catch (e: Exception) {
             // already gone
         }
-        bubble = null
-        params = null
     }
 
     private fun open(what: String) = if (what == Prefs.BUBBLE_STICKERS) openStickers() else openSheet()
@@ -587,9 +685,17 @@ class BubbleService : AccessibilityService() {
         private const val BRING_UP_TRIES = 3
         private const val FIRST_SCREEN = 24
         private const val GIVE_UP_MS = 4_000L
-        private const val HIDE_GRACE_MS = 600L
-        private const val MOVE_MS = 180L
-        private const val FADE_MS = 160L
+        private const val HIDE_GRACE_MS = 400L
+        private const val MOVE_MS = 240L
+        private const val ARRIVE_MS = 220L
+        private const val LEAVE_MS = 110L
+
+        /** How far the button shrinks under a finger, and how small it is as it comes and goes. */
+        private const val PRESSED = 0.88f
+        private const val SMALL = 0.6f
+
+        /** Room around the button in its window. */
+        private const val PAD_DP = 8
 
         @Volatile
         private var instance: BubbleService? = null
@@ -604,7 +710,7 @@ class BubbleService : AccessibilityService() {
         fun refresh() {
             val service = instance ?: return
             service.ui.post {
-                service.hide()
+                service.hide(fade = false)
                 service.update()
             }
         }

@@ -2,10 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- ML Kit's telemetry library asks for this; drop it so nothing can leave the device. -->
-    <uses-permission
-        android:name="android.permission.INTERNET"
-        tools:node="remove" />
+    <!--
+        Only for the ads, and only once the user has said yes to them (ads/Ads.kt). Nothing else in
+        the app opens a connection; ML Kit's usage reporter, which would, is taken out below.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- WorkManager's, to carry on reading after a restart. Named here because the ad library's manifest would drop it. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!--
         Only for recording a sound for a sticker, asked for the first time "Record" is tapped. Not
@@ -36,6 +40,16 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.StickerSearch">
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/admob_app_id" />
+
+        <activity
+            android:name=".ui.AdsChoiceActivity"
+            android:exported="false"
+            android:label="@string/ads_title"
+            android:parentActivityName=".ui.MainActivity" />
 
         <activity
             android:name=".ui.MainActivity"
@@ -113,13 +127,27 @@
         </activity-alias>
 
         <!--
-            Google's text reader comes with a usage reporter. With no internet it could never send
-            anything, but it still queued reports and woke the phone to try. Without its sender it
-            drops them instead.
+            Google's text reader comes with a usage reporter. Without its sender it drops its reports,
+            so reading stickers sends nothing. This has to stay out: the app has the internet
+            permission since 0.6, for ads.
         -->
         <service
             android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
             tools:node="remove" />
+
+        <!--
+            Has Google Play services download an emoji font as the app starts. Phones have their own,
+            and with ads off the app is to cause no traffic at all, not even that.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
 
         <service
             android:name=".ime.StickerIme"

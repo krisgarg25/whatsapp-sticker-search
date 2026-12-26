@@ -117,7 +117,7 @@
 
     <!-- The microphone -->
     <string name="mic_why_title">Use the microphone?</string>
-    <string name="mic_why_body">Sticker Search listens only while you are recording, and the recording stays on this phone. The app has no internet access, so it can’t send it anywhere. Android asks next.</string>
+    <string name="mic_why_body">Sticker Search listens only while you are recording, and the recording stays on this phone. It is never uploaded. Android asks next.</string>
     <string name="mic_why_continue">Continue</string>
     <string name="mic_denied_title">The microphone is off for Sticker Search</string>
     <string name="mic_denied_body">To record, allow the microphone in the app’s settings: Permissions, then Microphone. You can still use an audio file or a video’s sound instead.</string>

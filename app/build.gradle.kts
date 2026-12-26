@@ -20,8 +20,8 @@ android {
         applicationId = "app.stickerfind"
         minSdk = 29
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.5"
+        versionCode = 10
+        versionName = "0.6"
     }
 
     // The bundled models are large, so build one APK per CPU type: arm64 for current phones,
@@ -52,13 +52,23 @@ android {
 
     buildTypes {
         // Shortcuts have to spell out the app they belong to, and a debug build goes by another name.
-        all { resValue("string", "package_name", "app.stickerfind") }
+        all {
+            resValue("string", "package_name", "app.stickerfind")
+            // Sticker Search's own entry and places in AdMob. These ids are public: they are in every copy of the app.
+            resValue("string", "admob_app_id", "ca-app-pub-3934456397862731~8767099965")
+            resValue("string", "ad_unit_stickers", "ca-app-pub-3934456397862731/1657574161")
+            resValue("string", "ad_unit_sounds", "ca-app-pub-3934456397862731/8122589369")
+        }
         // Installs next to the copy from Google Play instead of clashing with it, so a phone that
         // has the real app can also run a build being tried out.
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             resValue("string", "package_name", "app.stickerfind.dev")
+            // Google's sample app and ads. Real ones must never be shown to, or tapped by, whoever builds the app.
+            resValue("string", "admob_app_id", "ca-app-pub-3940256099942544~3347511713")
+            resValue("string", "ad_unit_stickers", "ca-app-pub-3940256099942544/2247696110")
+            resValue("string", "ad_unit_sounds", "ca-app-pub-3940256099942544/2247696110")
         }
         release {
             // Leaves out the library code the app never uses: a smaller download that starts faster.
@@ -95,6 +105,11 @@ dependencies {
     // 1.22 is the first with 16 KB pages. From 1.30 it asks for internet access and brings a telemetry
     // sender, which has no place in this app: stay below that.
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+
+    // The one ad in the sticker list and the one under the sounds, for people who said yes to ads.
+    // Nothing in either library runs before that; see ads/Ads.kt.
+    implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
 
     testImplementation("junit:junit:4.13.2")
 }

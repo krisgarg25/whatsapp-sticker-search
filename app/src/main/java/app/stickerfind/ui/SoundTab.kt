@@ -18,6 +18,8 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import app.stickerfind.R
 import app.stickerfind.Thumbs
+import app.stickerfind.ads.AdCard
+import app.stickerfind.ads.Ads
 import app.stickerfind.data.Made
 import app.stickerfind.data.MadeRepo
 import app.stickerfind.data.Repo
@@ -51,6 +53,8 @@ class SoundTab(
     private val mineAdd: Button = root.findViewById(R.id.minePackAdd)
     private val readyBox: LinearLayout = root.findViewById(R.id.readyPacks)
     private val ready = ArrayList<ReadyPackCard>()
+    private val adBox: FrameLayout = root.findViewById(R.id.soundsAd)
+    private var adCard: AdCard? = null
 
     init {
         mineAdd.setOnClickListener {
@@ -88,6 +92,23 @@ class SoundTab(
         mineCard.visibility = if (made.isEmpty()) View.GONE else View.VISIBLE
         showMine(mineState)
         if (made.isNotEmpty() && made != checkedFor) checkWhatsApp()
+    }
+
+    /** The ad at the very end. It has nothing under it to push along, so it can come in whenever it is ready. */
+    fun renderAd() {
+        val ad = Ads.at(activity, Ads.Place.SOUNDS)
+        if (ad == null) {
+            adBox.removeAllViews()
+            adCard = null
+            adBox.visibility = View.GONE
+            return
+        }
+        val card = adCard ?: AdCard(activity, adBox).also {
+            adCard = it
+            adBox.addView(it.view)
+        }
+        card.show(ad)
+        adBox.visibility = View.VISIBLE
     }
 
     /** Asks WhatsApp which of the packs it has; one may have been added or removed there since. */

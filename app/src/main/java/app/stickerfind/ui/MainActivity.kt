@@ -39,6 +39,9 @@ import app.stickerfind.Outbox
 import app.stickerfind.Prefs
 import app.stickerfind.R
 import app.stickerfind.Thumbs
+import app.stickerfind.ads.AdCard
+import app.stickerfind.ads.AdSpot
+import app.stickerfind.ads.Ads
 import app.stickerfind.data.Chips
 import app.stickerfind.data.MadeRepo
 import app.stickerfind.data.Repo
@@ -51,6 +54,7 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 
@@ -70,6 +74,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var moreCard: View
     private lateinit var moreSteps: LinearLayout
     private lateinit var guideCard: View
+    private lateinit var starCard: View
     private lateinit var search: EditText
     private lateinit var searchClear: View
     private lateinit var peopleSection: View
@@ -106,9 +111,23 @@ class MainActivity : AppCompatActivity() {
     private var personKey: String? = null
     private var cards: List<PersonCard> = emptyList()
     private var searching = false
+    private var justBegun = false
+    private var questionUp = false
+    private var columns = 3
 
     private lateinit var pictures: PictureLookup
-    private val repoListener: () -> Unit = { render() }
+    private val repoListener: () -> Unit = {
+        render()
+        // On opening, the stickers may only just have been read in.
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            askAboutAds()
+            wantAds()
+        }
+    }
+    private val adsListener: () -> Unit = {
+        adapter.placeAd()
+        if (::soundTab.isInitialized) soundTab.renderAd()
+    }
     private val madeListener: () -> Unit = { if (::soundTab.isInitialized) soundTab.render() }
 
     private val toWhatsApp = AddToWhatsApp(this)
@@ -127,6 +146,8 @@ class MainActivity : AppCompatActivity() {
         if (uri != null) {
             contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
             Prefs.setTreeUri(this, uri)
+            // They have only just begun: the question about ads can wait for another day.
+            justBegun = true
             render()
             Indexer.kick(this, force = true)
         }
@@ -194,6 +215,7 @@ class MainActivity : AppCompatActivity() {
         moreCard = findViewById(R.id.moreCard)
         moreSteps = findViewById(R.id.moreSteps)
         guideCard = findViewById(R.id.guideCard)
+        starCard = findViewById(R.id.starCard)
         search = findViewById(R.id.search)
         searchClear = findViewById(R.id.searchClear)
         peopleSection = findViewById(R.id.peopleSection)
@@ -248,6 +270,15 @@ class MainActivity : AppCompatActivity() {
             Prefs.setGuideSeen(this, true)
             render()
         }
+        findViewById<View>(R.id.starDismiss).setOnClickListener { starDone() }
+        findViewById<View>(R.id.starRate).setOnClickListener {
+            starDone()
+            Links.rate(this)
+        }
+        findViewById<View>(R.id.starGithub).setOnClickListener {
+            starDone()
+            Links.star(this)
+        }
         findViewById<View>(R.id.setupSkip).setOnClickListener {
             Prefs.setSetupSkipped(this, true)
             render()
@@ -297,8 +328,19 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_PREPARE, true))
         }
 
-        val columns = maxOf(3, (resources.configuration.screenWidthDp - 24) / 92)
-        grid.layoutManager = GridLayoutManager(this, columns)
+        columns = maxOf(3, (resources.configuration.screenWidthDp - 24) / 92)
+        justBegun = savedInstanceState?.getBoolean(STATE_BEGUN) ?: !Setup.hasFolder(this)
+        grid.layoutManager = GridLayoutManager(this, columns).apply {
+            spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                override fun getSpanSize(position: Int) = if (position == adapter.adAt) columns else 1
+            }
+        }
+        grid.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrollStateChanged(list: RecyclerView, state: Int) {
+                // An ad that came while its spot was on screen goes in once the user has moved on.
+                if (state == RecyclerView.SCROLL_STATE_IDLE) list.post { adapter.placeAd() }
+            }
+        })
         grid.adapter = adapter
         grid.itemAnimator = null
         peopleList.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
@@ -369,11 +411,14 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         Repo.addListener(repoListener)
         MadeRepo.addListener(madeListener)
+        Ads.addListener(adsListener)
+        adsListener()
     }
 
     override fun onStop() {
         Repo.removeListener(repoListener)
         MadeRepo.removeListener(madeListener)
+        Ads.removeListener(adsListener)
         app.stickerfind.sound.Playback.stop()
         app.stickerfind.index.CarryOnWorker.ask(this)
         super.onStop()
@@ -382,6 +427,7 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(STATE_SOUNDS, onSounds)
+        outState.putBoolean(STATE_BEGUN, justBegun)
     }
 
     /** Switches tab from code; the tab bar's own listener then does the switching. */
@@ -401,6 +447,32 @@ class MainActivity : AppCompatActivity() {
         }
         render()
         if (sounds) soundTab.checkWhatsApp()
+        wantAds()
+    }
+
+    /** Asks for the ad this screen has room for, so that it is there before its spot is scrolled to. */
+    private fun wantAds() {
+        if (onSounds) {
+            Ads.want(this, Ads.Place.SOUNDS)
+        } else if (Setup.hasFolder(this) && AdSpot.of(Repo.all.size, columns) >= 0) {
+            Ads.want(this, Ads.Place.STICKERS)
+        }
+    }
+
+    /**
+     * The question about ads, once: when someone comes back to a library that is up and running,
+     * not in the middle of setting up, reading or something they opened the app to do.
+     */
+    private fun askAboutAds() {
+        if (questionUp || Prefs.adsAsked(this) || justBegun || !Setup.hasFolder(this) || Repo.all.isEmpty()) return
+        if (indexState.running || onSounds || startTyping || selected.isNotEmpty() || !search.text.isNullOrEmpty()) return
+        questionUp = true
+        startActivity(Intent(this, AdsChoiceActivity::class.java))
+    }
+
+    private fun starDone() {
+        Prefs.setStarAsked(this, true)
+        render()
     }
 
     private fun renderTabs() {
@@ -420,6 +492,8 @@ class MainActivity : AppCompatActivity() {
         status.postDelayed({ if (!isDestroyed) render() }, 700)
         Indexer.kick(this)
         if (Setup.hasFolder(this) && !indexState.running) Outbox.prepareQuietly(this)
+        askAboutAds()
+        wantAds()
     }
 
     override fun onDestroy() {
@@ -456,7 +530,7 @@ class MainActivity : AppCompatActivity() {
                 "Paused, ${indexState.resting} · ${n.format(indexState.done)} of ${n.format(indexState.total)}"
             indexState.running -> "Reading stickers · ${n.format(indexState.done)} of ${n.format(indexState.total)}"
             problem -> indexState.error
-            !folder -> "Everything stays on this phone"
+            !folder -> "Your stickers stay on this phone"
             else -> {
                 val withText = all.count { it.text.isNotBlank() }
                 val named = Repo.people.map { it.name }.filter { it.isNotBlank() }.distinct().size
@@ -489,6 +563,11 @@ class MainActivity : AppCompatActivity() {
         if (showMore) renderMore(packsOn, savedOn)
         guideCard.visibility = if (!showSetup && !Prefs.guideSeen(this)) View.VISIBLE else View.GONE
 
+        val showGuide = guideCard.visibility == View.VISIBLE
+        val showStar = !showSetup && !showMore && !showGuide && Prefs.adsAsked(this) && !Prefs.starAsked(this) &&
+            Repo.everything.sumOf { it.uses } >= SENT_ENOUGH
+        starCard.visibility = if (showStar) View.VISIBLE else View.GONE
+
         cards = PersonCard.build(all, Repo.people)
         val person = cards.firstOrNull { it.key == personKey }
         if (person == null) personKey = null
@@ -516,7 +595,8 @@ class MainActivity : AppCompatActivity() {
             val vector = pictures.get(query)
             if (vector != null) Semantic.merge(byWords, Semantic.rank(pool, vector)) else byWords
         }
-        adapter.submit(shown)
+        // Only in the whole list: someone searching or in a group is after something.
+        adapter.submit(shown, room = query.isEmpty() && chip.id == Chips.ALL && person == null)
         renderEmpty(shown.isEmpty(), all.isEmpty(), query, chip.id != Chips.ALL || person != null)
 
         selected.retainAll(all.mapTo(HashSet()) { it.id })
@@ -904,6 +984,13 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val STATE_SOUNDS = "on_sounds"
+        const val STATE_BEGUN = "just_begun"
+
+        /** Stickers sent before the app asks for a star or a rating. */
+        const val SENT_ENOUGH = 10
+
+        const val STICKER = 0
+        const val AD = 1
 
         /** Where a shortcut on the app's icon leads (res/xml/shortcuts.xml). */
         const val EXTRA_OPEN = "open"
@@ -914,10 +1001,48 @@ class MainActivity : AppCompatActivity() {
 
     // ---- grid ----
 
-    private inner class GridAdapter : RecyclerView.Adapter<GridAdapter.Holder>() {
+    private inner class GridAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         private var items: List<Sticker> = emptyList()
         val shown: List<Sticker> get() = items
         private var selectedShown: Set<Long> = emptySet()
+
+        /** Whether this list is one an ad may stand in, and the ad standing in it. */
+        private var room = false
+        private var ad: NativeAd? = null
+
+        /** Where the ad is among the stickers, or -1. */
+        val adAt: Int get() = if (ad == null || !room) -1 else AdSpot.of(items.size, columns)
+
+        private fun sticker(position: Int): Sticker {
+            val at = adAt
+            return items[if (at in 0 until position) position - 1 else position]
+        }
+
+        /** Puts in, changes or takes out the ad without disturbing what the user is looking at. */
+        fun placeAd() {
+            val now = Ads.at(this@MainActivity, Ads.Place.STICKERS)
+            if (now === ad) return
+            val was = adAt
+            if (now == null) {
+                ad = null
+                if (was >= 0) notifyItemRemoved(was)
+                return
+            }
+            if (was >= 0) {
+                ad = now
+                notifyItemChanged(was)
+                return
+            }
+            val at = if (room) AdSpot.of(items.size, columns) else -1
+            val lm = grid.layoutManager as GridLayoutManager
+            if (at >= 0 && !AdSpot.mayAppear(at, lm.findFirstVisibleItemPosition(), lm.findLastVisibleItemPosition())) return
+            ad = now
+            if (at >= 0) notifyItemInserted(at)
+        }
+
+        inner class AdHolder(val card: AdCard) : RecyclerView.ViewHolder(card.view)
+
+        override fun getItemViewType(position: Int) = if (position == adAt) AD else STICKER
 
         inner class Holder(
             val cell: SquareFrameLayout,
@@ -928,19 +1053,21 @@ class MainActivity : AppCompatActivity() {
         ) : RecyclerView.ViewHolder(cell)
 
         @SuppressLint("NotifyDataSetChanged")
-        fun submit(list: List<Sticker>) {
+        fun submit(list: List<Sticker>, room: Boolean) {
             // Rebinding restarts every animation, so leave the grid alone when nothing changed.
             val same = list.size == items.size && list.indices.all { list[it] === items[it] }
-            if (same && selectedShown == selected) return
+            if (same && room == this.room && selectedShown == selected) return
             items = list
+            this.room = room
             selectedShown = HashSet(selected)
             notifyDataSetChanged()
         }
 
-        override fun getItemCount() = items.size
+        override fun getItemCount() = items.size + if (adAt >= 0) 1 else 0
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
             val ctx = parent.context
+            if (viewType == AD) return AdHolder(AdCard(ctx, parent))
             val cell = SquareFrameLayout(ctx).apply {
                 layoutParams = RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
                 setPadding(dp(4), dp(4), dp(4), dp(4))
@@ -1000,8 +1127,13 @@ class MainActivity : AppCompatActivity() {
             return Holder(cell, image, tag, moving, tick)
         }
 
-        override fun onBindViewHolder(holder: Holder, position: Int) {
-            val s = items[position]
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+            if (holder is AdHolder) {
+                ad?.let(holder.card::show)
+                return
+            }
+            holder as Holder
+            val s = sticker(position)
             // Stills here: this grid can show dozens at once. They play in the detail view, the sheet and the keyboard.
             Thumbs.into(holder.image, s.uri, dp(96))
             val isSelected = s.id in selected

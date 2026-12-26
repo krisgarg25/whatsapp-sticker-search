@@ -172,6 +172,19 @@ object Prefs {
 
     fun setPackTaken(ctx: Context, id: String, version: String) = prefs(ctx).edit().putString("pack_taken_$id", version).apply()
 
+    /** Whether the user has answered the question about ads. Until then there are none. */
+    fun adsAsked(ctx: Context) = prefs(ctx).contains("ads")
+
+    /** The user said yes to ads. Off unless they did. */
+    fun adsOn(ctx: Context) = prefs(ctx).getBoolean("ads", false)
+
+    fun setAdsOn(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("ads", on).apply()
+
+    /** The card asking for a star or a rating has been used or closed. It is shown once, ever. */
+    fun starAsked(ctx: Context) = prefs(ctx).getBoolean("star_asked", false)
+
+    fun setStarAsked(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("star_asked", on).apply()
+
     /** Whether animated stickers move while being browsed. */
     fun playInLists(ctx: Context) = prefs(ctx).getBoolean("play_in_lists", true)
 

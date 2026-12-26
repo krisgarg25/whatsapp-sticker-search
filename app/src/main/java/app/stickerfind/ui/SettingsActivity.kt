@@ -31,6 +31,7 @@ import app.stickerfind.Outbox
 import app.stickerfind.Prefs
 import app.stickerfind.R
 import app.stickerfind.StickerTile
+import app.stickerfind.ads.Ads
 import app.stickerfind.bubble.BubbleService
 import app.stickerfind.data.Repo
 import app.stickerfind.data.Sticker
@@ -477,19 +478,51 @@ class SettingsActivity : AppCompatActivity() {
             )
         }
         section(
+            "Ads",
+            switchRow(
+                "Show ads",
+                "Optional. One in your sticker list and one at the end of the Sounds tab. Never in chats, the sticker keyboard or the search sheet.",
+                Prefs.adsOn(this),
+                rebuild = true,
+            ) { Ads.turn(this, it) },
+            if (Prefs.adsOn(this) && Ads.hasPrivacyForm(this)) {
+                row("Ad privacy choices", "See or change what you agreed to in Google's form.") { Ads.showPrivacyForm(this) }
+            } else {
+                null
+            },
+        )
+        section(
+            "Help others find Sticker Search",
+            row("Rate on Google Play", "Tell people what you think of it.") {
+                Prefs.setStarAsked(this, true)
+                Links.rate(this)
+            },
+            row("Star on GitHub", "Sticker Search is free and open source. Have a look at how it works.") {
+                Prefs.setStarAsked(this, true)
+                Links.star(this)
+            },
+            row("Share the app", "Send a friend the link.") { Links.share(this) },
+            row("Report a problem", "Or ask for something you miss, on GitHub.") { Links.report(this) },
+        )
+        section(
             "Privacy",
             row(
-                "Everything stays on this phone",
+                "Your stickers stay on this phone",
                 "Your stickers, the words and faces found in them, your tags and what you search for are all kept here and nowhere else.",
             ),
             row(
-                "No internet access",
-                "The app doesn't have Android's internet permission, so it has no way to send anything anywhere.",
+                "Ads are optional",
+                if (Prefs.adsOn(this)) {
+                    "They're on, and the only thing here that uses the internet. Google gets your phone's advertising ID and IP address, never your stickers, searches, tags or chats."
+                } else {
+                    "They're off, so the app stays offline."
+                },
             ),
             row(
                 "Your folders are only read",
                 "The app can look at the sticker folders you chose and nothing else on the phone. It never changes or deletes what is in them.",
             ),
+            row("Privacy policy", "In full, on the website.") { Links.privacy(this) },
         )
         column.addView(about())
         scroll.post { scroll.scrollTo(0, keep) }

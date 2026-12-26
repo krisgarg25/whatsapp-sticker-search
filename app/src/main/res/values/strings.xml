@@ -18,7 +18,7 @@
     <string name="welcome_search_title">Search the way you’d describe it</string>
     <string name="welcome_search_body">“happy birthday”, “crying cat”, or a friend’s name.</string>
     <string name="welcome_private_title">Private by design</string>
-    <string name="welcome_private_body">Your stickers are read on this phone and never uploaded. The app has no internet access, so it has no way to send them anywhere.</string>
+    <string name="welcome_private_body">Your stickers are read on this phone and never uploaded. Reading and searching them needs no internet.</string>
     <string name="welcome_keyboard_title">Keep your own keyboard</string>
     <string name="welcome_keyboard_body">Open your stickers from inside any WhatsApp chat.</string>
     <string name="folder_title">Start with your sticker folder</string>
@@ -35,10 +35,10 @@
     <string name="setup_folder_done">Sticker folder chosen</string>
     <string name="keyboard_title">Turn on the sticker keyboard</string>
     <string name="keyboard_done">Sticker keyboard is on</string>
-    <string name="keyboard_body">You never type on it. Android only lets a keyboard put a sticker into a chat, so this one does that job. Android warns about every new keyboard; this one has no internet access.</string>
+    <string name="keyboard_body">You never type on it. Android only lets a keyboard put a sticker into a chat, so this one does that job. Android warns about every new keyboard; this one records nothing and sends nothing off your phone.</string>
     <string name="helper_title">Turn on the helper</string>
     <string name="helper_done">Helper is on</string>
-    <string name="helper_body">It sends the sticker you pick, and adds a round button above your keyboard in WhatsApp. Open Accessibility, then “Installed apps”, then switch on “Sticker Search button”. It only checks which app and keyboard are on screen, and can’t send anything off your phone.</string>
+    <string name="helper_body">It sends the sticker you pick, and adds a round button above your keyboard in WhatsApp. Open Accessibility, then “Installed apps”, then switch on “Sticker Search button”. It only checks which app and keyboard are on screen, and sends nothing off your phone.</string>
     <string name="helper_action">Open Accessibility</string>
     <string name="helper_hint">Greyed out?</string>
     <string name="restricted_title">If the switch is greyed out</string>
@@ -47,7 +47,7 @@
 
     <!-- Shown before the first trip to the helper's switch. Google Play requires this disclosure and an explicit yes. -->
     <string name="disclosure_title">How Sticker Search uses Android’s Accessibility service</string>
-    <string name="disclosure_body">The helper is an Android accessibility service called “Sticker Search button”. Sticker Search uses the AccessibilityService API for two things only:\n\n• To put the sticker you pick straight into the chat. It does this by switching to the Sticker Search keyboard, which shows your stickers so you can send more, and back to yours when you want to type. If the keyboard doesn’t come up in the chat, it taps the message box for you.\n\n• To show a round button above your keyboard in WhatsApp. For that it checks which app and which keyboard are on screen.\n\nIt does not read your messages or what you type, and it does not collect or share any personal or sensitive data. The app has no internet access, so nothing can leave your phone.\n\nThe helper is optional. Without it, a sticker you pick is copied for you to paste. You can turn it off at any time in Android’s Accessibility settings.\n\nTap “Agree” to go to Android’s settings and switch it on.</string>
+    <string name="disclosure_body">The helper is an Android accessibility service called “Sticker Search button”. Sticker Search uses the AccessibilityService API for two things only:\n\n• To put the sticker you pick straight into the chat. It does this by switching to the Sticker Search keyboard, which shows your stickers so you can send more, and back to yours when you want to type. If the keyboard doesn’t come up in the chat, it taps the message box for you.\n\n• To show a round button above your keyboard in WhatsApp. For that it checks which app and which keyboard are on screen.\n\nIt does not read your messages or what you type, and it does not collect or share any personal or sensitive data. What it sees never leaves your phone.\n\nThe helper is optional. Without it, a sticker you pick is copied for you to paste. You can turn it off at any time in Android’s Accessibility settings.\n\nTap “Agree” to go to Android’s settings and switch it on.</string>
     <string name="disclosure_agree">Agree</string>
     <string name="disclosure_decline">No thanks</string>
 
@@ -171,5 +171,28 @@
     <!-- Shown by Android in its Accessibility settings -->
     <string name="bubble_label">Sticker Search button</string>
     <string name="bubble_summary">Puts the sticker you pick straight into WhatsApp, and can show a button for opening your stickers</string>
-    <string name="bubble_description">Puts a sticker you pick straight into the chat, by switching to the Sticker Search keyboard and back to yours when you want to type, and taps the message box if the keyboard didn\'t come up. It can also show a small button above the keyboard in WhatsApp for opening your stickers; that can be turned off in Sticker Search\'s settings. It checks which app and keyboard are on screen and nothing else; the app has no internet access.</string>
+    <string name="bubble_description">Puts a sticker you pick straight into the chat, by switching to the Sticker Search keyboard and back to yours when you want to type, and taps the message box if the keyboard didn\'t come up. It can also show a small button above the keyboard in WhatsApp for opening your stickers; that can be turned off in Sticker Search\'s settings. It checks which app and keyboard are on screen and nothing else, and what it sees never leaves the phone.</string>
+
+    <!-- Ads. The question is asked once; the switch is in Settings. AdMob forbids asking people to look at or tap ads to help out. -->
+    <string name="ads_title">Are ads OK with you?</string>
+    <string name="ads_intro">Ads are optional. Sticker Search is free either way, and everything in it works the same.</string>
+    <string name="ads_where_title">Two quiet places</string>
+    <string name="ads_where_body">One ad in your sticker list, after the first few rows, and one at the end of the Sounds tab. Still pictures only.</string>
+    <string name="ads_never_title">Never in your chats</string>
+    <string name="ads_never_body">Not in WhatsApp, not in the sticker keyboard or the search sheet, and nothing that covers the screen.</string>
+    <string name="ads_data_title">What Google gets</string>
+    <string name="ads_data_body">Ads come from Google AdMob, which uses the internet and receives your phone’s advertising ID, your IP address and how you use the ads. It never gets your stickers, searches, tags or the names you give people.</string>
+    <string name="ads_no_note">Say no and there are no ads, and the app stays offline. You can change your mind in Settings.</string>
+    <string name="ads_yes">Show ads</string>
+    <string name="ads_no">No ads</string>
+    <string name="ads_policy">Privacy policy</string>
+    <string name="ad_badge">Ad</string>
+    <string name="ad_icon">Advertiser’s icon</string>
+
+    <!-- Shown once, to people who have sent a good few stickers -->
+    <string name="star_title">Help others find Sticker Search</string>
+    <string name="star_body">It’s made by one person and open source. A rating or a star is how new people come across it.</string>
+    <string name="star_rate">Rate it</string>
+    <string name="star_github">Star on GitHub</string>
+    <string name="share_text">Sticker Search finds any WhatsApp sticker by its words, what it shows or who’s in it: %1$s</string>
 </resources>

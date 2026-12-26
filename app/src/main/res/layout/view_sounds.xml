@@ -277,5 +277,12 @@
                     android:textColor="?attr/colorOnSecondaryContainer" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- The one ad on this tab, after everything else. Empty unless the user said yes to ads. -->
+        <FrameLayout
+            android:id="@+id/soundsAd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
