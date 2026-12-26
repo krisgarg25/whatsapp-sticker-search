@@ -1,7 +1,7 @@
 """The version of the app people can download today, and what the website may say because of it."""
-VERSION = "0.5"  # on Google Play, since 25 December 2026
+VERSION = "0.6"  # on Google Play
 # The APKs on GitHub are uploaded by hand and can be a version behind.
-APK_VERSION = "0.5"
+APK_VERSION = "0.6"
 
 
 def since(version, new, old):
