@@ -117,22 +117,22 @@
   const TEXT = {
     en: { say: 'Happy birthday,<br>Rahul!', lines: [
       ['Find any', 'WhatsApp sticker', 'in [seconds]'], ['Type it, or just', '[describe] it'], ['Make stickers', 'that [talk]'], ['Send as many', 'as you [like]'],
-      ['Every sticker', 'of a [friend]'], ['Turn them into', 'your own [pack]'], ['Animated ones', 'arrive [moving]'], ['[Nothing] leaves', 'your phone'] ] },
+      ['Every sticker', 'of a [friend]'], ['Turn them into', 'your own [pack]'], ['Animated ones', 'arrive [moving]'], ['Your stickers [never]', 'leave your phone'] ] },
     hi: { say: 'जन्मदिन मुबारक,<br>राहुल!', lines: [
       ['कोई भी WhatsApp', 'स्टिकर, कुछ ही', '[सेकंड] में'], ['लिखकर ढूँढिए,', 'या बस [बताइए]'], ['[बोलने] वाले', 'स्टिकर बनाइए'], ['जितने चाहें,', 'उतने [भेजिए]'],
-      ['एक [दोस्त] के', 'सारे स्टिकर'], ['अपना ख़ुद का', '[पैक] बनाइए'], ['चलने वाले स्टिकर', '[चलते] पहुँचें'], ['फ़ोन से बाहर', '[कुछ नहीं] जाता'] ] },
+      ['एक [दोस्त] के', 'सारे स्टिकर'], ['अपना ख़ुद का', '[पैक] बनाइए'], ['चलने वाले स्टिकर', '[चलते] पहुँचें'], ['आपके स्टिकर फ़ोन से', 'बाहर [कभी नहीं] जाते'] ] },
     es: { say: '¡Feliz cumple,<br>Leo!', lines: [
       ['Encuentra tu', 'sticker de WhatsApp', 'en [segundos]'], ['Escríbelo, o solo', '[descríbelo]'], ['Crea stickers', 'que [hablan]'], ['Envía todos los', 'que [quieras]'],
-      ['Todos los stickers', 'de un [amigo]'], ['Crea tu propio', '[paquete]'], ['Los animados llegan', 'en [movimiento]'], ['[Nada] sale de', 'tu teléfono'] ] },
+      ['Todos los stickers', 'de un [amigo]'], ['Crea tu propio', '[paquete]'], ['Los animados llegan', 'en [movimiento]'], ['Tus stickers [nunca]', 'salen de tu teléfono'] ] },
     pt: { say: 'Feliz aniversário,<br>Léo!', lines: [
       ['Ache sua figurinha', 'do WhatsApp em', '[segundos]'], ['Digite, ou apenas', '[descreva]'], ['Crie figurinhas', 'que [falam]'], ['Envie quantas', 'você [quiser]'],
-      ['Todas as figurinhas', 'de um [amigo]'], ['Crie o seu', 'próprio [pacote]'], ['As animadas chegam', 'em [movimento]'], ['[Nada] sai do', 'seu celular'] ] },
+      ['Todas as figurinhas', 'de um [amigo]'], ['Crie o seu', 'próprio [pacote]'], ['As animadas chegam', 'em [movimento]'], ['Suas figurinhas [nunca]', 'saem do seu celular'] ] },
     id: { say: 'Selamat ulang<br>tahun, Budi!', lines: [
       ['Temukan stiker', 'WhatsApp dalam', 'hitungan [detik]'], ['Ketik, atau', '[jelaskan] saja'], ['Buat stiker', 'yang [berbicara]'], ['Kirim sebanyak', 'yang kamu [mau]'],
-      ['Semua stiker', '[temanmu]'], ['Jadikan [paket]', 'stikermu sendiri'], ['Yang bergerak', 'tetap [bergerak]'], ['[Tak ada] yang', 'keluar dari ponselmu'] ] },
+      ['Semua stiker', '[temanmu]'], ['Jadikan [paket]', 'stikermu sendiri'], ['Yang bergerak', 'tetap [bergerak]'], ['Stikermu [tak pernah]', 'keluar dari ponselmu'] ] },
     tr: { say: 'İyi ki doğdun,<br>Can!', lines: [
       ['WhatsApp çıkartmanı', '[saniyeler]', 'içinde bul'], ['Yaz, ya da sadece', '[tarif et]'], ['[Konuşan]', 'çıkartmalar yap'], ['[İstediğin]', 'kadar gönder'],
-      ['Bir [arkadaşının]', 'tüm çıkartmaları'], ['Kendi [paketini]', 'yap'], ['Hareketli olanlar', '[hareketli] ulaşır'], ['Telefonundan', '[hiçbir şey] çıkmaz'] ] },
+      ['Bir [arkadaşının]', 'tüm çıkartmaları'], ['Kendi [paketini]', 'yap'], ['Hareketli olanlar', '[hareketli] ulaşır'], ['Çıkartmaların telefonundan', '[hiç] çıkmaz'] ] },
   };
   const LANG = TEXT[new URLSearchParams(location.search).get('lang')] ? new URLSearchParams(location.search).get('lang') : 'en';
   const HEADLINES = TEXT[LANG].lines;
@@ -228,12 +228,12 @@
     () => phone3d(UI.screen(
       `<div class="a-top mk-top">${ic('back')}<div class="a-id"><div class="a-title">Settings</div></div></div><div class="mk-body">` +
       section('Privacy', [
-        { title: 'Everything stays on this phone', summary: 'Your stickers, the words and faces found in them, your tags, your sounds and what you search for are all kept here.' },
-        { title: 'No internet access', summary: 'The app doesn’t have Android’s internet permission, so it has no way to send anything anywhere.' },
+        { title: 'Your stickers stay on this phone', summary: 'So do the words and faces found in them, your tags, sounds and searches.' },
+        { title: 'Ads are optional', summary: 'The app asks once. Say no and there are none, and the app stays offline.' },
         { title: 'Microphone only when you record', summary: 'It listens only while you record a sound for a sticker, and only if you allow it.' },
       ]) + `</div>`, { dark: true }), {
       x: 540, y: 1330, s: 2.36, rx: 12, ry: 21, rz: -7, out: 'out-row',
-      pops: [{ x: 0, y: 262, w: 380, h: 118, z: 90, dark: true, html: `<div style="background:var(--sc-highest);border-radius:24px">${card([{ title: 'No internet access', summary: 'The app doesn’t have Android’s internet permission, so it has no way to send anything anywhere.' }])}</div>` }],
+      pops: [{ x: 0, y: 262, w: 380, h: 118, z: 90, dark: true, html: `<div style="background:var(--sc-highest);border-radius:24px">${card([{ title: 'Ads are optional', summary: 'The app asks once. Say no and there are none, and the app stays offline.' }])}</div>` }],
     }) +
       prop('lock', 640, 1230, 430, 6, 8) +
       `<div class="brandline" style="left:300px;top:1750px;font-size:64px;z-index:9;filter:drop-shadow(0 6px 18px #04120f)">${logoMark(96)}<span>Sticker Search</span></div>`,

@@ -19,7 +19,7 @@ A tour of the code for anyone who wants to change it, or wants to know what the 
 
 ```mermaid
 flowchart TD
-    subgraph phone["On the phone, with no internet permission"]
+    subgraph phone["On the phone"]
         folders["Sticker folders you chose"] --> indexer["Indexer"]
         indexer --> ocr["ML Kit text recognition<br/>Latin, then Devanagari if needed"]
         indexer --> clip["MobileCLIP-S0<br/>512-number picture vector, and a group"]
@@ -35,7 +35,9 @@ flowchart TD
     outbox --> whatsapp["WhatsApp message box"]
 ```
 
-The app reads the folders where WhatsApp keeps the stickers you have sent and received. For each sticker it reads the text, works out what the picture shows and finds the faces. The results go into a SQLite database in the app's own storage. Searching reads that database; sending hands a file to WhatsApp. No step involves a network, and the manifest removes the `INTERNET` permission that ML Kit's telemetry library would otherwise add.
+The app reads the folders where WhatsApp keeps the stickers you have sent and received. For each sticker it reads the text, works out what the picture shows and finds the faces. The results go into a SQLite database in the app's own storage. Searching reads that database; sending hands a file to WhatsApp. No step involves a network, and the manifest takes out the sender that ML Kit's telemetry library would otherwise report through.
+
+The one thing that does use the network is the ads (`ads/Ads.kt`), and only after the user has said yes. Google's ad library isn't started before that. `AdSpot` says where the ad in the sticker list goes: after six full rows, and never put in while that spot is on screen, so stickers don't move under a finger. Debug builds use Google's sample ads.
 
 ## Building the index
 

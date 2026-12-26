@@ -2,7 +2,7 @@
 
 > Search WhatsApp stickers by the text on them, what they show or who is in them, send them with any keyboard, and make sound stickers. Offline, on-device, open source.
 
-Free, MIT-licensed Android app (Android 10+), version 0.5, by Kris Garg. No internet permission; everything runs on the phone. Not affiliated with WhatsApp or Meta. Last updated 2026-12-25.
+Free, MIT-licensed Android app (Android 10+), version 0.5, by Kris Garg. No internet permission; everything runs on the phone. Not affiliated with WhatsApp or Meta. Last updated 2026-12-26.
 
 ## Quick facts
 

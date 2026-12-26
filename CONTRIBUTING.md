@@ -28,7 +28,7 @@ The unit tests run on the JVM and take a few seconds. Add one when you change se
 
 These are the reasons the app is the way it is. A pull request that goes against one of them is unlikely to be merged.
 
-1. **Nothing leaves the phone.** The app has no internet permission, and that stays. No analytics, no crash reporting, no model downloads at runtime.
+1. **Nothing of the user's leaves the phone.** The internet permission is there for the ads alone, and `ads/Ads.kt` is the only place that may cause a connection, only after the user has said yes. No analytics, no crash reporting, no model downloads at runtime. No ads in the keyboard, the sheet or over another app, and none that cover the screen.
 2. **Everything can be set up from the phone.** No adb commands, root, Shizuku or other computer-side steps. The app is meant for the Play Store.
 3. **Ask for as little as possible.** Ways in that need no special permission, such as the text-selection menu, come first. The keyboard and the accessibility helper are optional extras and stay optional.
 4. **The user keeps their own keyboard.** Nothing should require typing on the Sticker Search keyboard.

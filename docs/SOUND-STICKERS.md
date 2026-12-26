@@ -107,7 +107,7 @@ Then, from the sticker's sheet:
 
 Two packs are ready to add: **New Year sounds** (10 stickers, shown from 10 December to 15 January) and **Everyday sounds** (12). The art is the project's own, and every sound is computed by `tools/make_sounds.py`, so nothing is borrowed from anyone.
 
-Nothing is uploaded. The app still has no internet permission.
+Nothing is uploaded.
 
 ## What was tried on a phone
 

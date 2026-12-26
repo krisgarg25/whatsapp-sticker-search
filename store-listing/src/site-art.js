@@ -87,8 +87,8 @@
       ]) + `</div>`,
     'privacy': () => `<div class="screen ui dark settings-shot" style="padding:46px 16px 0;gap:0">` +
       section('Privacy', [
-        { title: 'Everything stays on this phone', summary: 'Your stickers, the words and faces found in them, your tags, your sounds and what you search for are all kept here.' },
-        { title: 'No internet access', summary: 'The app doesn’t have Android’s internet permission, so it has no way to send anything anywhere.' },
+        { title: 'Your stickers stay on this phone', summary: 'Your stickers, the words and faces found in them, your tags, your sounds and what you search for are all kept here.' },
+        { title: 'Ads are optional', summary: 'The app asks once. Say no and there are none, and the app stays offline.' },
         { title: 'Microphone only when you record', summary: 'It listens only while you record a sound for a sticker, and only if you allow it.' },
       ]) +
       section('Sending', [

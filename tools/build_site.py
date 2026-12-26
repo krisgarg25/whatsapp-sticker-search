@@ -44,7 +44,8 @@ REVISED = {
     "download/": "2026-12-25",
     "features/": "2026-12-25",
     # 25 Dec 2026: version 0.5 is out.
-    **{p: "2026-12-25" for p in ["changelog/", "send-stickers-with-any-keyboard/", "make-whatsapp-sticker-pack/", "privacy/"]},
+    **{p: "2026-12-25" for p in ["changelog/", "send-stickers-with-any-keyboard/", "make-whatsapp-sticker-pack/"]},
+    "privacy/": "2026-12-26",
     # 25 Dec 2026: sound stickers to hear and download, in six languages, and a taste of them on each sound guide.
     "sound-stickers/": "2026-12-25",
     "es/stickers-con-audio/": "2026-12-25",
@@ -200,7 +201,7 @@ FEATURES = [
     ("fix-frozen-animated-stickers/", "Fix frozen animated stickers", "WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.", "catParty", "Make and send"),
     ("whatsapp-sticker-packs-and-favourites/", "Where WhatsApp stores stickers", "Every sticker folder on Android, Backup Excluded Stickers and packs.", since("0.5", "star", "gift"), "Make and send"),
     ("organise-whatsapp-stickers/", "Organise stickers automatically", "Groups, tags and shortcut words, with no sorting by hand.", "dogCool", "Make and send"),
-    ("privacy/", "Private and offline", "No internet permission, so nothing can leave the phone.", "lock", "Project"),
+    ("privacy/", "Private and offline", since("0.6", "Your stickers never leave the phone, and ads are optional.", "No internet permission, so nothing can leave the phone."), "lock", "Project"),
 ]
 # Guides that answer what people search for about WhatsApp stickers, beyond the app's own features.
 GUIDES = [
@@ -271,7 +272,7 @@ CHROME = {
            "star_line": f'<a href="{REPO}">Star it on GitHub</a> if it helps you; it is how people find it.',
            "fine": f'Sticker Search is an independent app by <a href="https://github.com/krisgarg25">Kris Garg</a>. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner. Code released under the MIT licence.',
            "by": "By", "maker": "maker of Sticker Search", "updated": "Updated", "get_app": "Get the app", "keep_reading": "Keep reading",
-           "close_title": "Get Sticker Search", "close_text": "Free and open source, for Android 10 and newer. No account, no ads, no internet permission.",
+           "close_title": "Get Sticker Search", "close_text": since("0.6", "Free and open source, for Android 10 and newer. No account, and ads are optional.", "Free and open source, for Android 10 and newer. No account, no ads, no internet permission."),
            "play": "Get it on Google Play", "star_btn": "Star on GitHub", "close_note": f'Prefer an APK? <a href="{BASE}download/">Download it here</a>. If the app helps you, a rating on Google Play or a star on GitHub helps other people find it.',
            "home": "Home"},
     "es": {"locale": "es_ES", "skip": "Ir al contenido", "star_label": "Dar una estrella a Sticker Search en GitHub", "star": "Estrella", "download": "Descargar",
@@ -674,7 +675,11 @@ HOME_FAQ = [
      "Yes. In the Sounds tab pick a photo or a sticker, then record your voice, pick a song or take the sound from a video, and choose the part that plays. "
      + since("0.5", "Tap Add to WhatsApp and it is in WhatsApp's sticker tray with its sound.", "The app then saves both pieces and shows the taps to put them together in WhatsApp's sticker maker.")),
     ("Is it free, and does it upload my stickers?",
-     "It is free and open source, with no ads and no account. The app has no internet permission, so it cannot upload anything; all the reading and searching happens on your phone."),
+     since(
+         "0.6",
+         "It is free and open source, with no account. It never uploads your stickers: all the reading and searching happens on your phone. Ads are optional: the app asks once, and if you say no there are none and it stays offline.",
+         "It is free and open source, with no ads and no account. The app has no internet permission, so it cannot upload anything; all the reading and searching happens on your phone.",
+     )),
     ("Does it work with my keyboard and with WhatsApp Business?",
      "Yes. Find sticker comes from Android's text-selection menu, so it works with Gboard, Samsung Keyboard, SwiftKey or any other, in both WhatsApp and WhatsApp Business."),
     ("Is there an iPhone version?", "No. Sticker Search is for Android 10 and newer."),
@@ -701,7 +706,7 @@ home_body = f"""
 <a class="btn btn--primary" href="{play("hero")}">{ICON["play"]} Get it on Google Play</a>
 <a class="btn" href="{BASE}stickers/">Free stickers</a>
 </div>
-<p class="small-print">Free, no ads. Android 10 and newer. Works offline, with no internet permission. <a href="{BASE}features/">See every feature</a></p>
+<p class="small-print">{since("0.6", "Free. Android 10 and newer. Works offline; ads are optional.", "Free, no ads. Android 10 and newer. Works offline, with no internet permission.")} <a href="{BASE}features/">See every feature</a></p>
 </div>
 {demo_html()}
 </div></section>
@@ -757,7 +762,7 @@ home_body = f"""
 </div></section>
 
 <section class="section ink" aria-labelledby="private"><div class="wrap">
-<div class="statement-wrap"><h2 class="statement" id="private">Your stickers never leave your phone.</h2><span class="tag">No internet permission</span></div>
+<div class="statement-wrap"><h2 class="statement" id="private">Your stickers never leave your phone.</h2><span class="tag">{since("0.6", "Read on the phone", "No internet permission")}</span></div>
 <div class="ink-cols">
 <div><h3>On-device AI</h3><p>Reading text, picture search and face grouping run on the phone, with models built into the app.</p></div>
 <div><h3>Read-only</h3><p>The app only reads the sticker folders you choose, and never changes or deletes them.</p></div>
@@ -827,7 +832,7 @@ app_ld = {
         "Fit animated stickers to WhatsApp's 512 x 512, 500 KB rules so they arrive moving",
         "WhatsApp sticker packs and a Saved group for favourites, kept after a chat is deleted",
         "Automatic groups, tags and shortcut words",
-        "Works offline with no internet permission",
+        since("0.6", "Works offline", "Works offline with no internet permission"),
     ],
     "sameAs": [PLAY, REPO],
 }
@@ -880,7 +885,7 @@ features_body = f"""<article class="doc"><div class="wrap">
 {since("0.5", '<tr><td>Sending</td><td>Your stickers stay open for as many as you like; up to ten picked in the app go into a chat with one tap; any selection can become a WhatsApp sticker pack of 3 to 30</td></tr>', "")}
 <tr><td>Animated stickers</td><td>Fitted to 512 × 512, under 500 KB, frames of at least 8 ms and loops of at most 10 s before sending; originals never changed</td></tr>
 <tr><td>Library</td><td>Groups: People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound; tags; WhatsApp packs; Saved{since("0.5", '; any other sticker folder you add; copies of the same sticker shown once', '')}</td></tr>
-<tr><td>Privacy</td><td>No internet permission, no account, no ads, no analytics</td></tr>
+<tr><td>Privacy</td><td>{since("0.6", "Stickers never uploaded, no account, no analytics; ads are optional", "No internet permission, no account, no ads, no analytics")}</td></tr>
 <tr><td>Needs</td><td>Android 10 or newer, about 150 MB; WhatsApp or WhatsApp Business</td></tr>
 <tr><td>Price and licence</td><td>Free; MIT open source</td></tr>
 </table></div>
@@ -1065,7 +1070,7 @@ face_body = article(
 </ul>
 <h2>How faces are matched</h2>
 <p>Faces are found with ML Kit, straightened so the eyes and mouth line up, and turned into a short list of numbers by a small face-recognition model (SFace). Faces whose numbers are close enough belong to the same person. Up to three faces per sticker are used, and tiny faces are skipped.</p>
-<div class="note"><p>Face data never leaves the phone: the app has no internet permission, and the names you give are stored only in its own storage. See the <a href="{BASE}privacy/">privacy policy</a>.</p></div>""",
+<div class="note"><p>Face data never leaves the phone{since("0.6", "", ": the app has no internet permission")}, and the names you give are stored only in its own storage. See the <a href="{BASE}privacy/">privacy policy</a>.</p></div>""",
     screen("faces", "Stickers grouped by the person in them"),
     ["search-stickers-by-text/", "find-stickers-by-picture/", "privacy/", "organise-whatsapp-stickers/"],
 )
@@ -2142,7 +2147,7 @@ size_ld = [
 download_body = article(
     "download/", "Download",
     "Download Sticker Search for Android",
-    f"""<div class="answer"><strong>The short answer</strong><a href="{play("answer")}">Install Sticker Search from Google Play</a>. It is free, has no ads and needs Android 10 or newer. If you can't use the Play Store, {"the same version" if APK_VERSION == VERSION else f"version {APK_VERSION}"} is here as an APK.</div>
+    f"""<div class="answer"><strong>The short answer</strong><a href="{play("answer")}">Install Sticker Search from Google Play</a>. It is free{since("0.6", ", with optional ads,", ", has no ads")} and needs Android 10 or newer. If you can't use the Play Store, {"the same version" if APK_VERSION == VERSION else f"version {APK_VERSION}"} is here as an APK.</div>
 <div class="actions" style="margin-bottom:var(--space-xl)"><a class="btn btn--primary" href="{play("download")}">{ICON["play"]} Get it on Google Play</a><a class="btn" href="{APK64}">{ICON["download"]} APK {APK_VERSION} (arm64)</a></div>""",
     f"""<h2>Google Play or the APK?</h2>
 <div class="table-wrap"><table>
@@ -2220,7 +2225,7 @@ how_body = article(
 <h2>Sound stickers</h2>
 <p>WhatsApp marks a sound sticker with a <code>sound-sha256</code> entry in its EXIF data and keeps the sound itself in private storage. The app reads that mark, never changes those files, and makes new sound stickers with Android's own media codecs: AAC sound, a 512 × 512 WebP picture, and an H.264 video for animated ones. See <a href="{BASE}sound-stickers/">sound stickers</a>.</p>
 <h2>Privacy by construction</h2>
-<p>The manifest removes Android's internet permission, which the ML Kit libraries would otherwise add, so the app cannot reach the network even by accident. See the <a href="{BASE}privacy/">privacy policy</a>.</p>""",
+<p>{since("0.6", "The internet permission is there for one thing, the ads, and Google's ad library isn't started until you have said yes to them. The part of ML Kit that reports usage is taken out of the app.", "The manifest removes Android's internet permission, which the ML Kit libraries would otherwise add, so the app cannot reach the network even by accident.")} See the <a href="{BASE}privacy/">privacy policy</a>.</p>""",
     screen("privacy", "Privacy settings: everything stays on the phone"),
     ["search-stickers-by-text/", "find-stickers-by-picture/", "fix-frozen-animated-stickers/", "privacy/"],
 )
@@ -2257,7 +2262,7 @@ ALL_FAQ = [
         HOME_FAQ[3],
         ("Why is the app about 150 MB?", "The AI models for reading text, recognising pictures and grouping faces are inside it, so everything works offline."),
         ("Which phones does it run on?", "Android 10 and newer, on arm64 or older arm32 phones. There is no iPhone version."),
-        ("Is it on Google Play?", f'Yes. <a href="{play("faq")}">Sticker Search is on Google Play</a>, free and without ads. The same version is also on this site and GitHub as an APK.'),
+        ("Is it on Google Play?", f'Yes. <a href="{play("faq")}">Sticker Search is on Google Play</a>, free{since("0.6", ", and its ads are optional", " and without ads")}. The same version is also on this site and GitHub as an APK.'),
     ]),
 ]
 faq_body = f"""<article class="doc"><div class="wrap">
@@ -2336,8 +2341,8 @@ changelog_ld = [
 privacy_body = article(
     "privacy/", "Privacy policy",
     "Privacy policy",
-    f"""<p class="byline" style="margin-top:0">Effective <time datetime="{updated("privacy/")}">{day_text(updated("privacy/"))}</time>, for Sticker Search for Android, version {VERSION} and later.</p>
-<div class="answer"><strong>In short</strong>Sticker Search does not collect, transmit or share any data. Everything it does happens on your phone, and the app has no internet permission, so it has no way to send anything anywhere.</div>""",
+    f"""<p class="byline" style="margin-top:0">Effective <time datetime="{updated("privacy/")}">{day_text(updated("privacy/"))}</time>, for Sticker Search for Android, version 0.5 and later.</p>
+<div class="answer"><strong>In short</strong>Your stickers, searches, tags and the names you give people never leave your phone. Up to version 0.5 the app has no ads and no internet permission at all. From version 0.6 ads are optional: the app asks once. If you say no, there are none and the app stays offline. If you say yes, Google AdMob supplies them and receives the data described under <a href="#ads">Ads</a>.</div>""",
     f"""<h2>What the app reads, and why</h2>
 <div class="table-wrap"><table>
 <tr><th>What</th><th>Why</th><th>Where it stays</th></tr>
@@ -2347,7 +2352,19 @@ privacy_body = article(
 <tr><td>Words you type for a sticker to say</td><td>Spoken by a text-to-speech voice that is installed on your phone. Voices that need the internet are not offered.</td><td>The app's private storage, once you save the sticker</td></tr>
 <tr><td>Your tags, names you give to faces, searches and settings</td><td>To make search work the way you set it up.</td><td>The app's private storage</td></tr>
 </table></div>
-<p>Text recognition, picture search and face grouping use models built into the app and run on the phone. Nothing is uploaded, and there is no account, analytics, advertising or crash reporting.</p>
+<p>Text recognition, picture search and face grouping use models built into the app and run on the phone. None of it is uploaded, and the developer runs no server: there is no account, no analytics and no crash reporting by Sticker Search.</p>
+<h2 id="ads">Ads, from version 0.6</h2>
+<p>Ads are optional. The app shows them only if you choose <strong>Show ads</strong>. Until then, and if you choose <strong>No ads</strong>, Google's ad library is not started and nothing is sent to it. Everything in the app works the same either way.</p>
+<p>With ads on, there is one in your sticker list and one at the end of the Sounds tab. There are none in the sticker keyboard, the search sheet or your chats. They come from Google AdMob, which collects and uses, on Google's own terms:</p>
+<ul>
+<li>your phone's advertising ID and similar app identifiers;</li>
+<li>your IP address, from which an approximate location can be estimated;</li>
+<li>how you interact with the ads, such as seeing or tapping one;</li>
+<li>technical information about your phone and the ad library, including crash and performance data.</li>
+</ul>
+<p>It is used to choose, show and measure ads, and to prevent fraud, and may be shared with Google's advertising partners. Google explains this in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and its <a href="https://policies.google.com/privacy">privacy policy</a>. Sticker Search never gives Google your stickers, the text or faces in them, your searches, tags, names or recordings.</p>
+<p>In the European Economic Area, the UK and Switzerland, Google's consent form also asks before any ad is requested. You can come back to it under <strong>Settings &gt; Ads &gt; Ad privacy choices</strong>.</p>
+<p>To stop, turn off <strong>Settings &gt; Ads &gt; Show ads</strong>. You can also reset or delete your advertising ID in Android's settings, under Privacy or Google.</p>
 <h2>Files the app writes to your phone</h2>
 <p>Only when you tap <strong>Save to phone</strong> or <strong>Share</strong> on a sound sticker, the app saves its picture, sound or video in your phone's Pictures, Download or Movies folders (in a "Sticker Search" folder), or hands it to the app you choose to share with. It never changes or deletes the files in your sticker folders.</p>
 <h2>Optional keyboard and accessibility service</h2>
@@ -2355,16 +2372,16 @@ privacy_body = article(
 <h2>This website</h2>
 <p>This site is hosted on GitHub Pages and loads nothing from other sites: its fonts and pictures are served from the site itself. It sets no cookies and has no analytics; GitHub may log requests as its own policy describes.</p>
 <h2>Children</h2>
-<p>The app is not directed at children and collects no personal information from anyone.</p>
+<p>The app is not directed at children. The ads it may show are limited to those suitable for all ages.</p>
 <h2>Deleting your data</h2>
-<p>Everything the app keeps is in its own storage. Clearing the app's storage in Android's settings, or uninstalling it, deletes it all. Files you chose to save to your phone stay until you delete them.</p>
+<p>Everything the app keeps is in its own storage. Clearing the app's storage in Android's settings, or uninstalling it, deletes it all. Data that Google received for ads is held by Google; its privacy policy says how to see and delete it. Files you chose to save to your phone stay until you delete them.</p>
 <h2>Changes and contact</h2>
 <p>Any change to this policy will be published on this page and in the project's <a href="{REPO}">source code</a>. Questions: open an issue on <a href="{REPO}/issues">GitHub</a>.</p>""",
-    screen("privacy", "Sticker Search privacy settings: everything stays on the phone and the app has no internet access"),
+    screen("privacy", "Sticker Search privacy settings: everything stays on the phone"),
     ["how-it-works/", "send-stickers-with-any-keyboard/", "download/", "faq/"],
 )
 privacy_ld = [
-    article_ld("privacy/", "Sticker Search privacy policy", "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it.", "assets/app/privacy.webp", "WebPage", APP_REF),
+    article_ld("privacy/", "Sticker Search privacy policy", since("0.6", "Your stickers, searches and tags never leave your phone. What Google receives if you say yes to ads, and how to change your mind.", "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it."), "assets/app/privacy.webp", "WebPage", APP_REF),
     crumbs_ld([("", "Home"), ("privacy/", "Privacy policy")]),
 ]
 
@@ -2590,7 +2607,7 @@ page("organise-whatsapp-stickers/", "Organise WhatsApp Stickers Automatically: G
      "Sticker Search sorts WhatsApp stickers into groups by itself (Animals, Food, People, Animated, Sound), with your own tags and shortcut words.",
      organise_body, organise_ld, og_type="article", card=("Groups, tags and shortcut words", "Organise WhatsApp stickers automatically", "groups", ["dogCool", "catHappy", "pizza"]))
 page("download/", "Download Sticker Search for Android: Google Play or APK",
-     "Get Sticker Search from Google Play, or as an APK: the free WhatsApp sticker finder and sound sticker maker for Android 10 and newer. No ads, works offline.",
+     "Get Sticker Search from Google Play, or as an APK: the free WhatsApp sticker finder and sound sticker maker for Android 10 and newer. " + since("0.6", "Works offline, ads optional.", "No ads, works offline."),
      download_body, download_ld, card=("Free on Google Play · Android 10+", "Download Sticker Search", "search-in-chat", ["gift", "kyaBaat", "speaker"]))
 page("how-it-works/", "How Sticker Search Works: On-Device OCR, CLIP and Faces",
      "How Sticker Search reads, sees and groups WhatsApp stickers on the phone: ML Kit OCR, MobileCLIP, SFace, SQLite and WhatsApp's sticker rules.",
@@ -2602,8 +2619,8 @@ page("changelog/", "What's New in Sticker Search (Changelog)",
      "Release notes for every version of Sticker Search, the free WhatsApp sticker search and sound sticker maker for Android, newest first.",
      changelog_body, changelog_ld, card=(since("0.5", f"Version {VERSION}: send as many as you like", f"Version {VERSION}: sound stickers"), "What's new in Sticker Search", "sounds-tab", ["fire", "speaker", "micLoud"]))
 page("privacy/", "Privacy Policy – Sticker Search",
-     "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it.",
-     privacy_body, privacy_ld, card=("No internet permission · no account", "Sticker Search privacy policy", "privacy", ["lock", "ghost"]))
+     since("0.6", "Your stickers, searches and tags never leave your phone. What Google receives if you say yes to ads, and how to change your mind.", "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it."),
+     privacy_body, privacy_ld, card=(since("0.6", "Stickers stay on the phone · no account", "No internet permission · no account"), "Sticker Search privacy policy", "privacy", ["lock", "ghost"]))
 
 page("stickers/", "Free WhatsApp Stickers: Tap to Send, No App Needed",
      f"{len(FREE)} original WhatsApp stickers, free to send or download: Happy New Year 2027, good morning, good night, birthday, Hindi and reactions. No app, no watermark.",
@@ -2649,7 +2666,7 @@ ROBOTS = ("User-agent: *\nAllow: /\n\n"
 
 # llms.txt: a map of the site for AI assistants; llms-full.txt: every guide as plain text.
 llms = [f"# Sticker Search\n\n> {app_ld['description']}\n",
-        f"Free, MIT-licensed Android app (Android 10+), version {VERSION}, by Kris Garg. No internet permission; everything runs on the phone. "
+        f"Free, MIT-licensed Android app (Android 10+), version {VERSION}, by Kris Garg. {since("0.6", "Everything runs on the phone; ads are optional, and off unless you agree.", "No internet permission; everything runs on the phone.")} "
         "Not affiliated with WhatsApp or Meta. Last updated " + max([UPDATED, *REVISED.values()]) + ".\n",
         # Facts an assistant can quote as they are, each with the page that explains it.
         "## Quick facts\n",
@@ -2693,6 +2710,8 @@ llms += [f"- [Source code]({REPO}): Kotlin, on GitHub", f"- [Sound sticker resea
 # Proves to Google Search Console that this site is ours; must stay for the property to stay verified.
 (SITE / "googled5d37e0bdf84eec1.html").write_text("google-site-verification: googled5d37e0bdf84eec1.html", encoding="utf-8")
 # Proves to Bing Webmaster Tools that this site is ours (stickersearch.krisgarg.in, added 2026-12-10).
+# Tells ad buyers that AdMob may sell this app's ad space; without it some won't bid. The line is the same for all of the owner's apps.
+(SITE / "app-ads.txt").write_text("google.com, pub-3934456397862731, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
 (SITE / "BingSiteAuth.xml").write_text('<?xml version="1.0"?>\n<users>\n\t<user>D54727EB21B3798EB16529E80094C7C3</user>\n</users>\n', encoding="utf-8")
 # Proves to Yandex Webmaster that this site is ours.
 (SITE / "yandex_3e9e4ea23461c4e5.html").write_text('<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n</head>\n<body>Verification: 3e9e4ea23461c4e5</body>\n</html>\n', encoding="utf-8")

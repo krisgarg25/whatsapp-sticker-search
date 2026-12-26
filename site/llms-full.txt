@@ -1,6 +1,6 @@
 # Sticker Search: every page as plain text
 
-Source: https://stickersearch.krisgarg.in/ (updated 2026-12-25). Cite the page URL given above each section.
+Source: https://stickersearch.krisgarg.in/ (updated 2026-12-26). Cite the page URL given above each section.
 
 URL: https://stickersearch.krisgarg.in/
 
@@ -2086,11 +2086,11 @@ Summary: Sticker Search collects and shares no data. Everything runs on your pho
 
 # Privacy policy
 
-By Kris Garg, maker of Sticker Search. Updated 25 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 26 December 2026.
 
-Effective 25 December 2026, for Sticker Search for Android, version 0.5 and later.
+Effective 26 December 2026, for Sticker Search for Android, version 0.5 and later.
 
-In shortSticker Search does not collect, transmit or share any data. Everything it does happens on your phone, and the app has no internet permission, so it has no way to send anything anywhere.
+In shortYour stickers, searches, tags and the names you give people never leave your phone. Up to version 0.5 the app has no ads and no internet permission at all. From version 0.6 ads are optional: the app asks once. If you say no, there are none and the app stays offline. If you say yes, Google AdMob supplies them and receives the data described under Ads.
 
 ## What the app reads, and why
 
@@ -2106,7 +2106,27 @@ In shortSticker Search does not collect, transmit or share any data. Everything 
 
 | Your tags, names you give to faces, searches and settings | To make search work the way you set it up. | The app's private storage | 
 
-Text recognition, picture search and face grouping use models built into the app and run on the phone. Nothing is uploaded, and there is no account, analytics, advertising or crash reporting.
+Text recognition, picture search and face grouping use models built into the app and run on the phone. None of it is uploaded, and the developer runs no server: there is no account, no analytics and no crash reporting by Sticker Search.
+
+## Ads, from version 0.6
+
+Ads are optional. The app shows them only if you choose Show ads. Until then, and if you choose No ads, Google's ad library is not started and nothing is sent to it. Everything in the app works the same either way.
+
+With ads on, there is one in your sticker list and one at the end of the Sounds tab. There are none in the sticker keyboard, the search sheet or your chats. They come from Google AdMob, which collects and uses, on Google's own terms:
+
+- your phone's advertising ID and similar app identifiers;
+
+- your IP address, from which an approximate location can be estimated;
+
+- how you interact with the ads, such as seeing or tapping one;
+
+- technical information about your phone and the ad library, including crash and performance data.
+
+It is used to choose, show and measure ads, and to prevent fraud, and may be shared with Google's advertising partners. Google explains this in How Google uses information from sites or apps that use its services and its privacy policy. Sticker Search never gives Google your stickers, the text or faces in them, your searches, tags, names or recordings.
+
+In the European Economic Area, the UK and Switzerland, Google's consent form also asks before any ad is requested. You can come back to it under Settings > Ads > Ad privacy choices.
+
+To stop, turn off Settings > Ads > Show ads. You can also reset or delete your advertising ID in Android's settings, under Privacy or Google.
 
 ## Files the app writes to your phone
 
@@ -2122,11 +2142,11 @@ This site is hosted on GitHub Pages and loads nothing from other sites: its font
 
 ## Children
 
-The app is not directed at children and collects no personal information from anyone.
+The app is not directed at children. The ads it may show are limited to those suitable for all ages.
 
 ## Deleting your data
 
-Everything the app keeps is in its own storage. Clearing the app's storage in Android's settings, or uninstalling it, deletes it all. Files you chose to save to your phone stay until you delete them.
+Everything the app keeps is in its own storage. Clearing the app's storage in Android's settings, or uninstalling it, deletes it all. Data that Google received for ads is held by Google; its privacy policy says how to see and delete it. Files you chose to save to your phone stay until you delete them.
 
 ## Changes and contact
 

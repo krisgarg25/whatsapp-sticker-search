@@ -59,8 +59,9 @@ A STICKER ORGANIZER THAT SORTS ITSELF
 
 PRIVATE AND OFFLINE
 
-• Works completely offline. The app has no internet permission, so nothing can leave your phone.
-• No account, no sign-in, no ads.
+• Your stickers, searches and tags never leave your phone. Reading and searching work offline.
+• Ads are optional. The app asks once; say no and there are none, and everything works the same.
+• No account, no sign-in.
 • The app only reads the sticker folders you choose. It never changes or deletes them.
 • The microphone is used only while you record a sound, and only if you allow it.
 
@@ -85,6 +86,15 @@ GOOD TO KNOW
 • Search tag in WhatsApp's sticker store: WAStickerApps
 
 Sticker Search is an independent app. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner.
+```
+
+## Release notes (0.6)
+
+```
+The round button moves smoothly: it follows your finger and glides into place.
+Ads are optional. The app asks once whether you'd like to allow them. Say no and there are none, and everything works the same. You can change your mind in Settings. Never in your chats, the sticker keyboard or the search sheet.
+New in Settings: rate the app, star it on GitHub, share it or report a problem.
+Fixed: the button could jump while you dragged it.
 ```
 
 ## Release notes (0.5)

@@ -4,7 +4,7 @@
 
 # Sticker Search: WhatsApp sticker finder and sound sticker maker
 
-**Find any WhatsApp sticker by the words on it, by what it shows, or by who is in it, and send it without leaving the chat.<br>Make sound stickers of your own. Offline, on-device, open source.**
+**Find any WhatsApp sticker by the words on it, by what it shows, or by who is in it, and send it without leaving the chat.<br>Make sound stickers of your own. On-device and open source.**
 
 [![GitHub stars](https://img.shields.io/github/stars/krisgarg25/whatsapp-sticker-search?style=social)](https://github.com/krisgarg25/whatsapp-sticker-search/stargazers)
 [![Build](https://github.com/krisgarg25/whatsapp-sticker-search/actions/workflows/build.yml/badge.svg)](https://github.com/krisgarg25/whatsapp-sticker-search/actions/workflows/build.yml)
@@ -13,7 +13,7 @@
 [![Google Play](https://img.shields.io/badge/Google%20Play-install-1F7A6D?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=app.stickerfind)
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
-![Internet permission: none](https://img.shields.io/badge/internet%20permission-none-1F7A6D)
+![Your stickers: never uploaded](https://img.shields.io/badge/your%20stickers-never%20uploaded-1F7A6D)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 [![Website](https://img.shields.io/badge/website-stickersearch.krisgarg.in-1F7A6D)](https://stickersearch.krisgarg.in/)
 
@@ -27,7 +27,7 @@
 
 After a few hundred stickers, finding the one you want means scrolling. Sticker Search reads every sticker you have sent or received, so you type what you remember about it instead: the words on it ("good night", "kya baat"), what the picture shows ("crying cat"), or whose face it is.
 
-It all happens on your phone. The app has no internet permission, no account and no ads.
+It all happens on your phone, with no account. Your stickers are never uploaded.
 
 ## Highlights
 
@@ -37,7 +37,7 @@ It all happens on your phone. The app has no internet permission, no account and
 - 🔊 **Make sound stickers**: a photo or sticker plus your voice, a song or a video's sound.
 - 💬 **Works inside WhatsApp, with your own keyboard**: select a word, choose *Find sticker*.
 - 🎞️ **Animated stickers arrive moving**: each one is fitted to WhatsApp's rules first.
-- 🔒 **Private by design**: no internet permission, so nothing can leave the phone.
+- 🔒 **Private by design**: everything is read and searched on the phone. Ads are optional: the app asks once, and if you say no it stays offline.
 
 ## Screenshots
 
@@ -45,7 +45,7 @@ It all happens on your phone. The app has no internet permission, no account and
   <img src="store-listing/out/readme-screens-1.png" width="100%" alt="WhatsApp sticker search: searching birthday inside a chat, finding stickers by the words on them in English and Hindi, describing a crying cat, and the sound sticker maker">
 </p>
 <p align="center">
-  <img src="store-listing/out/readme-screens-2.png" width="100%" alt="Stickers grouped by face, opening stickers with your own keyboard, animated stickers that arrive moving with a Sound group, and privacy settings with no internet access">
+  <img src="store-listing/out/readme-screens-2.png" width="100%" alt="Stickers grouped by face, opening stickers with your own keyboard, animated stickers that arrive moving with a Sound group, and privacy settings">
 </p>
 
 ## Features
@@ -103,9 +103,10 @@ Sticker Search fits each sticker before it goes out, by the gentlest means that 
 
 ### Private and offline
 
-- **No internet permission.** The manifest removes it, so the app has no way to send anything anywhere.
+- **Your stickers never leave the phone.** Nor do your searches, tags, recordings or the names you give people.
+- **Ads are optional.** Since 0.6 the app asks once. Say yes and there is one ad in the sticker list and one at the end of the Sounds tab, from Google AdMob, which gets your advertising ID and IP address. Say no and Google's ad library is never started, so the app makes no connection at all. There are never ads in the keyboard, the search sheet or a chat.
 - Your stickers, the text and faces found in them, your tags, sounds and searches stay on the phone.
-- No account, no sign-in, no ads, no analytics.
+- No account, no sign-in, no analytics.
 - The app only reads the sticker folders you choose, and never changes or deletes what is in them.
 - The microphone is used only while you record a sound, and asked for only then.
 
@@ -228,7 +229,7 @@ Open the **Sounds** tab, pick a photo or one of your stickers, record or pick a 
 A sound sticker WhatsApp already has, yes: it is sent untouched and WhatsApp adds its sound. A new one goes into WhatsApp's sticker tray first, with one tap on **Add to WhatsApp**; you send it from there.
 
 **Does it upload my stickers anywhere?**
-No. The app has no internet permission, so it has no way to. Text recognition, picture search, face grouping and sound editing all run on the phone.
+No. Text recognition, picture search, face grouping and sound editing all run on the phone.
 
 **Why is the app about 150 MB?**
 The models that read text, understand pictures and recognise faces are inside it. That is what lets sticker search work offline.
@@ -246,7 +247,7 @@ English and Hindi. Very stylised lettering can be missed.
 It is a best guess, and more often wrong on drawn stickers than on photos. Word matches are always listed first.
 
 **Is it on Google Play?**
-Yes: [Sticker Search on Google Play](https://play.google.com/store/apps/details?id=app.stickerfind), free and without ads. The APKs on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest) are the same version.
+Yes: [Sticker Search on Google Play](https://play.google.com/store/apps/details?id=app.stickerfind), free. The APKs on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases/latest) are the same version.
 
 **Is there an iPhone version?**
 No. Sticker Search is Android only.
@@ -263,7 +264,7 @@ The [user guide](docs/USER-GUIDE.md#known-limits) has the full list.
 
 ## Support the project
 
-Sticker Search is free, has no ads and collects nothing, so stars are how it gets found.
+Sticker Search is free and made by one person, so stars are how it gets found.
 
 **If you like it, please [⭐ star this repo](https://github.com/krisgarg25/whatsapp-sticker-search) on GitHub.** It takes one tap and really helps. Telling a friend who has too many WhatsApp stickers helps too.
 
