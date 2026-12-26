@@ -42,10 +42,10 @@ It all happens on your phone, with no account. Your stickers are never uploaded.
 ## Screenshots
 
 <p align="center">
-  <img src="store-listing/out/readme-screens-1.png" width="100%" alt="WhatsApp sticker search: searching birthday inside a chat, finding stickers by the words on them in English and Hindi, describing a crying cat, and the sound sticker maker">
+  <img src="store-listing/out/readme-screens-1.png" width="100%" alt="WhatsApp sticker search: searching birthday inside a chat, describing a crying cat, making a sound sticker, and sending three stickers in one tap">
 </p>
 <p align="center">
-  <img src="store-listing/out/readme-screens-2.png" width="100%" alt="Stickers grouped by face, opening stickers with your own keyboard, animated stickers that arrive moving with a Sound group, and privacy settings">
+  <img src="store-listing/out/readme-screens-2.png" width="100%" alt="Every sticker of a friend, turning a selection into a WhatsApp pack, animated stickers that arrive moving, and privacy settings: your stickers stay on the phone and ads are optional">
 </p>
 
 ## Features
