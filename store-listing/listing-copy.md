@@ -92,7 +92,7 @@ Sticker Search is an independent app. It is not affiliated with, sponsored by or
 
 ```
 The round button moves smoothly: it follows your finger and glides into place.
-Ads are optional. The app asks once whether you'd like to allow them. Say no and there are none, and everything works the same. You can change your mind in Settings. Never in your chats, the sticker keyboard or the search sheet.
+Ads are optional. The app asks once; say no and there are none, and everything works the same. You can change your mind in Settings. Never in your chats, the sticker keyboard or the search sheet.
 New in Settings: rate the app, star it on GitHub, share it or report a problem.
 Fixed: the button could jump while you dragged it.
 ```
