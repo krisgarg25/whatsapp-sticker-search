@@ -31,6 +31,8 @@ const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('  page error:', e.message));
 await page.setViewport({ width: 1200, height: 675, deviceScaleFactor: 1 });
 for (const [i, card] of cards.entries()) {
+  // node render-cards.mjs screens: only the ones that show a screen of the app
+  if (process.argv[2] === 'screens' && card.wall) continue;
   await page.goto(`${base}?i=${i}`, { waitUntil: 'networkidle0' });
   await page.evaluate(async () => { await window.ready; });
   const file = path.join(out, `${card.file}.jpg`);

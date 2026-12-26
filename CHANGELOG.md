@@ -2,7 +2,7 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
-## 0.7 — A new look, and a guide you can watch (not released yet)
+## 0.7 — A new look, and a guide you can watch (December 2026)
 
 **The look**
 

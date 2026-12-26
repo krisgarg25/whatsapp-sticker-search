@@ -245,7 +245,7 @@
  },
  {
   "file": "changelog",
-  "kicker": "Version 0.5: send as many as you like",
+  "kicker": "Version 0.7: a new look and a moving guide",
   "title": "What's new in Sticker Search",
   "screen": "assets/app/sound-stickers-tab.webp",
   "stickers": [
@@ -256,7 +256,7 @@
  },
  {
   "file": "privacy",
-  "kicker": "No internet permission · no account",
+  "kicker": "Stickers stay on the phone · no account",
   "title": "Sticker Search privacy policy",
   "screen": "assets/app/sticker-search-privacy-offline.webp",
   "stickers": [

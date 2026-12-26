@@ -40,12 +40,10 @@ PUBLISHED = "2026-12-02"
 REVISED = {
     "whatsapp-sticker-packs-and-favourites/": "2026-12-10",
     # 24 Dec 2026: the app is public on Google Play; free stickers and the online sticker maker.
-    "faq/": "2026-12-24",
-    "download/": "2026-12-25",
-    "features/": "2026-12-25",
     # 25 Dec 2026: version 0.5 is out.
-    **{p: "2026-12-25" for p in ["changelog/", "send-stickers-with-any-keyboard/", "make-whatsapp-sticker-pack/"]},
-    "privacy/": "2026-12-26",
+    **{p: "2026-12-25" for p in ["send-stickers-with-any-keyboard/", "make-whatsapp-sticker-pack/"]},
+    # 26 Dec 2026: version 0.6, with optional ads.
+    **{p: "2026-12-26" for p in ["", "privacy/", "changelog/", "download/", "features/", "faq/", "how-it-works/"]},
     # 25 Dec 2026: sound stickers to hear and download, in six languages, and a taste of them on each sound guide.
     "sound-stickers/": "2026-12-25",
     "es/stickers-con-audio/": "2026-12-25",
@@ -53,7 +51,6 @@ REVISED = {
     "hi/whatsapp-sound-sticker/": "2026-12-25",
     "id/stiker-suara-whatsapp/": "2026-12-25",
     "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-25",
-    "": "2026-12-25",
     **{g["path"]: "2026-12-25" for g in SOUNDS.values()},
     **{p: "2026-12-24" for p in ["stickers/", *(g["path"] for g in NEW_YEAR.values()), *(g["path"] for g in MAKER.values())]},
 }

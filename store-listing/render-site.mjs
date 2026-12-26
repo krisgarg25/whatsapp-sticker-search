@@ -1,5 +1,6 @@
 // Renders the website's pictures (app screens and single stickers) into ../site/assets as WebP.
-//   node render-site.mjs
+//   node render-site.mjs          everything
+//   node render-site.mjs app/     only files whose name has app/ in it: the screens
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +25,7 @@ const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('  page error:', e.message));
 await page.goto(base, { waitUntil: 'networkidle0' });
 const items = await page.evaluate(() => SITE_ART.map(({ file, w, h, kind }) => ({ file, w, h, kind })));
-for (const it of items) {
+for (const it of items.filter((x) => x.file.includes(process.argv[2] || ''))) {
   // Screens at 2 px per dp (720 x 1560), stickers at 1.2 (240 x 240): sharp on phones, light to load.
   const scale = it.kind === 'screen' ? 2 : 1.2;
   await page.setViewport({ width: it.w, height: it.h, deviceScaleFactor: scale });
