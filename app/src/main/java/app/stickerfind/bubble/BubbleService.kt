@@ -135,6 +135,8 @@ class BubbleService : AccessibilityService() {
                 // Something newer has been seen since.
                 if (look != looks || instance !== this) return@post
                 if (!there) {
+                    seenTop = -1
+                    waits = 0
                     hideSoon()
                     return@post
                 }
@@ -150,12 +152,37 @@ class BubbleService : AccessibilityService() {
                     return@post
                 }
                 cancelHide()
+                // While a keyboard slides, its window is given as standing partly below the screen. A button put
+                // there would stand over the keys and then climb, so wait until the keyboard has arrived, and
+                // for a new button until two looks agree. Not for ever: some phone may always say so.
+                val sliding = bounds.bottom > screenHeight() + dp(4)
+                if (waits < MAX_WAITS && (sliding || bubble == null && bounds.top != seenTop)) {
+                    waits++
+                    seenTop = bounds.top
+                    ui.removeCallbacks(check)
+                    ui.postDelayed(check, STEADY_MS)
+                    return@post
+                }
+                seenTop = bounds.top
+                waits = 0
                 show(bounds.top)
             }
         }
     }
 
     private var looks = 0
+
+    /** Where the keyboard's top edge was at the last look, or -1 without a keyboard. */
+    private var seenTop = -1
+
+    /** How often in a row the button has been put off because the keyboard was still moving. */
+    private var waits = 0
+
+    /** All of the screen, the parts behind the system's bars included. */
+    @Suppress("DEPRECATION")
+    private fun screenHeight() = android.graphics.Point().also {
+        (getSystemService(Context.WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealSize(it)
+    }.y
 
     /** Which screen of [lastApp] came forward last, by its class. */
     @Volatile
@@ -672,6 +699,10 @@ class BubbleService : AccessibilityService() {
 
     companion object {
         private const val SETTLE_MS = 350L
+        /** Between two looks at a keyboard that may still be moving. */
+        private const val STEADY_MS = 70L
+        private const val MAX_WAITS = 10
+
         private const val SETTLE_EVENTS_MS = 200L
         private const val FIRST_LOOK_MS = 80L
         private const val WARM_EVERY_MS = 60_000L
