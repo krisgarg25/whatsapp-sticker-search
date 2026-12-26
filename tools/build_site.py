@@ -2298,8 +2298,8 @@ def changelog_html():
     out, in_list, hidden = [], False, False
     for line in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
-            # A version still being worked on is in the file before it is out.
-            hidden = "(not released" in line
+            # A version is in the file before it is on Google Play; the page waits for that.
+            hidden = "(not released" in line or not since(line[3:].split()[0], True, False)
             if hidden:
                 continue
             if in_list:
@@ -2324,7 +2324,7 @@ def changelog_html():
 changelog_body = article(
     "changelog/", "What's new",
     "What's new in Sticker Search",
-    f"""<div class="answer"><strong>Latest: version {VERSION}</strong>{since("0.5", "Your stickers stay open so you can send as many as you like, any selection can become a WhatsApp pack, and sound stickers go into WhatsApp with one tap, 22 ready-made ones included.", "Sound stickers: make your own from a photo or sticker with your voice, a song or a video's sound, and find WhatsApp's sound stickers in search.")}</div>""",
+    f"""<div class="answer"><strong>Latest: version {VERSION}</strong>{since("0.6", "The round button moves smoothly, and ads are optional: the app asks once, and if you say no there are none. Settings can now rate the app, star it on GitHub, share it or report a problem.", since("0.5", "Your stickers stay open so you can send as many as you like, any selection can become a WhatsApp pack, and sound stickers go into WhatsApp with one tap, 22 ready-made ones included.", "Sound stickers: make your own from a photo or sticker with your voice, a song or a video's sound, and find WhatsApp's sound stickers in search."))}</div>""",
     changelog_html(),
     screen("sounds-tab", "The Sounds tab in Sticker Search"),
     ["sound-stickers/", "download/", "features/", "how-it-works/"],
@@ -2617,7 +2617,7 @@ page("faq/", "FAQ: Searching WhatsApp Stickers and Making Sound Stickers",
      faq_body, faq_ld, current="faq/", card=("Search, favourites, sound stickers, privacy", "Questions about WhatsApp stickers", "words-on-it", ["thumb", "catWhy", "speaker"]))
 page("changelog/", "What's New in Sticker Search (Changelog)",
      "Release notes for every version of Sticker Search, the free WhatsApp sticker search and sound sticker maker for Android, newest first.",
-     changelog_body, changelog_ld, card=(since("0.5", f"Version {VERSION}: send as many as you like", f"Version {VERSION}: sound stickers"), "What's new in Sticker Search", "sounds-tab", ["fire", "speaker", "micLoud"]))
+     changelog_body, changelog_ld, card=(since("0.6", f"Version {VERSION}: a smoother button, optional ads", since("0.5", f"Version {VERSION}: send as many as you like", f"Version {VERSION}: sound stickers")), "What's new in Sticker Search", "sounds-tab", ["fire", "speaker", "micLoud"]))
 page("privacy/", "Privacy Policy – Sticker Search",
      since("0.6", "Your stickers, searches and tags never leave your phone. What Google receives if you say yes to ads, and how to change your mind.", "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it."),
      privacy_body, privacy_ld, card=(since("0.6", "Stickers stay on the phone · no account", "No internet permission · no account"), "Sticker Search privacy policy", "privacy", ["lock", "ghost"]))

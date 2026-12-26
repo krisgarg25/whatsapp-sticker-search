@@ -2,7 +2,7 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
-## 0.6 — A smoother button, and a question about ads (not released yet)
+## 0.6 — A smoother button, and optional ads (26 December 2026)
 
 - **New: optional ads.** The app asks once whether they are all right. Say yes and there is one in your sticker list and one at the end of the Sounds tab, still pictures only. Say no and there are none, and the app stays offline. Everything works the same either way, and Settings has the switch. There are never ads in a chat, in the sticker keyboard or in the search sheet.
 - **For that, the app now has Android's internet permission.** It is used for the ads and nothing else. Your stickers, searches, tags and names never leave your phone. The [privacy policy](https://stickersearch.krisgarg.in/privacy/) says what Google receives if you say yes.
