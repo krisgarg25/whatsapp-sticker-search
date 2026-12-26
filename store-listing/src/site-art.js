@@ -4,7 +4,8 @@
  * Screens are the app's screen alone, without a drawn phone around it.
  */
 (function () {
-  const { library, chat, section, card, sw, maker, soundsTab } = UI;
+  const { library, chat, section, sw, maker, soundsTab, screen, backTop } = UI;
+  const settings = (inner, dark = false) => screen(`<div class="mk-body">${inner}</div>`, { dark, head: backTop('Settings') });
   const STATUS = '1,248 stickers · 412 with text';
   const CHIPS = ['All', 'Saved', 'Arjun', 'Riya', 'People', 'Characters', 'Animals', 'Food', 'Emoji', 'Words', 'Things', 'Animated', 'WhatsApp packs'];
   const PEOPLE = [{ who: 'riya', name: 'Riya' }, { who: 'arjun', name: 'Arjun' }, { who: 'meera', name: '' }, { who: 'nani', name: '' }, { who: 'kabir', name: '' }];
@@ -74,27 +75,27 @@
       status: STATUS, chipList: ['Animals', 'All', 'Saved', 'People', 'Characters', 'Food', 'Emoji', 'Words'], chipOn: 'Animals',
       tiles: ['catHappy', 'dogHappy', 'catLove', 'dogCool', 'catSmug', 'dogParty', 'catShock', 'dogSleep', 'catCry', 'catParty', 'dogSad', 'catNight'],
     }),
-    'settings': () => `<div class="screen ui light settings-shot" style="padding:46px 16px 0;gap:0">` +
+    'settings': () => settings(
       section('Animated stickers', [
         { title: 'Send as', summary: 'Sticker (recommended)' },
         { title: 'Fit stickers to WhatsApp’s rules', summary: 'WhatsApp only plays a sticker from another app if it is exactly 512 × 512 and under 500 KB. This fixes them before sending; your originals aren’t touched.', end: sw(true) },
         { title: 'Prepare in the background', summary: 'Ready before you need them, so sending is instant', end: sw(true) },
-      ]) +
+      ], 'play') +
       section('Your stickers', [
         { title: 'WhatsApp Stickers', summary: 'Stickers from your chats · 1,036' },
         { title: 'WhatsApp’s own packs', summary: 'Backup Excluded Stickers · 212' },
         { title: 'Show', summary: 'Everything' },
-      ]) + `</div>`,
-    'privacy': () => `<div class="screen ui dark settings-shot" style="padding:46px 16px 0;gap:0">` +
+      ], 'folder')),
+    'privacy': () => settings(
       section('Privacy', [
         { title: 'Your stickers stay on this phone', summary: 'Your stickers, the words and faces found in them, your tags, your sounds and what you search for are all kept here.' },
         { title: 'Ads are optional', summary: 'The app asks once. Say no and there are none, and the app stays offline.' },
         { title: 'Microphone only when you record', summary: 'It listens only while you record a sound for a sticker, and only if you allow it.' },
-      ]) +
+      ], 'lock') +
       section('Sending', [
         { title: 'Sticker keyboard', summary: 'On · never used for typing', end: sw(true) },
         { title: 'Sticker Search button', summary: 'On · puts the sticker you pick into the chat', end: sw(true) },
-      ]) + `</div>`,
+      ], 'send'), true),
   };
 
   // Stickers on their own, for the search demo on the home page and loose on pages.

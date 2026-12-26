@@ -885,7 +885,7 @@ features_body = f"""<article class="doc"><div class="wrap">
 {since("0.5", '<tr><td>Sending</td><td>Your stickers stay open for as many as you like; up to ten picked in the app go into a chat with one tap; any selection can become a WhatsApp sticker pack of 3 to 30</td></tr>', "")}
 <tr><td>Animated stickers</td><td>Fitted to 512 × 512, under 500 KB, frames of at least 8 ms and loops of at most 10 s before sending; originals never changed</td></tr>
 <tr><td>Library</td><td>Groups: People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound; tags; WhatsApp packs; Saved{since("0.5", '; any other sticker folder you add; copies of the same sticker shown once', '')}</td></tr>
-<tr><td>Privacy</td><td>{since("0.6", "Stickers never uploaded, no account, no analytics; ads are optional", "No internet permission, no account, no ads, no analytics")}</td></tr>
+{since("0.7", '<tr><td>Help</td><td>An “i” button next to each feature plays a short moving demo of it; How to use shows every way to send, with a box to try them</td></tr>\n', "")}<tr><td>Privacy</td><td>{since("0.6", "Stickers never uploaded, no account, no analytics; ads are optional", "No internet permission, no account, no ads, no analytics")}</td></tr>
 <tr><td>Needs</td><td>Android 10 or newer, about 150 MB; WhatsApp or WhatsApp Business</td></tr>
 <tr><td>Price and licence</td><td>Free; MIT open source</td></tr>
 </table></div>
@@ -2324,7 +2324,7 @@ def changelog_html():
 changelog_body = article(
     "changelog/", "What's new",
     "What's new in Sticker Search",
-    f"""<div class="answer"><strong>Latest: version {VERSION}</strong>{since("0.6", "The round button moves smoothly, and ads are optional: the app asks once, and if you say no there are none. Settings can now rate the app, star it on GitHub, share it or report a problem.", since("0.5", "Your stickers stay open so you can send as many as you like, any selection can become a WhatsApp pack, and sound stickers go into WhatsApp with one tap, 22 ready-made ones included.", "Sound stickers: make your own from a photo or sticker with your voice, a song or a video's sound, and find WhatsApp's sound stickers in search."))}</div>""",
+    f"""<div class="answer"><strong>Latest: version {VERSION}</strong>{since("0.7", "A new look by day and by night, “i” buttons that show each feature in a short moving demo, and a guide you can watch. Ads stay optional; for people who said yes they now come now and then in the sticker list, and the app asks them again.", since("0.6", "The round button moves smoothly, and ads are optional: the app asks once, and if you say no there are none. Settings can now rate the app, star it on GitHub, share it or report a problem.", since("0.5", "Your stickers stay open so you can send as many as you like, any selection can become a WhatsApp pack, and sound stickers go into WhatsApp with one tap, 22 ready-made ones included.", "Sound stickers: make your own from a photo or sticker with your voice, a song or a video's sound, and find WhatsApp's sound stickers in search.")))}</div>""",
     changelog_html(),
     screen("sounds-tab", "The Sounds tab in Sticker Search"),
     ["sound-stickers/", "download/", "features/", "how-it-works/"],
@@ -2617,7 +2617,7 @@ page("faq/", "FAQ: Searching WhatsApp Stickers and Making Sound Stickers",
      faq_body, faq_ld, current="faq/", card=("Search, favourites, sound stickers, privacy", "Questions about WhatsApp stickers", "words-on-it", ["thumb", "catWhy", "speaker"]))
 page("changelog/", "What's New in Sticker Search (Changelog)",
      "Release notes for every version of Sticker Search, the free WhatsApp sticker search and sound sticker maker for Android, newest first.",
-     changelog_body, changelog_ld, card=(since("0.6", f"Version {VERSION}: a smoother button, optional ads", since("0.5", f"Version {VERSION}: send as many as you like", f"Version {VERSION}: sound stickers")), "What's new in Sticker Search", "sounds-tab", ["fire", "speaker", "micLoud"]))
+     changelog_body, changelog_ld, card=(since("0.7", f"Version {VERSION}: a new look and a moving guide", since("0.6", f"Version {VERSION}: a smoother button, optional ads", since("0.5", f"Version {VERSION}: send as many as you like", f"Version {VERSION}: sound stickers"))), "What's new in Sticker Search", "sounds-tab", ["fire", "speaker", "micLoud"]))
 page("privacy/", "Privacy Policy – Sticker Search",
      since("0.6", "Your stickers, searches and tags never leave your phone. What Google receives if you say yes to ads, and how to change your mind.", "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it."),
      privacy_body, privacy_ld, card=(since("0.6", "Stickers stay on the phone · no account", "No internet permission · no account"), "Sticker Search privacy policy", "privacy", ["lock", "ghost"]))

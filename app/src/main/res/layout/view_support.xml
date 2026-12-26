@@ -36,103 +36,50 @@
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="@color/on_sun" />
 
-        <LinearLayout
+        <!-- Buttons like every other one in the app, so there is no doubt they are for pressing. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/supportRate"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:baselineAligned="false"
-            android:orientation="horizontal">
+            android:layout_height="60dp"
+            android:layout_marginTop="14dp"
+            android:elevation="3dp"
+            android:text="@string/star_rate"
+            android:textColor="@color/white_paper"
+            android:textSize="16sp"
+            app:backgroundTint="@color/on_sun"
+            app:icon="@drawable/ic_star"
+            app:iconPadding="10dp"
+            app:iconSize="26dp"
+            app:iconTint="@color/sun"
+            app:rippleColor="#40FFFFFF" />
 
-            <LinearLayout
-                android:id="@+id/supportRate"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginEnd="10dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_support_tile"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:minHeight="104dp"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <LinearLayout
-                    android:id="@+id/supportStars"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:gravity="center"
-                    android:importantForAccessibility="noHideDescendants"
-                    android:orientation="horizontal" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:gravity="center"
-                    android:text="@string/star_rate"
-                    android:textAppearance="@style/TextAppearance.App.CardTitle"
-                    android:textColor="@color/on_sun"
-                    android:textSize="16sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/supportGithub"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@drawable/bg_support_tile"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:minHeight="104dp"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <FrameLayout
-                    android:layout_width="56dp"
-                    android:layout_height="40dp"
-                    android:importantForAccessibility="noHideDescendants">
-
-                    <ImageView
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_github"
-                        app:tint="@color/on_sun" />
-
-                    <ImageView
-                        android:id="@+id/supportGithubStar"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:layout_gravity="end|bottom"
-                        android:src="@drawable/ic_star"
-                        app:tint="@color/sun_deep" />
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:gravity="center"
-                    android:text="@string/star_github"
-                    android:textAppearance="@style/TextAppearance.App.CardTitle"
-                    android:textColor="@color/on_sun"
-                    android:textSize="16sp" />
-            </LinearLayout>
-        </LinearLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/supportGithub"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="4dp"
+            android:elevation="3dp"
+            android:text="@string/star_github"
+            android:textColor="@color/on_sun"
+            android:textSize="16sp"
+            app:backgroundTint="@color/white_paper"
+            app:icon="@drawable/ic_github"
+            app:iconPadding="10dp"
+            app:iconSize="24dp"
+            app:iconTint="@color/on_sun"
+            app:rippleColor="#3314312B" />
     </LinearLayout>
 
     <ImageView
         android:id="@+id/supportArt"
-        android:layout_width="104dp"
-        android:layout_height="104dp"
+        android:layout_width="88dp"
+        android:layout_height="88dp"
         android:layout_gravity="end|top"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="22dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="36dp"
         android:importantForAccessibility="no"
         android:rotation="8"
-        android:src="@drawable/art_thank_you" />
+        android:src="@drawable/art_thumbs_up" />
 
     <ImageButton
         android:id="@+id/supportClose"

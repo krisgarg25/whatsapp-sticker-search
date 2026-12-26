@@ -157,7 +157,7 @@
       tiles: [{ id: 'catCry', out: true }, 'catSob', 'catCryGrey', 'catWhy', { id: 'catSobBlack', out: true }, 'catShock', 'dogSad', 'riyaNo', 'catSmug', 'kabir_cry', 'catSleep', 'nani_cry'],
     }), {
       x: 540, y: 1330, s: 2.36, rx: 12, ry: 22, rz: -8, out: 'out-search',
-      pops: [popSearch('crying cat', -8, 118, 392, 76, true), popTile('catCry', 14, 212, 128, 112, 5, true), popTile('catSobBlack', 138, 350, 112, 70, -4, true)],
+      pops: [popSearch('crying cat', -8, 134, 392, 76, true), popTile('catCry', 14, 256, 128, 112, 5, true), popTile('catSobBlack', 138, 386, 112, 70, -4, true)],
     }) +
       prop('star', 60, 470, 210, -14, 3) +
       fl('shubhRatri', 800, 1530, 260, 10, 7) +
@@ -169,7 +169,7 @@
       pops: [{ x: 4, y: 440, w: 372, h: 150, z: 84, html: soundCard({ len: '4.7 s of up to 10 s', range: '1.2 s to 5.9 s · your recording' }) }],
     }) +
       `<div class="say" style="left:470px;top:590px;transform:rotate(5deg);z-index:8">${TEXT[LANG].say}</div>` +
-      prop('mic', 6, 500, 400, -4, 7) +
+      prop('mic', -120, 560, 400, -4, 7) +
       prop('bubble', 792, 1600, 280, 6, 8) +
       fl('aaah', -40, 1660, 230, -10, 7),
 
@@ -191,7 +191,7 @@
       tiles: ['riya_laugh', 'riyaParty', 'riya_love', 'riya_shock', 'riyaOk', 'riya_cry', 'riya_cool', 'riya_wink', 'riya_yawn'].map((id) => ({ id, tag: 'Riya', out: id === 'riyaOk' })),
     }), {
       x: 530, y: 1350, s: 2.4, rx: 13, ry: -21, rz: -6, out: 'out-faces',
-      pops: [{ x: 0, y: 214, w: 380, h: 104, z: 80, html: faces(PEOPLE, 'riya', 'Name?') }, { x: 132, y: 498, w: 118, h: 118, z: 66, rot: 5, html: `<div class="tile">${Stickers.svg('riyaOk')}</div>` }],
+      pops: [{ x: 0, y: 242, w: 380, h: 104, z: 80, html: faces(PEOPLE, 'riya', 'Name?') }, { x: 132, y: 536, w: 118, h: 118, z: 66, rot: 5, html: `<div class="tile">${Stickers.svg('riyaOk')}</div>` }],
     }) +
       prop('heart', 740, 470, 290, 8, 7) +
       fl('riyaOmg', 836, 1660, 250, 9, 7),
@@ -202,7 +202,7 @@
       tiles: [...['goodNight', 'catNight', 'arjunNight', 'faceNight', 'goodNightStars'].map((id) => ({ id, selected: true, out: id === 'catNight' || id === 'faceNight' })), 'shubhRatri', 'catSleep', 'moon', 'dogSleep', 'riya_yawn', 'faceSleep', 'star'],
     }), {
       x: 500, y: 1240, s: 2.14, rx: 32, ry: 14, rz: -15, out: 'out-sel',
-      pops: [{ x: 0, y: 646, w: 380, h: 100, z: 70, html: selBar(5) }, popTile('catNight', 130, 236, 124, 96, -6), popTile('faceNight', 8, 366, 116, 66, 5)],
+      pops: [{ x: 0, y: 646, w: 380, h: 100, z: 70, html: selBar(5) }, popTile('catNight', 130, 258, 124, 96, -6), popTile('faceNight', 8, 388, 116, 66, 5)],
     }) +
       prop('bolt', 770, 480, 280, 8, 7) +
       fl('goodNightStars', 24, 500, 210, -12, 6) +
@@ -219,21 +219,21 @@
       ],
     }), {
       x: 530, y: 1400, s: 2.42, rx: 13, ry: -20, rz: 8,
-      pops: [popTile('faceLaugh', 128, 222, 126, 60, -4), popTile('dogHappy', 242, 340, 126, 92, 6), popTile('fire', 14, 462, 116, 74, -6)],
+      pops: [popTile('faceLaugh', 128, 248, 126, 60, -4), popTile('dogHappy', 242, 366, 126, 92, 6), popTile('fire', 14, 486, 116, 74, -6)],
     }) +
       prop('play', 40, 470, 270, -6, 7) +
       fl('catParty', 800, 500, 240, 14, 7),
 
     // 8. Privacy, in the app's own words.
     () => phone3d(UI.screen(
-      `<div class="a-top mk-top">${ic('back')}<div class="a-id"><div class="a-title">Settings</div></div></div><div class="mk-body">` +
+      `<div class="mk-body">` +
       section('Privacy', [
         { title: 'Your stickers stay on this phone', summary: 'So do the words and faces found in them, your tags, sounds and searches.' },
         { title: 'Ads are optional', summary: 'The app asks once. Say no and there are none, and the app stays offline.' },
         { title: 'Microphone only when you record', summary: 'It listens only while you record a sound for a sticker, and only if you allow it.' },
-      ]) + `</div>`, { dark: true }), {
+      ], 'lock') + `</div>`, { dark: true, head: UI.backTop('Settings') }), {
       x: 540, y: 1330, s: 2.36, rx: 12, ry: 21, rz: -7, out: 'out-row',
-      pops: [{ x: 0, y: 262, w: 380, h: 118, z: 90, dark: true, html: `<div style="background:var(--sc-highest);border-radius:24px">${card([{ title: 'Ads are optional', summary: 'The app asks once. Say no and there are none, and the app stays offline.' }])}</div>` }],
+      pops: [{ x: 0, y: 290, w: 380, h: 106, z: 90, dark: true, html: `<div style="background:var(--sc-highest);border-radius:24px">${card([{ title: 'Ads are optional', summary: 'The app asks once. Say no and there are none, and the app stays offline.' }])}</div>` }],
     }) +
       prop('lock', 640, 1230, 430, 6, 8) +
       `<div class="brandline" style="left:300px;top:1750px;font-size:64px;z-index:9;filter:drop-shadow(0 6px 18px #04120f)">${logoMark(96)}<span>Sticker Search</span></div>`,
@@ -287,7 +287,7 @@
       tiles: [{ id: 'catCry', out: true }, 'catSob', 'catCryGrey', 'catWhy', { id: 'catSobBlack', out: true }, 'catShock', 'dogSad', 'riyaNo', 'catSmug'],
     }), {
       x: 796, y: 400, s: 0.86, rx: 14, ry: -20, rz: 7, out: 'out-search',
-      pops: [popSearch('crying cat', -34, 112, 400, 84), popTile('catCry', 10, 204, 136, 110, -5), popTile('catSobBlack', 136, 338, 118, 66, 4)],
+      pops: [popSearch('crying cat', -34, 126, 400, 84), popTile('catCry', 10, 236, 136, 110, -5), popTile('catSobBlack', 136, 362, 118, 66, 4)],
     }) +
     prop('magnifier', 556, 66, 150, 4, 7) +
     prop('mic', 540, 296, 176, 8, 7) +

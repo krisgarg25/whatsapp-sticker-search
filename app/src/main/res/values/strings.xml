@@ -180,10 +180,10 @@
     <string name="ad_icon">Advertiser’s icon</string>
 
     <!-- Shown once, to people who have sent a good few stickers -->
-    <string name="star_title">Made by one person, free for everyone</string>
-    <string name="star_body">A rating or a star is how others find it.</string>
-    <string name="star_rate">Rate on\nGoogle Play</string>
-    <string name="star_github">Star on\nGitHub</string>
+    <string name="star_title">Help others find this app</string>
+    <string name="star_body">It’s made by one person and free for everyone.</string>
+    <string name="star_rate">Rate on Google Play</string>
+    <string name="star_github">Star on GitHub</string>
     <string name="share_text">Sticker Search finds any WhatsApp sticker by its words, what it shows or who’s in it: %1$s</string>
     <string name="details_share">Share</string>
     <string name="details_also">Also found by: %1$s</string>

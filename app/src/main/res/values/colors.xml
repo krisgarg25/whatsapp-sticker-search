@@ -67,7 +67,7 @@
 
     <!-- The sunny yellow of the store page and the website: for things worth a smile. The same by day and by night. -->
     <color name="sun">#FFCB3D</color>
-    <color name="sun_deep">#F2B71C</color>
+    <color name="white_paper">#FFFDF8</color>
     <color name="on_sun">#14312B</color>
 
     <bool name="light_system_bars">true</bool>

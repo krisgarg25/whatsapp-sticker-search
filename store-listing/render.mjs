@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/src/`;
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--force-color-profile=srgb', '--hide-scrollbars'] });
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--force-color-profile=srgb', '--hide-scrollbars', '--force-gpu-mem-available-mb=4096'] });
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('  page error:', e.message));
 page.on('requestfailed', (r) => console.error('  failed to load:', r.url()));
@@ -54,6 +54,15 @@ function halve(png) {
   return half;
 }
 
+/** How many dots are clearly another colour in [b] than in [a]. */
+function differs(a, b) {
+  let n = 0;
+  for (let i = 0; i < a.data.length; i += 4) {
+    if (Math.abs(a.data[i] - b.data[i]) + Math.abs(a.data[i + 1] - b.data[i + 1]) + Math.abs(a.data[i + 2] - b.data[i + 2]) > 60) n++;
+  }
+  return n;
+}
+
 async function shoot(url, width, height, file, scale = 1, smaller = false) {
   await page.setViewport({ width, height, deviceScaleFactor: scale });
   await page.goto(url, { waitUntil: 'networkidle0' });
@@ -65,10 +74,19 @@ async function shoot(url, width, height, file, scale = 1, smaller = false) {
     // A graphic also fits its headline once the fonts are in; wait for that.
     if (window.ready) await window.ready;
   });
-  const shot = await page.screenshot({ type: 'png', clip: { x: 0, y: 0, width, height } });
+  // On a busy computer Chrome can hand over a picture with parts not painted yet, so one counts
+  // only when the next one is the same, give or take a few specks.
+  const take = async () => PNG.sync.read(Buffer.from(await page.screenshot({ type: 'png', clip: { x: 0, y: 0, width, height } })));
+  let shot = await take();
+  for (let tries = 0; ; tries++) {
+    await new Promise((r) => setTimeout(r, 400));
+    const next = await take();
+    if (differs(next, shot) < 200) break;
+    if (tries === 8) throw new Error(`${file} never settled`);
+    shot = next;
+  }
   // Play wants 24-bit PNGs: no alpha channel, even an unused one.
-  const taken = PNG.sync.read(Buffer.from(shot));
-  const png = smaller ? halve(taken) : taken;
+  const png = smaller ? halve(shot) : shot;
   fs.writeFileSync(file, PNG.sync.write(png, { colorType: 2, inputHasAlpha: true }));
   console.log(`${path.relative(root, file)}  ${png.width} x ${png.height}`);
 }

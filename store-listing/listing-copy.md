@@ -88,6 +88,15 @@ GOOD TO KNOW
 Sticker Search is an independent app. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner.
 ```
 
+## Release notes (0.7)
+
+```
+A new look: brighter colours, larger stickers and groups with pictures, by day and by night.
+“i” buttons show what each feature does in a short moving demo, and How to use is a new visual guide.
+If you said yes to ads, they now come now and then in your sticker list, and the app asks you again. They stay optional, and are never in your chats.
+Fixed: the round button could show up over the keys while the keyboard was opening.
+```
+
 ## Release notes (0.6)
 
 ```

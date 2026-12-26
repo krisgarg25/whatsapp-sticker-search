@@ -9,7 +9,7 @@ What changed in each version of Sticker Search, newest first. Downloads are on t
 - **New: the app looks like its stickers.** Teal and cream with a sunny yellow, livelier titles, mint tiles that let stickers stand out, and sticker art where there used to be empty screens. By day and by night.
 - **Groups show what is in them:** each has a small picture of its first sticker.
 - **A sticker opens larger,** with Send, Share and Add a sound right under it, and what the app knows about it below.
-- **Rating the app or starring it on GitHub** has a card worth looking at, in Settings any time.
+- **Rating the app and starring it on GitHub** are two clear buttons on one card, in Settings any time.
 
 **The guide**
 

@@ -4,8 +4,6 @@ import android.animation.ValueAnimator
 import android.app.Activity
 import android.view.View
 import android.view.animation.OvershootInterpolator
-import android.widget.ImageView
-import android.widget.LinearLayout
 import app.stickerfind.R
 
 /**
@@ -13,19 +11,9 @@ import app.stickerfind.R
  * more: what someone does there, and how many stars they give, is up to them.
  */
 class SupportCard(private val activity: Activity, private val view: View, onUse: () -> Unit = {}, onClose: (() -> Unit)? = null) {
-    private val stars = view.findViewById<LinearLayout>(R.id.supportStars)
     private var played = false
 
     init {
-        repeat(5) {
-            stars.addView(
-                ImageView(activity).apply {
-                    setImageResource(R.drawable.ic_star)
-                    setColorFilter(activity.getColor(R.color.sun_deep))
-                },
-                LinearLayout.LayoutParams(Ui.dp(activity, 25), Ui.dp(activity, 25)),
-            )
-        }
         view.findViewById<View>(R.id.supportRate).setOnClickListener {
             onUse()
             Links.rate(activity)
@@ -39,20 +27,18 @@ class SupportCard(private val activity: Activity, private val view: View, onUse:
         close.setOnClickListener { onClose?.invoke() }
     }
 
-    /** The stars land one after another, once, the first time the card is seen. */
+    /** The thumb goes up and the button gives a small nudge, once, the first time the card is seen. */
     fun play() {
         if (played || !ValueAnimator.areAnimatorsEnabled()) return
         played = true
-        val all = (0 until stars.childCount).map(stars::getChildAt) + view.findViewById<View>(R.id.supportGithubStar)
-        all.forEachIndexed { i, star ->
-            star.scaleX = 0f
-            star.scaleY = 0f
-            star.rotation = -40f
-            star.animate().scaleX(1f).scaleY(1f).rotation(0f).setStartDelay(250L + i * 90L).setDuration(380).setInterpolator(OvershootInterpolator(2.2f)).start()
-        }
         val art = view.findViewById<View>(R.id.supportArt)
-        art.scaleX = 0.6f
-        art.scaleY = 0.6f
-        art.animate().scaleX(1f).scaleY(1f).setDuration(420).setInterpolator(OvershootInterpolator(2f)).start()
+        art.scaleX = 0.4f
+        art.scaleY = 0.4f
+        art.rotation = -30f
+        art.animate().scaleX(1f).scaleY(1f).rotation(8f).setStartDelay(200).setDuration(450).setInterpolator(OvershootInterpolator(2.4f)).start()
+        val rate = view.findViewById<View>(R.id.supportRate)
+        rate.animate().scaleX(1.04f).scaleY(1.04f).setStartDelay(900).setDuration(140)
+            .withEndAction { rate.animate().scaleX(1f).scaleY(1f).setStartDelay(0).setDuration(260).setInterpolator(OvershootInterpolator(3f)).start() }
+            .start()
     }
 }
