@@ -435,3 +435,13 @@ body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; 
 .lang-hi .hl .tag { padding: .06em .16em .02em; line-height: 1.1; }
 .lang-hi .say { font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif; font-weight: 700; line-height: 1.3; }
 .lang-hi .copy { top: 70px; }
+.lang-mr .hl, .lang-bn .hl, .lang-ta .hl { font-family: 'Bricolage Grotesque Variable', 'Noto Sans Devanagari', 'Nirmala UI', sans-serif; font-weight: 700; line-height: 1.24; font-size: 128px; letter-spacing: 0; }
+.lang-mr .hl .tag, .lang-bn .hl .tag, .lang-ta .hl .tag { padding: .06em .16em .04em; line-height: 1.14; }
+.lang-mr .say, .lang-bn .say, .lang-ta .say { font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif; font-weight: 700; line-height: 1.3; }
+.lang-mr .copy, .lang-bn .copy, .lang-ta .copy { top: 70px; }
+.lang-ru .hl, .lang-ru .say { font-family: 'Segoe UI Black', 'Segoe UI', sans-serif; font-weight: 900; letter-spacing: -.02em; line-height: 1.18; }
+.lang-ru .hl { font-size: 124px; }
+.lang-ru .copy, .lang-ur .copy { top: 60px; }
+/* Urdu reads from the right. */
+.lang-ur .hl, .lang-ur .say { font-family: 'Bricolage Grotesque Variable', 'Segoe UI', sans-serif; font-weight: 700; line-height: 1.2; letter-spacing: 0; direction: rtl; text-align: right; }
+.lang-ur .hl { font-size: 118px; line-height: 1.16; }
