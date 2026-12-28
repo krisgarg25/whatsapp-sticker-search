@@ -6,15 +6,15 @@ Sticker Search bundles the models and libraries below. Each keeps its own licenc
 
 | File | What it is | Source | Licence |
 | --- | --- | --- | --- |
-| `clip_vision.onnx` | MobileCLIP-S0 image encoder | [`Xenova/mobileclip_s0`](https://huggingface.co/Xenova/mobileclip_s0), `onnx/vision_model.onnx` | Apple's licence, in [`licenses/MobileCLIP-LICENSE.txt`](licenses/MobileCLIP-LICENSE.txt) |
+| `clip_vision.onnx` | MobileCLIP-S0 image encoder, its weights stored in 8 and 16 bits by [`tools/shrink_vision.py`](tools/shrink_vision.py) | [`Xenova/mobileclip_s0`](https://huggingface.co/Xenova/mobileclip_s0), `onnx/vision_model.onnx` | Apple's licence, in [`licenses/MobileCLIP-LICENSE.txt`](licenses/MobileCLIP-LICENSE.txt) |
 | `clip_text.onnx` | MobileCLIP-S0 text encoder, 8-bit quantised | [`Xenova/mobileclip_s0`](https://huggingface.co/Xenova/mobileclip_s0), `onnx/text_model_quantized.onnx` | Apple's licence, in [`licenses/MobileCLIP-LICENSE.txt`](licenses/MobileCLIP-LICENSE.txt) |
 | `clip_vocab.txt`, `clip_merges.txt` | CLIP's byte-pair vocabulary and merge list, as in the export's `tokenizer.json` | Originally from [OpenAI CLIP](https://github.com/openai/CLIP) | MIT |
 | `sface.onnx` | SFace face recognition, 8-bit quantised | [`opencv/face_recognition_sface`](https://huggingface.co/opencv/face_recognition_sface), `face_recognition_sface_2021dec_int8.onnx` | Apache 2.0, in [`licenses/SFace-LICENSE.txt`](licenses/SFace-LICENSE.txt) |
 
-The model files are unmodified copies. Their SHA-256 checksums:
+`clip_vision.onnx` has been modified as described; the others are unmodified copies. SHA-256 checksums:
 
 ```
-17d3c037b1d488c10c50e09f6009ea5a198caef4e0e8f4ea5617b7cb2d067ac0  clip_vision.onnx
+78a964c4d176b63e3c8d1c6af4c39ea1b4d139c6e3826ecceae6ed2aed47cbbf  clip_vision.onnx
 b8557b10e5c23a0126c6d2e6eba48d240484979007917d128953b31618a04211  clip_text.onnx
 2b0e941e6f16cc048c20aee0c8e31f569118f65d702914540f7bfdc14048d78a  sface.onnx
 ```
@@ -24,6 +24,10 @@ b8557b10e5c23a0126c6d2e6eba48d240484979007917d128953b31618a04211  clip_text.onnx
 MobileCLIP is by Apple ([apple/ml-mobileclip](https://github.com/apple/ml-mobileclip)). The ONNX export used here ships with the Apple licence text reproduced in `licenses/MobileCLIP-LICENSE.txt`, which allows use and redistribution as long as the notice is kept.
 
 Apple's own repository and model pages now list the MobileCLIP checkpoints under the Apple Machine Learning Research Model licence, which limits use to non-commercial research. If you plan to redistribute the app or ship it in a product, check which terms apply to you first, or swap in a picture model whose licence you are sure of. `ml/Clip.kt` and the thresholds in `data/Semantic.kt` are what depend on the model.
+
+## Photos and recordings in the desi memes
+
+The photos in `app/src/main/assets/packs/*-memes` are in the public domain or under CC0, and so are the animal recordings. Neither asks for a credit; [`tools/memes.json`](tools/memes.json) and [`tools/meme-sounds.json`](tools/meme-sounds.json) list where each one came from. The captions are set in [Lilita One](https://fonts.google.com/specimen/Lilita+One) (SIL Open Font License 1.1).
 
 ## Libraries
 

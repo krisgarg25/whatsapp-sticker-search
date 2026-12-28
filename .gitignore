@@ -17,3 +17,7 @@ Thumbs.db
 
 # Translated store screenshots: rendered by store-listing/render.mjs --lang, 30 MB in all
 store-listing/out/*/
+
+# The photos and recordings the desi memes are made from: tools/make_memes.py fetches them again.
+store-listing/memes/.src/
+store-listing/memes/.sounds/

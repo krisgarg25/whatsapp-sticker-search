@@ -22,6 +22,15 @@ object Packs {
     const val MINE = "my-sounds"
     const val NEW_YEAR = "new-year"
     const val EVERYDAY = "everyday"
+    const val DESI = "desi-memes"
+    const val OFFICE = "office-memes"
+    const val YAARI = "yaari-memes"
+
+    /** Every pack that ships with the app, in the order they are shown. New Year's only has its season. */
+    val SHIPPED = listOf(NEW_YEAR, DESI, OFFICE, YAARI, EVERYDAY)
+
+    /** These start closed for people who have ads on; see [PackLock]. */
+    val CLOSED_AT_FIRST = setOf(OFFICE, YAARI)
 
     private const val TAG = "StickerPack"
     private const val ASSETS = "packs"
@@ -72,7 +81,7 @@ object Packs {
         }
     }
 
-    fun all(ctx: Context): List<Pack> = listOfNotNull(mine(ctx), ready(ctx, NEW_YEAR), ready(ctx, EVERYDAY)) + OwnPacks.all(ctx)
+    fun all(ctx: Context): List<Pack> = listOfNotNull(mine(ctx)) + SHIPPED.mapNotNull { ready(ctx, it) } + OwnPacks.all(ctx)
 
     /**
      * Puts "My sounds" together from the sound stickers made here, newest first. Blocks while it

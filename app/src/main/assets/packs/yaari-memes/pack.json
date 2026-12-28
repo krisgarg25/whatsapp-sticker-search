@@ -1,0 +1,136 @@
+{
+ "id": "yaari-memes",
+ "name": "Yaari memes",
+ "stickers": [
+  {
+   "file": "party-kab-dega",
+   "name": "Party kab dega?",
+   "emoji": [
+    "🥳",
+    "🐶"
+   ],
+   "about": "A pug puppy looks up, with text that reads \"Party kab dega?\", when's the treat?",
+   "ms": 3655
+  },
+  {
+   "file": "bhai-bhai",
+   "name": "Bhai bhai",
+   "emoji": [
+    "🤝",
+    "🐐"
+   ],
+   "about": "Two goats side by side, with text that reads \"Bhai bhai\", brothers.",
+   "ms": 2867
+  },
+  {
+   "file": "akele-akele",
+   "name": "Akele akele?",
+   "emoji": [
+    "🍌",
+    "🐒"
+   ],
+   "about": "A monkey with a snack, with text that reads \"Akele akele kha raha hai?\", eating all alone?",
+   "ms": 2842
+  },
+  {
+   "file": "hum-dost-the",
+   "name": "Hum toh dost the!",
+   "emoji": [
+    "💔",
+    "🦛"
+   ],
+   "about": "Two hippos quarrel, with text that reads \"Hum toh dost the!\", but we were friends!",
+   "ms": 3335
+  },
+  {
+   "file": "gang",
+   "name": "Chalo gang",
+   "emoji": [
+    "🐧",
+    "🚶"
+   ],
+   "about": "Penguins on the march, with text that reads \"Chalo gang\", let's go, gang.",
+   "ms": 2146
+  },
+  {
+   "file": "kitna-bolta-hai",
+   "name": "Kitna bolta hai",
+   "emoji": [
+    "🥱",
+    "🐱"
+   ],
+   "about": "A cat yawns, with text that reads \"Kitna bolta hai\", you talk so much.",
+   "ms": 2803
+  },
+  {
+   "file": "bakwaas",
+   "name": "Bakwaas band kar",
+   "emoji": [
+    "🐐",
+    "🤐"
+   ],
+   "about": "A goat looks down its nose, with text that reads \"Bakwaas band kar\", stop the nonsense.",
+   "ms": 1728
+  },
+  {
+   "file": "thand",
+   "name": "Thand lag rahi hai",
+   "emoji": [
+    "🥶",
+    "🐶"
+   ],
+   "about": "A pug in a red jumper, with text that reads \"Thand lag rahi hai\", I'm cold.",
+   "ms": 2867
+  },
+  {
+   "file": "jaan-hai-tu",
+   "name": "Jaan hai tu",
+   "emoji": [
+    "❤️",
+    "🦭"
+   ],
+   "about": "Two seals cuddle, with text that reads \"Jaan hai tu\", you mean the world to me.",
+   "ms": 2092
+  },
+  {
+   "file": "diet-kal-se",
+   "name": "Diet kal se",
+   "emoji": [
+    "🍕",
+    "🦭"
+   ],
+   "about": "A round seal, with text that reads \"Diet kal se\", the diet starts tomorrow.",
+   "ms": 3085
+  },
+  {
+   "file": "uncle-ji",
+   "name": "Namaste uncle ji",
+   "emoji": [
+    "🙏",
+    "👴"
+   ],
+   "about": "A walrus with a big moustache, with text that reads \"Namaste uncle ji\"",
+   "ms": 3082
+  },
+  {
+   "file": "soch-le",
+   "name": "Soch le",
+   "emoji": [
+    "🤨",
+    "🐈"
+   ],
+   "about": "A cat looks over its shoulder, with text that reads \"Soch le\", think about it.",
+   "ms": 3513
+  },
+  {
+   "file": "aaj-nahi-yaar",
+   "name": "Aaj nahi yaar",
+   "emoji": [
+    "😪",
+    "🐱"
+   ],
+   "about": "A cat flat out on a sofa, with text that reads \"Aaj nahi yaar\", not today, friend.",
+   "ms": 4199
+  }
+ ]
+}

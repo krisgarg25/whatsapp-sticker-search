@@ -494,7 +494,7 @@ class SettingsActivity : AppCompatActivity() {
             R.drawable.ic_bolt, null, "Ads",
             switchRow(
                 "Show ads",
-                "Optional. Now and then among your stickers and in the Sounds tab. Never in chats, the sticker keyboard, the search sheet or search results.",
+                "Optional. Now and then among your stickers and in the Sounds tab. Never in chats, the sticker keyboard, the search sheet or search results. A video ad only ever plays if you say yes to that one.",
                 Prefs.adsOn(this),
                 rebuild = true,
             ) { Ads.turn(this, it) },

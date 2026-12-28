@@ -1,0 +1,126 @@
+{
+ "id": "desi-memes",
+ "name": "Desi memes",
+ "stickers": [
+  {
+   "file": "aayein",
+   "name": "Aayein?!",
+   "emoji": [
+    "😳",
+    "🤨"
+   ],
+   "about": "A wide-eyed pug, with text that reads \"Aayein?!\"",
+   "ms": 1463
+  },
+  {
+   "file": "dekh-lunga",
+   "name": "Dekh lunga tujhe",
+   "emoji": [
+    "😼",
+    "😤"
+   ],
+   "about": "A cat glares, with text that reads \"Dekh lunga tujhe\", I'll deal with you.",
+   "ms": 2473
+  },
+  {
+   "file": "main-chala",
+   "name": "Bas, main chala",
+   "emoji": [
+    "🐧",
+    "🚶"
+   ],
+   "about": "A penguin walks away, with text that reads \"Bas. Main chala.\", that's it, I'm off.",
+   "ms": 4512
+  },
+  {
+   "file": "kaun-hai-tu",
+   "name": "Kaun hai tu?",
+   "emoji": [
+    "🐐",
+    "🤔"
+   ],
+   "about": "A goat stares, with text that reads \"Kaun hai tu?\", who are you?",
+   "ms": 2438
+  },
+  {
+   "file": "phir-se-bol",
+   "name": "Phir se bol",
+   "emoji": [
+    "🦉",
+    "😑"
+   ],
+   "about": "A cross owl, with text that reads \"Phir se bol\", say that again.",
+   "ms": 967
+  },
+  {
+   "file": "dimaag-ka-dahi",
+   "name": "Dimaag ka dahi",
+   "emoji": [
+    "🦍",
+    "😵"
+   ],
+   "about": "A gorilla scratches its head, with text that reads \"Dimaag ka dahi\", my brain is mush.",
+   "ms": 2843
+  },
+  {
+   "file": "mujhe-kya",
+   "name": "Toh main kya karu?",
+   "emoji": [
+    "🐪",
+    "🤷"
+   ],
+   "about": "A camel's nose up close, with text that reads \"Toh main kya karu?\", so what should I do?",
+   "ms": 2106
+  },
+  {
+   "file": "gadha-hai-kya",
+   "name": "Gadha hai kya?",
+   "emoji": [
+    "🫏",
+    "🤦"
+   ],
+   "about": "A donkey, with text that reads \"Gadha hai kya?\", are you a donkey?",
+   "ms": 2721
+  },
+  {
+   "file": "gussa-mat-dila",
+   "name": "Gussa mat dila",
+   "emoji": [
+    "🐵",
+    "😡"
+   ],
+   "about": "A red-faced monkey, with text that reads \"Gussa mat dila\", don't make me angry.",
+   "ms": 2900
+  },
+  {
+   "file": "nahiii",
+   "name": "Nahiiii!",
+   "emoji": [
+    "🙀",
+    "😫"
+   ],
+   "about": "A cat with its mouth wide open, with text that reads \"Nahiiii!\", nooo!",
+   "ms": 1497
+  },
+  {
+   "file": "uth-jaa",
+   "name": "Uth jaa bhai!",
+   "emoji": [
+    "🐓",
+    "⏰"
+   ],
+   "about": "A rooster, with text that reads \"Uth jaa bhai!\", wake up, brother!",
+   "ms": 3000
+  },
+  {
+   "file": "so-jaa",
+   "name": "So jaa bhai",
+   "emoji": [
+    "😴",
+    "🐶"
+   ],
+   "about": "A sleepy puppy, with text that reads \"So jaa bhai\", go to sleep, brother.",
+   "ms": 4412
+  }
+ ]
+}

@@ -172,6 +172,16 @@ object Prefs {
 
     fun setPackTaken(ctx: Context, id: String, version: String) = prefs(ctx).edit().putString("pack_taken_$id", version).apply()
 
+    /** A pack that ships closed has been opened with a video, for good. */
+    fun packOpened(ctx: Context, id: String) = prefs(ctx).getBoolean("pack_opened_$id", false)
+
+    fun setPackOpened(ctx: Context, id: String) = prefs(ctx).edit().putBoolean("pack_opened_$id", true).apply()
+
+    /** The day (counted from 1970) someone first tried to open pack [id], or null. */
+    fun packAskedDay(ctx: Context, id: String): Long? = prefs(ctx).getLong("pack_asked_$id", -1L).takeIf { it >= 0 }
+
+    fun setPackAskedDay(ctx: Context, id: String, day: Long) = prefs(ctx).edit().putLong("pack_asked_$id", day).apply()
+
     /**
      * What the question about ads promised when it was answered. In 0.6 it was one ad in the sticker
      * list; since 0.7 they come now and then, so a yes from before is asked for once more. A no stays a no.

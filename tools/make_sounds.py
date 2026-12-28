@@ -1,8 +1,8 @@
 """Makes the ready-made sound sticker packs that ship inside the app.
 
-Every sound is generated here, from arithmetic: no recordings, no samples, nobody else's work. The
-two melodies used (the birthday song and Brahms's lullaby) are in the public domain. The pictures
-are the project's own free stickers from site/assets/stickers.
+The sounds are generated here, from arithmetic. The two melodies used (the birthday song and
+Brahms's lullaby) are in the public domain. The pictures are the project's own free stickers from
+site/assets/stickers, and the desi memes made of free photos by tools/make_memes.py.
 
 Output: app/src/main/assets/packs/<pack>/  with a .webp and an .opus per sticker, and pack.json.
 
@@ -22,6 +22,7 @@ from scipy.signal import butter, lfilter, sosfilt
 
 ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / "site/assets/stickers"
+MEMES = ROOT / "store-listing/memes"
 OUT = ROOT / "app/src/main/assets/packs"
 SR = 48_000
 rng = np.random.default_rng(2027)
@@ -372,7 +373,288 @@ EVERYDAY = [
     ("good-night-moon", "Good night", "🌙,😴", "A crescent moon says good night, with a lullaby.", lullaby),
 ]
 
-PACKS = [("new-year", "New Year sounds", NEW_YEAR), ("everyday", "Everyday sounds", EVERYDAY)]
+# ---- for the desi memes ----------------------------------------------------------------------
+
+WEB = ROOT / "store-listing/memes/.sounds"
+
+
+def web(file, start=0.0, sec=3.0, fade=.15):
+    """A piece of a free recording. Which ones, by whom and under what terms: tools/meme-sounds.json."""
+    x, sr = sf.read(WEB / file, always_2d=True)
+    x = x.mean(axis=1)[int(start * sr): int((start + sec) * sr)]
+    n = int(len(x) * SR / sr)
+    x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x)
+    return x / np.max(np.abs(x)) * env(len(x), .01, fade)
+
+
+def slide(points, sec, wob=0.0):
+    """A slide whistle through the given pitches."""
+    x = t(sec)
+    f = np.interp(x, np.linspace(0, sec, len(points)), points) * (1 + wob * np.sin(2 * np.pi * 7 * x))
+    return (np.sin(glide(f)) + .22 * np.sin(2 * glide(f)) + .03 * band(noise(sec), 1500, 6000)) * env(len(x), .02, .08)
+
+
+def boing(f=190, sec=.9):
+    x = t(sec)
+    w = f * (1 + .55 * np.exp(-x / .25) * np.sin(2 * np.pi * 11 * x))
+    return sum(np.sin(k * glide(w)) / k for k in (1, 2, 3, 5)) * decay(len(x), .22) * env(len(x), .003, .05)
+
+
+def cricket(sec=3.0):
+    one = lambda: np.sin(2 * np.pi * 4300 * t(.028)) * env(int(.028 * SR), .006, .015)
+    return mix(sec, *[(b * .62 + i * .042, one(), .3 * (1 if b % 2 else .7)) for b in range(int(sec / .62)) for i in range(5)])
+
+
+def snore(sec=1.5):
+    x = t(sec)
+    rattle = np.clip(np.sin(2 * np.pi * np.interp(x, [0, sec], [31, 24]) * x), 0, 1) ** 3
+    breath = band(noise(sec), 90, 900, 2) * (.25 + rattle)
+    return breath * np.interp(x, [0, sec * .35, sec * .8, sec], [0, 1, .6, 0])
+
+
+def snores():
+    whistle = slide([900, 1500, 1100], .75, .02)
+    return mix(4.2, (0, snore(1.4), 1), (1.35, whistle, .1), (2.1, snore(1.4), 1), (3.45, whistle, .1))
+
+
+def key():
+    n = noise(.05)
+    return high(n, 1800) * decay(len(n), .006) + .5 * drum(300, 180, .05, .01, 0)
+
+
+def typewriter():
+    at, parts = 0.0, []
+    for _ in range(16):
+        parts.append((at, key(), rng.uniform(.5, 1)))
+        at += rng.uniform(.06, .16)
+    ratchet = mix(.4, *[(i * .022, key(), .25) for i in range(16)])
+    return mix(at + 1.5, *parts, (at + .1, bell(2100, 1.1, .3), .35), (at + .35, ratchet, 1), (at + .75, drum(160, 90, .2, .04), .7))
+
+
+def typing_asleep():
+    """A few keys, then a cheek on the keyboard: one letter, over and over, and a snore."""
+    a = [(i * .14 + rng.uniform(-.02, .02), key(), .7) for i in range(7)]
+    beep = lambda: np.sign(np.sin(2 * np.pi * 740 * t(.05))) * env(int(.05 * SR), .002, .01)
+    return mix(4.2, *a, (1.15, drum(140, 70, .3, .05), 1), *[(1.4 + i * .1, beep(), .1) for i in range(14)], (2.5, snore(1.5), 1.1))
+
+
+def call_drops():
+    """A call that breaks up, then three beeps."""
+    x = t(1.3)
+    voice = sum(np.sin(k * glide(150 + 40 * np.sin(2 * np.pi * 3.1 * x) + 15 * np.sin(2 * np.pi * 7 * x))) * g for k, g in ((1, .5), (3, .8), (5, .6), (8, .5), (13, .2)))
+    gate = (np.sin(2 * np.pi * 9 * x + 2 * np.sin(17 * x)) > -.1).astype(float)
+    broken = band(np.round(voice * 3) / 3 * gate, 350, 3000, 2) * env(len(x), .02, .05)
+    tone = np.sin(2 * np.pi * 480 * t(.28)) * env(int(.28 * SR), .01, .02)
+    return mix(3.0, (0, broken, .4), (1.45, tone, .4), (1.95, tone, .4), (2.45, tone, .4))
+
+
+def alarm(rings=2):
+    one = lambda: np.sign(np.sin(2 * np.pi * 1950 * t(.07))) * env(int(.07 * SR), .003, .01)
+    return [(r * .62 + i * .11, one(), .22) for r in range(rings) for i in range(4)]
+
+
+def snooze():
+    slap = band(noise(.12), 300, 3000) * decay(int(.12 * SR), .015)
+    return mix(4.4, *alarm(3), (1.95, slap, 1.6), (2.35, snore(1.6), 1.1))
+
+
+def monday():
+    return mix(3.4, *alarm(2), (1.35, slide([760, 820, 300, 120], 1.7, .05), .45), (2.9, drum(120, 45, .5, .1), 1))
+
+
+def splash():
+    fall = slide([1500, 1200, 380], 1.0, .01)
+    x = t(1.5)
+    water = band(noise(1.5), 350, 5200, 2) * np.interp(x, [0, .03, .25, 1.5], [0, 1, .35, 0])
+    drops = [(1.6 + rng.uniform(0, .9), np.sin(glide(np.linspace(500, 1300, int(.05 * SR)))) * env(int(.05 * SR), .005, .02), rng.uniform(.1, .3)) for _ in range(12)]
+    return mix(3.1, (0, fall, .3), (1.05, water, 1), (1.05, drum(110, 40, .6, .12), 1.2), *drops)
+
+
+def chatter():
+    """Teeth, and a cold wind."""
+    n = noise(2.9)
+    x = t(2.9)
+    f = 500 + 220 * np.sin(2 * np.pi * .45 * x)
+    wind = band(n, 250, 1100, 2) * (.6 + .4 * np.sin(2 * np.pi * .45 * x)) + .25 * np.sin(glide(f)) * .3
+    click = lambda: band(noise(.02), 1500, 5000) * decay(int(.02 * SR), .003)
+    bites = [(b + i * .055, click(), 1.6) for b in (.35, 1.2, 2.05) for i in range(9)]
+    return mix(3.1, (0, wind * env(len(x), .3, .6), .35), *bites)
+
+
+def blah():
+    """Somebody who won't stop talking, heard from far away inside your own head."""
+    parts, at = [], 0.0
+    for i in range(13):
+        d = rng.uniform(.09, .17)
+        x = t(d)
+        f = rng.uniform(170, 290) * (1 + .12 * np.sin(np.pi * x / d))
+        parts.append((at, band(sum(np.sin(k * glide(f)) / k ** .5 for k in range(1, 16)), 450, 2100, 2) * env(len(x), .015, .04), .4))
+        at += d + rng.uniform(.01, .05)
+    return mix(at + .9, *parts, (at + .1, slide([400, 180], .6), .3))
+
+
+def scratch():
+    x = t(.5)
+    f = 700 + 1500 * np.abs(np.sin(2 * np.pi * 4.2 * x))
+    return mix(1.8, (0, pluck(hz("E4"), .4) + pluck(hz("G4"), .4), .35), (.2, pluck(hz("A4"), .3) + pluck(hz("C5"), .3), .35),
+               (.42, (band(noise(.5), 600, 5000, 2) * (.4 + .6 * np.abs(np.sin(2 * np.pi * 4.2 * x))) + .35 * np.sin(glide(f))) * env(len(x), .005, .05), .8))
+
+
+def dizzy():
+    notes = [(i * .16, bell(hz(n), .5, .12), .3) for i, n in enumerate(["E6", "D#6", "E6", "D#6", "D6", "C#6", "D6", "C#6"])]
+    return mix(2.9, *notes, (1.35, boing(170, 1.1), .8), (2.0, boing(120, .8), .7))
+
+
+def riser():
+    x = t(2.2)
+    grow = (x / 2.2) ** 2
+    s = sum(np.sin(glide(55 * r * (1 + .9 * grow))) for r in (1, 1.5, 2.01, 3)) * (.15 + grow)
+    pot = band(noise(2.2), 2500, 8000) * grow * .5
+    return mix(2.9, (0, s * (1 + .5 * np.sin(2 * np.pi * (4 + 14 * grow) * x)) + pot, .4), (2.2, boom(), 1.1))
+
+
+def leaving():
+    steps = [(i * .36, drum(170, 90, .12, .025), .8 * (1 - i * .085)) for i in range(10)]
+    air = [(i * .72, pluck(hz(n), 1.6, .997), .45) for i, n in enumerate(["A4", "F4", "D4", "C4", "A3"])]
+    return mix(4.6, *steps, *air)
+
+
+def march():
+    left = snare(.16)
+    roll = [(i * .5 + j, left, g) for i in range(4) for j, g in ((0, 1), (.25, .5), (.375, .5))]
+    tooth = [(at, brass(hz(n), d, depth=0), .4) for at, n, d in ((0, "G4", .22), (.25, "G4", .1), (.375, "G4", .1), (.5, "C5", .45), (1.0, "E5", .22), (1.25, "C5", .22), (1.5, "G5", .6))]
+    return mix(2.7, *roll, *[(i * .5, drum(110, 55, .3, .07), .9) for i in range(4)], *tooth)
+
+
+def munch():
+    def bite():
+        n = noise(.16)
+        return band(n, 700, 6500) * decay(len(n), .02) * (.4 + (rng.random(len(n)) > .5))
+    parts = [(i * .3, bite(), rng.uniform(.8, 1.2)) for i in range(6)]
+    return mix(3.0, *parts, (2.0, slide([300, 520], .35), .35), (2.4, slide([520, 760], .4), .35))
+
+
+def ticking():
+    tick = lambda f: band(noise(.05), f, f * 1.8) * decay(int(.05 * SR), .006)
+    return mix(3.6, *[(i * .45, tick(2600 if i % 2 else 1900), 1.3) for i in range(6)], (2.75, drum(90, 45, .7, .16), 1.3), (2.75, brass(hz("C3"), .7), .35))
+
+
+def violins():
+    def bow(f, d):
+        x = t(d)
+        p = glide(f * (1 + .008 * np.sin(2 * np.pi * 5.6 * x) * np.clip(x / .2, 0, 1)))
+        return band(sum(np.sin(k * p) / k for k in range(1, 18)), 250, 5500, 2) * env(len(x), .09, .12)
+    at, parts = 0.0, []
+    for n, d in (("E5", .5), ("D5", .5), ("C5", .5), ("B4", .5), ("A4", 1.5)):
+        parts += [(at, bow(hz(n), d + .1), .4), (at, bow(hz(n) / 2, d + .1), .22)]
+        at += d
+    return mix(at + .4, *parts)
+
+
+def deflate():
+    x = t(1.7)
+    f = np.interp(x, [0, .2, 1.7], [260, 300, 70]) * (1 + .05 * np.sin(2 * np.pi * 22 * x))
+    return mix(2.1, (0, band(sum(np.sin(k * glide(f)) / k ** .6 for k in range(1, 20)), 120, 2600, 2) * env(len(x), .02, .4) + .25 * high(noise(1.7), 2500) * env(len(x), .02, .6), .45))
+
+
+def temple():
+    return mix(3.2, (0, bell(hz("E5"), 2.6, .8), .5), (.6, bell(hz("E5"), 2.4, .8), .4), (0, pluck(hz("A2"), 3, .9995), .35), (.05, pluck(hz("E3"), 3, .9995), .3))
+
+
+def big_plans():
+    """A fanfare for the diet, and then the truth."""
+    b = lambda n, d: brass(hz(n), d, depth=0) + .7 * brass(hz(n) * 1.26, d, depth=0)
+    return mix(3.1, (0, b("G4", .14), .5), (.17, b("C5", .5), .5), (.95, deflate()[:int(1.6 * SR)] * env(int(1.6 * SR), .01, .3), 1), (2.35, boing(130, .7), .6))
+
+
+def huh():
+    return mix(1.8, (0, slide([330, 300, 620], .55, .01), .5), (.62, boing(240, .8), .6))
+
+
+def cat_stare():
+    x = t(2.4)
+    low_note = low(sum(np.sign(np.sin(2 * np.pi * 55 * r * x)) for r in (1, 1.5, 2.02)), 420) * np.interp(x, [0, 1.6, 2.4], [.2, 1, 0])
+    return mix(2.7, (0, low_note, .4), (0, drum(80, 42, .5, .12), 1), (.55, drum(80, 42, .5, .12), 1), (1.1, drum(80, 42, .5, .12), 1), (1.4, slide([900, 2600], .25), .12))
+
+
+def rooster():
+    return web("rooster.ogg", 2.6, 3.0)
+
+
+def donkey():
+    return mix(3.6, (0, web("donkey.wav", 6.1, 2.7), .7))
+
+
+def goat():
+    return mix(3.0, (0, web("goats.ogg", 4.2, 1.2), .8), (1.5, boing(210, .9), .3))
+
+
+def hiss():
+    return mix(2.7, (0, cat_stare(), 1), (1.2, web("hiss.wav", .9, 1.3), .9))
+
+
+def yowl():
+    return web("impatient.ogg", 7.7, 1.5)
+
+
+def pleading():
+    return mix(3.4, (0, web("pleading.oga", 3.6, 1.3), .8), (1.4, violins()[:int(1.9 * SR)] * env(int(1.9 * SR), .1, .5), .5))
+
+
+def owls():
+    return mix(3.6, (0, cricket(3.4), .5), (.3, web("owl.oga", 1.7, 1.0), .8), (1.9, web("owl.oga", 3.65, .8), .8))
+
+
+def real_snores():
+    return web("snore.oga", 40.1, 2.6)
+
+
+DESI = [
+    ("aayein", "Aayein?!", "😳,🤨", "A wide-eyed pug, with text that reads \"Aayein?!\"", huh),
+    ("dekh-lunga", "Dekh lunga tujhe", "😼,😤", "A cat glares, with text that reads \"Dekh lunga tujhe\", I'll deal with you.", hiss),
+    ("main-chala", "Bas, main chala", "🐧,🚶", "A penguin walks away, with text that reads \"Bas. Main chala.\", that's it, I'm off.", leaving),
+    ("kaun-hai-tu", "Kaun hai tu?", "🐐,🤔", "A goat stares, with text that reads \"Kaun hai tu?\", who are you?", goat),
+    ("phir-se-bol", "Phir se bol", "🦉,😑", "A cross owl, with text that reads \"Phir se bol\", say that again.", scratch),
+    ("dimaag-ka-dahi", "Dimaag ka dahi", "🦍,😵", "A gorilla scratches its head, with text that reads \"Dimaag ka dahi\", my brain is mush.", dizzy),
+    ("mujhe-kya", "Toh main kya karu?", "🐪,🤷", "A camel's nose up close, with text that reads \"Toh main kya karu?\", so what should I do?", cricket),
+    ("gadha-hai-kya", "Gadha hai kya?", "🫏,🤦", "A donkey, with text that reads \"Gadha hai kya?\", are you a donkey?", donkey),
+    ("gussa-mat-dila", "Gussa mat dila", "🐵,😡", "A red-faced monkey, with text that reads \"Gussa mat dila\", don't make me angry.", riser),
+    ("nahiii", "Nahiiii!", "🙀,😫", "A cat with its mouth wide open, with text that reads \"Nahiiii!\", nooo!", yowl),
+    ("uth-jaa", "Uth jaa bhai!", "🐓,⏰", "A rooster, with text that reads \"Uth jaa bhai!\", wake up, brother!", rooster),
+    ("so-jaa", "So jaa bhai", "😴,🐶", "A sleepy puppy, with text that reads \"So jaa bhai\", go to sleep, brother.", lullaby),
+]
+
+OFFICE = [
+    ("network-issue", "Sir, network issue hai", "📶,🐶", "A pug looks away, with text that reads \"Sir, network issue hai\", sir, it's the network.", call_drops),
+    ("kaam-chal-raha", "Kaam chal raha hai", "🐵,⌨️", "A chimpanzee at a typewriter, with text that reads \"Kaam chal raha hai\", work is going on.", typewriter),
+    ("work-from-home", "Work from home", "🐱,💻", "A cat asleep on a keyboard, with text that reads \"Work from home\"", typing_asleep),
+    ("ek-aur-meeting", "Ek aur meeting?", "😩,📅", "A sad dog, with text that reads \"Ek aur meeting?\", another meeting?", sad_trombone),
+    ("monday", "Monday?!", "😾,📆", "A cat screams, with text that reads \"Monday?!\"", monday),
+    ("kal-se-padhunga", "Kal se padhunga", "📚,😴", "A cat asleep on its books, with text that reads \"Kal se padhunga\", I'll study from tomorrow.", real_snores),
+    ("neend", "5 minute aur", "😴,⏰", "A dog asleep, with text that reads \"5 minute aur\", five more minutes.", snooze),
+    ("raat-bhar-jaaga", "Raat bhar jaaga hoon", "🦉,🥱", "A tired owl, with text that reads \"Raat bhar jaaga hoon\", I was up all night.", owls),
+    ("gayi-bhains", "Gayi bhains paani mein", "🐃,🌊", "A buffalo, with text that reads \"Gayi bhains paani mein\", there goes everything.", splash),
+    ("seat-meri-hai", "Yeh seat meri hai", "🪑,🐱", "A cat asleep on a chair, with text that reads \"Yeh seat meri hai\", this seat is mine.", ding),
+]
+
+YAARI = [
+    ("party-kab-dega", "Party kab dega?", "🥳,🐶", "A pug puppy looks up, with text that reads \"Party kab dega?\", when's the treat?", dhol),
+    ("bhai-bhai", "Bhai bhai", "🤝,🐐", "Two goats side by side, with text that reads \"Bhai bhai\", brothers.", fanfare),
+    ("akele-akele", "Akele akele?", "🍌,🐒", "A monkey with a snack, with text that reads \"Akele akele kha raha hai?\", eating all alone?", munch),
+    ("hum-dost-the", "Hum toh dost the!", "💔,🦛", "Two hippos quarrel, with text that reads \"Hum toh dost the!\", but we were friends!", pleading),
+    ("gang", "Chalo gang", "🐧,🚶", "Penguins on the march, with text that reads \"Chalo gang\", let's go, gang.", march),
+    ("kitna-bolta-hai", "Kitna bolta hai", "🥱,🐱", "A cat yawns, with text that reads \"Kitna bolta hai\", you talk so much.", blah),
+    ("bakwaas", "Bakwaas band kar", "🐐,🤐", "A goat looks down its nose, with text that reads \"Bakwaas band kar\", stop the nonsense.", airhorn),
+    ("thand", "Thand lag rahi hai", "🥶,🐶", "A pug in a red jumper, with text that reads \"Thand lag rahi hai\", I'm cold.", chatter),
+    ("jaan-hai-tu", "Jaan hai tu", "❤️,🦭", "Two seals cuddle, with text that reads \"Jaan hai tu\", you mean the world to me.", sparkle),
+    ("diet-kal-se", "Diet kal se", "🍕,🦭", "A round seal, with text that reads \"Diet kal se\", the diet starts tomorrow.", big_plans),
+    ("uncle-ji", "Namaste uncle ji", "🙏,👴", "A walrus with a big moustache, with text that reads \"Namaste uncle ji\"", temple),
+    ("soch-le", "Soch le", "🤨,🐈", "A cat looks over its shoulder, with text that reads \"Soch le\", think about it.", ticking),
+    ("aaj-nahi-yaar", "Aaj nahi yaar", "😪,🐱", "A cat flat out on a sofa, with text that reads \"Aaj nahi yaar\", not today, friend.", snores),
+]
+
+PACKS = [("new-year", "New Year sounds", NEW_YEAR), ("everyday", "Everyday sounds", EVERYDAY),
+         ("desi-memes", "Desi memes", DESI), ("office-memes", "Office memes", OFFICE), ("yaari-memes", "Yaari memes", YAARI)]
 
 
 # ---- finishing and checking ------------------------------------------------------------------
@@ -420,8 +702,11 @@ def check_opus(b):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--wav", type=Path)
+    ap.add_argument("--only", nargs="*", help="just these packs, and leave the others as they are")
     args = ap.parse_args()
     for pack, title, items in PACKS:
+        if args.only and pack not in args.only:
+            continue
         folder = OUT / pack
         shutil.rmtree(folder, ignore_errors=True)
         folder.mkdir(parents=True)
@@ -432,7 +717,7 @@ def main():
             sf.write(opus, x.astype(np.float32), SR, format="OGG", subtype="OPUS", compression_level=.88)
             ms = check_opus(opus.read_bytes())
             assert abs(ms - len(x) / SR * 1000) < 25, f"{file}: {ms} ms encoded, {len(x) / SR * 1000} made"
-            shutil.copy(ART / f"{file}.webp", folder / f"{file}.webp")
+            shutil.copy((MEMES if pack.endswith("-memes") else ART) / f"{file}.webp", folder / f"{file}.webp")
             if args.wav:
                 args.wav.mkdir(parents=True, exist_ok=True)
                 sf.write(args.wav / f"{pack}-{file}.wav", x, SR, subtype="PCM_16")

@@ -13,6 +13,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import app.stickerfind.R
 import app.stickerfind.pack.Pack
+import app.stickerfind.pack.PackLock
 import app.stickerfind.pack.Packs
 import app.stickerfind.pack.WhatsApp
 import app.stickerfind.sound.Playback
@@ -22,7 +23,8 @@ import java.util.concurrent.Executors
 
 /**
  * A pack that ships with the app, in the Sounds tab: its stickers in a row, each playing its sound
- * when tapped, and one button that adds them all to WhatsApp.
+ * when tapped, and one button that adds them all to WhatsApp. One that is still closed can be heard
+ * and looked at all the same; its button asks about opening it.
  */
 class ReadyPackCard(
     private val activity: Activity,
@@ -77,7 +79,9 @@ class ReadyPackCard(
             setIconResource(R.drawable.ic_add)
             setOnClickListener {
                 Playback.stop()
-                if (added) {
+                if (!PackLock.isOpen(activity, pack.id)) {
+                    OpenPack.ask(activity, pack) { show(added) }
+                } else if (added) {
                     WhatsApp.open(activity)?.let(activity::startActivity)
                 } else {
                     isEnabled = false
@@ -89,6 +93,7 @@ class ReadyPackCard(
             add,
             LinearLayout.LayoutParams(MATCH_PARENT, dp(52)).apply { setMargins(dp(16), dp(12), dp(16), 0) },
         )
+        show(false)
         card.addView(column)
         parent.addView(card, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
     }
@@ -99,10 +104,13 @@ class ReadyPackCard(
     private fun show(added: Boolean) {
         this.added = added
         add.isEnabled = true
-        add.setText(if (added) R.string.use_open_whatsapp else R.string.pack_add)
-        add.setIconResource(if (added) R.drawable.ic_open_in_new else R.drawable.ic_add)
         val n = pack.stickers.size
-        count.text = activity.resources.getQuantityString(if (added) R.plurals.pack_ready_in else R.plurals.pack_ready_count, n, n)
+        // One WhatsApp already has stays usable, whatever happens to the lock afterwards.
+        val closed = !added && !PackLock.isOpen(activity, pack.id)
+        add.setText(if (closed) R.string.pack_open else if (added) R.string.use_open_whatsapp else R.string.pack_add)
+        add.setIconResource(if (closed) R.drawable.ic_lock else if (added) R.drawable.ic_open_in_new else R.drawable.ic_add)
+        val words = if (closed) R.plurals.pack_closed_count else if (added) R.plurals.pack_ready_in else R.plurals.pack_ready_count
+        count.text = activity.resources.getQuantityString(words, n, n)
     }
 
     private fun tile(picture: String, sound: String?, name: String): View {
@@ -130,8 +138,8 @@ class ReadyPackCard(
         tile.addView(
             playing,
             FrameLayout.LayoutParams(dp(24), dp(24)).apply {
-                gravity = Gravity.BOTTOM or Gravity.END
-                setMargins(0, 0, dp(4), dp(4))
+                gravity = Gravity.TOP or Gravity.END
+                setMargins(0, dp(4), dp(4), 0)
             },
         )
         io.execute {

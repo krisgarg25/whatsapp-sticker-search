@@ -197,6 +197,25 @@
         <item quantity="one">In WhatsApp’s sticker tray · tap to hear it</item>
         <item quantity="other">In WhatsApp’s sticker tray · tap one to hear it</item>
     </plurals>
+    <plurals name="pack_closed_count">
+        <item quantity="one">%1$d sticker. Tap it to try it.</item>
+        <item quantity="other">%1$d stickers. Tap one to try it.</item>
+    </plurals>
+    <string name="pack_open">Open this pack</string>
+
+    <!-- The question before a video ad. AdMob wants what is watched and what is given said plainly, every time, and an easy no. Never ask people to watch to help out. -->
+    <string name="video_title">Do you want to watch a video ad?</string>
+    <plurals name="video_body">
+        <item quantity="one">Watch one short video ad to the end and “%2$s” (%1$d sticker) opens now, for good.\n\nRather not? It opens by itself tomorrow, no ad needed.</item>
+        <item quantity="other">Watch one short video ad to the end and “%2$s” (%1$d stickers) opens now, for good.\n\nRather not? It opens by itself tomorrow, no ad needed.</item>
+    </plurals>
+    <string name="video_yes">Watch the ad</string>
+    <string name="video_no">No thanks</string>
+    <string name="video_loading">Getting the video…</string>
+    <string name="video_opened">“%1$s” is open</string>
+    <string name="video_early">The video wasn’t finished, so “%1$s” stays closed for now. It opens by itself tomorrow.</string>
+    <string name="video_none">There’s no video right now, so “%1$s” is open anyway.</string>
+    <string name="video_tomorrow">Fine. “%1$s” opens by itself tomorrow.</string>
     <string name="pack_choose">Add to which WhatsApp?</string>
     <string name="pack_no_whatsapp">WhatsApp isn’t on this phone</string>
     <string name="pack_failed">Couldn’t get the pack ready. Try again.</string>

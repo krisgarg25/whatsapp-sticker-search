@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.widget.NestedScrollView
 import app.stickerfind.R
+import app.stickerfind.pack.PackLock
 import app.stickerfind.pack.Packs
 import app.stickerfind.sound.Playback
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -36,7 +37,7 @@ object ReadySoundSheet {
                 setPadding(dp(8), 0, dp(8), dp(8))
             },
         )
-        for (id in listOf(Packs.EVERYDAY, Packs.NEW_YEAR)) {
+        for (id in listOf(Packs.EVERYDAY, Packs.DESI, Packs.OFFICE, Packs.YAARI, Packs.NEW_YEAR).filter { PackLock.isOpen(ctx, it) }) {
             for (s in Packs.ready(ctx, id)?.stickers.orEmpty()) {
                 val path = Packs.assetPath(id, s.sound ?: continue)
                 val play = ImageView(ctx).apply {

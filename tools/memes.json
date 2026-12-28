@@ -1,0 +1,466 @@
+[
+ {
+  "file": "aayein",
+  "say": [
+   "AAYEIN?!"
+  ],
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Black_pug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_pug.jpg",
+  "licence": "Public domain",
+  "colour": "sun",
+  "turn": 4
+ },
+ {
+  "file": "dekh-lunga",
+  "say": [
+   "DEKH LUNGA",
+   "TUJHE"
+  ],
+  "url": "https://live.staticflickr.com/65535/50051010387_aa2bb11582_b.jpg",
+  "page": "https://www.flickr.com/photos/187189686@N02/50051010387",
+  "licence": "Public domain",
+  "colour": "coral",
+  "turn": -3,
+  "smooth": 0.03
+ },
+ {
+  "file": "main-chala",
+  "say": [
+   "BAS.",
+   "MAIN CHALA."
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Portrait_of_an_African_penguin_walking_fast.jpg/1280px-Portrait_of_an_African_penguin_walking_fast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_an_African_penguin_walking_fast.jpg",
+  "licence": "CC0",
+  "turn": 3
+ },
+ {
+  "file": "kaun-hai-tu",
+  "say": [
+   "KAUN HAI TU?"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Capra_aegagrus_hircus_in_isla_Margarita.jpg/1280px-Capra_aegagrus_hircus_in_isla_Margarita.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Capra_aegagrus_hircus_in_isla_Margarita.jpg",
+  "licence": "CC0",
+  "colour": "sun",
+  "turn": -3,
+  "crop": [
+   0.42,
+   0,
+   0.95,
+   0.72
+  ]
+ },
+ {
+  "file": "phir-se-bol",
+  "say": [
+   "PHIR SE BOL"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Eagle_Owl_Portrait.jpg/1280px-Eagle_Owl_Portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Eagle_Owl_Portrait.jpg",
+  "licence": "CC0",
+  "colour": "coral",
+  "turn": 3
+ },
+ {
+  "file": "dimaag-ka-dahi",
+  "say": [
+   "DIMAAG",
+   "KA DAHI"
+  ],
+  "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYyMzAzMzMxLXdpa2ltZWRpYS1pbWFnZS1rb3dpODFxOS5qcGc.jpg",
+  "page": "https://www.rawpixel.com/image/3287686/free-photo-image-animal-zoo-monkey-face-thinking",
+  "licence": "CC0",
+  "turn": 3,
+  "smooth": 0.03
+ },
+ {
+  "file": "mujhe-kya",
+  "say": [
+   "TOH MAIN",
+   "KYA KARU?"
+  ],
+  "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZyaGFpcnNfc25vdXRfbWFtbWFsX2Ryb21lZGFyeS1pbWFnZS1reWJiZGRoZS5qcGc.jpg",
+  "page": "https://www.rawpixel.com/image/6023212/camel-face-closeup-free-public-domain-cc0-photo",
+  "licence": "CC0",
+  "colour": "mint",
+  "turn": -3,
+  "keep": "round"
+ },
+ {
+  "file": "gadha-hai-kya",
+  "say": [
+   "GADHA",
+   "HAI KYA?"
+  ],
+  "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYyMTc4NTYwLXdpa2ltZWRpYS1pbWFnZS1rb3dpbmo1MC5qcGc.jpg",
+  "page": "https://www.rawpixel.com/image/3288243/free-photo-image-donkey-animal-face",
+  "licence": "CC0",
+  "colour": "sun",
+  "turn": 3,
+  "crop": [
+   0,
+   0,
+   0.62,
+   1
+  ]
+ },
+ {
+  "file": "gussa-mat-dila",
+  "say": [
+   "GUSSA",
+   "MAT DILA"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Jigokudani_20170406052222_%2833931798210%29.jpg/1280px-Jigokudani_20170406052222_%2833931798210%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Jigokudani_20170406052222_(33931798210).jpg",
+  "licence": "CC0",
+  "colour": "coral",
+  "turn": -3
+ },
+ {
+  "file": "nahiii",
+  "say": [
+   "NAHIIII!"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Yawning_cat_by_David_Montolio.jpg/1280px-Yawning_cat_by_David_Montolio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Yawning_cat_by_David_Montolio.jpg",
+  "licence": "CC0",
+  "colour": "sun",
+  "turn": 4
+ },
+ {
+  "file": "uth-jaa",
+  "say": [
+   "UTH JAA",
+   "BHAI!"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Rooster_in_Kathmandu%2C_Nepal.jpg/1280px-Rooster_in_Kathmandu%2C_Nepal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Rooster_in_Kathmandu,_Nepal.jpg",
+  "licence": "CC0",
+  "colour": "coral",
+  "turn": -3
+ },
+ {
+  "file": "so-jaa",
+  "say": [
+   "SO JAA",
+   "BHAI"
+  ],
+  "url": "https://live.staticflickr.com/2712/4342049608_1aaac7280c_b.jpg",
+  "page": "https://www.flickr.com/photos/23408922@N07/4342049608",
+  "licence": "Public domain",
+  "colour": "mint",
+  "turn": 3
+ },
+ {
+  "file": "network-issue",
+  "say": [
+   "SIR, NETWORK",
+   "ISSUE HAI"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Pug_in_front_of_keyboard.jpg/1280px-Pug_in_front_of_keyboard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Pug_in_front_of_keyboard.jpg",
+  "licence": "Public domain",
+  "colour": "mint",
+  "crop": [
+   0,
+   0.27,
+   1,
+   1
+  ]
+ },
+ {
+  "file": "kal-se-padhunga",
+  "say": [
+   "KAL SE",
+   "PADHUNGA"
+  ],
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Cat_face_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Cat_face_1.jpg",
+  "licence": "Public domain",
+  "colour": "sun",
+  "turn": -3,
+  "keep": "round"
+ },
+ {
+  "file": "work-from-home",
+  "say": [
+   "WORK",
+   "FROM HOME"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Cat_Sleeping_on_Keyboard.jpg/1280px-Cat_Sleeping_on_Keyboard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cat_Sleeping_on_Keyboard.jpg",
+  "licence": "CC0",
+  "colour": "mint",
+  "turn": 3,
+  "keep": "round",
+  "crop": [
+   0.05,
+   0,
+   0.95,
+   1
+  ]
+ },
+ {
+  "file": "kaam-chal-raha",
+  "say": [
+   "KAAM CHAL",
+   "RAHA HAI"
+  ],
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Chimpanzee_seated_at_typewriter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Chimpanzee_seated_at_typewriter.jpg",
+  "licence": "Public domain",
+  "colour": "sun",
+  "turn": -3
+ },
+ {
+  "file": "monday",
+  "say": [
+   "MONDAY?!"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Cat_yawning.jpg/1280px-Cat_yawning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cat_yawning.jpg",
+  "licence": "Public domain",
+  "colour": "coral",
+  "turn": 4
+ },
+ {
+  "file": "ek-aur-meeting",
+  "say": [
+   "EK AUR",
+   "MEETING?"
+  ],
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Black_dog_face_close_up.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_dog_face_close_up.webp",
+  "licence": "CC0",
+  "turn": -3
+ },
+ {
+  "file": "raat-bhar-jaaga",
+  "say": [
+   "RAAT BHAR",
+   "JAAGA HOON"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/An_owl_portrait_%2852264733713%29.jpg/1280px-An_owl_portrait_%2852264733713%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:An_owl_portrait_(52264733713).jpg",
+  "licence": "CC0",
+  "colour": "sun",
+  "turn": 3,
+  "keep": "round"
+ },
+ {
+  "file": "party-kab-dega",
+  "say": [
+   "PARTY KAB",
+   "DEGA?"
+  ],
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Pug_puppy_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Pug_puppy_001.jpg",
+  "licence": "Public domain",
+  "colour": "sun",
+  "turn": 3
+ },
+ {
+  "file": "akele-akele",
+  "say": [
+   "AKELE AKELE",
+   "KHA RAHA HAI?"
+  ],
+  "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJtb25rZXlfbWFraV9tYWpvbWZfYzMtaW1hZ2Uta3ljZzdlNnQuanBn.jpg",
+  "page": "https://www.rawpixel.com/image/6056060/free-public-domain-cc0-photo",
+  "licence": "CC0",
+  "colour": "coral",
+  "turn": -3
+ },
+ {
+  "file": "gang",
+  "say": [
+   "CHALO GANG"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/King_Penguins_walking_along_at_Kelly_Tarlton%27s.jpg/1280px-King_Penguins_walking_along_at_Kelly_Tarlton%27s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Penguins_walking_along_at_Kelly_Tarlton%27s.jpg",
+  "licence": "Public domain",
+  "colour": "sun",
+  "turn": 3
+ },
+ {
+  "file": "jaan-hai-tu",
+  "say": [
+   "JAAN HAI TU"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Seal_Pup_Kisses_%2816596318588%29.jpg/1280px-Seal_Pup_Kisses_%2816596318588%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Seal_Pup_Kisses_(16596318588).jpg",
+  "licence": "Public domain",
+  "colour": "coral",
+  "turn": -3
+ },
+ {
+  "file": "thand",
+  "say": [
+   "THAND LAG",
+   "RAHI HAI"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Pablo_the_pug_in_a_red_sweater.jpg/1280px-Pablo_the_pug_in_a_red_sweater.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Pablo_the_pug_in_a_red_sweater.jpg",
+  "licence": "Public domain",
+  "colour": "mint",
+  "turn": 3
+ },
+ {
+  "file": "kitna-bolta-hai",
+  "say": [
+   "KITNA",
+   "BOLTA HAI"
+  ],
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Yawning_cat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Yawning_cat.jpg",
+  "licence": "Public domain",
+  "colour": "sun",
+  "turn": -3
+ },
+ {
+  "file": "bakwaas",
+  "say": [
+   "BAKWAAS",
+   "BAND KAR"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Beautiful_Goat_%28193265569%29.jpeg/1280px-Beautiful_Goat_%28193265569%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Beautiful_Goat_(193265569).jpeg",
+  "licence": "CC0",
+  "colour": "coral",
+  "turn": 3
+ },
+ {
+  "file": "neend",
+  "say": [
+   "5 MINUTE",
+   "AUR..."
+  ],
+  "url": "https://live.staticflickr.com/65535/50527187347_4e5bddb7dd_b.jpg",
+  "page": "https://www.flickr.com/photos/182866455@N04/50527187347",
+  "licence": "CC0",
+  "colour": "mint",
+  "turn": -3
+ },
+ {
+  "file": "gayi-bhains",
+  "say": [
+   "GAYI BHAINS",
+   "PAANI MEIN"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Tirana_Zoo_Water_buffalo_%28OSCAL19_trip%29.jpg/1280px-Tirana_Zoo_Water_buffalo_%28OSCAL19_trip%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Tirana_Zoo_Water_buffalo_(OSCAL19_trip).jpg",
+  "licence": "CC0",
+  "colour": "coral",
+  "turn": 3
+ },
+ {
+  "file": "seat-meri-hai",
+  "say": [
+   "YEH SEAT",
+   "MERI HAI"
+  ],
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Remy_the_Harvard_Cat_sleeping_on_a_chair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Remy_the_Harvard_Cat_sleeping_on_a_chair.jpg",
+  "licence": "CC0",
+  "colour": "mint",
+  "turn": -3,
+  "keep": "round",
+  "crop": [
+   0,
+   0.12,
+   1,
+   1
+  ]
+ },
+ {
+  "file": "hum-dost-the",
+  "say": [
+   "HUM TOH",
+   "DOST THE!"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Hippopotamus_%40_Barcelona_zoo.jpg/1280px-Hippopotamus_%40_Barcelona_zoo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Hippopotamus_@_Barcelona_zoo.jpg",
+  "licence": "Public domain",
+  "colour": "sun",
+  "turn": 3,
+  "keep": "round",
+  "crop": [
+   0,
+   0,
+   1,
+   0.85
+  ]
+ },
+ {
+  "file": "bhai-bhai",
+  "say": [
+   "BHAI BHAI"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kinder_Goat_Herd.jpg/1280px-Kinder_Goat_Herd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Kinder_Goat_Herd.jpg",
+  "licence": "Public domain",
+  "colour": "mint",
+  "turn": -3
+ },
+ {
+  "file": "diet-kal-se",
+  "say": [
+   "DIET KAL SE"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Harbor_seal_pup_on_an_iceberg_%28269d4ae2-1dd8-b71c-076c-4aab025b0f7f%29.jpg/1280px-Harbor_seal_pup_on_an_iceberg_%28269d4ae2-1dd8-b71c-076c-4aab025b0f7f%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Harbor_seal_pup_on_an_iceberg_(269d4ae2-1dd8-b71c-076c-4aab025b0f7f).jpg",
+  "licence": "Public domain",
+  "colour": "sun",
+  "turn": 3,
+  "crop": [
+   0.15,
+   0.1,
+   0.95,
+   0.8
+  ]
+ },
+ {
+  "file": "uncle-ji",
+  "say": [
+   "NAMASTE",
+   "UNCLE JI"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Walrus_-_Kamogawa_Seaworld_-_1.jpg/1280px-Walrus_-_Kamogawa_Seaworld_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Walrus_-_Kamogawa_Seaworld_-_1.jpg",
+  "licence": "Public domain",
+  "colour": "mint",
+  "turn": -3,
+  "smooth": 0.02
+ },
+ {
+  "file": "soch-le",
+  "say": [
+   "SOCH LE..."
+  ],
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Face_of_a_cat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Face_of_a_cat.jpg",
+  "licence": "Public domain",
+  "colour": "coral",
+  "turn": 3
+ },
+ {
+  "file": "aaj-nahi-yaar",
+  "say": [
+   "AAJ NAHI",
+   "YAAR"
+  ],
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Orange_tabby_persian_cat_sleeping_on_a_couch.png/1280px-Orange_tabby_persian_cat_sleeping_on_a_couch.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Orange_tabby_persian_cat_sleeping_on_a_couch.png",
+  "licence": "CC0",
+  "colour": "sun",
+  "turn": -3,
+  "keep": "round",
+  "crop": [
+   0,
+   0,
+   1,
+   0.8
+  ]
+ }
+]

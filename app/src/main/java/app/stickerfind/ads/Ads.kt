@@ -24,6 +24,7 @@ import java.util.EnumSet
 
 /**
  * The app's few ads: now and then in the sticker list, and in the Sounds tab, both only in the app itself.
+ * A video ad that opens a sticker pack is separate, and always asked about first: see [VideoAd].
  * Never in the keyboard, the sheet or anywhere over a chat; Google Play forbids ads over other
  * apps, and that is where people are busy.
  *
@@ -108,6 +109,26 @@ object Ads {
     fun showPrivacyForm(activity: Activity) =
         UserMessagingPlatform.showPrivacyOptionsForm(activity) { problem -> if (problem != null) Log.w(TAG, "privacy form: ${problem.message}") }
 
+    private val readyWaiters = ArrayList<(Boolean) -> Unit>()
+
+    /**
+     * Calls [then] once ads can be asked for: at once if they can already, or when consent and the
+     * library's start have been seen to. Hears false if the user has ads off or it can't be done now.
+     */
+    fun whenReady(activity: Activity, then: (Boolean) -> Unit) {
+        if (!Prefs.adsOn(activity)) return then(false)
+        if (ready) return then(consent(activity).canRequestAds())
+        readyWaiters.add(then)
+        start(activity)
+        if (!asking && !starting) answerWaiters(false)
+    }
+
+    private fun answerWaiters(can: Boolean) {
+        val all = readyWaiters.toList()
+        readyWaiters.clear()
+        all.forEach { it(can) }
+    }
+
     private fun consent(ctx: Context) = UserMessagingPlatform.getConsentInformation(ctx.applicationContext)
 
     /** Consent first, then the library. Once per run of the app; again only if the phone was offline. */
@@ -130,6 +151,7 @@ object Ads {
                         if (problem != null) Log.w(TAG, "consent form: ${problem.message}")
                         open(app)
                         tell()
+                        if (!starting) answerWaiters(false)
                     }
                 }
             },
@@ -139,6 +161,7 @@ object Ads {
                 Log.w(TAG, "consent: ${problem.message}")
                 // What was agreed to last time still stands.
                 open(app)
+                if (!starting) answerWaiters(false)
             },
         )
         // Already settled on an earlier day: no need to wait for the answer.
@@ -164,11 +187,15 @@ object Ads {
                 )
                 ui.post {
                     ready = true
+                    answerWaiters(true)
                     wanted.keys.toList().forEach { load(app, it) }
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "ads won't start", e)
-                ui.post { starting = false }
+                ui.post {
+                    starting = false
+                    answerWaiters(false)
+                }
             }
         }.start()
     }

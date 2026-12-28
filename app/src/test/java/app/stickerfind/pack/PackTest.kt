@@ -17,7 +17,7 @@ class PackTest {
 
     @Test
     fun `the packs that ship keep to WhatsApp's rules`() {
-        for (id in listOf(Packs.NEW_YEAR, Packs.EVERYDAY)) {
+        for (id in Packs.SHIPPED) {
             val p = shipped(id)
             assertEquals(id, p.id)
             assertTrue(p.stickers.size in PackRules.MIN_STICKERS..PackRules.MAX_STICKERS)

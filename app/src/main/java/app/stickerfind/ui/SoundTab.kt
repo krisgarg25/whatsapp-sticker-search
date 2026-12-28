@@ -163,11 +163,11 @@ class SoundTab(
         }
     }
 
-    /** New Year stickers are only worth offering around New Year; the other pack always is. */
+    /** New Year stickers are only worth offering around New Year; the other packs always are. */
     private fun readyIds(): List<String> {
         val today = java.time.LocalDate.now()
         val season = (today.monthValue == 12 && today.dayOfMonth >= 10) || (today.monthValue == 1 && today.dayOfMonth <= 15)
-        return if (season) listOf(Packs.NEW_YEAR, Packs.EVERYDAY) else listOf(Packs.EVERYDAY)
+        return Packs.SHIPPED.filter { season || it != Packs.NEW_YEAR }
     }
 
     /** Opens the sheet for a sticker just made, so the next step is right there. */

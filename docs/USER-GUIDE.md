@@ -89,7 +89,9 @@ It is kept in the Sounds tab under **Made here**. Tap the speaker on a tile to h
 
 ### Ready-made ones
 
-The Sounds tab also has packs that are ready to use: **Everyday sounds**, and **New Year sounds** from 10 December to 15 January. Tap a sticker to hear it, and **Add to WhatsApp** to put the whole pack in WhatsApp's tray. To remove a pack, open the stickers in WhatsApp, tap the three dots beside its name and choose **Remove**.
+The Sounds tab also has packs that are ready to use: **Desi memes**, **Office memes**, **Yaari memes**, **Everyday sounds**, and **New Year sounds** from 10 December to 15 January. Tap a sticker to hear it, and **Add to WhatsApp** to put the whole pack in WhatsApp's tray. To remove a pack, open the stickers in WhatsApp, tap the three dots beside its name and choose **Remove**.
+
+If you said yes to ads, **Office memes** and **Yaari memes** start closed, though you can hear every sticker in them. **Open this pack** asks whether you want to watch a video ad to open it now. If you choose **No thanks**, it opens by itself the next day. With ads off, every pack is open.
 
 ## Settings
 

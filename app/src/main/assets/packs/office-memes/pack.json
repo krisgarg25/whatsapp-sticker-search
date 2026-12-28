@@ -1,0 +1,106 @@
+{
+ "id": "office-memes",
+ "name": "Office memes",
+ "stickers": [
+  {
+   "file": "network-issue",
+   "name": "Sir, network issue hai",
+   "emoji": [
+    "📶",
+    "🐶"
+   ],
+   "about": "A pug looks away, with text that reads \"Sir, network issue hai\", sir, it's the network.",
+   "ms": 2779
+  },
+  {
+   "file": "kaam-chal-raha",
+   "name": "Kaam chal raha hai",
+   "emoji": [
+    "🐵",
+    "⌨️"
+   ],
+   "about": "A chimpanzee at a typewriter, with text that reads \"Kaam chal raha hai\", work is going on.",
+   "ms": 3001
+  },
+  {
+   "file": "work-from-home",
+   "name": "Work from home",
+   "emoji": [
+    "🐱",
+    "💻"
+   ],
+   "about": "A cat asleep on a keyboard, with text that reads \"Work from home\"",
+   "ms": 4014
+  },
+  {
+   "file": "ek-aur-meeting",
+   "name": "Ek aur meeting?",
+   "emoji": [
+    "😩",
+    "📅"
+   ],
+   "about": "A sad dog, with text that reads \"Ek aur meeting?\", another meeting?",
+   "ms": 2567
+  },
+  {
+   "file": "monday",
+   "name": "Monday?!",
+   "emoji": [
+    "😾",
+    "📆"
+   ],
+   "about": "A cat screams, with text that reads \"Monday?!\"",
+   "ms": 3400
+  },
+  {
+   "file": "kal-se-padhunga",
+   "name": "Kal se padhunga",
+   "emoji": [
+    "📚",
+    "😴"
+   ],
+   "about": "A cat asleep on its books, with text that reads \"Kal se padhunga\", I'll study from tomorrow.",
+   "ms": 2187
+  },
+  {
+   "file": "neend",
+   "name": "5 minute aur",
+   "emoji": [
+    "😴",
+    "⏰"
+   ],
+   "about": "A dog asleep, with text that reads \"5 minute aur\", five more minutes.",
+   "ms": 3995
+  },
+  {
+   "file": "raat-bhar-jaaga",
+   "name": "Raat bhar jaaga hoon",
+   "emoji": [
+    "🦉",
+    "🥱"
+   ],
+   "about": "A tired owl, with text that reads \"Raat bhar jaaga hoon\", I was up all night.",
+   "ms": 2732
+  },
+  {
+   "file": "gayi-bhains",
+   "name": "Gayi bhains paani mein",
+   "emoji": [
+    "🐃",
+    "🌊"
+   ],
+   "about": "A buffalo, with text that reads \"Gayi bhains paani mein\", there goes everything.",
+   "ms": 2568
+  },
+  {
+   "file": "seat-meri-hai",
+   "name": "Yeh seat meri hai",
+   "emoji": [
+    "🪑",
+    "🐱"
+   ],
+   "about": "A cat asleep on a chair, with text that reads \"Yeh seat meri hai\", this seat is mine.",
+   "ms": 1572
+  }
+ ]
+}
