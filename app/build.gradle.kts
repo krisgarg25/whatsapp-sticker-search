@@ -58,9 +58,10 @@ android {
             resValue("string", "admob_app_id", "ca-app-pub-3934456397862731~8767099965")
             resValue("string", "ad_unit_stickers", "ca-app-pub-3934456397862731/1657574161")
             resValue("string", "ad_unit_sounds", "ca-app-pub-3934456397862731/8122589369")
-            // The rewarded video that opens a sticker pack. While this is empty there are no videos and
-            // no closed packs, so a build without it is a whole app.
-            resValue("string", "ad_unit_video", "")
+            resValue("string", "ad_unit_sticker", "ca-app-pub-3934456397862731/9915689788")
+            // Videos that are always asked about first. A build with an empty one simply doesn't offer it.
+            resValue("string", "ad_unit_video", "ca-app-pub-3934456397862731/2056334889")
+            resValue("string", "ad_unit_day_off", "ca-app-pub-3934456397862731/1298833168")
         }
         // Installs next to the copy from Google Play instead of clashing with it, so a phone that
         // has the real app can also run a build being tried out.
@@ -72,7 +73,9 @@ android {
             resValue("string", "admob_app_id", "ca-app-pub-3940256099942544~3347511713")
             resValue("string", "ad_unit_stickers", "ca-app-pub-3940256099942544/2247696110")
             resValue("string", "ad_unit_sounds", "ca-app-pub-3940256099942544/2247696110")
+            resValue("string", "ad_unit_sticker", "ca-app-pub-3940256099942544/2247696110")
             resValue("string", "ad_unit_video", "ca-app-pub-3940256099942544/5224354917")
+            resValue("string", "ad_unit_day_off", "ca-app-pub-3940256099942544/5224354917")
         }
         release {
             // Leaves out the library code the app never uses: a smaller download that starts faster.

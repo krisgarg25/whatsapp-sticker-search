@@ -2,7 +2,7 @@ package app.stickerfind.pack
 
 import android.content.Context
 import app.stickerfind.Prefs
-import app.stickerfind.R
+import app.stickerfind.ads.VideoAd
 import java.time.LocalDate
 
 /**
@@ -12,7 +12,7 @@ import java.time.LocalDate
  */
 object PackLock {
     fun isOpen(ctx: Context, id: String, today: Long = LocalDate.now().toEpochDay()) =
-        isOpen(id in Packs.CLOSED_AT_FIRST, Prefs.adsOn(ctx) && ctx.getString(R.string.ad_unit_video).isNotEmpty(), Prefs.packOpened(ctx, id), Prefs.packAskedDay(ctx, id), today)
+        isOpen(id in Packs.CLOSED_AT_FIRST, Prefs.adsOn(ctx) && VideoAd.exists(ctx, VideoAd.For.PACK), Prefs.packOpened(ctx, id), Prefs.packAskedDay(ctx, id), today)
 
     /** [videos] is whether video ads can be offered at all. [askedDay] is the day someone first tried to open the pack, or null if nobody has. Days are counted from 1970. */
     internal fun isOpen(closedAtFirst: Boolean, videos: Boolean, opened: Boolean, askedDay: Long?, today: Long) =

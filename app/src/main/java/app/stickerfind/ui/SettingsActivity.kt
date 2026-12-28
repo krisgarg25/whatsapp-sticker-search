@@ -34,6 +34,8 @@ import app.stickerfind.Prefs
 import app.stickerfind.R
 import app.stickerfind.StickerTile
 import app.stickerfind.ads.Ads
+import app.stickerfind.ads.DayOff
+import app.stickerfind.ads.VideoAd
 import app.stickerfind.bubble.BubbleService
 import app.stickerfind.data.Repo
 import app.stickerfind.data.Sticker
@@ -494,10 +496,18 @@ class SettingsActivity : AppCompatActivity() {
             R.drawable.ic_bolt, null, "Ads",
             switchRow(
                 "Show ads",
-                "Optional. Now and then among your stickers and in the Sounds tab. Never in chats, the sticker keyboard, the search sheet or search results. A video ad only ever plays if you say yes to that one.",
+                "Optional. Now and then among your stickers, under one you open and in the Sounds tab. Never in chats, the sticker keyboard, the search sheet or search results. A video ad only ever plays if you say yes to that one.",
                 Prefs.adsOn(this),
                 rebuild = true,
             ) { Ads.turn(this, it) },
+            when {
+                !Prefs.adsOn(this) || !VideoAd.exists(this, VideoAd.For.DAY_OFF) -> null
+                DayOff.now(this) -> row(
+                    getString(R.string.day_off_title),
+                    getString(R.string.day_off_left, android.text.format.DateUtils.formatDateTime(this, Prefs.adsRestUntil(this), android.text.format.DateUtils.FORMAT_SHOW_TIME or android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY)),
+                )
+                else -> row(getString(R.string.day_off_title), getString(R.string.day_off_summary)) { AskDayOff.ask(this) { build() } }
+            },
             if (Prefs.adsOn(this) && Ads.hasPrivacyForm(this)) {
                 row("Ad privacy choices", "See or change what you agreed to in Google's form.") { Ads.showPrivacyForm(this) }
             } else {

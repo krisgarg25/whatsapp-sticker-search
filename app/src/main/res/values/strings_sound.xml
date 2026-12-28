@@ -216,6 +216,12 @@
     <string name="video_early">The video wasn’t finished, so “%1$s” stays closed for now. It opens by itself tomorrow.</string>
     <string name="video_none">There’s no video right now, so “%1$s” is open anyway.</string>
     <string name="video_tomorrow">Fine. “%1$s” opens by itself tomorrow.</string>
+    <string name="day_off_title">A day without ads</string>
+    <string name="day_off_summary">Watch one video ad and there are none among your stickers until this time tomorrow.</string>
+    <string name="day_off_left">There are no ads among your stickers until %1$s.</string>
+    <string name="day_off_body">Watch one short video ad to the end and there are no ads among your stickers for 24 hours.</string>
+    <string name="day_off_early">The video wasn’t finished, so nothing has changed.</string>
+    <string name="day_off_on">No ads among your stickers for 24 hours.</string>
     <string name="pack_choose">Add to which WhatsApp?</string>
     <string name="pack_no_whatsapp">WhatsApp isn’t on this phone</string>
     <string name="pack_failed">Couldn’t get the pack ready. Try again.</string>

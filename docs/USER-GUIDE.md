@@ -93,6 +93,8 @@ The Sounds tab also has packs that are ready to use: **Desi memes**, **Office me
 
 If you said yes to ads, **Office memes** and **Yaari memes** start closed, though you can hear every sticker in them. **Open this pack** asks whether you want to watch a video ad to open it now. If you choose **No thanks**, it opens by itself the next day. With ads off, every pack is open.
 
+Tired of the ads among your stickers? Settings › Ads › **A day without ads** takes them away for 24 hours for one video, and the switch above it turns them off for good.
+
 ## Settings
 
 The card at the top says which of the two is true right now, "Stickers go straight into the chat" or "Stickers are copied for you to paste", and carries the button for whichever switch is still off.

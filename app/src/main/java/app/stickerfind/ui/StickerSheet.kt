@@ -15,6 +15,8 @@ import androidx.core.widget.doAfterTextChanged
 import app.stickerfind.Prefs
 import app.stickerfind.R
 import app.stickerfind.Thumbs
+import app.stickerfind.ads.AdCard
+import app.stickerfind.ads.Ads
 import app.stickerfind.data.Repo
 import app.stickerfind.data.Sticker
 import app.stickerfind.ui.help.HelpSheet
@@ -28,6 +30,9 @@ import com.google.android.material.chip.ChipGroup
 
 /** One sticker, large and moving, with what can be done with it and everything the app knows about it. */
 object StickerSheet {
+    /** How many have been opened since the app started: each takes the next of the ads that are here. */
+    private var opened = 0
+
     fun show(activity: Activity, s: Sticker, onSound: () -> Unit) {
         fun dp(v: Int) = Ui.dp(activity, v)
         val dim = Ui.color(activity, com.google.android.material.R.attr.colorOnSurfaceVariant)
@@ -174,6 +179,18 @@ object StickerSheet {
         }
         input.doAfterTextChanged { save.visibility = if (it.toString().trim() != s.tags.trim()) View.VISIBLE else View.GONE }
         column.addView(save, LinearLayout.LayoutParams(MATCH_PARENT, dp(52)).apply { topMargin = dp(10) })
+
+        // Last of all and well clear of anything to tap, an ad for those who have them on. It is there from
+        // the start or not at all: one that came in later would push the sheet up under a finger. So the
+        // first sheet only sends for one, and the next ones have it.
+        val at = opened % maxOf(1, minOf(Ads.filled(activity, Ads.Place.STICKER), Ads.Place.STICKER.most))
+        Ads.at(activity, Ads.Place.STICKER, at)?.let { ad ->
+            val card = AdCard(activity, column)
+            column.addView(card.view, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
+            card.show(ad)
+        }
+        opened++
+        Ads.want(activity, Ads.Place.STICKER, opened)
 
         dialog.setContentView(NestedScrollView(activity).apply { addView(column) })
         // Room for the tag box above the keyboard.

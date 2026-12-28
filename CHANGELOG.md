@@ -7,6 +7,8 @@ What changed in each version of Sticker Search, newest first. Downloads are on t
 - **New: 35 desi meme stickers with sound,** in three packs. **Desi memes** (Aayein?!, Kaun hai tu?, Phir se bol), **Office memes** (Sir, network issue hai; Kaam chal raha hai; Monday?!) and **Yaari memes** (Party kab dega?, Hum toh dost the!, Diet kal se). Tap one to hear it, and add a pack to WhatsApp with one tap.
 - **The app is about 30 MB smaller to download.** The model that looks at pictures is stored more tightly; it finds the same stickers, bar the odd borderline one.
 - **Video ads, only if you want one.** If you have ads on, Office memes and Yaari memes start closed. The app asks whether you want to watch a video ad to open one now. Say no and it opens by itself the next day. With ads off, every pack is open from the start.
+- **A day without ads:** in Settings, one video takes the ads among your stickers away for 24 hours. It asks first too.
+- **For those who said yes to ads,** there can also be one under a sticker you open and one between the ready-made packs. Still pictures only, and nothing covers the screen unless you said yes to that video. As the places have changed, the app asks once more whether ads are all right.
 - The speaker mark on a ready-made sticker no longer covers its words.
 
 ## 0.7 — A new look, and a guide you can watch (not released yet)

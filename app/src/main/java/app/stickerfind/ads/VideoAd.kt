@@ -1,6 +1,7 @@
 package app.stickerfind.ads
 
 import android.app.Activity
+import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -15,7 +16,7 @@ import com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAdEventCallb
 
 /**
  * A video ad that earns something. It only ever plays after the user has been told what it is for
- * and has said yes to that one video (ui/OpenPack); nothing here starts by itself.
+ * and has said yes to that one video (ui/OpenPack, ui/AskDayOff); nothing here starts by itself.
  *
  * Main thread only.
  */
@@ -24,54 +25,67 @@ object VideoAd {
     enum class End { EARNED, CLOSED_EARLY, NONE }
 
     private val ui = Handler(Looper.getMainLooper())
-    private var held: RewardedAd? = null
-    private var heldAt = 0L
-    private var loading = false
-    private var waiting: ((RewardedAd?) -> Unit)? = null
+    /** What a video is watched for. Each is counted on its own in AdMob. */
+    enum class For(val unit: Int) { PACK(R.string.ad_unit_video), DAY_OFF(R.string.ad_unit_day_off) }
+
+    private class Slot {
+        var held: RewardedAd? = null
+        var heldAt = 0L
+        var loading = false
+        var waiting: ((RewardedAd?) -> Unit)? = null
+
+        fun fresh() = held?.takeIf { SystemClock.elapsedRealtime() - heldAt < STALE_MS }
+
+        fun loaded(ad: RewardedAd?) {
+            loading = false
+            if (ad != null) {
+                held = ad
+                heldAt = SystemClock.elapsedRealtime()
+            }
+            val next = waiting
+            waiting = null
+            next?.invoke(ad)
+        }
+    }
+
+    private val slots = For.entries.associateWith { Slot() }
+
+    /** Whether this build has a video to offer for [what] at all. */
+    fun exists(ctx: Context, what: For) = ctx.getString(what.unit).isNotEmpty()
 
     /** Fetches one while the user reads the question, so that a yes doesn't have to wait long. */
-    fun prepare(activity: Activity) {
-        if (fresh() != null || loading) return
-        loading = true
+    fun prepare(activity: Activity, what: For) {
+        val slot = slots.getValue(what)
+        if (slot.fresh() != null || slot.loading) return
+        slot.loading = true
         Ads.whenReady(activity) { ready ->
             if (!ready) {
-                loaded(null)
+                slot.loaded(null)
                 return@whenReady
             }
             RewardedAd.load(
-                AdRequest.Builder(activity.applicationContext.getString(R.string.ad_unit_video)).build(),
+                AdRequest.Builder(activity.applicationContext.getString(what.unit)).build(),
                 object : AdLoadCallback<RewardedAd> {
                     // Both answers come on a thread of the library's own.
                     override fun onAdLoaded(ad: RewardedAd) {
-                        ui.post { loaded(ad) }
+                        ui.post { slot.loaded(ad) }
                     }
 
                     override fun onAdFailedToLoad(adError: LoadAdError) {
                         Log.i(TAG, "no video: $adError")
-                        ui.post { loaded(null) }
+                        ui.post { slot.loaded(null) }
                     }
                 },
             )
         }
     }
 
-    private fun loaded(ad: RewardedAd?) {
-        loading = false
-        if (ad != null) {
-            held = ad
-            heldAt = SystemClock.elapsedRealtime()
-        }
-        val next = waiting
-        waiting = null
-        next?.invoke(ad)
-    }
-
-    private fun fresh() = held?.takeIf { SystemClock.elapsedRealtime() - heldAt < STALE_MS }
-
     /** Plays the video. [done] hears how it ended, once, after the video has left the screen. */
-    fun play(activity: Activity, done: (End) -> Unit) {
-        val ad = fresh()
+    fun play(activity: Activity, what: For, done: (End) -> Unit) {
+        val slot = slots.getValue(what)
+        val ad = slot.fresh()
         if (ad != null) {
+            slot.held = null
             show(activity, ad, done)
             return
         }
@@ -80,28 +94,32 @@ object VideoAd {
         val giveUp = Runnable {
             if (!over) {
                 over = true
-                waiting = null
+                slot.waiting = null
                 done(End.NONE)
             }
         }
-        waiting = { late ->
+        slot.waiting = { late ->
             if (!over) {
                 over = true
                 ui.removeCallbacks(giveUp)
-                if (late == null || activity.isFinishing || activity.isDestroyed) done(End.NONE) else show(activity, late, done)
+                if (late == null || activity.isFinishing || activity.isDestroyed) {
+                    done(End.NONE)
+                } else {
+                    slot.held = null
+                    show(activity, late, done)
+                }
             }
         }
         ui.postDelayed(giveUp, WAIT_MS)
-        prepare(activity)
+        prepare(activity, what)
     }
 
     /** The user has thought better of it while the video was still on its way. */
-    fun cancel() {
-        waiting = null
+    fun cancel(what: For) {
+        slots.getValue(what).waiting = null
     }
 
     private fun show(activity: Activity, ad: RewardedAd, done: (End) -> Unit) {
-        held = null
         var earned = false
         var told = false
         fun tell(end: End) = ui.post {

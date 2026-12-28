@@ -172,6 +172,11 @@ object Prefs {
 
     fun setPackTaken(ctx: Context, id: String, version: String) = prefs(ctx).edit().putString("pack_taken_$id", version).apply()
 
+    /** Until when (as the clock counts) there are no ads among the stickers, because a video was watched for it. */
+    fun adsRestUntil(ctx: Context) = prefs(ctx).getLong("ads_rest_until", 0L)
+
+    fun setAdsRestUntil(ctx: Context, at: Long) = prefs(ctx).edit().putLong("ads_rest_until", at).apply()
+
     /** A pack that ships closed has been opened with a video, for good. */
     fun packOpened(ctx: Context, id: String) = prefs(ctx).getBoolean("pack_opened_$id", false)
 
@@ -184,9 +189,9 @@ object Prefs {
 
     /**
      * What the question about ads promised when it was answered. In 0.6 it was one ad in the sticker
-     * list; since 0.7 they come now and then, so a yes from before is asked for once more. A no stays a no.
+     * list; since 0.7 they come now and then; since 0.8 also under a sticker that is opened, with videos to open packs. A yes from before is asked for once more. A no stays a no.
      */
-    private const val ADS_TERMS = 2
+    private const val ADS_TERMS = 3
 
     /** Whether the user has answered the question about ads as it is asked now. Until they first do, there are none. */
     fun adsAsked(ctx: Context) = prefs(ctx).contains("ads") && (!adsOn(ctx) || prefs(ctx).getInt("ads_terms", 1) >= ADS_TERMS)

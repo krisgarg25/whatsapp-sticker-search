@@ -38,7 +38,8 @@ object Ads {
     /** [most] is how many different ads a place holds before the first one comes round again. */
     enum class Place(val unit: Int, val most: Int) {
         STICKERS(R.string.ad_unit_stickers, 10),
-        SOUNDS(R.string.ad_unit_sounds, 2),
+        SOUNDS(R.string.ad_unit_sounds, 3),
+        STICKER(R.string.ad_unit_sticker, 3),
     }
 
     private class Held(val ad: NativeAd, val at: Long)
@@ -70,33 +71,41 @@ object Ads {
      */
     fun at(ctx: Context, place: Place, spot: Int): NativeAd? {
         val all = held[place]
-        if (all.isNullOrEmpty() || !Prefs.adsOn(ctx)) return null
+        if (all.isNullOrEmpty() || !on(ctx)) return null
         return (if (all.size >= place.most) all[spot % all.size] else all.getOrNull(spot))?.ad
     }
 
     /** How many spots at [place] can be filled now. */
     fun filled(ctx: Context, place: Place): Int {
         val n = held[place]?.size ?: 0
-        return if (!Prefs.adsOn(ctx)) 0 else if (n >= place.most) Int.MAX_VALUE else n
+        return if (!on(ctx)) 0 else if (n >= place.most) Int.MAX_VALUE else n
     }
 
     /** Asks for ads for the first [spots] spots at [place], one after another. Cheap to call often. */
     fun want(activity: Activity, place: Place, spots: Int) {
-        if (!Prefs.adsOn(activity) || spots <= 0) return
+        if (!on(activity) || spots <= 0) return
         wanted[place] = maxOf(wanted[place] ?: 0, minOf(spots, place.most))
         start(activity)
         load(activity.applicationContext, place)
     }
 
+    /** Whether ads may stand among the stickers now: the user agreed to them and hasn't earned a day without. */
+    private fun on(ctx: Context) = Prefs.adsOn(ctx) && !DayOff.now(ctx)
+
+    /** Takes the ads that are on screen away, for a day without them. */
+    fun rest() {
+        wanted.clear()
+        val old = held.values.flatten().map { it.ad }
+        held.clear()
+        tell()
+        old.forEach { it.destroy() }
+    }
+
     fun turn(ctx: Context, on: Boolean) {
         Prefs.setAdsOn(ctx, on)
         if (!on) {
-            wanted.clear()
-            val old = held.values.flatten().map { it.ad }
-            held.clear()
             // Off the screen first, then thrown away.
-            tell()
-            old.forEach { it.destroy() }
+            rest()
         } else {
             tell()
         }
@@ -202,7 +211,7 @@ object Ads {
 
     private fun load(app: Context, place: Place) {
         val now = SystemClock.elapsedRealtime()
-        if (!ready || place in loading || !Prefs.adsOn(app) || !consent(app).canRequestAds()) return
+        if (!ready || place in loading || !on(app) || !consent(app).canRequestAds()) return
         val all = held.getOrPut(place) { ArrayList() }
         // The next one still missing, or else one that has gone stale.
         val at = if (all.size < (wanted[place] ?: 0)) all.size else all.indexOfFirst { AdSpot.due(now, it.at, null) }
@@ -217,7 +226,7 @@ object Ads {
                     ui.post {
                         loading.remove(place)
                         // Turned off while it was on its way.
-                        if (!Prefs.adsOn(app)) {
+                        if (!on(app)) {
                             nativeAd.destroy()
                             return@post
                         }
