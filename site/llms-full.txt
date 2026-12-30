@@ -148,7 +148,7 @@ Summary: Every Sticker Search feature: text, picture and face search, sound stic
 
 # Every Sticker Search feature
 
-Version 0.7, updated 30 December 2026.
+Version 0.8, updated 30 December 2026.
 
 Sticker Search is a free Android app that makes your WhatsApp stickers searchable and lets you make sound stickers. Here is everything it does, with a guide for each part.
 Search your WhatsApp stickers: Set it up once, then find any sticker from inside a chat.
@@ -203,7 +203,7 @@ Privacy, in the app's words
 
 | Search by | Text on the sticker (English and Hindi), what it shows, who is in it, your tags, the description a sticker's maker typed in WhatsApp, and pack names | 
 
-| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker; says words you type; voice effects; 22 ready-made ones; one tap into WhatsApp | 
+| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker; says words you type; voice effects; 57 ready-made ones, 35 of them desi memes; one tap into WhatsApp | 
 
 | Ways in | Find sticker in the text-selection menu, Share, a round button above the keyboard, the Sticker Search keyboard, a Quick Settings button, shortcuts on the app's icon | 
 
@@ -217,7 +217,7 @@ Privacy, in the app's words
 
 | Privacy | Stickers never uploaded, no account, no analytics; ads are optional | 
 
-| Needs | Android 10 or newer, about 150 MB; WhatsApp or WhatsApp Business | 
+| Needs | Android 10 or newer, about 120 MB; WhatsApp or WhatsApp Business | 
 
 | Price and licence | Free; MIT open source |
 
@@ -1809,7 +1809,7 @@ APK 0.6 (arm64)
 
 | Installing | One tap | Android asks you to allow installs from your browser first | 
 
-| What you get | Version 0.7, for your phone's processor | Version 0.6, and you pick the file | 
+| What you get | Version 0.8, for your phone's processor | Version 0.6, and you pick the file | 
 
 Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.
 
@@ -2028,7 +2028,15 @@ Summary: Release notes for every version of Sticker Search, the free WhatsApp st
 
 By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
 
-Latest: version 0.7A new look by day and by night, “i” buttons that show each feature in a short moving demo, and a guide you can watch. Ads stay optional; for people who said yes they now come now and then in the sticker list, and the app asks them again.
+Latest: version 0.835 desi meme stickers with sound in three packs, and a download about 30 MB smaller. Ads stay optional. For people who said yes, two packs can be opened with a video ad, or open by themselves the next day; the app asks every time.
+
+## 0.8 — Desi memes, and a smaller app (December 2026)
+- New: 35 desi meme stickers with sound, in three packs. Desi memes (Aayein?!, Kaun hai tu?, Phir se bol), Office memes (Sir, network issue hai; Kaam chal raha hai; Monday?!) and Yaari memes (Party kab dega?, Hum toh dost the!, Diet kal se). Tap one to hear it, and add a pack to WhatsApp with one tap.
+- The app is about 30 MB smaller to download. The model that looks at pictures is stored more tightly; it finds the same stickers, bar the odd borderline one.
+- Video ads, only if you want one. If you have ads on, Office memes and Yaari memes start closed. The app asks whether you want to watch a video ad to open one now. Say no and it opens by itself the next day. With ads off, every pack is open from the start.
+- A day without ads: in Settings, one video takes the ads among your stickers away for 24 hours. It asks first too.
+- For those who said yes to ads, there can also be one under a sticker you open and one between the ready-made packs. Still pictures only, and nothing covers the screen unless you said yes to that video. As the places have changed, the app asks once more whether ads are all right.
+- The speaker mark on a ready-made sticker no longer covers its words.
 
 ## 0.7 — A new look, and a guide you can watch (27 December 2026)
 
