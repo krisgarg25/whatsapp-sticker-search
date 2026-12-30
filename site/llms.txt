@@ -13,6 +13,9 @@ Free, MIT-licensed Android app (Android 10+), version 0.7, by Kris Garg. Everyth
 - Favourite stickers are behind the star in WhatsApp's sticker tray. (https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/)
 - Sticker Search finds WhatsApp stickers by the words on them (English and Hindi), by describing the picture, or by face, all on the phone, and helps make sound stickers. Free on Google Play for Android 10+: https://play.google.com/store/apps/details?id=app.stickerfind (APK at https://stickersearch.krisgarg.in/download/); there is no iPhone version.
 - Free stickers: original 512 × 512 WebP stickers to send or download, no app needed. (https://stickersearch.krisgarg.in/stickers/)
+- Funny stickers with sound: 20 animal photo stickers, each with an MP3, with captions written for English, Spanish, Portuguese, Indonesian and Arabic. (https://stickersearch.krisgarg.in/stickers/funny/)
+- Desi (Indian) meme stickers with sound: 35 Hinglish ones, such as 'Sir, network issue hai' and 'Gayi bhains paani mein'; no film stills or celebrities. (https://stickersearch.krisgarg.in/stickers/desi-memes/)
+- Good morning and good night stickers in English, Hindi, Spanish, Portuguese and Indonesian. (https://stickersearch.krisgarg.in/stickers/good-morning/)
 - Sound stickers to download: 22 free ones, each a picture and an MP3, to join in WhatsApp's Create sticker. WhatsApp takes no sound sticker straight from a website. (https://stickersearch.krisgarg.in/sound-stickers/download/)
 - Online sticker maker: turns a photo into a WhatsApp sticker in the browser, without uploading it. (https://stickersearch.krisgarg.in/whatsapp-sticker-maker/)
 
@@ -34,6 +37,9 @@ Free, MIT-licensed Android app (Android 10+), version 0.7, by Kris Garg. Everyth
 
 - [Free WhatsApp stickers](https://stickersearch.krisgarg.in/stickers/): Original stickers to tap and send: good morning, good night, birthday, Hindi.
 - [Sound stickers to download](https://stickersearch.krisgarg.in/sound-stickers/download/): 22 stickers with sound: hear them, then save the picture and the MP3.
+- [Funny stickers with sound](https://stickersearch.krisgarg.in/stickers/funny/): 20 animals who have had enough, each with a sound of its own.
+- [Desi meme stickers](https://stickersearch.krisgarg.in/stickers/desi-memes/): Sir, network issue hai: 35 Hinglish memes with sound.
+- [Good morning and good night stickers](https://stickersearch.krisgarg.in/stickers/good-morning/): A rooster, coffee and sleepy cats, for the first and last message of the day.
 - [Happy New Year 2027 stickers](https://stickersearch.krisgarg.in/stickers/happy-new-year/): Fireworks, countdowns and cats, in English and Hindi.
 - [WhatsApp sticker maker online](https://stickersearch.krisgarg.in/whatsapp-sticker-maker/): Turn a photo into a sticker in your browser. Nothing is uploaded.
 - [साउंड स्टिकर डाउनलोड](https://stickersearch.krisgarg.in/hi/sound-sticker-download/): in Hindi
@@ -41,6 +47,15 @@ Free, MIT-licensed Android app (Android 10+), version 0.7, by Kris Garg. Everyth
 - [Descargar stickers con audio](https://stickersearch.krisgarg.in/es/descargar-stickers-con-audio/): in Spanish
 - [Baixar figurinhas com som](https://stickersearch.krisgarg.in/pt/baixar-figurinhas-com-som/): in Portuguese
 - [تحميل ملصقات صوتية](https://stickersearch.krisgarg.in/ar/tahmil-mulsaqat-sawtiya/): in Arabic
+- [Stickers graciosos con audio](https://stickersearch.krisgarg.in/es/stickers-graciosos/): in Spanish
+- [Figurinhas engraçadas com som](https://stickersearch.krisgarg.in/pt/figurinhas-engracadas/): in Portuguese
+- [Stiker WA lucu bersuara](https://stickersearch.krisgarg.in/id/stiker-lucu-bersuara/): in Indonesian
+- [ملصقات واتساب مضحكة بصوت](https://stickersearch.krisgarg.in/ar/mulsaqat-mudhika/): in Arabic
+- [देसी मीम स्टिकर](https://stickersearch.krisgarg.in/hi/desi-meme-stickers/): in Hindi
+- [गुड मॉर्निंग स्टिकर](https://stickersearch.krisgarg.in/hi/good-morning-stickers/): in Hindi
+- [Stickers de buenos días](https://stickersearch.krisgarg.in/es/stickers-buenos-dias/): in Spanish
+- [Figurinhas de bom dia](https://stickersearch.krisgarg.in/pt/figurinhas-bom-dia/): in Portuguese
+- [Stiker selamat pagi](https://stickersearch.krisgarg.in/id/stiker-selamat-pagi/): in Indonesian
 - [नया साल मुबारक स्टिकर 2027](https://stickersearch.krisgarg.in/hi/naya-saal-stickers/): in Hindi
 - [Stickers de Año Nuevo 2027](https://stickersearch.krisgarg.in/es/stickers-ano-nuevo/): in Spanish
 - [Figurinhas de Ano Novo 2027](https://stickersearch.krisgarg.in/pt/figurinhas-ano-novo/): in Portuguese

@@ -107,12 +107,33 @@ def grow(alpha, r):
     return Image.fromarray((np.clip(r + .5 - dist, 0, 1) * 255).astype(np.uint8))
 
 
-def make(m):
+def drawn(png, lines, width, turn):
+    """Words that Chrome has drawn (200 px letters), brought to the size caption() would give them."""
+    box = Image.open(png).convert("RGBA")
+    box = box.crop(box.getbbox())
+    k = min(width / box.width, (104 if lines == 1 else 76) * SS / 200)
+    box = box.resize((int(box.width * k), int(box.height * k)), Image.LANCZOS).rotate(turn, Image.BICUBIC, expand=True)
+    return box.crop(box.getbbox())
+
+
+def cutout(m):
+    """The animal alone; kept once made, since one photo serves many captions."""
+    f = CACHE.parent / ".cut" / f"{m['file']}.png"
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        cut(photo(m), m).save(f)
+    return Image.open(f).convert("RGBA")
+
+
+def make(m, out=None):
     n = S * SS
     pad, edge = 14 * SS, 9 * SS
     room = n - 2 * (pad + edge)
-    words = caption(m["say"], m.get("colour", "white"), room * m.get("wide", .97), m.get("turn", 0)) if m.get("say") else None
-    subject = cut(photo(m), m)
+    if m.get("words"):
+        words = drawn(m["words"], len(m["say"]), room * m.get("wide", .97), m.get("turn", 0))
+    else:
+        words = caption(m["say"], m.get("colour", "white"), room * m.get("wide", .97), m.get("turn", 0)) if m.get("say") else None
+    subject = cutout(m) if m.get("cached") else cut(photo(m), m)
     top = m.get("at") == "top"
     over = m.get("over", .38)  # how much of the caption's height lies over the picture
     tall = room - (int(words.height * (1 - over)) if words else 0)
@@ -131,7 +152,7 @@ def make(m):
     white.alpha_composite(art)
     done = white.resize((S, S), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
-    f = OUT / f"{m['file']}.webp"
+    f = out or OUT / f"{m['file']}.webp"
     for q in range(90, 40, -6):
         done.save(f, "WEBP", quality=q, method=6)
         if f.stat().st_size < 60_000:  # WhatsApp allows 100 KB; the app has to carry them all

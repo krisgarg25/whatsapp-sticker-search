@@ -21,3 +21,5 @@ store-listing/out/*/
 # The photos and recordings the desi memes are made from: tools/make_memes.py fetches them again.
 store-listing/memes/.src/
 store-listing/memes/.sounds/
+store-listing/memes/.words/
+store-listing/memes/.cut/
