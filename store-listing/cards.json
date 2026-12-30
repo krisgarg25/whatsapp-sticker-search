@@ -245,7 +245,7 @@
  },
  {
   "file": "changelog",
-  "kicker": "Version 0.6: a smoother button, optional ads",
+  "kicker": "Version 0.7: a new look and a moving guide",
   "title": "What's new in Sticker Search",
   "screen": "assets/app/sound-stickers-tab.webp",
   "stickers": [

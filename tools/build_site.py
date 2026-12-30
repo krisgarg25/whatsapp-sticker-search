@@ -43,7 +43,9 @@ REVISED = {
     # 25 Dec 2026: version 0.5 is out.
     **{p: "2026-12-25" for p in ["send-stickers-with-any-keyboard/", "make-whatsapp-sticker-pack/"]},
     # 26 Dec 2026: version 0.6, with optional ads.
-    **{p: "2026-12-26" for p in ["", "privacy/", "changelog/", "download/", "features/", "faq/", "how-it-works/"]},
+    **{p: "2026-12-26" for p in ["faq/", "how-it-works/"]},
+    # 30 Dec 2026: version 0.7 is out; the privacy policy says how video ads will work from 0.8.
+    **{p: "2026-12-30" for p in ["", "privacy/", "changelog/", "download/", "features/"]},
     # 25 Dec 2026: sound stickers to hear and download, in six languages, and a taste of them on each sound guide.
     "sound-stickers/": "2026-12-25",
     "es/stickers-con-audio/": "2026-12-25",
@@ -2351,15 +2353,16 @@ privacy_body = article(
 </table></div>
 <p>Text recognition, picture search and face grouping use models built into the app and run on the phone. None of it is uploaded, and the developer runs no server: there is no account, no analytics and no crash reporting by Sticker Search.</p>
 <h2 id="ads">Ads, from version 0.6</h2>
-<p>Ads are optional. The app shows them only if you choose <strong>Show ads</strong>. Until then, and if you choose <strong>No ads</strong>, Google's ad library is not started and nothing is sent to it. Everything in the app works the same either way.</p>
-<p>With ads on, they appear in your sticker list and in the Sounds tab: one in the list in version 0.6, and one every couple of screens from version 0.7. There are none in search results, the sticker keyboard, the search sheet or your chats. They come from Google AdMob, which collects and uses, on Google's own terms:</p>
+<p>Ads are optional. The app shows them only if you choose <strong>Show ads</strong>. Until then, and if you choose <strong>No ads</strong>, Google's ad library is not started and nothing is sent to it, and everything in the app is open to you.</p>
+<p>With ads on, they appear in your sticker list and in the Sounds tab: one in the list in version 0.6, and one every couple of screens from version 0.7. From version 0.8 there can also be one under a sticker you open. There are none in search results, the sticker keyboard, the search sheet or your chats. They come from Google AdMob, which collects and uses, on Google's own terms:</p>
 <ul>
 <li>your phone's advertising ID and similar app identifiers;</li>
 <li>your IP address, from which an approximate location can be estimated;</li>
 <li>how you interact with the ads, such as seeing or tapping one;</li>
 <li>technical information about your phone and the ad library, including crash and performance data.</li>
 </ul>
-<p>It is used to choose, show and measure ads, and to prevent fraud, and may be shared with Google's advertising partners. Google explains this in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and its <a href="https://policies.google.com/privacy">privacy policy</a>. Sticker Search never gives Google your stickers, the text or faces in them, your searches, tags, names or recordings.</p>
+<p><strong>Video ads, from version 0.8.</strong> With ads on, a few ready-made sticker packs start closed. The app asks whether you want to watch a video ad to open one, and plays it only if you say yes to that video; if you say no, the pack opens by itself the next day. In the same way you can choose to watch one for a day without ads. When it asks, the app fetches the video from AdMob, so that it can start as soon as you say yes. Google receives the same data for a video as for any other ad, and whether it was watched to the end.</p>
+<p>All of this is used to choose, show and measure ads, and to prevent fraud, and may be shared with Google's advertising partners. Google explains this in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and its <a href="https://policies.google.com/privacy">privacy policy</a>. Sticker Search never gives Google your stickers, the text or faces in them, your searches, tags, names or recordings.</p>
 <p>In the European Economic Area, the UK and Switzerland, Google's consent form also asks before any ad is requested. You can come back to it under <strong>Settings &gt; Ads &gt; Ad privacy choices</strong>.</p>
 <p>To stop, turn off <strong>Settings &gt; Ads &gt; Show ads</strong>. You can also reset or delete your advertising ID in Android's settings, under Privacy or Google.</p>
 <h2>Files the app writes to your phone</h2>

@@ -11,7 +11,7 @@ What changed in each version of Sticker Search, newest first. Downloads are on t
 - **For those who said yes to ads,** there can also be one under a sticker you open and one between the ready-made packs. Still pictures only, and nothing covers the screen unless you said yes to that video. As the places have changed, the app asks once more whether ads are all right.
 - The speaker mark on a ready-made sticker no longer covers its words.
 
-## 0.7 — A new look, and a guide you can watch (not released yet)
+## 0.7 — A new look, and a guide you can watch (27 December 2026)
 
 **The look**
 
