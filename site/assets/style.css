@@ -422,7 +422,7 @@ footer a { color: var(--color-paper); text-decoration-color: var(--color-accent-
 .give-grid { list-style: none; padding: 0; margin: var(--space-lg) 0 0; display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(150px, 44%), 1fr)); }
 .give-grid li { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-sm); background: var(--color-slot); border-radius: var(--radius-card); }
 .give-grid img { width: 100%; aspect-ratio: 1; object-fit: contain; }
-.give { display: flex; gap: var(--space-xs); margin-top: auto; }
+.give { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: auto; }
 .give .btn { flex: 1; justify-content: center; min-height: 44px; padding: 0 var(--space-xs); font-size: var(--text-sm); background: var(--color-white); }
 .give .btn svg { width: 16px; height: 16px; }
 .give .btn--send { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
@@ -506,3 +506,12 @@ footer a { color: var(--color-paper); text-decoration-color: var(--color-accent-
 .teaser > p { margin-top: var(--space-md); }
 @media (prefers-reduced-motion: no-preference) { .hear.is-on img { animation: hear-bob .45s ease-in-out infinite alternate; } }
 @keyframes hear-bob { from { rotate: -3deg; } to { rotate: 3deg; } }
+/* Photo stickers carry their words at the bottom, so the speaker sits at the top; Send gets a row to itself beside two other buttons. */
+.give-grid--memes .hear .spk { bottom: auto; top: 0; }
+.give--three .btn--send { flex: 1 0 100%; }
+/* The app, offered between two rows of stickers. */
+.app-strip { display: grid; gap: var(--space-md); align-items: center; margin-top: var(--space-xl); padding: var(--space-lg); background: var(--color-accent-2); border: 2px solid var(--color-ink); border-radius: var(--radius-card); }
+.app-strip strong { display: block; font-family: var(--font-display, inherit); font-size: var(--text-xl); line-height: 1.15; }
+.app-strip p { margin: var(--space-xs) 0 0; }
+.app-strip .btn { justify-content: center; }
+@media (min-width: 700px) { .app-strip { grid-template-columns: 1fr auto; } }

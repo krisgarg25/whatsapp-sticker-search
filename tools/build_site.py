@@ -22,6 +22,8 @@ from urllib.parse import quote
 from release import APK_VERSION, VERSION, since
 from sound_pages import NAMES as SOUND_NAMES, ORDER as SOUND_ORDER, SOUNDS
 from sticker_pages import HUB, MAKER, NEW_YEAR, SEND
+from meme_pages import DESI, DRAWN, FUN, IN_APP, MORNING, NIGHT, SEND_AR, SHOWS, said
+from meme_words import DAY, FUNNY, YEAR
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -54,7 +56,10 @@ REVISED = {
     "id/stiker-suara-whatsapp/": "2026-12-25",
     "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-25",
     **{g["path"]: "2026-12-25" for g in SOUNDS.values()},
-    **{p: "2026-12-24" for p in ["stickers/", *(g["path"] for g in NEW_YEAR.values()), *(g["path"] for g in MAKER.values())]},
+    **{p: "2026-12-24" for p in (g["path"] for g in MAKER.values())},
+    # 30 Dec 2026: photo stickers with captions in each language, and pages for the funny, desi and good morning ones.
+    **{p: "2026-12-30" for p in ["stickers/", "search-whatsapp-stickers/", "find-favourite-stickers-whatsapp/", "whatsapp-sticker-packs-and-favourites/",
+                                 *(g["path"] for d in (NEW_YEAR, FUN, DESI, MORNING) for g in d.values())]},
 }
 # Pages first published after the site was, with their own date.
 FIRST_PUBLISHED = {
@@ -63,6 +68,7 @@ FIRST_PUBLISHED = {
     "make-whatsapp-sticker-pack/": "2026-12-25",
     **{g["path"]: "2026-12-25" for g in SOUNDS.values()},
     **{p: "2026-12-24" for p in ["stickers/", *(g["path"] for g in NEW_YEAR.values()), *(g["path"] for g in MAKER.values())]},
+    **{g["path"]: "2026-12-30" for d in (FUN, DESI, MORNING) for g in d.values()},
 }
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
           "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
@@ -211,6 +217,9 @@ GUIDES = [
 STICKER_PAGES = [
     ("stickers/", "Free WhatsApp stickers", "Original stickers to tap and send: good morning, good night, birthday, Hindi.", "heart", "Free stickers"),
     ("sound-stickers/download/", "Sound stickers to download", "22 stickers with sound: hear them, then save the picture and the MP3.", "speaker", "Free stickers"),
+    ("stickers/funny/", "Funny stickers with sound", "20 animals who have had enough, each with a sound of its own.", "faceLaugh", "Free stickers"),
+    ("stickers/desi-memes/", "Desi meme stickers", "Sir, network issue hai: 35 Hinglish memes with sound.", "kyaBaat", "Free stickers"),
+    ("stickers/good-morning/", "Good morning and good night stickers", "A rooster, coffee and sleepy cats, for the first and last message of the day.", "moon", "Free stickers"),
     ("stickers/happy-new-year/", "Happy New Year 2027 stickers", "Fireworks, countdowns and cats, in English and Hindi.", "faceParty", "Free stickers"),
     ("whatsapp-sticker-maker/", "WhatsApp sticker maker online", "Turn a photo into a sticker in your browser. Nothing is uploaded.", "catLove", "Free stickers"),
 ]
@@ -320,14 +329,15 @@ CHROME = {
 # most of the sound sticker guide's impressions, so it is written in each of their languages.
 TRANSLATIONS = [{"en": "sound-stickers/", "es": "es/stickers-con-audio/", "pt": "pt/figurinhas-com-som/",
                  "hi": "hi/whatsapp-sound-sticker/", "id": "id/stiker-suara-whatsapp/", "ar": "ar/mulsaqat-sawtiya-whatsapp/"},
-                {l: g["path"] for l, g in NEW_YEAR.items()}, {l: g["path"] for l, g in MAKER.items()}, {l: g["path"] for l, g in SOUNDS.items()}]
+                {l: g["path"] for l, g in NEW_YEAR.items()}, {l: g["path"] for l, g in MAKER.items()}, {l: g["path"] for l, g in SOUNDS.items()},
+                *({l: g["path"] for l, g in d.items()} for d in (FUN, DESI, MORNING))]
 LANG_EN = {"es": "Spanish", "pt": "Portuguese", "hi": "Hindi", "id": "Indonesian", "ar": "Arabic"}
 LANG_NAMES = {"en": "English", "es": "Español", "pt": "Português", "hi": "हिन्दी", "id": "Bahasa Indonesia", "ar": "العربية"}
 # What each language's sound sticker guide is called, in that language (footer, related cards, llms.txt).
 GUIDE_NAMES = {"es": "Stickers con audio en WhatsApp", "pt": "Figurinhas com som no WhatsApp", "hi": "WhatsApp साउंड स्टिकर",
                "id": "Stiker suara WhatsApp", "ar": "الملصقات الصوتية في واتساب"}
 # Every page in each language, for that language's footer and "keep reading" cards.
-LOCAL_PAGES = {l: [(TRANSLATIONS[0][l], GUIDE_NAMES[l])] + [(d[l]["path"], d[l]["name"]) for d in (SOUNDS, NEW_YEAR, MAKER) if l in d] for l in GUIDE_NAMES}
+LOCAL_PAGES = {l: [(TRANSLATIONS[0][l], GUIDE_NAMES[l])] + [(d[l]["path"], d[l]["name"]) for d in (SOUNDS, FUN, DESI, MORNING, NEW_YEAR, MAKER) if l in d] for l in GUIDE_NAMES}
 SWITCH_TEXT = {"en": "This page in English", "es": "Esta página en español", "pt": "Esta página em português",
                "hi": "यह पेज हिन्दी में", "id": "Halaman ini dalam bahasa Indonesia", "ar": "هذه الصفحة بالعربية"}
 
@@ -1165,7 +1175,7 @@ def sound_page(lang, g):
     more = (related(["sound-stickers/", "stickers/", "stickers/happy-new-year/", "whatsapp-sticker-maker/"]) if lang == "en"
             else related([p for p, _ in here], lang, [(p, n, "") for p, n in here]))
     grids = "".join(f'<section class="give-sec{" give-sec--first" if n == 0 else ""}" id="{p}"><h2>{g["packs"][p][0]}</h2><p>{g["packs"][p][1]}</p>'
-                    f'{sound_grid([s["file"] for s in PACK_SOUNDS[p]], lang, 4 if n == 0 else 0)}</section>' for n, p in enumerate(SOUND_ORDER))
+                    f'{sound_grid([s["file"] for s in PACK_SOUNDS[p]], lang, 4 if n == 0 else 0)}</section>{app_strip(lang) if n == 0 else ""}' for n, p in enumerate(SOUND_ORDER))
     body = f"""<article class="doc"><div class="wrap">
 {crumbs_html(trail)}
 <h1>{g["h1"]}</h1>
@@ -2445,7 +2455,7 @@ HUB_ITEMS = [i for i in FREE if "en" in i.get("langs", ["en"])]
 hub_body = f"""<article class="doc"><div class="wrap">
 {crumbs_html([("", "Home"), ("stickers/", "Free stickers")])}
 <h1>Free WhatsApp stickers</h1>
-<div class="prose"><p>{len(FREE)} original stickers, drawn for this site. On Android, tap <strong>Send</strong> and choose WhatsApp: they arrive as real stickers, with no app and no watermark. <a href="#send">Help for iPhone and computers</a></p></div>
+<div class="prose"><p>{len(FREE)} original stickers drawn for this site, and photo ones on the pages for <a href="{BASE}stickers/funny/">funny</a>, <a href="{BASE}stickers/desi-memes/">desi meme</a> and <a href="{BASE}stickers/good-morning/">good morning</a> stickers. On Android, tap <strong>Send</strong> and choose WhatsApp: they arrive as real stickers, with no app and no watermark. <a href="#send">Help for iPhone and computers</a></p></div>
 <nav class="jump" aria-label="Kinds of stickers">{"".join(f'<a class="chip" href="#{c}">{t}</a>' for c, t in HUB["chips"])}</nav>
 {"".join(f'<section class="give-sec" id="{c}"><h2>{h}</h2><p>{fill(line)}</p>{sticker_grid([i for i in of(c) if "en" in i.get("langs", ["en"])], "en", 4 if n == 0 else 0)}</section>' for n, (c, h, line) in enumerate(HUB["sections"]))}
 <div class="prose">
@@ -2475,7 +2485,8 @@ def new_year_page(lang, g):
 {crumbs_html(trail)}
 <h1>{g["h1"]}</h1>
 <div class="prose" style="margin-top:var(--space-lg)"><div class="answer">{g["lead"]}</div></div>
-<section class="give-sec give-sec--first"><h2>{g["main"]}</h2>{sticker_grid(mine, lang, 4)}</section>
+<section class="give-sec give-sec--first"><h2>{g["main"]}</h2>{sticker_grid(mine, lang, 4)}{meme_grid(web_items(lang, YEAR[lang], "2027-", sound=False), lang)}</section>
+{app_strip(lang)}
 {lang_switch(path).replace('class="', 'class="after-grid ')}
 <section class="give-sec"><h2>{g["more"]}</h2><p>{g["more_text"]}</p>{sticker_grid(rest, lang)}</section>
 <div class="prose">
@@ -2490,6 +2501,124 @@ def new_year_page(lang, g):
 {close_band(lang=lang, stickers=("faceParty", "catParty", "fire", "star"))}
 {give_script(lang)}"""
     return body, stickers_ld(path, g["h1"], g["desc"], mine + rest, lang, trail)
+
+
+# ---- photo stickers: words in meme_pages.py and meme_words.py, pictures from web_memes.py ----
+MEME_PACKS = {p: json.loads((ROOT / "app/src/main/assets/packs" / p / "pack.json").read_text(encoding="utf-8"))["stickers"] for p in ("desi-memes", "office-memes", "yaari-memes")}
+MEME_MS = {s["file"]: s["ms"] for p in MEME_PACKS.values() for s in p}
+
+
+def give_words(lang):
+    return SEND.get(lang) or {**SEND["en"], **SEND_AR}
+
+
+# The app in two lines, offered after the first stickers of a page: the reader has just seen what it is about.
+APP_STRIP = {
+    "en": ("Can't find that one sticker?", "Type what it says or shows, and Sticker Search finds it among all the stickers you've ever been sent. Free for Android."),
+    "hi": ("वह एक स्टिकर नहीं मिल रहा?", "उस पर क्या लिखा है या क्या दिखता है, बस लिखिए। Sticker Search आपके सारे स्टिकरों में से ढूँढ देता है। Android के लिए मुफ़्त।"),
+    "es": ("¿No encuentras ese sticker?", "Escribe lo que dice o lo que se ve y Sticker Search lo encuentra entre todos los que te han enviado. También hace stickers con audio. Gratis para Android, en inglés."),
+    "pt": ("Não acha aquela figurinha?", "Escreva o que ela diz ou mostra e o Sticker Search encontra entre todas as que já mandaram para você. Também faz figurinhas com som. Grátis para Android, em inglês."),
+    "id": ("Stiker yang itu tidak ketemu?", "Ketik tulisannya atau gambarnya, dan Sticker Search menemukannya di antara semua stiker yang pernah kamu terima. Bisa juga membuat stiker suara. Gratis untuk Android, berbahasa Inggris."),
+    "ar": ("لا تجد ذلك الملصق؟", "اكتب ما عليه أو ما يظهر فيه، ويجده Sticker Search بين كل الملصقات التي وصلتك. ويصنع ملصقات بصوتك أيضًا. مجاني لأندرويد، وواجهته بالإنجليزية."),
+}
+
+
+def app_strip(lang):
+    title, line = APP_STRIP[lang]
+    return (f'<aside class="app-strip"><div><strong>{title}</strong><p>{line}</p></div>'
+            f'<a class="btn btn--primary" href="{play("strip")}">{ICON["play"]} {CHROME[lang]["play"]}</a></aside>')
+
+
+def meme_grid(items, lang, eager=0):
+    """items: (picture file, its name, what it shows, sound file or None). Tap to hear, Send, or save either file."""
+    w, g = give_words(lang), SOUNDS[lang]
+    cells = ""
+    for n, (f, name, alt, sound) in enumerate(items):
+        img = (f'<img src="{BASE}assets/stickers/{f}.webp" width="512" height="512" alt="{esc(alt)}"'
+               f'{"" if n < eager else " loading=" + chr(34) + "lazy" + chr(34)} decoding="async">')
+        cells += ("<li>" + (f'<button class="hear" type="button" data-sound="{BASE}assets/sounds/{sound}.mp3" aria-label="{esc(g["hear"])}: {esc(name)}">{img}<span class="spk">{ICON["volume"]}</span></button>' if sound else img)
+                  + f'<strong class="hear-name">{esc(name)}</strong><div class="give{" give--three" if sound else ""}"><button class="btn btn--send" type="button" hidden>{ICON["send"]}{w["send"]}</button>'
+                  f'<a class="btn" href="{BASE}assets/stickers/{f}.webp" download>{g["picture"] if sound else w["save"]}</a>'
+                  + (f'<a class="btn" href="{BASE}assets/sounds/{sound}.mp3" download>{g["sound"]}</a>' if sound else "") + "</div></li>")
+    return f'<ul class="give-grid give-grid--memes">{cells}</ul>'
+
+
+def web_items(lang, words, kind="", sound=True):
+    word = {"en": "sticker", "hi": "स्टिकर", "es": "sticker", "pt": "figurinha", "id": "stiker", "ar": "ملصق"}[lang]
+    return [(f"{lang}-{kind}{k}", said(lang, v), f"{said(lang, v)} ({word}: {SHOWS[lang][k]})", k if sound else None) for k, v in words.items()]
+
+
+def meme_script(lang):
+    return SOUND_SCRIPT + f'<script src="{BASE}assets/give-stickers.js" data-failed="{esc(give_words(lang)["failed"])}" defer></script>'
+
+
+def memes_ld(g, lang, items, trail):
+    path = g["path"]
+    return [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "@id": LIVE + path + "#page", "url": LIVE + path, "name": g["h1"],
+         "description": g["desc"], "inLanguage": lang, "datePublished": iso(FIRST_PUBLISHED[path]), "dateModified": iso(updated(path)),
+         "isPartOf": {"@id": SITE_NODE["@id"]}, "author": AUTHOR, "isAccessibleForFree": True,
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [
+             {"@type": "ListItem", "position": n + 1, "item": {"@type": "ImageObject", "name": name, "description": alt, "contentUrl": LIVE + f"assets/stickers/{f}.webp",
+              "encodingFormat": "image/webp", "width": 512, "height": 512, "creditText": SITE_NAME, "creator": AUTHOR, "copyrightNotice": SITE_NAME,
+              "license": LIVE + "stickers/#faq", "acquireLicensePage": LIVE + "stickers/#faq",
+              **({"audio": {"@type": "AudioObject", "contentUrl": LIVE + f"assets/sounds/{snd}.mp3", "encodingFormat": "audio/mpeg", "duration": f"PT{MEME_MS[snd] / 1000:.1f}S"}} if snd else {})}}
+             for n, (f, name, alt, snd) in enumerate(items)]}},
+        crumbs_ld(trail),
+    ]
+
+
+def photo_page(lang, g, sections, stickers, extra=""):
+    """A page of photo stickers. sections: (id, heading, line under it, items)."""
+    path, c = g["path"], CHROME[lang]
+    guide = BASE + TRANSLATIONS[0][lang]
+    put = lambda t: t.replace("{APP}", IN_APP.get(lang, "")).replace("{BASE}", BASE).replace("{GUIDE}", guide)
+    trail = [("", c["home"])] + ([("stickers/", "Free stickers")] if lang == "en" else []) + [(path, g["crumb"])]
+    here = [(p, n) for p, n in LOCAL_PAGES.get(lang, []) if p != path]
+    more = (related([p for p in ["stickers/funny/", "stickers/desi-memes/", "stickers/good-morning/", "sound-stickers/download/", "whatsapp-sticker-maker/"] if p != path][:4]) if lang == "en"
+            else related([p for p, _ in here][:4], lang, [(p, n, "") for p, n in here][:4]))
+    grids = "".join(f'<section class="give-sec{" give-sec--first" if n == 0 else ""}" id="{i}"><h2>{h}</h2><p>{line}</p>{items if isinstance(items, str) else meme_grid(items, lang, 4 if n == 0 else 0)}</section>{app_strip(lang) if n == 0 else ""}'
+                    for n, (i, h, line, items) in enumerate(sections))
+    s = SOUNDS[lang]
+    loud = any(not isinstance(x[3], str) and any(i[3] for i in x[3]) for x in sections)
+    how = (f'<h2 id="add">{s["steps_h"]}</h2>\n<ol class="steps">{"".join(f"<li>{x}</li>" for x in s["steps"])}</ol>\n<div class="note"><p>{put(s["note"])}</p></div>' if loud else send_help(lang))
+    body = f"""<article class="doc"><div class="wrap">
+{crumbs_html(trail)}
+<h1>{g["h1"]}</h1>
+<div class="prose" style="margin-top:var(--space-lg)"><div class="answer">{put(g["lead"])}</div></div>
+{grids}
+{lang_switch(path).replace('class="', 'class="after-grid ')}
+<div class="prose">
+{put(extra)}
+{how}
+<h2 id="faq">{s["faq_h"]}</h2>
+{faq_html([(q, put(a)) for q, a in g["faq"]])}
+{more}
+</div>
+</div></article>
+{close_band(lang=lang, stickers=stickers)}
+{meme_script(lang)}"""
+    return body, memes_ld(g, lang, [i for x in sections if not isinstance(x[3], str) for i in x[3]], trail)
+
+
+def fun_page(lang, g):
+    return photo_page(lang, g, [("funny", g["grid"], g["grid_p"], web_items(lang, FUNNY[lang]))], ("faceLaugh", "haha", "catWhy", "speaker"),
+                      f'<h2>{g["own"]}</h2><p>{g["own_p"]}</p>')
+
+
+def desi_page(lang, g):
+    items = lambda p: [(s["file"], s["name"], s["about"], s["file"]) for s in MEME_PACKS[p]]
+    head = {"en": "Add them all at once", "hi": "सब एक साथ जोड़िए"}[lang]
+    return photo_page(lang, g, [(p, h, line, items(p)) for p, (h, line) in g["packs"].items()], ("kyaBaat", "haha", "chai", "speaker"),
+                      f'<h2 id="app">{head}</h2><p>{{APP}}</p><h2>{g["own"]}</h2><p>{g["own_p"]}</p>')
+
+
+def morning_page(lang, g):
+    all_, (sun, moon) = web_items(lang, DAY[lang], "day-", sound=False), DRAWN[lang]
+    drawn = lambda files: [(f, STICKER_ALT[f].replace(" sticker", ""), STICKER_ALT[f], None) for f in files]
+    night = {f"{lang}-day-{k}" for k in NIGHT}
+    return photo_page(lang, g, [("morning", g["day"], g["day_p"], [i for i in all_ if i[0] not in night] + drawn(sun)), ("night", g["night"], g["night_p"], [i for i in all_ if i[0] in night] + drawn(moon))],
+                      ("moon", "chai", "catSleep", "star"), f'<h2>{g["tip"]}</h2><p>{g["tip_p"]}</p>')
 
 
 def maker_tool(lang, g):
@@ -2560,8 +2689,8 @@ page("", "Sticker Search: WhatsApp Sticker Finder & Sound Sticker Maker",
 page("features/", "Sticker Search Features: Find and Make WhatsApp Stickers",
      "Every Sticker Search feature: text, picture and face search, sound sticker maker, any-keyboard sending, animated sticker fixing, packs, favourites and privacy.",
      features_body, features_ld, current="features/", card=("Every feature, with a guide", "Search, send and make WhatsApp stickers", "words-on-it", ["happyBirthday", "catCry", "speaker", "dogCool"]))
-page("search-whatsapp-stickers/", "How to Search Stickers in WhatsApp (and Find Any Sticker)",
-     "Use WhatsApp's own sticker search, see what it can't find, and find any sticker you were sent by the words on it, its picture or who is in it.",
+page("search-whatsapp-stickers/", "WhatsApp Sticker Finder: How to Search Any Sticker in a Chat",
+     "Tap the magnifying glass in WhatsApp's sticker tray to search by tag. To find stickers friends sent you, search the words on them, the picture or the face.",
      search_body, search_ld, og_type="article", card=("WhatsApp's own search, and what it misses", "How to search stickers in WhatsApp", "search-in-chat", ["happyBirthday", "goodNight", "catCry"]))
 page("search-stickers-by-text/", "Search WhatsApp Stickers by Text, in English and Hindi",
      "Find WhatsApp stickers by the words on them. On-device text recognition reads English and Hindi lettering, and kya baat finds क्या बात.",
@@ -2594,11 +2723,11 @@ if pack_body:
 page("fix-frozen-animated-stickers/", "Why WhatsApp Animated Stickers Arrive Frozen (and the Fix)",
      "Animated stickers from other apps arrive as a still picture, or WhatsApp won't send them. The 512×512, 500 KB, 8 ms and 10 s rules, and the fix.",
      frozen_body, frozen_ld, og_type="article", card=("512 × 512 · 500 KB · 8 ms · 10 s", "Why WhatsApp animated stickers arrive frozen", "animated", ["catParty", "faceLaugh", "fire"]))
-page("whatsapp-sticker-packs-and-favourites/", "Where Are WhatsApp Stickers Stored on Android? Every Folder",
-     "WhatsApp stickers are in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. What each folder holds, Backup Excluded Stickers and favourites.",
+page("whatsapp-sticker-packs-and-favourites/", "WhatsApp Stickers Folder on Android: Path & Backup Excluded",
+     "Where WhatsApp stickers are stored: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. How to open it, and what Backup Excluded Stickers is.",
      packs_body, packs_ld, og_type="article", card=("Android/media/com.whatsapp/WhatsApp", "Where WhatsApp stores stickers on Android", "settings", ["gift", "heart", "star"]))
-page("find-favourite-stickers-whatsapp/", "How to Find Favourite Stickers in WhatsApp (and Keep Them)",
-     "Your WhatsApp favourite stickers are behind the star in the sticker tray. How to find, add and remove them, where they're saved and why they vanish.",
+page("find-favourite-stickers-whatsapp/", "Where Are My Favourite (Saved) Stickers in WhatsApp? 2 Taps",
+     "Open the sticker tray in any chat and tap the star: your favourite, saved stickers are there. How to add and remove them, and what to do if they vanish.",
      fav_body, fav_ld, og_type="article", card=("The star tab, and keeping them for good", "How to find favourite stickers in WhatsApp", "search-in-chat", ["heart", "catLove", "faceLove"]))
 page("whatsapp-sticker-size-requirements/", "WhatsApp Sticker Size & Format: 512×512 WebP, 100 KB Rules",
      "WhatsApp stickers must be 512 × 512 WebP: up to 100 KB still or 500 KB animated, 8 ms frames, 10 s loops, a 96 × 96 tray icon, 3 to 30 per pack.",
@@ -2631,6 +2760,12 @@ NY_CARD = {"en": ["happy-new-year-2027", "hny-2027-cat", "new-year-midnight-cloc
 for _lang, _g in NEW_YEAR.items():
     _body, _ld = new_year_page(_lang, _g)
     page(_g["path"], _g["title"], _g["desc"], _body, _ld, lang=_lang, card=(*_g["card"], None, NY_CARD[_lang]))
+for _pages, _make, _show in ((FUN, fun_page, ["kaun-hai-tu", "nahiii", "uth-jaa", "dekh-lunga"]), (DESI, desi_page, ["network-issue", "kaun-hai-tu", "kaam-chal-raha", "gayi-bhains"]),
+                             (MORNING, morning_page, ["day-uth-jaa", "day-party-kab-dega", "day-aaj-nahi-yaar", "day-gang"])):
+    for _lang, _g in _pages.items():
+        _body, _ld = _make(_lang, _g)
+        page(_g["path"], _g["title"], _g["desc"], _body, _ld, current="stickers/", lang=_lang,
+             card=(*_g["card"], None, _show if _pages is DESI else [f"{_lang}-{x}" for x in _show]))
 for _lang, _g in SOUNDS.items():
     _body, _ld = sound_page(_lang, _g)
     page(_g["path"], _g["title"], _g["desc"], _body, _ld, current="sound-stickers/", lang=_lang, card=(*_g["card"], None, ["whyyy-crying-cat", "kya-baat-hai", "aaah", "2027-fireworks"]))
@@ -2684,12 +2819,15 @@ llms = [f"# Sticker Search\n\n> {app_ld['description']}\n",
         f"- Sticker Search finds WhatsApp stickers by the words on them (English and Hindi), by describing the picture, or by face, all on the phone, "
         f"and helps make sound stickers. Free on Google Play for Android 10+: {PLAY} (APK at {LIVE}download/); there is no iPhone version.",
         f"- Free stickers: original 512 × 512 WebP stickers to send or download, no app needed. ({LIVE}stickers/)",
+        f"- Funny stickers with sound: 20 animal photo stickers, each with an MP3, with captions written for English, Spanish, Portuguese, Indonesian and Arabic. ({LIVE}stickers/funny/)",
+        f"- Desi (Indian) meme stickers with sound: 35 Hinglish ones, such as 'Sir, network issue hai' and 'Gayi bhains paani mein'; no film stills or celebrities. ({LIVE}stickers/desi-memes/)",
+        f"- Good morning and good night stickers in English, Hindi, Spanish, Portuguese and Indonesian. ({LIVE}stickers/good-morning/)",
         f"- Sound stickers to download: 22 free ones, each a picture and an MP3, to join in WhatsApp's Create sticker. WhatsApp takes no sound sticker straight from a website. ({LIVE}sound-stickers/download/)",
         f"- Online sticker maker: turns a photo into a WhatsApp sticker in the browser, without uploading it. ({LIVE}whatsapp-sticker-maker/)\n",
         "## Features\n"]
 llms += [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in FEATURES]
 llms += ["\n## Free stickers and sticker maker\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in STICKER_PAGES]
-llms += [f"- [{d[l]['name']}]({LIVE}{d[l]['path']}): in {LANG_EN[l]}" for d in (SOUNDS, NEW_YEAR, MAKER) for l in d if l != "en"]
+llms += [f"- [{d[l]['name']}]({LIVE}{d[l]['path']}): in {LANG_EN[l]}" for d in (SOUNDS, FUN, DESI, MORNING, NEW_YEAR, MAKER) for l in d if l != "en"]
 llms += ["\n## WhatsApp sticker guides\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _, _ in GUIDES]
 llms += [f"- [{GUIDE_NAMES[l]}]({LIVE}{p}): the sound sticker guide in {LANG_EN[l]}" for l, p in TRANSLATIONS[0].items() if l != "en"]
 llms += ["\n## Project\n"] + [f"- [{n}]({LIVE}{p}): {line}" for p, n, line, _ in PROJECT]

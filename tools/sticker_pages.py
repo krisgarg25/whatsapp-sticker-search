@@ -63,14 +63,14 @@ HUB = {
     "chips": [("new-year", "New Year 2027"), ("good-morning", "Good morning"), ("good-night", "Good night"), ("birthday", "Birthday"), ("hindi", "Hindi"), ("reactions", "Reactions")],
     "sections": [
         ("new-year", "Happy New Year 2027 stickers", "More, with Hindi, Spanish, Portuguese and Indonesian ones, on the <a href=\"{BASE}stickers/happy-new-year/\">New Year stickers page</a>."),
-        ("good-morning", "Good morning stickers", "For the family group: suns, coffee and a very happy sunflower."),
+        ("good-morning", "Good morning stickers", "For the family group: suns, coffee and a very happy sunflower. More, with roosters and sleepy cats, on the <a href=\"{BASE}stickers/good-morning/\">good morning and good night page</a>."),
         ("good-night", "Good night stickers", "Moons, stars and sleepy faces, with shubh ratri (शुभ रात्रि) too."),
         ("birthday", "Happy birthday stickers", "Cakes, balloons and party hats, in English and Hindi."),
-        ("hindi", "Hindi stickers", "Kya baat hai, namaste, theek hai and the things people really say."),
-        ("reactions", "Reaction stickers", "For when typing isn't enough."),
+        ("hindi", "Hindi stickers", "Kya baat hai, namaste, theek hai and the things people really say. For memes with sound, see <a href=\"{BASE}stickers/desi-memes/\">35 desi meme stickers</a>."),
+        ("reactions", "Reaction stickers", "For when typing isn't enough. There are 20 more, with sound, on the <a href=\"{BASE}stickers/funny/\">funny stickers page</a>."),
     ],
     "faq": [
-        ("Are these stickers free?", "Yes. They are drawn for this site and free to send, download and reuse under the MIT licence. There is no watermark and nothing to sign up for."),
+        ("Are these stickers free?", "Yes, to send, save and share. They are made for this site: the drawn ones are ours, under the MIT licence, and the photo ones use pictures in the public domain or under CC0. There is no watermark and nothing to sign up for."),
         ("Do I need an app to use them?", "No. On Android, tap Send and choose WhatsApp. On iPhone or a computer, save the sticker and add it with WhatsApp's own sticker maker."),
         ("Can I add them all to WhatsApp as a pack?", "Not from a website: WhatsApp only takes sticker packs from apps installed on the phone. Send the ones you like to yourself with Message yourself, tap each one and add it to favourites."),
         ("What size are the files?", "Each one is a 512 × 512 WebP with a clear background and well under 100 KB, which is what WhatsApp asks of a still sticker."),
@@ -94,7 +94,7 @@ NEW_YEAR = {
         "faq_h": "Questions",
         "faq": [
             ("How do I send a New Year sticker on WhatsApp?", "On an Android phone, tap Send under a sticker on this page, choose WhatsApp and pick the chat. On iPhone, save the picture and choose it in WhatsApp's Create sticker."),
-            ("Are the stickers free?", "Yes, all of them, with no watermark. They were drawn for this site and are released under the MIT licence."),
+            ("Are the stickers free?", "Yes, all of them, with no watermark. They were made for this site: the drawn ones are under the MIT licence, and the photo ones use public domain or CC0 pictures."),
             ("Can I get New Year stickers with sound?", since("0.5", "Yes. The free Sticker Search app for Android <a href=\"{BASE}download/\">comes with ten</a>: fireworks that bang, a clock that strikes twelve and more. Open Sounds, tap one to hear it, then tap Add to WhatsApp and the whole pack is in your sticker tray. To put your own sound on a sticker, see the <a href=\"{BASE}sound-stickers/\">sound sticker guide</a>.",
                 "Yes, in WhatsApp's own sticker maker: save a sticker from this page, open Create sticker in WhatsApp, choose it and tap the sound button. The <a href=\"{BASE}sound-stickers/\">sound sticker guide</a> has every step.")),
         ],
@@ -134,7 +134,7 @@ NEW_YEAR = {
         "faq_h": "Preguntas",
         "faq": [
             ("¿Cómo envío un sticker de Año Nuevo por WhatsApp?", "En Android, toca Enviar debajo de un sticker de esta página, elige WhatsApp y el chat. En iPhone, guarda la imagen y selecciónala en Crear sticker, dentro de WhatsApp."),
-            ("¿Son gratis?", "Sí, todos, y sin marca de agua. Están dibujados para esta web y se publican con licencia MIT."),
+            ("¿Son gratis?", "Sí, todos, y sin marca de agua. Están hechos para esta web: los dibujados tienen licencia MIT y los de fotos usan imágenes de dominio público o CC0."),
             ("¿Puedo hacer un sticker de Año Nuevo con audio?", since("0.5", "Sí. La app gratuita Sticker Search para Android <a href=\"{BASE}download/\">trae diez con sonido</a>: fuegos artificiales que suenan, un reloj que da las doce y más. Abre Sounds, toca uno para oírlo y luego Add to WhatsApp. Para ponerle tu propio audio, mira la <a href=\"{BASE}es/stickers-con-audio/\">guía de stickers con audio</a>.",
                 "Sí, en el creador de WhatsApp: guarda un sticker de esta página, ábrelo en Crear sticker y toca el botón de sonido. Los pasos están en la <a href=\"{BASE}es/stickers-con-audio/\">guía de stickers con audio</a>.")),
         ],
@@ -154,7 +154,7 @@ NEW_YEAR = {
         "faq_h": "Perguntas",
         "faq": [
             ("Como envio uma figurinha de Ano Novo no WhatsApp?", "No Android, toque em Enviar embaixo de uma figurinha desta página, escolha o WhatsApp e a conversa. No iPhone, salve a imagem e selecione-a em Criar figurinha, dentro do WhatsApp."),
-            ("As figurinhas são grátis?", "Sim, todas, e sem marca d'água. Foram desenhadas para este site e têm licença MIT."),
+            ("As figurinhas são grátis?", "Sim, todas, e sem marca d'água. Foram feitas para este site: as desenhadas têm licença MIT e as de foto usam imagens de domínio público ou CC0."),
             ("Dá para fazer figurinha de Ano Novo com som?", since("0.5", "Sim. O app gratuito Sticker Search para Android <a href=\"{BASE}download/\">vem com dez com som</a>: fogos que estouram, um relógio que bate meia-noite e mais. Abra Sounds, toque em uma para ouvir e depois em Add to WhatsApp. Para pôr o seu próprio som, veja o <a href=\"{BASE}pt/figurinhas-com-som/\">guia de figurinhas com som</a>.",
                 "Sim, no criador do WhatsApp: salve uma figurinha desta página, abra-a em Criar figurinha e toque no botão de som. O passo a passo está no <a href=\"{BASE}pt/figurinhas-com-som/\">guia de figurinhas com som</a>.")),
         ],
@@ -174,7 +174,7 @@ NEW_YEAR = {
         "faq_h": "Pertanyaan",
         "faq": [
             ("Bagaimana cara mengirim stiker Tahun Baru di WhatsApp?", "Di Android, ketuk Kirim di bawah stiker di halaman ini, pilih WhatsApp, lalu pilih chatnya. Di iPhone, simpan gambarnya lalu pilih gambar itu saat membuat stiker di WhatsApp."),
-            ("Apakah stikernya gratis?", "Ya, semuanya, dan tanpa watermark. Stiker ini digambar untuk situs ini dan berlisensi MIT."),
+            ("Apakah stikernya gratis?", "Ya, semuanya, dan tanpa watermark. Stiker ini dibuat untuk situs ini: yang digambar berlisensi MIT, dan yang memakai foto berasal dari foto domain publik atau CC0."),
             ("Bisakah membuat stiker Tahun Baru bersuara?", since("0.5", "Bisa. Aplikasi gratis Sticker Search untuk Android <a href=\"{BASE}download/\">punya sepuluh stiker Tahun Baru bersuara</a>: kembang api yang meletus, jam yang berdentang dua belas kali, dan lainnya. Buka Sounds, ketuk untuk mendengar, lalu ketuk Add to WhatsApp. Untuk memakai suaramu sendiri, lihat <a href=\"{BASE}id/stiker-suara-whatsapp/\">panduan stiker suara</a>.",
                 "Bisa, di pembuat stiker WhatsApp: simpan stiker dari halaman ini, pilih saat membuat stiker, lalu ketuk tombol suara. Langkah lengkapnya ada di <a href=\"{BASE}id/stiker-suara-whatsapp/\">panduan stiker suara</a>.")),
         ],
