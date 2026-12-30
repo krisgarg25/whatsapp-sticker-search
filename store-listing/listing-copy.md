@@ -38,7 +38,7 @@ MAKE STICKERS WITH SOUND
 • Record your voice, pick a song, take the sound from a video, or type words and your phone says them.
 • Make it squeaky, deep, fast, echoing, robotic or backwards.
 • Tap "Add to WhatsApp" and your sound stickers are in WhatsApp's own sticker tray, sound and all.
-• Start with 22 ready-made sound stickers, including Happy New Year 2027.
+• Start with 57 ready-made sound stickers: desi memes, everyday reactions and Happy New Year 2027.
 
 SEND AS MANY AS YOU LIKE
 
@@ -86,6 +86,15 @@ GOOD TO KNOW
 • Search tag in WhatsApp's sticker store: WAStickerApps
 
 Sticker Search is an independent app. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner.
+```
+
+## Release notes (0.8)
+
+```
+New: 35 desi meme stickers with sound, in three packs. “Sir, network issue hai”, “Gayi bhains paani mein” and more, added to WhatsApp with one tap.
+The app is about 30 MB smaller to download.
+If you said yes to ads: two packs open with a video ad if you want one, or by themselves the next day. You are asked every time. One video can also give you a day without ads.
+Ads stay optional and are never in your chats. The app asks you once more.
 ```
 
 ## Release notes (0.7)
