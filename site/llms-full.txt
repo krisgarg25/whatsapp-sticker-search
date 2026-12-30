@@ -446,12 +446,12 @@ Face data never leaves the phone, and the names you give are stored only in its 
 
 URL: https://stickersearch.krisgarg.in/sound-stickers/
 
-Title: WhatsApp Sound Stickers: How to Make One (+ 22 Free Ones)
-Summary: Put your voice, a song or a video's sound on a WhatsApp sticker, step by step. Hear 22 free sound stickers, and fix a missing sound button.
+Title: Sound Stickers for WhatsApp: Make, Send or Download Free
+Summary: Make a WhatsApp sticker with your voice, a song or a video's sound, or download 22 ready-made ones free. Steps, limits, and a fix for no sound.
 
 # WhatsApp sound stickers: how to make a sticker with sound
 
-By Kris Garg, maker of Sticker Search. Updated 25 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
 
 Short answer: Since 9 December 2026 everyone on WhatsApp can make sound stickers, on Android and iPhone. In any chat, open stickers, tap Create sticker, pick a photo or video, tap the sound button at the top of the editor and record your voice, pick an audio file or keep the video's own sound, then Use this sound. A recording can run up to 5 seconds. Sticker Search, a free Android app, helps you frame the picture, cut the right part of a song and keep every sound sticker you make.
 
@@ -1043,12 +1043,12 @@ A: नहीं। साउंड स्टिकर पर्सनल और 
 
 URL: https://stickersearch.krisgarg.in/id/stiker-suara-whatsapp/
 
-Title: Cara Membuat Stiker Suara di WhatsApp (Stiker WA Bersuara)
-Summary: Kini semua bisa membuat stiker WhatsApp bersuara: cara menambahkan suaramu, lagu, atau suara video, batas waktunya, dan solusi jika tombol suara tidak muncul.
+Title: Stiker Suara WA: Cara Buat, Kirim & Download Gratis
+Summary: Buat stiker WA bersuara dari suaramu, lagu, atau video, langkah demi langkah, atau download yang sudah jadi. Plus solusi jika stiker tidak ada suara.
 
 # Cara membuat stiker suara di WhatsApp
 
-Oleh Kris Garg, pembuat Sticker Search. Diperbarui 25 Desember 2026.
+Oleh Kris Garg, pembuat Sticker Search. Diperbarui 30 Desember 2026.
 
 Jawaban singkatSejak 9 Desember 2026 semua orang bisa membuat stiker suara di WhatsApp, di Android maupun iPhone. Di chat mana pun, buka stiker, ketuk Buat stiker, pilih foto atau video, ketuk tombol suara di bagian atas editor, lalu rekam suaramu, pilih file audio, atau pakai suara asli videonya. Rekaman bisa sampai 5 detik. Sticker Search, aplikasi Android gratis, membantu membingkai foto, memotong bagian lagu yang pas, dan menyimpan semua stiker suara buatanmu.
 
@@ -1176,12 +1176,12 @@ A: Tidak. Stiker suara bisa dipakai di chat pribadi dan grup, tidak di saluran.
 
 URL: https://stickersearch.krisgarg.in/ar/mulsaqat-sawtiya-whatsapp/
 
-Title: كيفية عمل ملصقات صوتية في واتساب: ملصق بصوتك أو بأغنية
-Summary: أصبح بإمكان الجميع صنع ملصقات واتساب بالصوت. كيف تضيف صوتك أو أغنية أو صوت فيديو إلى ملصق، وما المدة المسموح بها، وماذا تفعل إن لم يظهر زر الصوت.
+Title: ملصقات صوتية واتساب: اصنعها بصوتك أو حمّلها مجانًا
+Summary: اصنع ملصق واتساب بصوتك أو بأغنية أو بصوت فيديو خطوة بخطوة، أو حمّل ملصقات صوتية جاهزة مجانًا. وماذا تفعل إن لم يظهر زر الصوت.
 
 # كيف تصنع ملصقات صوتية في واتساب
 
-بقلم Kris Garg, مطوّر Sticker Search. آخر تحديث 25 ديسمبر 2026.
+بقلم Kris Garg, مطوّر Sticker Search. آخر تحديث 30 ديسمبر 2026.
 
 الجواب المختصرمنذ 9 ديسمبر 2026 يستطيع الجميع صنع ملصقات صوتية في واتساب، على أندرويد وآيفون. في أي محادثة افتح الملصقات، واضغط إنشاء ملصق، واختر صورة أو فيديو، ثم اضغط زر الصوت أعلى المحرر وسجّل صوتك أو اختر ملفًا صوتيًا أو أبقِ صوت الفيديو الأصلي. يمكن أن يصل التسجيل إلى 5 ثوانٍ. ويساعدك Sticker Search، وهو تطبيق مجاني لأندرويد، على تأطير الصورة واقتطاع الجزء المناسب من الأغنية وحفظ كل ملصقاتك الصوتية.
 
@@ -1794,12 +1794,12 @@ Summary: Get Sticker Search from Google Play, or as an APK: the free WhatsApp st
 
 By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
 
-Short answer: Install Sticker Search from Google Play. It is free, with optional ads, and needs Android 10 or newer. If you can't use the Play Store, version 0.6 is here as an APK.
+Short answer: Install Sticker Search from Google Play. It is free, with optional ads, and needs Android 10 or newer. If you can't use the Play Store, version 0.8 is here as an APK.
 
 Get it on Google Play
 - 
 
-APK 0.6 (arm64)
+APK 0.8 (arm64)
 
 ## Google Play or the APK?
 
@@ -1809,7 +1809,7 @@ APK 0.6 (arm64)
 
 | Installing | One tap | Android asks you to allow installs from your browser first | 
 
-| What you get | Version 0.7, for your phone's processor | Version 0.6, and you pick the file | 
+| What you get | Version 0.7, for your phone's processor | Version 0.8, and you pick the file | 
 
 Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.
 
@@ -1825,9 +1825,9 @@ Pick one and stay with it. Google Play signs the app with its own key, so Androi
 
 | File | For | 
 
-| StickerSearch-0.6-arm64.apk | Almost every phone from the last few years | 
+| StickerSearch-0.8-arm64.apk | Almost every phone from the last few years | 
 
-| StickerSearch-0.6-arm32.apk | Older 32-bit phones | 
+| StickerSearch-0.8-arm32.apk | Older 32-bit phones | 
 
 - Download the APK on your phone and open it from your notifications or the Downloads app.
 
@@ -2667,7 +2667,7 @@ Q: WhatsApp पर नए साल का स्टिकर कैसे भ�
 A: Android फ़ोन पर इस पेज में स्टिकर के नीचे भेजें दबाएँ, WhatsApp चुनें और चैट चुनें। iPhone पर तस्वीर सेव करें और WhatsApp में स्टिकर बनाते समय उसे चुनें।
 
 Q: क्या ये स्टिकर मुफ़्त हैं?
-A: हाँ, सभी मुफ़्त हैं और किसी पर वॉटरमार्क नहीं है। ये इसी साइट के लिए बनाए गए हैं और MIT लाइसेंस के तहत हैं।
+A: हाँ, सभी मुफ़्त हैं और किसी पर वॉटरमार्क नहीं है। ये इसी साइट के लिए बनाए गए हैं: ड्रॉइंग वाले MIT लाइसेंस के तहत हैं, और फ़ोटो वालों में पब्लिक डोमेन या CC0 तस्वीरें हैं।
 
 Q: क्या आवाज़ वाला नए साल का स्टिकर बन सकता है?
 A: हाँ। Android के मुफ़्त ऐप Sticker Search में नए साल के दस साउंड स्टिकर पहले से हैं, जैसे आवाज़ वाली आतिशबाज़ी और बारह बजाती घड़ी। ऐप में Sounds खोलें, टैप करके सुनें, फिर Add to WhatsApp दबाएँ। अपनी आवाज़ वाला स्टिकर बनाने का तरीक़ा साउंड स्टिकर गाइड में है।
