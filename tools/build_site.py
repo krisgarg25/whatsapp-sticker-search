@@ -49,12 +49,12 @@ REVISED = {
     # 30 Dec 2026: version 0.7 is out; the privacy policy says how video ads will work from 0.8.
     **{p: "2026-12-30" for p in ["", "privacy/", "changelog/", "download/", "features/"]},
     # 25 Dec 2026: sound stickers to hear and download, in six languages, and a taste of them on each sound guide.
-    "sound-stickers/": "2026-12-25",
+    "sound-stickers/": "2026-12-30",
     "es/stickers-con-audio/": "2026-12-25",
     "pt/figurinhas-com-som/": "2026-12-25",
     "hi/whatsapp-sound-sticker/": "2026-12-25",
-    "id/stiker-suara-whatsapp/": "2026-12-25",
-    "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-25",
+    "id/stiker-suara-whatsapp/": "2026-12-30",
+    "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-30",
     **{g["path"]: "2026-12-25" for g in SOUNDS.values()},
     **{p: "2026-12-24" for p in (g["path"] for g in MAKER.values())},
     # 30 Dec 2026: photo stickers with captions in each language, and pages for the funny, desi and good morning ones.
@@ -1582,8 +1582,8 @@ LOCAL_GUIDES = {
     },
     "id": {
         "path": ID_PATH, "crumb": "Stiker suara", "h1": "Cara membuat stiker suara di WhatsApp",
-        "title": "Cara Membuat Stiker Suara di WhatsApp (Stiker WA Bersuara)",
-        "desc": "Kini semua bisa membuat stiker WhatsApp bersuara: cara menambahkan suaramu, lagu, atau suara video, batas waktunya, dan solusi jika tombol suara tidak muncul.",
+        "title": "Stiker Suara WA: Cara Buat, Kirim & Download Gratis",
+        "desc": "Buat stiker WA bersuara dari suaramu, lagu, atau video, langkah demi langkah, atau download yang sudah jadi. Plus solusi jika stiker tidak ada suara.",
         "card": ("Suaramu, lagu, atau suara video", "Cara membuat stiker suara di WhatsApp"),
         "answer_label": "Jawaban singkat",
         "answer": "Sejak 9 Desember 2026 semua orang bisa membuat stiker suara di WhatsApp, di Android maupun iPhone. Di chat mana pun, buka stiker, ketuk <strong>Buat stiker</strong>, pilih foto atau video, ketuk tombol suara di bagian atas editor, lalu rekam suaramu, pilih file audio, atau pakai suara asli videonya. Rekaman bisa sampai 5 detik. Sticker Search, aplikasi Android gratis, membantu membingkai foto, memotong bagian lagu yang pas, dan menyimpan semua stiker suara buatanmu.",
@@ -1657,8 +1657,8 @@ LOCAL_GUIDES = {
     },
     "ar": {
         "path": AR_PATH, "crumb": "الملصقات الصوتية", "h1": "كيف تصنع ملصقات صوتية في واتساب",
-        "title": "كيفية عمل ملصقات صوتية في واتساب: ملصق بصوتك أو بأغنية",
-        "desc": "أصبح بإمكان الجميع صنع ملصقات واتساب بالصوت. كيف تضيف صوتك أو أغنية أو صوت فيديو إلى ملصق، وما المدة المسموح بها، وماذا تفعل إن لم يظهر زر الصوت.",
+        "title": "ملصقات صوتية واتساب: اصنعها بصوتك أو حمّلها مجانًا",
+        "desc": "اصنع ملصق واتساب بصوتك أو بأغنية أو بصوت فيديو خطوة بخطوة، أو حمّل ملصقات صوتية جاهزة مجانًا. وماذا تفعل إن لم يظهر زر الصوت.",
         "card": ("صوتك أو أغنية أو صوت فيديو", "كيف تصنع ملصقات صوتية في واتساب"),
         "answer_label": "الجواب المختصر",
         "answer": "منذ 9 ديسمبر 2026 يستطيع الجميع صنع ملصقات صوتية في واتساب، على أندرويد وآيفون. في أي محادثة افتح الملصقات، واضغط <strong>إنشاء ملصق</strong>، واختر صورة أو فيديو، ثم اضغط زر الصوت أعلى المحرر وسجّل صوتك أو اختر ملفًا صوتيًا أو أبقِ صوت الفيديو الأصلي. يمكن أن يصل التسجيل إلى 5 ثوانٍ. ويساعدك Sticker Search، وهو تطبيق مجاني لأندرويد، على تأطير الصورة واقتطاع الجزء المناسب من الأغنية وحفظ كل ملصقاتك الصوتية.",
@@ -2701,8 +2701,8 @@ page("find-stickers-by-picture/", "Find a WhatsApp Sticker by Describing It (cry
 page("find-stickers-by-face/", "Find Every WhatsApp Sticker a Friend Is In (Search by Face)",
      "Group your WhatsApp stickers by who is in them with on-device face recognition. Tap a face or type a name to see all their stickers.",
      face_body, face_ld, og_type="article", card=("On-device face grouping", "Find every sticker a friend is in", "faces", ["riyaOk", "riyaOmg", "riyaBday"]))
-page("sound-stickers/", "WhatsApp Sound Stickers: How to Make One (+ 22 Free Ones)",
-     "Put your voice, a song or a video's sound on a WhatsApp sticker, step by step. Hear 22 free sound stickers, and fix a missing sound button.",
+page("sound-stickers/", "Sound Stickers for WhatsApp: Make, Send or Download Free",
+     "Make a WhatsApp sticker with your voice, a song or a video's sound, or download 22 ready-made ones free. Steps, limits, and a fix for no sound.",
      sound_body, sound_ld, current="sound-stickers/", og_type="article", card=("Your voice, a song or a video's sound", "How to make WhatsApp sound stickers", "maker", ["speaker", "micLoud", "aaah"]))
 page(ES_PATH, "Cómo hacer stickers con audio en WhatsApp: sonido y voz",
      "WhatsApp ya deja a todos crear stickers con sonido. Cómo añadir tu voz, una canción o el audio de un video, el límite de tiempo y qué hacer si no ves el botón.",
