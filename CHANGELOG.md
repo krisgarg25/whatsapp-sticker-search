@@ -17,6 +17,11 @@ What changed in each version of Sticker Search, newest first. Downloads are on t
 - **Change the voice without starting again.** “Change voice or words” keeps the picture, the name and the effect.
 - **New: Edit.** Any sound sticker you made can be opened again: other picture, voice, words or sound.
 
+**The round button in WhatsApp**
+
+- **It is there at once.** It now comes up with the keyboard, about five times sooner than before, and leaves with it instead of hanging on for a moment.
+- **It no longer stays away.** A panel sliding over the chat, or a chat that was busy opening, could keep it from showing at all.
+
 **Updates**
 
 - **The app tells you when there is a new version,** in one line at the top, and can fetch it while you carry on. If you want a notification as well, there is a switch; it is one per version and off until you turn it on. Your phone’s Play Store does the looking, so the app itself still makes no connection for it.
@@ -29,6 +34,8 @@ What changed in each version of Sticker Search, newest first. Downloads are on t
 **Fixed**
 
 - The hint next to People could run off the edge of the screen.
+- Reading new stickers takes shorter breaks, so a big folder is done sooner. It still stops as soon as the phone gets warm.
+- Pictures that match a search appear a little sooner.
 
 ## 0.8 — Desi memes, and a smaller app (30 December 2026)
 

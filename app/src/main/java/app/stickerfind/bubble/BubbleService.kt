@@ -64,7 +64,16 @@ class BubbleService : AccessibilityService() {
      * asked on ours, a slow chat app would freeze the button, the sheet and the keyboard with it.
      */
     private val asks = Executors.newSingleThreadExecutor()
-    private val check = Runnable { update() }
+    private val check = Runnable {
+        planned = false
+        update()
+    }
+
+    /** A look is on its way. Another event doesn't put it off: in a busy moment it would never come. */
+    private var planned = false
+
+    /** One more look after everything has gone quiet, in case Android's own list was a step behind. */
+    private val lastLook = Runnable { update() }
     private var bubble: View? = null
     private var params: WindowManager.LayoutParams? = null
     private var keyboardTop = 0
@@ -85,22 +94,32 @@ class BubbleService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
-        if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+        note { "event ${event.eventType} ${event.packageName} changes=${event.windowChanges} age=${SystemClock.uptimeMillis() - event.eventTime}" }
+        val opened = event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+        if (opened) {
             // Remember the last real app to come forward; keyboards and system panels don't count.
             val pkg = event.packageName?.toString()
-            if (pkg != null && pkg != "com.android.systemui" && !isKeyboard(pkg)) {
-                lastApp = pkg
-                lastScreen = event.className?.toString().orEmpty()
+            if (pkg != null) {
+                if (event.windowId >= 0) apps.put(event.windowId, pkg)
+                // (Our own button is a window that opens, too, and is no app.)
+                if (pkg != "com.android.systemui" && !isKeyboard(pkg) && (pkg != packageName || event.className?.startsWith("app.stickerfind") == true)) {
+                    lastApp = pkg
+                    lastScreen = event.className?.toString().orEmpty()
+                }
             }
         }
-        // Outside WhatsApp with no button up there is nothing to do, so don't even look at the windows.
-        if (bubble == null && lastApp != null && lastApp !in targets) {
-            ui.removeCallbacks(check)
-            return
-        }
-        // Window changes arrive in bursts while a keyboard slides in; act once it settles.
-        ui.removeCallbacks(check)
-        ui.postDelayed(check, SETTLE_EVENTS_MS)
+        // Outside WhatsApp with no button up, only a window that comes or gets the cursor matters. (Not nothing at
+        // all: a panel that slid over the chat counts as the last app, though the chat never went away.)
+        if (bubble == null && lastApp != null && lastApp !in targets && (opened || event.windowChanges and ARRIVALS == 0)) return
+        lookIn(SOON_MS)
+        ui.removeCallbacks(lastLook)
+        ui.postDelayed(lastLook, QUIET_MS)
+    }
+
+    private fun lookIn(ms: Long) {
+        if (planned) return
+        planned = true
+        ui.postDelayed(check, ms)
     }
 
     override fun onInterrupt() = Unit
@@ -125,23 +144,34 @@ class BubbleService : AccessibilityService() {
         }
         val look = ++looks
         ask {
+            // A slow answer may have kept this one waiting until it was out of date.
+            if (look != looks) return@ask
+            val asked = SystemClock.uptimeMillis()
             val all = screens()
             val keyboard = all.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
             val bounds = Rect().also { keyboard?.getBoundsInScreen(it) }
             // A thin strip at the bottom is a hardware-keyboard toolbar, not a keyboard.
-            val there = bounds.height() >= dp(120) && targetInFront(all)
+            val up = bounds.height() >= dp(120)
+            // Whose chat it is, is only asked with a keyboard up.
+            val chat = if (up) chatInFront(all) else Chat.NO
+            note { "look keyboard=$bounds chat=$chat took=${SystemClock.uptimeMillis() - asked}" }
             ui.post {
                 // Something newer has been seen since.
                 if (look != looks || instance !== this) return@post
-                if (!there) {
+                if (chat != Chat.YES) {
                     seenTop = -1
                     waits = 0
+                    rested = false
+                    leavingToo = false
                     hideSoon()
+                    // A keyboard, and no telling whose: the app is busy drawing itself. Ask again shortly.
+                    if (chat == Chat.UNKNOWN && unsure++ < MAX_UNSURE) lookIn(STEADY_MS * unsure)
                     return@post
                 }
-                keyboardHeight = bounds.height()
+                unsure = 0
                 // Stickers chosen in the app are waiting for a chat, and this is one: show them, ready to send.
                 if (!onChatList() && Handoff.takeOffer()) {
+                    keyboardHeight = bounds.height()
                     openStickers()
                     return@post
                 }
@@ -151,24 +181,74 @@ class BubbleService : AccessibilityService() {
                     return@post
                 }
                 cancelHide()
-                // While a keyboard slides, its window is given as standing partly below the screen. A button put
-                // there would stand over the keys and then climb, so wait until the keyboard has arrived, and
-                // for a new button until two looks agree. Not for ever: some phone may always say so.
-                val sliding = bounds.bottom > screenHeight() + dp(4)
-                if (waits < MAX_WAITS && (sliding || bubble == null && bounds.top != seenTop)) {
-                    waits++
-                    seenTop = bounds.top
-                    ui.removeCallbacks(check)
-                    ui.postDelayed(check, STEADY_MS)
-                    return@post
-                }
-                seenTop = bounds.top
-                waits = 0
-                show(bounds.top)
+                place(bounds)
             }
         }
     }
 
+    /**
+     * While a keyboard slides, its window is given as standing partly below the screen. A button put there would
+     * stand over the keys and then climb. So on the way up the button goes straight to where the keyboard will come
+     * to rest: where this one did the last time or, until that is known, its own height above the bottom. On the
+     * way down it leaves with the keyboard.
+     */
+    private fun place(bounds: Rect) {
+        val tall = screenHeight()
+        val key = "$tall ${currentKeyboard()}"
+        val sliding = bounds.bottom > tall + dp(4)
+        val before = seenTop
+        seenTop = bounds.top
+        if (!sliding) {
+            leavingToo = false
+            rested = true
+            if (bounds.top != before && waits < MAX_WAITS && bubble == null && rests[key] != bounds.top) {
+                // One never seen here before: place the button once two looks agree.
+                waits++
+                lookIn(STEADY_MS)
+                return
+            }
+            waits = 0
+            rests[key] = bounds.top
+            keyboardHeight = bounds.height()
+            show(bounds.top)
+            return
+        }
+        // Android may say nothing more once a keyboard has arrived. Not for ever: some phone may always call it sliding.
+        if (waits < MAX_WAITS) {
+            waits++
+            lookIn(STEADY_MS)
+        }
+        if (rested && bubble != null && !touched) {
+            leavingToo = true
+            hide()
+        }
+        rested = false
+        // Turned back up before it was gone.
+        if (leavingToo && before >= 0 && bounds.top < before) leavingToo = false
+        if (leavingToo) return
+        val top = rests[key] ?: (tall - bounds.height()).takeIf { it > tall / 4 } ?: return
+        keyboardHeight = tall - top
+        show(top)
+    }
+
+    /** The keyboard has stood still at its place since it came up, so if it moves now it is leaving. */
+    private var rested = false
+
+    /** The keyboard is on its way out and the button has gone ahead. */
+    private var leavingToo = false
+
+    /** Where each keyboard's top edge comes to rest, by the screen's height (so by which way up it is) and the keyboard. */
+    private val rests = HashMap<String, Int>()
+
+    /** Looks in a row that found a keyboard but not whose. */
+    private var unsure = 0
+
+    /** Which app each window belongs to. A window never changes hands, so it is asked once at most. */
+    private val apps = android.util.LruCache<Int, String>(64)
+
+    private enum class Chat { YES, NO, UNKNOWN }
+
+    @Volatile
     private var looks = 0
 
     /** Where the keyboard's top edge was at the last look, or -1 without a keyboard. */
@@ -226,23 +306,22 @@ class BubbleService : AccessibilityService() {
      * they mark "active" while a keyboard is up (Samsung adds panels of its own), so accept the
      * window holding input focus or the active one, and fall back to the last app seen opening.
      */
-    private fun targetInFront(all: List<AccessibilityWindowInfo>): Boolean {
-        val apps = all.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+    private fun chatInFront(all: List<AccessibilityWindowInfo>): Chat {
         var sawAnyName = false
-        for (w in apps) {
-            // Asking a window for its contents is a call into that app; only the ones in front matter.
-            if (!w.isFocused && !w.isActive) continue
-            val pkg = try {
-                w.root?.packageName?.toString()
+        for (w in all) {
+            if (w.type != AccessibilityWindowInfo.TYPE_APPLICATION || !w.isFocused && !w.isActive) continue
+            // Usually known from when the window opened. Asking it is a call into that app, which may be busy.
+            val pkg = apps[w.id] ?: try {
+                w.root?.packageName?.toString()?.also { apps.put(w.id, it) }
             } catch (e: Exception) {
                 null
             } ?: continue
             sawAnyName = true
             // In this app itself, only on the page for trying it out.
             if (pkg == packageName && !GuideActivity.showing) continue
-            if (pkg in targets) return true
+            if (pkg in targets) return Chat.YES
         }
-        return !sawAnyName && lastApp in targets
+        return if (sawAnyName) Chat.NO else if (lastApp in targets && (lastApp != packageName || GuideActivity.showing)) Chat.YES else Chat.UNKNOWN
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -383,8 +462,11 @@ class BubbleService : AccessibilityService() {
             view.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(ARRIVE_MS).setInterpolator(OvershootInterpolator(1.4f)).start()
             bubble = box
             params = p
+            refused = 0
+            note { "SHOWN at ${p.y}" }
         } catch (e: Exception) {
-            // Some phones refuse overlays for a moment during transitions; the next window change retries.
+            // Some phones refuse overlays for a moment during transitions.
+            if (refused++ < MAX_WAITS) lookIn(STEADY_MS)
         }
     }
 
@@ -398,10 +480,7 @@ class BubbleService : AccessibilityService() {
     }
 
     /** Has another look once a finger has let go, for whatever was put off while it was down. */
-    private fun settle() {
-        ui.removeCallbacks(check)
-        ui.postDelayed(check, SETTLE_EVENTS_MS)
-    }
+    private fun settle() = lookIn(STEADY_MS)
 
     /** Moves the button to ([x], [y]) over a short ease, so a keyboard sliding in doesn't make it hop. */
     private fun glideTo(x: Int, y: Int) {
@@ -433,6 +512,9 @@ class BubbleService : AccessibilityService() {
             start()
         }
     }
+
+    /** How often in a row Android wouldn't take the button. */
+    private var refused = 0
 
     private var glideX = 0
     private var glideY = 0
@@ -694,15 +776,25 @@ class BubbleService : AccessibilityService() {
     private var keyboards: Set<String> = emptySet()
     private var keyboardsAt = 0L
 
+    /** For timing the button on a phone: adb shell setprop log.tag.StickerButton DEBUG. Says which app and keyboard, nothing else. */
+    private inline fun note(what: () -> String) {
+        if (android.util.Log.isLoggable("StickerButton", android.util.Log.DEBUG)) android.util.Log.d("StickerButton", what())
+    }
+
     private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 
     companion object {
         private const val SETTLE_MS = 350L
         /** Between two looks at a keyboard that may still be moving. */
-        private const val STEADY_MS = 70L
-        private const val MAX_WAITS = 10
+        private const val STEADY_MS = 50L
+        private const val MAX_WAITS = 14
+        private const val MAX_UNSURE = 6
 
-        private const val SETTLE_EVENTS_MS = 200L
+        /** Gathers changes that arrive together into one look. */
+        private const val SOON_MS = 16L
+        private const val QUIET_MS = 250L
+        private const val ARRIVALS = AccessibilityEvent.WINDOWS_CHANGE_ADDED or AccessibilityEvent.WINDOWS_CHANGE_FOCUSED or
+            AccessibilityEvent.WINDOWS_CHANGE_ACTIVE
         private const val FIRST_LOOK_MS = 80L
         private const val WARM_EVERY_MS = 60_000L
         private const val KEYBOARDS_EVERY_MS = 60_000L
@@ -715,9 +807,9 @@ class BubbleService : AccessibilityService() {
         private const val BRING_UP_TRIES = 3
         private const val FIRST_SCREEN = 24
         private const val GIVE_UP_MS = 4_000L
-        private const val HIDE_GRACE_MS = 400L
+        private const val HIDE_GRACE_MS = 180L
         private const val MOVE_MS = 240L
-        private const val ARRIVE_MS = 220L
+        private const val ARRIVE_MS = 160L
         private const val LEAVE_MS = 110L
 
         /** How far the button shrinks under a finger, and how small it is as it comes and goes. */

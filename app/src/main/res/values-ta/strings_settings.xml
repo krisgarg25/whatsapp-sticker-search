@@ -16,7 +16,7 @@
     <string name="group_tagged">டேக் உள்ளவை</string>
     <string name="group_no_text">எழுத்து இல்லாதவை</string>
     <string name="status_private">உங்கள் ஸ்டிக்கர்கள் இந்த ஃபோனிலேயே இருக்கும்</string>
-    <string name="status_reading">ஸ்டிக்கர்களைப் படிக்கிறது · %2$s-இல் %1$s</string>
+    <string name="status_reading">படிக்கிறது · %2$s-இல் %1$s</string>
     <string name="status_resting">ஃபோன் குளிர இடைவேளை · %2$s-இல் %1$s</string>
     <plurals name="count_stickers">
         <item quantity="one">%s ஸ்டிக்கர்</item>
@@ -31,7 +31,7 @@
         <item quantity="one">%s தேர்வு</item>
         <item quantity="other">%s தேர்வு</item>
     </plurals>
-    <string name="setup_count">%2$d-இல் %1$d முடிந்தது</string>
+    <string name="setup_count">%1$d/%2$d முடிந்தது</string>
     <string name="problem_folder">ஸ்டிக்கர் ஃபோல்டரைப் படிக்க முடியவில்லை. மீண்டும் தேர்ந்தெடுங்கள்.</string>
     <string name="problem_reading">ஸ்டிக்கர்களைப் படிக்கும்போது ஏதோ தவறு நடந்தது</string>
     <string name="problem_pictures">இந்த ஃபோனில் படத் தேடல் வேலை செய்யவில்லை</string>

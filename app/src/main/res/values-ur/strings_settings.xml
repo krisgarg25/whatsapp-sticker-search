@@ -16,7 +16,7 @@
     <string name="group_tagged">ٹیگ والے</string>
     <string name="group_no_text">بغیر الفاظ</string>
     <string name="status_private">آپ کے اسٹیکرز اسی فون پر رہتے ہیں</string>
-    <string name="status_reading">اسٹیکرز پڑھے جا رہے ہیں · %2$s میں سے %1$s</string>
+    <string name="status_reading">پڑھ رہے ہیں · %2$s میں سے %1$s</string>
     <string name="status_resting">فون ٹھنڈا ہونے تک رکے ہیں · %2$s میں سے %1$s</string>
     <plurals name="count_stickers">
         <item quantity="one">%s اسٹیکر</item>

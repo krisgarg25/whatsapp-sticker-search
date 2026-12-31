@@ -95,6 +95,24 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
         }
+        // The real thing's speed under the debug build's name: for measuring, and for trying on a phone
+        // that has the app from Google Play. Never for people.
+        create("tryout") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-try"
+            isProfileable = true
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            resValue("string", "package_name", "app.stickerfind.dev")
+            // Google's sample app and ads. Real ones must never be shown to, or tapped by, whoever builds the app.
+            resValue("string", "admob_app_id", "ca-app-pub-3940256099942544~3347511713")
+            resValue("string", "ad_unit_stickers", "ca-app-pub-3940256099942544/2247696110")
+            resValue("string", "ad_unit_sounds", "ca-app-pub-3940256099942544/2247696110")
+            resValue("string", "ad_unit_sticker", "ca-app-pub-3940256099942544/2247696110")
+            resValue("string", "ad_unit_video", "ca-app-pub-3940256099942544/5224354917")
+            resValue("string", "ad_unit_day_off", "ca-app-pub-3940256099942544/5224354917")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

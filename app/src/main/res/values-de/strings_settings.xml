@@ -16,7 +16,7 @@
     <string name="group_tagged">Mit Tag</string>
     <string name="group_no_text">Ohne Text</string>
     <string name="status_private">Deine Sticker bleiben auf diesem Handy</string>
-    <string name="status_reading">Sticker werden gelesen · %1$s von %2$s</string>
+    <string name="status_reading">Lese Sticker · %1$s von %2$s</string>
     <string name="status_resting">Pause, damit das Handy abkühlt · %1$s von %2$s</string>
     <plurals name="count_stickers">
         <item quantity="one">%s Sticker</item>

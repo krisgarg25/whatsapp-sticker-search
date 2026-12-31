@@ -237,10 +237,10 @@ object Indexer {
                 state.value = IndexState(running = true, done = i + 1, total = pending.size)
                 if ((i + 1) % 20 == 0) Repo.reload()
                 if ((i + 1) % 40 == 0) Log.i(TAG, "$read so far, ${Process.getElapsedCpuTime() - cpuBefore} ms of processor time; $timings")
-                // Rest after each sticker, so the processor is never flat out for minutes: on battery as long
-                // as the sticker took (half speed), on the charger a third as long.
+                // Rest after each sticker, so the processor is never flat out for minutes: on battery half as
+                // long as the sticker took, on the charger an eighth. If the phone warms all the same, waitUntilComfortable stops.
                 val took = SystemClock.elapsedRealtime() - started
-                Thread.sleep(if (charging(app)) (took / 3).coerceIn(10, 400) else took.coerceIn(50, 1_000))
+                Thread.sleep(if (charging(app)) (took / 8).coerceIn(10, 200) else (took / 2).coerceIn(30, 600))
             }
         } finally {
             Log.i(

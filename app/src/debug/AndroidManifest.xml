@@ -6,6 +6,11 @@
             android:name="app.stickerfind.ui.help.SceneBoard"
             android:exported="true"
             android:theme="@style/Theme.StickerSearch" />
+        <!-- Times the models under different settings. Debug builds only. -->
+        <activity
+            android:name="app.stickerfind.ml.Bench"
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
         <!-- Pretends that Google Play has a newer version. Debug builds only. -->
         <activity
             android:name="app.stickerfind.update.PretendUpdate"

@@ -26,7 +26,7 @@
     <string name="looking_title">படங்களைப் பார்க்கிறோம்…</string>
     <string name="looking_body">எந்த ஸ்டிக்கரிலும் “%1$s” என எழுதவில்லை. அவை என்ன காட்டுகின்றன எனப் பார்க்கிறோம்.</string>
     <string name="folder_private">உங்கள் ஸ்டிக்கர்கள் இந்த ஃபோனிலேயே இருக்கும். எதுவும் பதிவேற்றப்படாது.</string>
-    <string name="setup_title">ஒரே தட்டலில் அனுப்புங்கள்</string>
+    <string name="setup_title">ஒரே தட்டலில் அனுப்பு</string>
     <string name="setup_body">இரண்டே சுவிட்சுகள், நீங்கள் தேர்ந்தெடுக்கும் ஸ்டிக்கர் நேராக சாட்டிற்குச் செல்லும். இல்லையென்றால் அது நகலெடுக்கப்படும், நீங்கள் ஒட்ட வேண்டும்.</string>
     <string name="setup_folder_done">ஸ்டிக்கர் ஃபோல்டர் தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="keyboard_title">ஸ்டிக்கர் கீபோர்டை இயக்குங்கள்</string>
@@ -61,7 +61,7 @@
     <string name="reading_body">ஒவ்வொன்றாகப் படிக்கப்படும்போது இங்கே தோன்றும். எல்லாம் இந்த ஃபோனிலேயே நடக்கிறது; எதுவும் பதிவேற்றப்படாது. நீங்கள் ஆப்ஸை விட்டு வெளியேறலாம், வேலை தொடரும்.</string>
     <string name="guide_card_title">இது எப்படி வேலை செய்கிறது எனப் பாருங்கள்</string>
     <string name="guide_card_body">எல்லா வசதிகளின் சிறிய டெமோக்கள்</string>
-    <string name="search_hint">உங்கள் ஸ்டிக்கர்களைத் தேடுங்கள்</string>
+    <string name="search_hint">ஸ்டிக்கரைத் தேடு</string>
     <string name="clear_search">தேடலை அழி</string>
     <string name="people">நபர்கள்</string>
     <string name="people_hint">தட்டினால் வடிகட்டும் · பிடித்தால் பெயர்</string>

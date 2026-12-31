@@ -55,7 +55,7 @@ The one thing that does use the network is the ads (`ads/Ads.kt`), and only afte
 Indexing is built to stay out of the way:
 
 - It runs at background thread priority, which keeps it on the phone's efficiency cores.
-- After each sticker it rests a third as long as the sticker took.
+- After each sticker it rests an eighth as long as the sticker took on the charger, half as long on battery.
 - It waits while the phone reports itself warm, and stops for now if it stays warm.
 - Leaving the app hands the reading to a background job (`CarryOnWorker`), since Android freezes an app within seconds of leaving the screen. If heat, a low battery or the system stops it, it asks to be started again.
 - The picture model runs on one thread that sleeps when idle, which costs a quarter less than two.

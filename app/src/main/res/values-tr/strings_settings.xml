@@ -16,7 +16,7 @@
     <string name="group_tagged">Etiketli</string>
     <string name="group_no_text">Yazısız</string>
     <string name="status_private">Çıkartmaların bu telefonda kalır</string>
-    <string name="status_reading">Çıkartmalar okunuyor · %1$s / %2$s</string>
+    <string name="status_reading">Okunuyor · %1$s / %2$s</string>
     <string name="status_resting">Telefon soğusun diye beklemede · %1$s / %2$s</string>
     <plurals name="count_stickers">
         <item quantity="one">%s çıkartma</item>

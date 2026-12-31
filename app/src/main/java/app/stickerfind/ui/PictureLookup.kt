@@ -60,7 +60,7 @@ class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
         if (wanted != query) {
             wanted = query
             ui.removeCallbacks(ask)
-            ui.postDelayed(ask, 300)
+            ui.postDelayed(ask, 160)
         }
         return null
     }
