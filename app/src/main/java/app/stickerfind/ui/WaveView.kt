@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
+import app.stickerfind.R
 import app.stickerfind.sound.Pcm
 import app.stickerfind.sound.Trim
 import kotlin.math.abs
@@ -288,7 +289,7 @@ class WaveView(ctx: Context) : View(ctx) {
     }
 
     private fun describe() {
-        contentDescription = "Sound plays from ${seconds(trim.startMs)} to ${seconds(trim.endMs)}, ${seconds(trim.lengthMs)} long"
+        contentDescription = context.getString(R.string.wave_say, seconds(trim.startMs), seconds(trim.endMs), seconds(trim.lengthMs))
     }
 
     // ---- accessibility: WhatsApp's own wording for the same nudges ----
@@ -296,10 +297,10 @@ class WaveView(ctx: Context) : View(ctx) {
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(info)
         if (totalMs <= 0) return
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(EARLIER, "Start a second earlier"))
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(LATER, "Start a second later"))
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(LONGER, "Make it a second longer"))
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(SHORTER, "Make it a second shorter"))
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(EARLIER, context.getString(R.string.wave_earlier)))
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(LATER, context.getString(R.string.wave_later)))
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(LONGER, context.getString(R.string.wave_longer)))
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(SHORTER, context.getString(R.string.wave_shorter)))
     }
 
     override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean {

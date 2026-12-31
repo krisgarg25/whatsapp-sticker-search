@@ -1,0 +1,106 @@
+{
+ "id": "funny-es",
+ "name": "Animales graciosos",
+ "stickers": [
+  {
+   "file": "aayein",
+   "name": "¿¿Quéee??",
+   "emoji": [
+    "😳",
+    "🤨"
+   ],
+   "about": "¿¿Quéee??",
+   "ms": 1463
+  },
+  {
+   "file": "nahiii",
+   "name": "¡Nooooo!",
+   "emoji": [
+    "🙀",
+    "😫"
+   ],
+   "about": "¡Nooooo!",
+   "ms": 1497
+  },
+  {
+   "file": "main-chala",
+   "name": "Bueno, yo me voy",
+   "emoji": [
+    "🐧",
+    "🚶"
+   ],
+   "about": "Bueno, yo me voy",
+   "ms": 4512
+  },
+  {
+   "file": "kaun-hai-tu",
+   "name": "¿Y tú quién eres?",
+   "emoji": [
+    "🐐",
+    "🤔"
+   ],
+   "about": "¿Y tú quién eres?",
+   "ms": 2438
+  },
+  {
+   "file": "phir-se-bol",
+   "name": "Repite eso",
+   "emoji": [
+    "🦉",
+    "😑"
+   ],
+   "about": "Repite eso",
+   "ms": 967
+  },
+  {
+   "file": "mujhe-kya",
+   "name": "¿Y a mí qué?",
+   "emoji": [
+    "🐪",
+    "🤷"
+   ],
+   "about": "¿Y a mí qué?",
+   "ms": 2106
+  },
+  {
+   "file": "monday",
+   "name": "¿¿Lunes??",
+   "emoji": [
+    "😾",
+    "📆"
+   ],
+   "about": "¿¿Lunes??",
+   "ms": 3400
+  },
+  {
+   "file": "neend",
+   "name": "5 minutitos más",
+   "emoji": [
+    "😴",
+    "⏰"
+   ],
+   "about": "5 minutitos más",
+   "ms": 3995
+  },
+  {
+   "file": "jaan-hai-tu",
+   "name": "Te quiero",
+   "emoji": [
+    "❤️",
+    "🦭"
+   ],
+   "about": "Te quiero",
+   "ms": 2092
+  },
+  {
+   "file": "uth-jaa",
+   "name": "¡Despierta!",
+   "emoji": [
+    "🐓",
+    "⏰"
+   ],
+   "about": "¡Despierta!",
+   "ms": 3000
+  }
+ ]
+}

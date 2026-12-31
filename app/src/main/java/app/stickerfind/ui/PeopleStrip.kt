@@ -49,7 +49,7 @@ class PersonCard(val key: String, val name: String, val ids: List<Long>, val sti
  * is where naming them starts.
  */
 class FaceStrip(
-    private val prompt: String? = null,
+    private val prompt: (() -> String)? = null,
     private val onHold: ((PersonCard) -> Unit)? = null,
     private val onTap: (PersonCard) -> Unit,
 ) : RecyclerView.Adapter<FaceStrip.Holder>() {
@@ -117,7 +117,7 @@ class FaceStrip(
         }
         holder.face.alpha = if (selected == null || on) 1f else 0.45f
         // An unnamed person shows how many stickers they're in, which says more than "?" would.
-        holder.label.text = card.name.ifBlank { prompt ?: card.stickers.toString() }
+        holder.label.text = card.name.ifBlank { prompt?.invoke() ?: card.stickers.toString() }
         holder.label.setTextColor(
             MaterialColors.getColor(
                 holder.cell,
@@ -129,7 +129,7 @@ class FaceStrip(
                 },
             ),
         )
-        holder.face.contentDescription = card.name.ifBlank { "Unnamed person, ${card.stickers} stickers" }
+        holder.face.contentDescription = card.name.ifBlank { holder.cell.resources.getQuantityString(R.plurals.person_unnamed, card.stickers, card.stickers.toString()) }
         holder.cell.setOnClickListener { onTap(card) }
         if (onHold != null) {
             holder.cell.setOnLongClickListener {

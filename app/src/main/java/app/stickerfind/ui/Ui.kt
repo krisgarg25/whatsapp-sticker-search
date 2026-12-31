@@ -30,6 +30,17 @@ import com.google.android.material.textfield.TextInputLayout
 object Ui {
     fun dp(ctx: Context, v: Int) = (v * ctx.resources.displayMetrics.density + 0.5f).toInt()
 
+    /**
+     * The texts under [root] run the way the app's language does, even one that begins with a name in
+     * Latin letters. What is typed goes by its own letters. Said outright rather than left to Android,
+     * which goes by the process's language: the sticker keyboard shares the process, and brings the phone's.
+     */
+    fun readsLikeTheApp(root: View) {
+        val rtl = root.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+        root.layoutDirection = if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+        root.textDirection = if (rtl) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_LTR
+    }
+
     fun color(ctx: Context, attr: Int) = MaterialColors.getColor(ctx, attr, 0)
 
     fun rounded(color: Int, radiusPx: Int) = GradientDrawable().apply {
@@ -133,6 +144,7 @@ object Ui {
             if (helper != 0) helperText = ctx.getString(helper)
         }
         val field = TextInputEditText(layout.context).apply {
+            textDirection = View.TEXT_DIRECTION_FIRST_STRONG
             setText(initial)
             setSelection(text?.length ?: 0)
             maxLines = 1

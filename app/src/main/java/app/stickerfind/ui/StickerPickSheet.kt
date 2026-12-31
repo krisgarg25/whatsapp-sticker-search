@@ -90,7 +90,7 @@ object StickerPickSheet {
                 val s = items[position]
                 val image = (holder.itemView as ViewGroup).getChildAt(0) as ImageView
                 Thumbs.into(image, s.uri, px)
-                image.contentDescription = s.text.ifBlank { s.tags.ifBlank { "Sticker" } }
+                image.contentDescription = s.spoken(image.context)
                 holder.itemView.setOnClickListener {
                     sheet.dismiss()
                     onPick(s)

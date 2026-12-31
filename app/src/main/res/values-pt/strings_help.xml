@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">Sobre: %1$s</string>
+    <string name="help_done">Entendi</string>
+    <string name="help_try">Testar agora</string>
+    <string name="help_button_title">O botão redondo</string>
+    <string name="help_button_line">Ele flutua acima do teclado no WhatsApp.</string>
+    <string-array name="help_button_steps">
+        <item>Toque no botão redondo em qualquer conversa.</item>
+        <item>Digite o que você quer, no seu próprio teclado.</item>
+        <item>Toque em uma figurinha. Enviada.</item>
+    </string-array>
+    <string name="help_button_tip">Atrapalhando? Arraste para onde quiser. O tamanho fica nas Configurações.</string>
+    <string name="help_hold_title">Envie várias, rápido</string>
+    <string name="help_hold_line">Suas figurinhas ficam no lugar do teclado, com a conversa inteira à vista.</string>
+    <string-array name="help_hold_steps">
+        <item>Segure o botão redondo.</item>
+        <item>Toque em uma figurinha atrás da outra.</item>
+        <item>Toque em “Voltar ao teclado” para digitar de novo.</item>
+    </string-array>
+    <string name="help_hold_tip">Sem o botão: troque para o teclado do Sticker Search com a tecla do globo do seu teclado.</string>
+    <string name="help_select_title">Transforme uma palavra em figurinha</string>
+    <string name="help_select_line">Funciona com qualquer teclado, bem onde você digita.</string>
+    <string-array name="help_select_steps">
+        <item>Digite uma palavra na conversa e selecione.</item>
+        <item>Toque em “Achar figurinha”. Pode estar em ⋮.</item>
+        <item>Escolha uma. Ela entra no lugar da palavra.</item>
+    </string-array>
+    <string name="help_select_tip">“todas”, “animais”, “gifs” ou o nome de um amigo abre o grupo inteiro.</string>
+    <string name="help_tile_title">Pelas Configurações rápidas</string>
+    <string name="help_tile_line">Suas figurinhas, a um deslize em qualquer app.</string>
+    <string-array name="help_tile_steps">
+        <item>Adicione o botão “Figurinhas” uma vez, nas Configurações.</item>
+        <item>Deslize do topo da tela para baixo e toque nele.</item>
+        <item>Escolha uma figurinha e depois a conversa.</item>
+    </string-array>
+    <string name="help_search_title">Procure do jeito que você fala</string>
+    <string name="help_search_line">Não precisa lembrar de onde veio a figurinha.</string>
+    <string-array name="help_search_steps">
+        <item>Pelo que está escrito: “bom dia”.</item>
+        <item>Pelo que mostra: “gato chorando”.</item>
+        <item>Por quem aparece: o nome de um amigo.</item>
+    </string-array>
+    <string name="help_search_tip">Procure no seu próprio idioma. O que a figurinha mostra é um palpite, então tente outra palavra se a primeira não funcionar.</string>
+    <string name="help_people_title">Quem está nas suas figurinhas</string>
+    <string name="help_people_line">O app agrupa as figurinhas por rosto, tudo no seu celular.</string>
+    <string-array name="help_people_steps">
+        <item>Toque em um rosto para ver só as figurinhas dele.</item>
+        <item>Segure um rosto para dar um nome.</item>
+        <item>Daí em diante, o nome acha todas.</item>
+    </string-array>
+    <string name="help_people_tip">A mesma pessoa duas vezes? Dê o mesmo nome às duas e elas viram uma.</string>
+    <string name="help_groups_title">Grupos que se organizam sozinhos</string>
+    <string name="help_groups_line">As figurinhas novas já chegam no lugar certo.</string>
+    <string-array name="help_groups_steps">
+        <item>Toque em Animais, Comida, Palavras ou outro grupo.</item>
+        <item>Digite para procurar dentro dele.</item>
+        <item>Toque de novo para ver tudo.</item>
+    </string-array>
+    <string name="help_groups_tip">As “Animadas” se mexem, as de “Som” falam, e as “Salvas” são as que o WhatsApp guarda para você.</string>
+    <string name="help_tag_title">Suas próprias palavras</string>
+    <string name="help_tag_line">Marque uma figurinha do jeito que você a chamaria.</string>
+    <string-array name="help_tag_steps">
+        <item>Toque em uma figurinha e escreva uma marcação, como “segunda”.</item>
+        <item>Para várias de uma vez, segure uma, escolha mais e toque em Marcar.</item>
+        <item>Procure sua palavra quando quiser.</item>
+    </string-array>
+    <string name="help_many_title">Envie até dez juntas</string>
+    <string name="help_many_line">Escolha aqui, envie de uma vez.</string>
+    <string-array name="help_many_steps">
+        <item>Segure uma figurinha e toque nas outras.</item>
+        <item>Toque em Enviar e abra a conversa.</item>
+        <item>Toque em “Enviar figurinhas aqui”.</item>
+    </string-array>
+    <string name="help_pack_title">Seu próprio pacote do WhatsApp</string>
+    <string name="help_pack_line">Suas favoritas na bandeja de figurinhas do WhatsApp.</string>
+    <string-array name="help_pack_steps">
+        <item>Segure uma figurinha e toque em pelo menos mais duas.</item>
+        <item>Toque em Pacote e dê um nome.</item>
+        <item>Ache no WhatsApp, ao lado dos seus outros pacotes.</item>
+    </string-array>
+    <string name="help_pack_tip">Toque antes em um rosto e você pode fazer um pacote só daquela pessoa.</string>
+    <string name="help_sound_title">Figurinhas que falam</string>
+    <string name="help_sound_line">Uma imagem, mais a sua voz ou qualquer som.</string>
+    <string-array name="help_sound_steps">
+        <item>Escolha uma foto ou uma das suas figurinhas.</item>
+        <item>Grave, digite palavras para falar, ou use uma música ou vídeo.</item>
+        <item>Toque em “Adicionar ao WhatsApp”. Quem receber toca para ouvir.</item>
+    </string-array>
+    <string name="help_sound_tip">Quando fizer mais, toque em “Atualizar no WhatsApp” para levar as novas.</string>
+    <string name="help_fit_title">As animadas continuam se mexendo</string>
+    <string name="help_fit_line">O WhatsApp congela figurinhas do tamanho errado.</string>
+    <string-array name="help_fit_steps">
+        <item>Ele só anima figurinhas de 512 × 512 com menos de 500 KB.</item>
+        <item>O app ajusta as suas logo antes de enviar.</item>
+        <item>Suas originais nunca são alteradas.</item>
+    </string-array>
+    <string name="guide_send">Enviar no WhatsApp</string>
+    <string name="guide_find">Achar a certa</string>
+    <string name="guide_more">Fazer mais com elas</string>
+    <string name="guide_trouble">Algo errado?</string>
+    <string name="guide_watch">Toque em um cartão para assistir</string>
+    <string name="guide_pick_button">Toque</string>
+    <string name="guide_pick_hold">Segure</string>
+    <string name="guide_pick_select">Selecione</string>
+    <string name="trouble_button">Não aparece o botão redondo no WhatsApp</string>
+    <string name="trouble_button_body">Ele precisa do ajudante e aparece com o teclado aberto.</string>
+    <string name="trouble_grey">A chave do ajudante está cinza</string>
+    <string name="trouble_grey_body">O Android bloqueia em algumas instalações. Veja como permitir.</string>
+    <string name="trouble_frozen">Figurinhas animadas chegam congeladas</string>
+    <string name="trouble_frozen_body">Veja como o app as ajusta às regras do WhatsApp.</string>
+    <string name="trouble_missing">Faltam algumas figurinhas</string>
+    <string name="trouble_missing_body">Adicione as outras pastas do WhatsApp, ou qualquer uma sua, nas Configurações.</string>
+</resources>

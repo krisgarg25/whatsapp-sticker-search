@@ -15,6 +15,7 @@ import android.provider.DocumentsContract.Document
 import android.util.Log
 import app.stickerfind.Outbox
 import app.stickerfind.Prefs
+import app.stickerfind.R
 import app.stickerfind.Thumbs
 import app.stickerfind.data.Centre
 import app.stickerfind.data.Copies
@@ -46,9 +47,10 @@ data class IndexState(
     val running: Boolean = false,
     val done: Int = 0,
     val total: Int = 0,
-    val error: String? = null,
-    /** Set while indexing is holding off, e.g. "letting the phone cool". */
-    val resting: String? = null,
+    /** What went wrong, as a string resource, so it is said in whichever language the screen speaks. */
+    val error: Int? = null,
+    /** Holding off for a while to let the phone cool. */
+    val resting: Boolean = false,
 )
 
 /**
@@ -123,7 +125,7 @@ object Indexer {
             scan(app, shouldStop)
         } catch (e: Throwable) {
             Log.w(TAG, "scan failed", e)
-            state.value = IndexState(error = e.message ?: "Indexing failed")
+            state.value = IndexState(error = R.string.problem_reading)
         } finally {
             Process.setThreadPriority(tid, before)
             busy.set(false)
@@ -135,7 +137,7 @@ object Indexer {
         val tree = Prefs.treeUri(app) ?: return
         val files = listTree(app, tree, Sticker.CHATS)
         if (files == null) {
-            state.value = IndexState(error = "Can't read the sticker folder. Choose it again.")
+            state.value = IndexState(error = R.string.problem_folder)
             return
         }
         val found = ArrayList(files)
@@ -198,7 +200,7 @@ object Indexer {
         val latin = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         val hindi = TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build())
         val centres = Repo.db.centres()
-        var modelProblem: String? = null
+        var modelProblem: Int? = null
         val strikes = Strikes(File(app.noBackupFilesDir, "reading"))
         val began = SystemClock.elapsedRealtime()
         val cpuBefore = Process.getElapsedCpuTime()
@@ -334,7 +336,7 @@ object Indexer {
         }
         var waited = 0L
         while (power.currentThermalStatus >= WARM && waited < MAX_COOL_MS) {
-            state.value = IndexState(running = true, done = done, total = total, resting = "letting the phone cool")
+            state.value = IndexState(running = true, done = done, total = total, resting = true)
             Thread.sleep(COOL_STEP_MS)
             waited += COOL_STEP_MS
         }
@@ -345,14 +347,14 @@ object Indexer {
     /** The first sign of heat ("light" throttling), not the point where the phone is already struggling. */
     private const val WARM = PowerManager.THERMAL_STATUS_LIGHT
 
-    /** Returns a message if the picture or face model couldn't run; the sticker's text is indexed regardless. */
+    /** Returns what to say if the picture or face model couldn't run; the sticker's text is indexed regardless. */
     private fun indexOne(
         app: Context,
         p: Pending,
         latin: TextRecognizer,
         hindi: TextRecognizer,
         centres: MutableList<Centre>,
-    ): String? {
+    ): Int? {
         val uri = Uri.parse(p.uri)
         var mark = SystemClock.elapsedRealtime()
         fun lap(what: String) {
@@ -387,7 +389,7 @@ object Indexer {
 
         // The middle frame stands for the whole sticker when judging what, and who, is in it.
         val picture = flatten(frames[frames.size / 2], Color.WHITE)
-        var problem: String? = null
+        var problem: Int? = null
         var embed: FloatArray? = null
         var group = ""
         try {
@@ -395,7 +397,7 @@ object Indexer {
             group = Clip.groupOf(app, embed)
         } catch (e: Throwable) {
             Log.w(TAG, "picture model failed", e)
-            problem = "Picture search isn't working on this phone (${e.javaClass.simpleName})"
+            problem = R.string.problem_pictures
         }
         lap("picture")
         try {
@@ -418,7 +420,7 @@ object Indexer {
             }
         } catch (e: Throwable) {
             Log.w(TAG, "face model failed", e)
-            problem = problem ?: "Grouping by face isn't working on this phone (${e.javaClass.simpleName})"
+            problem = problem ?: R.string.problem_faces
         }
 
         lap("faces")

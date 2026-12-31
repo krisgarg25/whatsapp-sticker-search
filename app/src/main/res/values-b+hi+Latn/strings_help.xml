@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">Jaankari: %1$s</string>
+    <string name="help_done">Theek hai</string>
+    <string name="help_try">Abhi try karein</string>
+    <string name="help_button_title">Gol button</string>
+    <string name="help_button_line">Yeh WhatsApp mein aapke keyboard ke upar rehta hai.</string>
+    <string-array name="help_button_steps">
+        <item>Kisi bhi chat mein gol button par tap karein.</item>
+        <item>Apne hi keyboard se likhein ki kya chahiye.</item>
+        <item>Sticker par tap karein. Bhej diya!</item>
+    </string-array>
+    <string name="help_button_tip">Beech mein aa raha hai? Jahan chahein drag kar dein. Size Settings mein hai.</string>
+    <string name="help_hold_title">Dher saare bhejein, fatafat</string>
+    <string name="help_hold_line">Keyboard ki jagah aapke stickers, aur poori chat saamne.</string>
+    <string-array name="help_hold_steps">
+        <item>Gol button dabakar rakhein.</item>
+        <item>Ek ke baad ek sticker par tap karein.</item>
+        <item>Phir type karne ke liye “Keyboard par wapas” par tap karein.</item>
+    </string-array>
+    <string name="help_hold_tip">Button ke bina: apne keyboard ke globe button se Sticker Search keyboard par jaayein.</string>
+    <string name="help_select_title">Shabd ko sticker banayein</string>
+    <string name="help_select_line">Har keyboard ke saath, wahin jahan aap type karte hain.</string>
+    <string-array name="help_select_steps">
+        <item>Chat mein koi word likhein aur use select karein.</item>
+        <item>“Sticker dhoondhein” par tap karein. Yeh ⋮ ke andar ho sakta hai.</item>
+        <item>Ek chunein. Woh word ki jagah le lega.</item>
+    </string-array>
+    <string name="help_select_tip">“sab”, “jaanwar”, “gifs” ya dost ka naam likhein to woh poora group khulta hai.</string>
+    <string name="help_tile_title">Quick Settings se</string>
+    <string name="help_tile_line">Kisi bhi app mein, bas ek swipe door.</string>
+    <string-array name="help_tile_steps">
+        <item>Settings mein ek baar “Stickers” button jodein.</item>
+        <item>Screen ke upar se neeche swipe karke us par tap karein.</item>
+        <item>Sticker chunein, phir woh chat jisme bhejna hai.</item>
+    </string-array>
+    <string name="help_search_title">Waise dhoondhein jaise bolte hain</string>
+    <string name="help_search_line">Sticker kahan se aaya tha, yaad rakhne ki zaroorat nahi.</string>
+    <string-array name="help_search_steps">
+        <item>Likhe hue shabdon se: “good morning”.</item>
+        <item>Jo dikhta hai usse: “ro rahi billi”.</item>
+        <item>Jo usme hai usse: dost ka naam.</item>
+    </string-array>
+    <string name="help_search_tip">Apni bhasha mein dhoondhein. Sticker mein kya dikhta hai yeh ek andaaza hai, pehla shabd na chale to doosra try karein.</string>
+    <string name="help_people_title">Aapke stickers mein kaun hai</string>
+    <string name="help_people_line">App chehre se stickers ke groups banata hai, sab aapke phone par.</string>
+    <string-array name="help_people_steps">
+        <item>Kisi chehre par tap karein, sirf uske stickers dikhenge.</item>
+        <item>Chehre ko dabakar naam dein.</item>
+        <item>Iske baad naam se sab mil jaate hain.</item>
+    </string-array>
+    <string name="help_people_tip">Ek hi insaan do baar? Dono ko ek hi naam dein, woh ek ho jaayenge.</string>
+    <string name="help_groups_title">Apne aap banne wale groups</string>
+    <string name="help_groups_line">Naye stickers aate hi sahi jagah pahunch jaate hain.</string>
+    <string-array name="help_groups_steps">
+        <item>Jaanwar, Khaana, Shabd ya kisi aur group par tap karein.</item>
+        <item>Uske andar dhoondhne ke liye type karein.</item>
+        <item>Sab dekhne ke liye phir tap karein.</item>
+    </string-array>
+    <string name="help_groups_tip">“Animated” wale chalte hain, “Aawaz” wale bolte hain, aur “Saved” woh hain jo WhatsApp aapke liye rakhta hai.</string>
+    <string name="help_tag_title">Aapke apne shabd</string>
+    <string name="help_tag_line">Sticker ko wahi tag dein jo aap use bulate hain.</string>
+    <string-array name="help_tag_steps">
+        <item>Sticker par tap karein aur tag likhein, jaise “monday”.</item>
+        <item>Ek saath kai ke liye: ek ko dabakar rakhein, aur chunein, phir Tag par tap karein.</item>
+        <item>Apna shabd kabhi bhi dhoondhein.</item>
+    </string-array>
+    <string name="help_many_title">Ek saath das tak bhejein</string>
+    <string name="help_many_line">Yahan chunein, ek baar mein bhejein.</string>
+    <string-array name="help_many_steps">
+        <item>Ek sticker dabakar rakhein, phir baaki par tap karein.</item>
+        <item>Bhejein par tap karein aur chat kholein.</item>
+        <item>“Stickers yahan bhejein” par tap karein.</item>
+    </string-array>
+    <string name="help_pack_title">Aapka apna WhatsApp pack</string>
+    <string name="help_pack_line">Aapke favourites, WhatsApp ki apni sticker tray mein.</string>
+    <string-array name="help_pack_steps">
+        <item>Ek sticker dabakar rakhein, phir kam se kam do aur par tap karein.</item>
+        <item>Pack par tap karein aur naam dein.</item>
+        <item>WhatsApp mein baaki packs ke saath dekhein.</item>
+    </string-array>
+    <string name="help_pack_tip">Pehle kisi chehre par tap karein, to sirf us dost ka pack bana sakte hain.</string>
+    <string name="help_sound_title">Bolne wale stickers</string>
+    <string name="help_sound_line">Ek picture, saath mein aapki ya koi bhi aawaz.</string>
+    <string-array name="help_sound_steps">
+        <item>Koi photo ya apna sticker chunein.</item>
+        <item>Record karein, bolne ke liye shabd likhein, ya gaana ya video lein.</item>
+        <item>“WhatsApp mein jodein” par tap karein. Jise mile, woh tap karke sunta hai.</item>
+    </string-array>
+    <string name="help_sound_tip">Aur banane ke baad naye wale bhi le jaane ke liye “WhatsApp mein update karein” par tap karein.</string>
+    <string name="help_fit_title">Chalte stickers chalte rahein</string>
+    <string name="help_fit_line">Galat size ke stickers WhatsApp mein jam jaate hain.</string>
+    <string-array name="help_fit_steps">
+        <item>Woh sirf 512 × 512 aur 500 KB se kam wale chalata hai.</item>
+        <item>App bhejne se theek pehle aapke stickers ko waisa banata hai.</item>
+        <item>Original kabhi nahi chhue jaate.</item>
+    </string-array>
+    <string name="guide_send">WhatsApp mein bhejein</string>
+    <string name="guide_find">Sahi wala dhoondhein</string>
+    <string name="guide_more">Aur bhi bahut kuch karein</string>
+    <string name="guide_trouble">Kuch theek nahi?</string>
+    <string name="guide_watch">Dekhne ke liye kisi card par tap karein</string>
+    <string name="guide_pick_button">Tap karein</string>
+    <string name="guide_pick_hold">Dabakar rakhein</string>
+    <string name="guide_pick_select">Word select karein</string>
+    <string name="trouble_button">WhatsApp mein gol button nahi dikhta</string>
+    <string name="trouble_button_body">Iske liye helper chahiye, aur yeh keyboard khula hone par dikhta hai.</string>
+    <string name="trouble_grey">Helper ka switch grey hai</string>
+    <string name="trouble_grey_body">Kuch phones par Android ise rok deta hai. Allow aise karein.</string>
+    <string name="trouble_frozen">Chalte stickers jame hue pahunchte hain</string>
+    <string name="trouble_frozen_body">Dekhein ki app unhe WhatsApp ke rules mein kaise fit karta hai.</string>
+    <string name="trouble_missing">Kuch stickers nahi dikh rahe</string>
+    <string name="trouble_missing_body">Settings mein WhatsApp ke doosre folders, ya apna koi folder jodein.</string>
+</resources>

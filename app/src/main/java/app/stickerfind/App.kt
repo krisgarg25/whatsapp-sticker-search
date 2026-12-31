@@ -7,6 +7,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import app.stickerfind.index.IndexWorker
 import app.stickerfind.ml.Clip
+import app.stickerfind.update.Notices
 import java.util.concurrent.TimeUnit
 
 class App : Application() {
@@ -22,6 +23,9 @@ class App : Application() {
         super.onCreate()
         // Nothing is loaded here. Android starts this process for the helper as the phone boots,
         // when it is busiest; the index is read only once something actually needs it.
+
+        Prefs.noteVersion(this, packageManager.getPackageInfo(packageName, 0).longVersionCode.toInt())
+        Notices.schedule(this)
 
         // Picks up stickers that arrive while neither the app nor the keyboard is open. Only while
         // the phone is charging and not in use (overnight, usually), so reading stickers never

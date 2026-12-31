@@ -9,6 +9,8 @@ import app.stickerfind.data.MadeRepo
 import app.stickerfind.ml.WebpFrames
 import app.stickerfind.ml.WebpWriter
 import app.stickerfind.sound.AudioCodec
+import app.stickerfind.ui.Languages
+import app.stickerfind.ui.title
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.Executors
@@ -26,8 +28,31 @@ object Packs {
     const val OFFICE = "office-memes"
     const val YAARI = "yaari-memes"
 
-    /** Every pack that ships with the app, in the order they are shown. New Year's only has its season. */
-    val SHIPPED = listOf(NEW_YEAR, DESI, OFFICE, YAARI, EVERYDAY)
+    /** The talking photo memes in each language (tools/app_memes.py). Hinglish has the desi ones. */
+    private const val FUNNY = "funny-"
+    val FUNNY_LANGUAGES = listOf("en", "hi", "bn", "mr", "ta", "ur", "ar", "id", "es", "pt", "tr", "fr", "de", "it", "ru")
+
+    /** The desi memes and their two companions, in Hinglish. */
+    private val HINGLISH = listOf(DESI, OFFICE, YAARI)
+
+    /** Every pack that ships with the app. */
+    val SHIPPED = listOf(NEW_YEAR) + HINGLISH + EVERYDAY + FUNNY_LANGUAGES.map { FUNNY + it }
+
+    /**
+     * The packs to show someone who reads [tongues] (most used first; see ui/Finder.kt), in order:
+     * New Year's while it is on, then memes in their own languages, the ones without words, and
+     * those in English. Nobody is shown fifteen languages they don't read.
+     */
+    fun shownTo(tongues: List<String>, newYear: Boolean): List<String> {
+        val out = LinkedHashSet<String>()
+        if (newYear) out.add(NEW_YEAR)
+        val own = tongues.filter { it != "en" }
+        for (t in own.ifEmpty { listOf("en") }) if (t == Languages.HINGLISH) out.addAll(HINGLISH) else if (t in FUNNY_LANGUAGES) out.add(FUNNY + t)
+        // English alongside Hinglish: an Indian phone in English gets both, the desi ones first.
+        out.add(EVERYDAY)
+        out.add(FUNNY + "en")
+        return out.toList()
+    }
 
     /** These start closed for people who have ads on; see [PackLock]. */
     val CLOSED_AT_FIRST = setOf(OFFICE, YAARI)
@@ -55,7 +80,16 @@ object Packs {
         return pack
     }
 
-    fun assetPath(id: String, file: String) = if (file == Pack.TRAY) "$ASSETS/$file" else "$ASSETS/$id/$file"
+    /** The memes in other languages borrow the sounds of the desi ones, which are in the app already. */
+    fun assetPath(id: String, file: String): String {
+        val folder = if (id.startsWith(FUNNY) && file.endsWith(".opus")) SOUND_HOMES.getValue(file.removeSuffix(".opus")) else id
+        return if (file == Pack.TRAY) "$ASSETS/$file" else "$ASSETS/$folder/$file"
+    }
+
+    private val SOUND_HOMES = mapOf(
+        "aayein" to DESI, "nahiii" to DESI, "main-chala" to DESI, "kaun-hai-tu" to DESI, "phir-se-bol" to DESI,
+        "mujhe-kya" to DESI, "uth-jaa" to DESI, "monday" to OFFICE, "neend" to OFFICE, "jaan-hai-tu" to YAARI,
+    )
 
     /** "My sounds" as last put together, or null if it never has been. */
     fun mine(ctx: Context): Pack? = try {
@@ -105,7 +139,7 @@ object Packs {
         ready(ctx, EVERYDAY)?.stickers.orEmpty().take(PackRules.MIN_STICKERS - stickers.size).forEach {
             stickers.add(companion(ctx, dir, it))
         }
-        val name = ctx.getString(R.string.pack_mine)
+        val name = Languages.speaking(ctx).getString(R.string.pack_mine)
         val draft = Pack(MINE, name, "", animated = true, stickers = stickers)
         val pack = draft.copy(version = sha(draft.toJson().toByteArray()).take(16))
         val list = File(dir, LIST)
@@ -152,7 +186,8 @@ object Packs {
         }
         if (!webp.exists()) write(webp, checked(moving(picture, m.durationMs)))
         val label = m.name.trim().take(PackRules.MAX_ABOUT)
-        return PackSticker(webp.name, opus.name, m.label, label.ifEmpty { m.label }, listOf("🔊", "🎵"), m.durationMs)
+        val called = m.title(Languages.speaking(ctx))
+        return PackSticker(webp.name, opus.name, called, label.ifEmpty { called }, listOf("🔊", "🎵"), m.durationMs)
     }
 
     private fun companion(ctx: Context, dir: File, s: PackSticker): PackSticker {

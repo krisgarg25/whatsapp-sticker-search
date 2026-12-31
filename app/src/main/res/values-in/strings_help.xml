@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">Tentang: %1$s</string>
+    <string name="help_done">Oke</string>
+    <string name="help_try">Coba sekarang</string>
+    <string name="help_button_title">Tombol bulat</string>
+    <string name="help_button_line">Mengambang di atas keyboard-mu di WhatsApp.</string>
+    <string-array name="help_button_steps">
+        <item>Ketuk tombol bulat di chat mana pun.</item>
+        <item>Ketik yang kamu cari, dengan keyboard-mu sendiri.</item>
+        <item>Ketuk stiker. Terkirim.</item>
+    </string-array>
+    <string name="help_button_tip">Menghalangi? Seret ke mana saja. Ukurannya ada di Pengaturan.</string>
+    <string name="help_hold_title">Kirim banyak, cepat</string>
+    <string name="help_hold_line">Stikermu menggantikan keyboard, dan chat terlihat penuh.</string>
+    <string-array name="help_hold_steps">
+        <item>Tahan tombol bulat.</item>
+        <item>Ketuk stiker satu demi satu.</item>
+        <item>Ketuk “Kembali ke keyboard” untuk mengetik lagi.</item>
+    </string-array>
+    <string name="help_hold_tip">Tanpa tombol: pindah ke keyboard Sticker Search lewat tombol bola dunia di keyboard-mu.</string>
+    <string name="help_select_title">Ubah kata jadi stiker</string>
+    <string name="help_select_line">Bisa dengan keyboard apa pun, tepat di tempat kamu mengetik.</string>
+    <string-array name="help_select_steps">
+        <item>Ketik satu kata di chat dan pilih kata itu.</item>
+        <item>Ketuk “Cari stiker”. Mungkin ada di bawah ⋮.</item>
+        <item>Pilih satu. Stiker menggantikan katanya.</item>
+    </string-array>
+    <string name="help_select_tip">“semua”, “hewan”, “gifs”, atau nama teman membuka seluruh grupnya.</string>
+    <string name="help_tile_title">Dari Setelan Cepat</string>
+    <string name="help_tile_line">Stikermu, cukup sekali usap di aplikasi mana pun.</string>
+    <string-array name="help_tile_steps">
+        <item>Tambahkan tombol “Stiker” sekali, di Pengaturan.</item>
+        <item>Usap ke bawah dari atas layar dan ketuk tombolnya.</item>
+        <item>Pilih stiker, lalu chat tujuannya.</item>
+    </string-array>
+    <string name="help_search_title">Cari seperti kamu bicara</string>
+    <string name="help_search_line">Tidak perlu ingat stikernya dari mana.</string>
+    <string-array name="help_search_steps">
+        <item>Dari tulisannya: “selamat pagi”.</item>
+        <item>Dari gambarnya: “kucing nangis”.</item>
+        <item>Dari orangnya: nama teman.</item>
+    </string-array>
+    <string name="help_search_tip">Cari dalam bahasamu sendiri. Isi gambar adalah tebakan terbaik, jadi coba kata lain kalau yang pertama meleset.</string>
+    <string name="help_people_title">Siapa saja di stikermu</string>
+    <string name="help_people_line">Aplikasi mengelompokkan stiker menurut wajah, semuanya di HP-mu.</string>
+    <string-array name="help_people_steps">
+        <item>Ketuk wajah untuk melihat stikernya saja.</item>
+        <item>Tahan wajah untuk memberinya nama.</item>
+        <item>Sejak itu, namanya menemukan semuanya.</item>
+    </string-array>
+    <string name="help_people_tip">Orang yang sama dua kali? Beri keduanya nama yang sama, dan mereka jadi satu.</string>
+    <string name="help_groups_title">Grup yang rapi sendiri</string>
+    <string name="help_groups_line">Stiker baru langsung masuk ke tempatnya.</string>
+    <string-array name="help_groups_steps">
+        <item>Ketuk Hewan, Makanan, Tulisan, atau grup lain.</item>
+        <item>Ketik untuk mencari di dalamnya.</item>
+        <item>Ketuk lagi untuk melihat semuanya.</item>
+    </string-array>
+    <string name="help_groups_tip">“Bergerak” itu yang bergerak, “Suara” yang bicara, dan “Tersimpan” yang disimpan WhatsApp untukmu.</string>
+    <string name="help_tag_title">Kata-katamu sendiri</string>
+    <string name="help_tag_line">Beri stiker tag sesuai sebutanmu.</string>
+    <string-array name="help_tag_steps">
+        <item>Ketuk stiker dan tulis tag, misalnya “senin”.</item>
+        <item>Untuk banyak sekaligus, tahan satu, pilih lagi, lalu ketuk Tag.</item>
+        <item>Cari katamu kapan saja.</item>
+    </string-array>
+    <string name="help_many_title">Kirim sampai sepuluh sekaligus</string>
+    <string name="help_many_line">Pilih di sini, kirim sekali jalan.</string>
+    <string-array name="help_many_steps">
+        <item>Tahan satu stiker, lalu ketuk yang lain.</item>
+        <item>Ketuk Kirim dan buka chat-nya.</item>
+        <item>Ketuk “Kirim stiker ke sini”.</item>
+    </string-array>
+    <string name="help_pack_title">Paket WhatsApp-mu sendiri</string>
+    <string name="help_pack_line">Favoritmu di tempat stiker WhatsApp.</string>
+    <string-array name="help_pack_steps">
+        <item>Tahan satu stiker, lalu ketuk minimal dua lagi.</item>
+        <item>Ketuk Paket dan beri nama.</item>
+        <item>Temukan di WhatsApp, di samping paketmu yang lain.</item>
+    </string-array>
+    <string name="help_pack_tip">Ketuk wajah dulu, dan kamu bisa membuat paket khusus teman itu.</string>
+    <string name="help_sound_title">Stiker yang bisa bicara</string>
+    <string name="help_sound_line">Satu gambar, ditambah suaramu atau suara apa saja.</string>
+    <string-array name="help_sound_steps">
+        <item>Pilih foto atau salah satu stikermu.</item>
+        <item>Rekam, ketik kata untuk diucapkan, atau pakai lagu atau video.</item>
+        <item>Ketuk “Tambahkan ke WhatsApp”. Penerimanya mengetuk untuk mendengar.</item>
+    </string-array>
+    <string name="help_sound_tip">Setelah membuat lagi, ketuk “Perbarui di WhatsApp” untuk membawa yang baru.</string>
+    <string name="help_fit_title">Yang bergerak tetap bergerak</string>
+    <string name="help_fit_line">WhatsApp membekukan stiker yang ukurannya salah.</string>
+    <string-array name="help_fit_steps">
+        <item>Hanya stiker 512 × 512 di bawah 500 KB yang diputar.</item>
+        <item>Aplikasi menyesuaikan stikermu tepat sebelum dikirim.</item>
+        <item>Aslinya tidak pernah diubah.</item>
+    </string-array>
+    <string name="guide_send">Kirim di WhatsApp</string>
+    <string name="guide_find">Temukan yang pas</string>
+    <string name="guide_more">Lakukan lebih banyak</string>
+    <string name="guide_trouble">Ada yang tidak beres?</string>
+    <string name="guide_watch">Ketuk kartu untuk menontonnya</string>
+    <string name="guide_pick_button">Ketuk</string>
+    <string name="guide_pick_hold">Tahan</string>
+    <string name="guide_pick_select">Pilih kata</string>
+    <string name="trouble_button">Tidak ada tombol bulat di WhatsApp</string>
+    <string name="trouble_button_body">Butuh pembantu, dan tampil saat keyboard terbuka.</string>
+    <string name="trouble_grey">Tombol pembantu abu-abu</string>
+    <string name="trouble_grey_body">Android memblokirnya di beberapa HP. Begini cara mengizinkannya.</string>
+    <string name="trouble_frozen">Stiker bergerak sampai dalam keadaan diam</string>
+    <string name="trouble_frozen_body">Lihat cara aplikasi menyesuaikannya dengan aturan WhatsApp.</string>
+    <string name="trouble_missing">Beberapa stiker tidak ada</string>
+    <string name="trouble_missing_body">Tambahkan folder WhatsApp lainnya, atau foldermu sendiri, di Pengaturan.</string>
+</resources>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">তথ্য: %1$s</string>
+    <string name="help_done">বুঝেছি</string>
+    <string name="help_try">এখনই দেখুন</string>
+    <string name="help_button_title">গোল বোতাম</string>
+    <string name="help_button_line">WhatsApp-এ আপনার কীবোর্ডের ওপরে থাকে।</string>
+    <string-array name="help_button_steps">
+        <item>যেকোনো চ্যাটে গোল বোতামে ট্যাপ করুন।</item>
+        <item>নিজের কীবোর্ডে লিখুন কী চান।</item>
+        <item>স্টিকারে ট্যাপ করুন। চলে গেল!</item>
+    </string-array>
+    <string name="help_button_tip">মাঝে এসে পড়ছে? যেখানে খুশি টেনে নিন। আকার সেটিংসে আছে।</string>
+    <string name="help_hold_title">অনেকগুলো পাঠান, ঝটপট</string>
+    <string name="help_hold_line">কীবোর্ডের জায়গায় আপনার স্টিকার, পুরো চ্যাট চোখের সামনে।</string>
+    <string-array name="help_hold_steps">
+        <item>গোল বোতাম চেপে ধরুন।</item>
+        <item>একের পর এক স্টিকারে ট্যাপ করুন।</item>
+        <item>আবার টাইপ করতে “কীবোর্ডে ফিরুন”-এ ট্যাপ করুন।</item>
+    </string-array>
+    <string name="help_hold_tip">বোতাম ছাড়া: আপনার কীবোর্ডের গ্লোব বোতাম দিয়ে Sticker Search কীবোর্ডে যান।</string>
+    <string name="help_select_title">শব্দকে স্টিকার বানান</string>
+    <string name="help_select_line">সব কীবোর্ডে চলে, ঠিক যেখানে টাইপ করেন।</string>
+    <string-array name="help_select_steps">
+        <item>চ্যাটে একটা শব্দ লিখে সিলেক্ট করুন।</item>
+        <item>“স্টিকার খুঁজে নিন”-এ ট্যাপ করুন। ⋮-এর ভেতরে থাকতে পারে।</item>
+        <item>একটা বাছুন। শব্দের জায়গায় বসে যাবে।</item>
+    </string-array>
+    <string name="help_select_tip">“সব”, “প্রাণী”, “gifs” বা বন্ধুর নাম লিখলে পুরো গ্রুপটা খোলে।</string>
+    <string name="help_tile_title">কুইক সেটিংস থেকে</string>
+    <string name="help_tile_line">যেকোনো অ্যাপে, মাত্র এক সোয়াইপ দূরে।</string>
+    <string-array name="help_tile_steps">
+        <item>সেটিংসে একবার “স্টিকার” বোতাম যোগ করুন।</item>
+        <item>স্ক্রিনের ওপর থেকে নিচে সোয়াইপ করে তাতে ট্যাপ করুন।</item>
+        <item>স্টিকার বাছুন, তারপর যে চ্যাটে যাবে।</item>
+    </string-array>
+    <string name="help_search_title">যেভাবে বলেন সেভাবে খুঁজুন</string>
+    <string name="help_search_line">স্টিকার কোথা থেকে এসেছিল মনে রাখার দরকার নেই।</string>
+    <string-array name="help_search_steps">
+        <item>লেখা শব্দ দিয়ে: “সুপ্রভাত”।</item>
+        <item>যা দেখা যায় তা দিয়ে: “বিড়াল কাঁদছে”।</item>
+        <item>কে আছে তা দিয়ে: বন্ধুর নাম।</item>
+    </string-array>
+    <string name="help_search_tip">নিজের ভাষায় খুঁজুন। স্টিকারে কী আছে তা একটা আন্দাজ, তাই প্রথম শব্দে না হলে অন্যটা দিয়ে দেখুন।</string>
+    <string name="help_people_title">আপনার স্টিকারে কে আছে</string>
+    <string name="help_people_line">অ্যাপ মুখ দেখে স্টিকার গ্রুপ করে, সবই আপনার ফোনে।</string>
+    <string-array name="help_people_steps">
+        <item>কোনো মুখে ট্যাপ করলে শুধু তাঁর স্টিকার দেখা যায়।</item>
+        <item>নাম দিতে মুখ চেপে ধরুন।</item>
+        <item>তারপর থেকে নাম দিয়েই সব পাওয়া যায়।</item>
+    </string-array>
+    <string name="help_people_tip">একই মানুষ দুবার? দুটোকেই একই নাম দিন, এক হয়ে যাবে।</string>
+    <string name="help_groups_title">নিজে থেকে সাজানো গ্রুপ</string>
+    <string name="help_groups_line">নতুন স্টিকার এলেই ঠিক জায়গায় চলে যায়।</string>
+    <string-array name="help_groups_steps">
+        <item>প্রাণী, খাবার, লেখা বা অন্য কোনো গ্রুপে ট্যাপ করুন।</item>
+        <item>ভেতরে খুঁজতে টাইপ করুন।</item>
+        <item>সব দেখতে আবার ট্যাপ করুন।</item>
+    </string-array>
+    <string name="help_groups_tip">“অ্যানিমেটেড”গুলো নড়ে, “আওয়াজ আছে”গুলো কথা বলে, আর “সেভ করা” হলো যা WhatsApp আপনার জন্য রাখে।</string>
+    <string name="help_tag_title">আপনার নিজের শব্দ</string>
+    <string name="help_tag_line">স্টিকারকে আপনি যা ডাকেন সেই ট্যাগই দিন।</string>
+    <string-array name="help_tag_steps">
+        <item>স্টিকারে ট্যাপ করে একটা ট্যাগ লিখুন, যেমন “সোমবার”।</item>
+        <item>একসঙ্গে অনেকগুলোতে: একটা চেপে ধরুন, আরও বাছুন, তারপর ট্যাগ-এ ট্যাপ করুন।</item>
+        <item>যেকোনো সময় আপনার শব্দ খুঁজুন।</item>
+    </string-array>
+    <string name="help_many_title">একসঙ্গে দশটা পর্যন্ত পাঠান</string>
+    <string name="help_many_line">এখানে বাছুন, একবারে পাঠান।</string>
+    <string-array name="help_many_steps">
+        <item>একটা স্টিকার চেপে ধরুন, তারপর অন্যগুলোতে ট্যাপ করুন।</item>
+        <item>পাঠান-এ ট্যাপ করে চ্যাট খুলুন।</item>
+        <item>“স্টিকার এখানে পাঠান”-এ ট্যাপ করুন।</item>
+    </string-array>
+    <string name="help_pack_title">আপনার নিজের WhatsApp প্যাক</string>
+    <string name="help_pack_line">আপনার প্রিয়গুলো, WhatsApp-এর নিজের স্টিকার ট্রেতে।</string>
+    <string-array name="help_pack_steps">
+        <item>একটা স্টিকার চেপে ধরুন, তারপর অন্তত আরও দুটোতে ট্যাপ করুন।</item>
+        <item>প্যাক-এ ট্যাপ করে নাম দিন।</item>
+        <item>WhatsApp-এ অন্য প্যাকগুলোর পাশে পাবেন।</item>
+    </string-array>
+    <string name="help_pack_tip">আগে কোনো মুখে ট্যাপ করলে শুধু সেই বন্ধুর প্যাক বানাতে পারেন।</string>
+    <string name="help_sound_title">কথা বলা স্টিকার</string>
+    <string name="help_sound_line">একটা ছবি, সঙ্গে আপনার গলা বা যেকোনো আওয়াজ।</string>
+    <string-array name="help_sound_steps">
+        <item>একটা ফটো বা নিজের স্টিকার বাছুন।</item>
+        <item>রেকর্ড করুন, বলার কথা লিখুন, বা গান বা ভিডিও নিন।</item>
+        <item>“WhatsApp-এ যোগ করুন”-এ ট্যাপ করুন। যে পাবে সে ট্যাপ করে শুনবে।</item>
+    </string-array>
+    <string name="help_sound_tip">আরও বানানোর পর নতুনগুলোও নিতে “WhatsApp-এ আপডেট করুন”-এ ট্যাপ করুন।</string>
+    <string name="help_fit_title">নড়াচড়া করা স্টিকার নড়তেই থাকে</string>
+    <string name="help_fit_line">ভুল আকারের স্টিকার WhatsApp-এ থেমে যায়।</string>
+    <string-array name="help_fit_steps">
+        <item>শুধু ৫১২ × ৫১২ আর ৫০০ KB-র কম স্টিকার চলে।</item>
+        <item>অ্যাপ পাঠানোর ঠিক আগে আপনারগুলো তেমন করে দেয়।</item>
+        <item>আসলগুলোতে কখনও হাত পড়ে না।</item>
+    </string-array>
+    <string name="guide_send">WhatsApp-এ পাঠান</string>
+    <string name="guide_find">ঠিকটা খুঁজে নিন</string>
+    <string name="guide_more">আরও অনেক কিছু করুন</string>
+    <string name="guide_trouble">কিছু ঠিক নেই?</string>
+    <string name="guide_watch">দেখতে কোনো কার্ডে ট্যাপ করুন</string>
+    <string name="guide_pick_button">ট্যাপ করুন</string>
+    <string name="guide_pick_hold">চেপে ধরুন</string>
+    <string name="guide_pick_select">শব্দ সিলেক্ট করুন</string>
+    <string name="trouble_button">WhatsApp-এ গোল বোতাম নেই</string>
+    <string name="trouble_button_body">এর জন্য সহায়ক লাগে, আর কীবোর্ড খোলা থাকলে দেখা যায়।</string>
+    <string name="trouble_grey">সহায়কের সুইচ ধূসর</string>
+    <string name="trouble_grey_body">কিছু ফোনে Android এটা আটকে দেয়। এভাবে অনুমতি দিন।</string>
+    <string name="trouble_frozen">নড়া স্টিকার থেমে থাকা অবস্থায় পৌঁছায়</string>
+    <string name="trouble_frozen_body">দেখুন অ্যাপ কীভাবে সেগুলো WhatsApp-এর নিয়মে মানিয়ে নেয়।</string>
+    <string name="trouble_missing">কিছু স্টিকার নেই</string>
+    <string name="trouble_missing_body">সেটিংসে WhatsApp-এর অন্য ফোল্ডার, বা নিজের যেকোনো ফোল্ডার যোগ করুন।</string>
+</resources>

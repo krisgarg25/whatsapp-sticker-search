@@ -50,14 +50,16 @@ import app.stickerfind.bubble.BubbleService
 import app.stickerfind.data.Chip
 import app.stickerfind.data.Chips
 import app.stickerfind.data.Repo
-import app.stickerfind.data.Search
-import app.stickerfind.data.Semantic
 import app.stickerfind.data.Sticker
 import app.stickerfind.index.Indexer
+import app.stickerfind.ui.Finder
+import app.stickerfind.ui.Groups
+import app.stickerfind.ui.Languages
 import app.stickerfind.ui.MainActivity
 import app.stickerfind.ui.PictureLookup
 import app.stickerfind.ui.StickerDiff
 import app.stickerfind.ui.Ui
+import app.stickerfind.ui.spoken
 import java.util.concurrent.Executors
 
 /**
@@ -65,6 +67,9 @@ import java.util.concurrent.Executors
  * small letter rows because a keyboard can't borrow another keyboard to type its search.
  */
 class StickerIme : InputMethodService() {
+    /** Android gives a keyboard the phone's language, whatever has been chosen for the app. */
+    private val texts: Context get() = Languages.speaking(this)
+    private var builtIn = ""
 
     private class Palette(
         val bg: Int,
@@ -124,6 +129,7 @@ class StickerIme : InputMethodService() {
     private lateinit var grid: RecyclerView
     private lateinit var emptyView: TextView
     private lateinit var letterRows: LinearLayout
+    private var ownLetters = true
     private lateinit var spaceKey: TextView
     private lateinit var parkedBar: TextView
     private lateinit var keys: View
@@ -192,6 +198,8 @@ class StickerIme : InputMethodService() {
 
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
+        // Another language has been chosen since these keys were made.
+        if (built && builtIn != texts.getString(R.string.language_tag)) setInputView(onCreateInputView())
         // Android's own two buttons under the keys: dark on the light keyboard, light on the dark one.
         window?.window?.let {
             androidx.core.view.WindowInsetsControllerCompat(it, it.decorView).isAppearanceLightNavigationBars = resources.getBoolean(R.bool.light_system_bars)
@@ -218,7 +226,7 @@ class StickerIme : InputMethodService() {
             // A box that can't take pictures (a search bar, a password) has no use for this
             // keyboard, so hand straight back to the regular one.
             if (EditorInfoCompat.getContentMimeTypes(info).isEmpty() && leave()) {
-                Toast.makeText(this, "This box doesn't take stickers", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, texts.getString(R.string.ime_no_stickers), Toast.LENGTH_SHORT).show()
                 return
             }
         }
@@ -232,6 +240,7 @@ class StickerIme : InputMethodService() {
     // ---- view ----
 
     override fun onCreateInputView(): View {
+        builtIn = texts.getString(R.string.language_tag)
         // The app's own colours, light or dark as the phone is, so the keyboard looks like part of it.
         pal = Palette(
             bg = getColor(R.color.ime_background),
@@ -314,7 +323,7 @@ class StickerIme : InputMethodService() {
             addView(coverImage, LinearLayout.LayoutParams(dp(84), dp(84)))
             addView(
                 TextView(context).apply {
-                    setText(R.string.sending)
+                    text = texts.getString(R.string.sending)
                     setTextColor(pal.dim)
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                     gravity = Gravity.CENTER
@@ -449,13 +458,13 @@ class StickerIme : InputMethodService() {
         }
         bar.addView(countView, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
 
-        saveBtn = barButton(R.drawable.ic_check, "Save tags") { saveTags() }.apply {
+        saveBtn = barButton(R.drawable.ic_check, texts.getString(R.string.ime_save_tags)) { saveTags() }.apply {
             setColorFilter(pal.accent)
             visibility = View.GONE
         }
         bar.addView(saveBtn, LinearLayout.LayoutParams(dp(44), MATCH_PARENT))
 
-        toggleBtn = barButton(R.drawable.ic_expand_more, "Show more stickers") {
+        toggleBtn = barButton(R.drawable.ic_expand_more, texts.getString(R.string.ime_more)) {
             if (tagTarget != null) {
                 exitTagMode()
                 refresh()
@@ -483,28 +492,18 @@ class StickerIme : InputMethodService() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(3), dp(2), dp(3), dp(4))
         }
-        letterRows = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        letterRows.addView(keyRow().apply { "qwertyuiop".forEach { addView(letterKey(it), weight(1f)) } })
-        letterRows.addView(
-            keyRow().apply {
-                addView(View(context), weight(0.5f))
-                "asdfghjkl".forEach { addView(letterKey(it), weight(1f)) }
-                addView(View(context), weight(0.5f))
-            },
-        )
-        letterRows.addView(
-            keyRow().apply {
-                addView(View(context), weight(1.5f))
-                "zxcvbnm".forEach { addView(letterKey(it), weight(1f)) }
-                addView(backspaceKey(), weight(1.5f))
-            },
-        )
+        letterRows = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            // Letters stand in the same places on every keyboard, in Arabic too.
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+        }
+        layLetters()
         column.addView(letterRows)
 
         column.addView(
             keyRow().apply {
                 addView(
-                    iconKey(R.drawable.ic_keyboard, "Back to your keyboard") { backToKeyboard() }.apply {
+                    iconKey(R.drawable.ic_keyboard, texts.getString(R.string.ime_home)) { backToKeyboard() }.apply {
                         setOnLongClickListener {
                             imm().showInputMethodPicker()
                             true
@@ -512,18 +511,52 @@ class StickerIme : InputMethodService() {
                     },
                     weight(2f),
                 )
+                val own = OWN_LETTERS[builtIn]
+                if (own != null) {
+                    addView(
+                        textKey(if (ownLetters) LATIN_NAME else own.name, special = true) {}.apply {
+                            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+                            setOnClickListener {
+                                it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                                ownLetters = !ownLetters
+                                text = if (ownLetters) LATIN_NAME else own.name
+                                layLetters()
+                            }
+                        },
+                        weight(1.5f),
+                    )
+                }
                 addView(
-                    textKey("space", special = false) { if (standingIn()) backToKeyboard() else type(' ') }.apply {
+                    textKey(texts.getString(R.string.ime_space), special = false) { if (standingIn()) backToKeyboard() else type(' ') }.apply {
                         setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                         setTextColor(pal.dim)
                         spaceKey = this
                     },
-                    weight(6f),
+                    weight(if (own == null) 6f else 4.5f),
                 )
-                addView(iconKey(R.drawable.ic_close, "Clear search") { clearInput() }, weight(2f))
+                addView(iconKey(R.drawable.ic_close, texts.getString(R.string.clear_search)) { clearInput() }, weight(2f))
             },
         )
         return column
+    }
+
+    /** The letters of the app's language, or Latin ones, which is also how most people type Hindi, Marathi or Urdu. */
+    private fun layLetters() {
+        letterRows.removeAllViews()
+        val rows = OWN_LETTERS[builtIn]?.takeIf { ownLetters }?.rows ?: LATIN
+        val across = rows.maxOf { it.length }.toFloat()
+        rows.forEachIndexed { i, letters ->
+            val last = i == rows.lastIndex
+            val spare = across - letters.length - if (last) BACKSPACE_WIDE else 0f
+            letterRows.addView(
+                keyRow().apply {
+                    fun gap(w: Float) = if (w > 0) addView(View(context), weight(w)) else Unit
+                    gap(if (last) spare else spare / 2)
+                    letters.forEach { addView(letterKey(it), weight(1f)) }
+                    if (last) addView(backspaceKey(), weight(BACKSPACE_WIDE)) else gap(spare / 2)
+                },
+            )
+        }
     }
 
     private fun keyRow() = LinearLayout(this).apply {
@@ -566,7 +599,7 @@ class StickerIme : InputMethodService() {
     /** Deletes once on press, then keeps deleting while held. */
     @SuppressLint("ClickableViewAccessibility")
     private fun backspaceKey(): View {
-        val key = iconKey(R.drawable.ic_backspace, "Delete") {}
+        val key = iconKey(R.drawable.ic_backspace, texts.getString(R.string.use_delete)) {}
         val repeat = object : Runnable {
             override fun run() {
                 backspace()
@@ -616,7 +649,7 @@ class StickerIme : InputMethodService() {
         val show = lettersVisible || tagTarget != null
         letterRows.visibility = if (show) View.VISIBLE else View.GONE
         // Nothing to put a space in while the letters are away, so the wide key is the way back.
-        spaceKey.text = if (standingIn()) getString(R.string.ime_back) else "space"
+        spaceKey.text = if (standingIn()) texts.getString(R.string.ime_back) else texts.getString(R.string.ime_space)
         spaceKey.setTextColor(if (standingIn()) pal.text else pal.dim)
         // On a visit it stands in for the user's keyboard at the same height, so the chat doesn't jump.
         frame.fixed = standInHeight()
@@ -769,15 +802,14 @@ class StickerIme : InputMethodService() {
         if (!built) return
         val target = tagTarget
         val q = query.toString().trim()
-        val chips = Chips.build(Repo.all, Repo.people, extras = false)
+        val chips = Groups.chips(texts, extras = false)
         var chip = chips.firstOrNull { it.id == chipId } ?: chips.first().also { chipId = it.id }
         // Word matches show at once; look-alikes join them a moment after typing stops.
         val vector = if (target == null) pictures.get(q) else null
         fun find(within: Chip): List<Sticker> {
             var pool = if (within.id == Chips.ALL) Repo.all else Repo.all.filter(within.matches)
             only?.let { ids -> pool = pool.filter { it.id in ids } }
-            val byWords = Search.query(pool, q)
-            return if (vector != null) Semantic.merge(byWords, Semantic.rank(pool, vector)) else byWords
+            return Finder.find(this, pool, q, vector)
         }
         var results = if (target != null) listOf(target) else find(chip)
         if (target == null && results.isEmpty() && q.isNotEmpty() && chip.id != Chips.ALL) {
@@ -805,16 +837,16 @@ class StickerIme : InputMethodService() {
 
         if (target != null) {
             barIcon.setImageResource(R.drawable.ic_tag)
-            queryView.text = withCursor("Tag: $tagBuf")
+            queryView.text = withCursor(texts.getString(R.string.ime_tag, tagBuf))
             queryView.setTextColor(pal.text)
             countView.visibility = View.GONE
             saveBtn.visibility = View.VISIBLE
             toggleBtn.setImageResource(R.drawable.ic_close)
-            toggleBtn.contentDescription = "Cancel"
+            toggleBtn.contentDescription = texts.getString(R.string.cancel)
         } else {
             barIcon.setImageResource(R.drawable.ic_search)
             if (query.isEmpty()) {
-                queryView.text = "Search your stickers"
+                queryView.text = texts.getString(R.string.search_hint)
                 queryView.setTextColor(pal.dim)
             } else {
                 queryView.text = withCursor(query.toString())
@@ -825,25 +857,25 @@ class StickerIme : InputMethodService() {
             countView.setTextColor(if (notice != null) pal.accent else pal.dim)
             saveBtn.visibility = View.GONE
             toggleBtn.setImageResource(if (lettersVisible) R.drawable.ic_expand_more else R.drawable.ic_expand_less)
-            toggleBtn.contentDescription = if (lettersVisible) "Show more stickers" else "Show letters"
+            toggleBtn.contentDescription = texts.getString(if (lettersVisible) R.string.ime_more else R.string.ime_letters)
         }
 
         val parked = if (target == null) Handoff.parked() else emptyList()
         parkedBar.visibility = if (parked.isEmpty()) View.GONE else View.VISIBLE
         if (parked.size == 1) {
-            val name = parked[0].text.ifBlank { parked[0].tags.ifBlank { getString(R.string.send_parked_hint) } }
-            parkedBar.text = getString(R.string.send_parked, name.take(40))
+            val name = parked[0].text.ifBlank { parked[0].tags.ifBlank { texts.getString(R.string.send_parked_hint) } }
+            parkedBar.text = texts.getString(R.string.send_parked, name.take(40))
         } else if (parked.isNotEmpty()) {
-            parkedBar.text = getString(R.string.send_parked_many, parked.size)
+            parkedBar.text = texts.getString(R.string.send_parked_many, parked.size)
         }
 
         val message = when {
             results.isNotEmpty() -> null
-            Prefs.treeUri(this) == null -> "Tap to choose your sticker folder"
-            Repo.all.isEmpty() -> "No stickers indexed yet. Tap to open Sticker Search."
-            q.isEmpty() -> "Nothing in ${chip.label} yet"
-            pictures.looking(q) -> getString(R.string.looking_title)
-            else -> "Nothing matches “$q”"
+            Prefs.treeUri(this) == null -> texts.getString(R.string.empty_choose_folder)
+            Repo.all.isEmpty() -> texts.getString(R.string.empty_not_read)
+            q.isEmpty() -> texts.getString(R.string.empty_group_named, chip.label)
+            pictures.looking(q) -> texts.getString(R.string.looking_title)
+            else -> texts.getString(R.string.empty_search_title, q)
         }
         emptyView.text = message
         emptyView.visibility = if (message == null) View.GONE else View.VISIBLE
@@ -940,7 +972,7 @@ class StickerIme : InputMethodService() {
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val s = items[position]
             holder.cellView.layoutParams = holder.cellView.layoutParams.apply { width = cell }
-            holder.image.contentDescription = s.text.ifBlank { s.tags.ifBlank { "Sticker" } } + if (s.hasSound) ", with sound" else ""
+            holder.image.contentDescription = s.spoken(texts)
             holder.sound.visibility = if (s.hasSound) View.VISIBLE else View.GONE
             Thumbs.into(holder.image, s.uri, cell, s.animated)
             holder.image.setOnClickListener { if (tagTarget == null) send(s) }
@@ -966,7 +998,7 @@ class StickerIme : InputMethodService() {
         }
         val accepted = EditorInfoCompat.getContentMimeTypes(info)
         // Fitting an animation to WhatsApp's rules takes a moment the first time.
-        if (s.animated && !handingOff) flash("Preparing")
+        if (s.animated && !handingOff) flash(texts.getString(R.string.ime_preparing))
         io.execute {
             val parcel = try {
                 Outbox.prepare(this, s, accepted, info.packageName)
@@ -984,7 +1016,7 @@ class StickerIme : InputMethodService() {
                 when {
                     done && parcel != null -> sent(s, info, accepted, parcel.mime, file, handingOff, last = then == null)
                     handingOff -> giveUp(s)
-                    else -> flash("Couldn't send it")
+                    else -> flash(texts.getString(R.string.ime_failed))
                 }
                 then?.invoke(done)
             }
@@ -1021,12 +1053,12 @@ class StickerIme : InputMethodService() {
         send(all[at]) { done ->
             if (!done) return@send
             if (at + 1 < all.size) {
-                flash(getString(R.string.sent_some, at + 1, all.size))
+                flash(texts.getString(R.string.sent_some, at + 1, all.size))
                 ui.postDelayed({
                     if (currentInputEditorInfo?.let { it.packageName to it.fieldId } == box) sendInTurn(all, at + 1)
                 }, IN_TURN_MS)
             } else {
-                flash(getString(R.string.sent_all))
+                flash(texts.getString(R.string.sent_all))
                 if (!Prefs.stayOpen(this)) ui.postDelayed({ goHome() }, 400)
             }
         }
@@ -1046,7 +1078,7 @@ class StickerIme : InputMethodService() {
             return
         }
         if (!last) return
-        flash("Sent")
+        flash(texts.getString(R.string.sent_all))
         if (!Prefs.stayOpen(this)) ui.postDelayed({ goHome() }, 400)
     }
 
@@ -1081,7 +1113,7 @@ class StickerIme : InputMethodService() {
                 false
             }
             ui.post {
-                Toast.makeText(this, if (ok) getString(R.string.find_copied) else "Couldn't read that sticker", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, texts.getString(if (ok) R.string.find_copied else R.string.sticker_unreadable), Toast.LENGTH_SHORT).show()
                 returnKeyboard()
             }
         }
@@ -1093,7 +1125,7 @@ class StickerIme : InputMethodService() {
         beginVisit(Handoff.look)
         showCover(false)
         if (!windowUp) requestShowSelf(0)
-        flash("Sent")
+        flash(texts.getString(R.string.sent_all))
     }
 
     private fun returnKeyboard() {
@@ -1132,6 +1164,17 @@ class StickerIme : InputMethodService() {
         const val KEY_DP = 44
 
         /** Everything but the grid: the search bar, the groups and the bottom row. */
+        /** Three rows of letters each, with what the key that brings them back says. */
+        class Letters(val name: String, val rows: List<String>)
+
+        const val LATIN_NAME = "ABC"
+        val LATIN = listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
+        const val BACKSPACE_WIDE = 1.5f
+        val OWN_LETTERS = mapOf(
+            "ru" to Letters("АБВ", listOf("йцукенгшщзхъ", "фывапролджэ", "ячсмитьбю")),
+            "ar" to Letters("أبج", listOf("ضصثقفغعهخحجد", "شسيبلاتنمكط", "ئءؤرىةوزظذ")),
+        )
+
         const val ROWS_DP = BAR_DP + CHIPS_DP + KEY_DP + 6
 
         /** The most Android's own strip along the bottom takes. */

@@ -89,6 +89,8 @@ MobileCLIP-S0 puts pictures and short phrases in the same 512-number space, so `
 - **Queries**: what you type is embedded as the average of `a photo of …` and `a sticker of …`. The last 64 queries are cached.
 - **Matching**: similarity is a dot product. With this model on test photos, right answers scored 0.20 to 0.30 and unrelated pictures topped out around 0.16 to 0.19, so a sticker has to reach 0.195 to be shown. Results are also kept within 0.06 of the best match, and capped at 40.
 
+**Other languages**: the text model only knows English. `assets/words/lexicon.txt` lists 219 everyday meanings in 16 languages, and `data/Lexicon.kt` turns what was typed into the English for the model (`gato llorando` is `crying cat`). It also gives the same meaning in the user's other languages, which are looked for among the words on the stickers: `billi` finds one that says बिल्ली. `ui/Finder.kt` decides which languages count: the app's, the phone's, and those of the keyboards that are switched on. A word it doesn't know goes to the model as typed.
+
 Groups use the same model. Each group is described by a few phrases (Animals is `a photo of an animal`, `a cat`, `a dog`, `a bird`). A sticker joins the group whose phrases it is closest to, but only if that group gets at least 60% of the vote; otherwise it is left ungrouped rather than guessed at. A detected face overrides a vague group and makes it People.
 
 The tokenizer is a small Kotlin implementation of CLIP's byte-pair encoding. Its tests compare it against the reference tokenizer.

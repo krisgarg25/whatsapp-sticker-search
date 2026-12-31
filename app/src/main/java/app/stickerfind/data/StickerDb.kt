@@ -14,7 +14,7 @@ class Pending(val id: Long, val uri: String)
 /** A face group's running average, used while indexing to place new faces. */
 class Centre(val id: Long, var vector: FloatArray, var count: Int)
 
-class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 6) {
+class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -41,6 +41,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 6) {
         addKept(db)
         addSounds(db)
         addLooks(db)
+        addSaid(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -53,6 +54,13 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 6) {
         if (oldVersion < 4) addKept(db)
         if (oldVersion < 5) addSounds(db)
         if (oldVersion < 6) addLooks(db)
+        if (oldVersion < 7) addSaid(db)
+    }
+
+    /** Version 7: what a spoken sticker made here says, and in which voice, so that either can be changed later. */
+    private fun addSaid(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE made ADD COLUMN said TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE made ADD COLUMN voice TEXT NOT NULL DEFAULT ''")
     }
 
     /**
@@ -401,7 +409,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 6) {
     fun loadMade(): List<Made> {
         val out = ArrayList<Made>()
         readableDatabase.rawQuery(
-            "SELECT id, name, picture, sound, duration_ms, animated, created, uses, last_used FROM made ORDER BY created DESC",
+            "SELECT id, name, picture, sound, duration_ms, animated, created, uses, last_used, said, voice FROM made ORDER BY created DESC",
             null,
         ).use { c ->
             while (c.moveToNext()) {
@@ -416,6 +424,8 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 6) {
                         created = c.getLong(6),
                         uses = c.getInt(7),
                         lastUsed = c.getLong(8),
+                        said = c.getString(9),
+                        voice = c.getString(10),
                     ),
                 )
             }
@@ -437,15 +447,21 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 6) {
         },
     )
 
-    fun setMadeFiles(id: Long, picture: String, sound: String) {
+    /** Everything about a made sticker that making it, or changing it, decides. */
+    fun setMade(m: Made) {
         writableDatabase.update(
             "made",
             ContentValues().apply {
-                put("picture", picture)
-                put("sound", sound)
+                put("name", m.name)
+                put("picture", m.picture)
+                put("sound", m.sound)
+                put("duration_ms", m.durationMs)
+                put("animated", if (m.animated) 1 else 0)
+                put("said", m.said)
+                put("voice", m.voice)
             },
             "id = ?",
-            arrayOf(id.toString()),
+            arrayOf(m.id.toString()),
         )
     }
 

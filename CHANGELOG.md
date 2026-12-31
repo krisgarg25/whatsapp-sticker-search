@@ -2,6 +2,34 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
+## 0.9 — Your language, and voices you can hear first (January 2027)
+
+**Languages**
+
+- **New: the app speaks 16 languages:** English, Hindi, Hinglish, Bengali, Marathi, Tamil, Urdu, Arabic, Indonesian, Spanish, Portuguese, Turkish, French, German, Italian and Russian. It follows the phone, or pick one under Settings › The app › **Language**.
+- **New: search in your language.** The model that looks at pictures only knows English, so the app now brings its own word list: `gato llorando`, `кот плачет` and `ro rahi billi` find the crying cats. It is a list of everyday words, inside the app; nothing is sent anywhere to be translated.
+- **New: funny animals with sound, in your language.** 150 more ready-made stickers, ten in each of 15 languages. You see the ones in the languages you use. Hinglish has the desi memes.
+- The sticker keyboard has Russian and Arabic letters when the app is in those languages, with a key to go back to Latin ones.
+
+**Sound stickers**
+
+- **Hear a voice before you use it.** When your phone says the words, tap a voice to hear it, with your own words or a sample. The app remembers which one you liked.
+- **Change the voice without starting again.** “Change voice or words” keeps the picture, the name and the effect.
+- **New: Edit.** Any sound sticker you made can be opened again: other picture, voice, words or sound.
+
+**Updates**
+
+- **The app tells you when there is a new version,** in one line at the top, and can fetch it while you carry on. If you want a notification as well, there is a switch; it is one per version and off until you turn it on. Your phone’s Play Store does the looking, so the app itself still makes no connection for it.
+- After an update, a card says what is new.
+
+**Also**
+
+- **Tell a friend** in Settings shares a link to the app. A sound sticker shared as a video can carry a link too; Settings has the switch.
+
+**Fixed**
+
+- The hint next to People could run off the edge of the screen.
+
 ## 0.8 — Desi memes, and a smaller app (30 December 2026)
 
 - **New: 35 desi meme stickers with sound,** in three packs. **Desi memes** (Aayein?!, Kaun hai tu?, Phir se bol), **Office memes** (Sir, network issue hai; Kaam chal raha hai; Monday?!) and **Yaari memes** (Party kab dega?, Hum toh dost the!, Diet kal se). Tap one to hear it, and add a pack to WhatsApp with one tap.

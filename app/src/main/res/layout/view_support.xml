@@ -54,6 +54,22 @@
             app:rippleColor="#40FFFFFF" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/supportTell"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="4dp"
+            android:elevation="3dp"
+            android:text="@string/star_tell"
+            android:textColor="@color/on_sun"
+            android:textSize="16sp"
+            app:backgroundTint="@color/white_paper"
+            app:icon="@drawable/ic_share"
+            app:iconPadding="10dp"
+            app:iconSize="24dp"
+            app:iconTint="@color/on_sun"
+            app:rippleColor="#3314312B" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/supportGithub"
             android:layout_width="match_parent"
             android:layout_height="60dp"

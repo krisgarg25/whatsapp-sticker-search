@@ -7,7 +7,7 @@ import app.stickerfind.ml.Clip
 import java.util.concurrent.Executors
 
 /**
- * Works out what a typed phrase looks like to the picture model, without holding up typing:
+ * Works out what a typed phrase looks like to the picture model, whatever language it is in, without holding up typing:
  * [get] answers at once if it knows, and otherwise calls [onReady] a moment after typing stops.
  */
 class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
@@ -22,7 +22,7 @@ class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
         val q = wanted ?: return@Runnable
         worker.execute {
             val v = try {
-                Clip.queryEmbedding(app, q)
+                Clip.queryEmbedding(app, Finder.english(app, q))
             } catch (e: Throwable) {
                 null
             }
@@ -43,6 +43,7 @@ class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
         warmed = true
         worker.execute {
             try {
+                Finder.load(app)
                 Clip.warmText(app)
             } catch (e: Throwable) {
                 // The search itself finds out, and carries on with the word matches.
@@ -54,8 +55,7 @@ class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
 
     fun get(query: String): FloatArray? {
         if (query.isEmpty()) warmed = false else warm()
-        // Shorter than this and the picture model matches half the collection.
-        if (query.length < 3) return null
+        if (!longEnough(query)) return null
         if (known == query) return vector
         if (wanted != query) {
             wanted = query
@@ -65,8 +65,11 @@ class PictureLookup(ctx: Context, private val onReady: () -> Unit) {
         return null
     }
 
+    /** Shorter than this and the picture model matches half the collection, unless it is a whole word: "आग", "حب". */
+    private fun longEnough(query: String) = query.length >= 3 || Finder.meaning(app, query) != null
+
     /** Whether pictures matching [query] may still turn up, so it's too early to say nothing matches. */
-    fun looking(query: String) = query.length >= 3 && wanted == query && known != query
+    fun looking(query: String) = longEnough(query) && wanted == query && known != query
 
     fun close() {
         ui.removeCallbacks(ask)

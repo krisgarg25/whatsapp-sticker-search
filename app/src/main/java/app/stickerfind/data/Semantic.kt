@@ -65,63 +65,88 @@ object FaceCluster {
     }
 }
 
-/** A quick filter shown as a chip in the keyboard and the app. */
+/** A quick filter shown as a chip in the keyboard and the app. [label] is in the user's language, [id] never changes. */
 class Chip(val id: String, val label: String, val matches: (Sticker) -> Boolean)
 
 object Chips {
     const val ALL = "all"
-    private val EVERYTHING = setOf("all", "everything", "sticker", "stickers")
+    const val SAVED = "saved"
+    const val ANIMATED = "animated"
     const val SOUND = "sound"
+    const val PACKS = "packs"
+    const val ADDED = "added"
+    const val TAGGED = "tagged"
+    const val NO_TEXT = "notext"
+    const val GROUP = "group:"
+
+    private val EVERYTHING = setOf("all", "everything", "sticker", "stickers")
     private val OTHER_NAMES = mapOf(
-        "person" to "People",
-        "gif" to "Animated",
-        "gifs" to "Animated",
-        "sounds" to "Sound",
-        "audio" to "Sound",
-        "audios" to "Sound",
-        "voice" to "Sound",
+        "person" to "${GROUP}People",
+        "gif" to ANIMATED,
+        "gifs" to ANIMATED,
+        "sounds" to SOUND,
+        "audio" to SOUND,
+        "audios" to SOUND,
+        "voice" to SOUND,
     )
 
+    private val GROUP_ORDER = listOf("People", "Kids", "Characters", "Animals", "Food", "Emoji", "Words", "Things")
+
+    /** What each group is called in English, which works as a way in whatever language the app speaks. */
+    val ENGLISH: Map<String, String> = mapOf(
+        ALL to "All",
+        SAVED to "Saved",
+        ANIMATED to "Animated",
+        SOUND to "Sound",
+        PACKS to "WhatsApp packs",
+        ADDED to "Other folders",
+        TAGGED to "Tagged",
+        NO_TEXT to "No text",
+    ) + GROUP_ORDER.associateBy { GROUP + it }
+
     /**
-     * Lets a selected word open a whole group instead of searching for it: "all", a group's name
-     * ("animals", or just "animal"), or a named person. Null means it's an ordinary search.
+     * Lets a selected word open a whole group instead of searching for it: "all", a group's name in
+     * the user's language or in English ("animals", or just "animal"), or a named person. Null means
+     * it's an ordinary search.
      */
     fun forWord(word: String, chips: List<Chip>): Chip? {
         val w = Search.normalize(word)
         if (w.isEmpty()) return null
         if (w in EVERYTHING) return chips.firstOrNull { it.id == ALL }
         return chips.firstOrNull { c ->
-            val label = Search.normalize(c.label)
-            c.id != ALL && (label == w || label == w + "s" || OTHER_NAMES[w] == c.label)
+            val names = listOfNotNull(c.label, ENGLISH[c.id]).map(Search::normalize)
+            names.any { it == w || (c.id != ALL && it == w + "s") } || OTHER_NAMES[w] == c.id
         }
     }
 
-    private val GROUP_ORDER = listOf("People", "Kids", "Characters", "Animals", "Food", "Emoji", "Words", "Things")
-
-    /** Named people first (that's what people look for), then the automatic groups that have anything in them. */
-    fun build(all: List<Sticker>, people: List<Person>, extras: Boolean): List<Chip> {
+    /**
+     * Named people first (that's what people look for), then the automatic groups that have anything
+     * in them. [name] turns a group's id into what it is called on screen.
+     */
+    fun build(all: List<Sticker>, people: List<Person>, extras: Boolean, name: (String) -> String = { ENGLISH.getValue(it) }): List<Chip> {
         val out = ArrayList<Chip>()
-        out.add(Chip(ALL, "All") { true })
+        fun add(id: String, matches: (Sticker) -> Boolean) = out.add(Chip(id, name(id), matches))
+        add(ALL) { true }
         // Only worth a chip while it would narrow the list.
-        if (all.any { it.saved } && !all.all { it.saved }) out.add(Chip("saved", "Saved") { it.saved })
-        for (name in people.map { it.name }.filter { it.isNotBlank() }.distinct().sorted()) {
-            val words = Search.words(name).toSet()
-            out.add(Chip("person:$name", name) { s -> Search.words(s.people).any { it in words } })
+        if (all.any { it.saved } && !all.all { it.saved }) add(SAVED) { it.saved }
+        for (person in people.map { it.name }.filter { it.isNotBlank() }.distinct().sorted()) {
+            val words = Search.words(person).toSet()
+            out.add(Chip("person:$person", person) { s -> Search.words(s.people).any { it in words } })
         }
         for (g in GROUP_ORDER) {
             // A detected face is better evidence of a person than the picture model's opinion.
             val test: (Sticker) -> Boolean =
                 if (g == "People") { s -> s.group == g || s.personIds.isNotEmpty() } else { s -> s.group == g }
-            if (all.any(test)) out.add(Chip("group:$g", g, test))
+            if (all.any(test)) add(GROUP + g, test)
         }
-        if (all.any { it.animated }) out.add(Chip("animated", "Animated") { it.animated })
+        if (all.any { it.animated }) add(ANIMATED) { it.animated }
         // WhatsApp's sound stickers: they play a sound in the chat when tapped.
-        if (all.any { it.hasSound }) out.add(Chip(SOUND, "Sound") { it.hasSound })
-        if (all.any { it.source == Sticker.PACKS }) out.add(Chip("packs", "WhatsApp packs") { it.source == Sticker.PACKS })
-        if (all.any { it.source == Sticker.ADDED }) out.add(Chip("added", "Other folders") { it.source == Sticker.ADDED })
+        if (all.any { it.hasSound }) add(SOUND) { it.hasSound }
+        if (all.any { it.source == Sticker.PACKS }) add(PACKS) { it.source == Sticker.PACKS }
+        if (all.any { it.source == Sticker.ADDED }) add(ADDED) { it.source == Sticker.ADDED }
         if (extras) {
-            out.add(Chip("tagged", "Tagged") { it.tags.isNotBlank() })
-            out.add(Chip("notext", "No text") { it.indexed && it.text.isBlank() })
+            add(TAGGED) { it.tags.isNotBlank() }
+            add(NO_TEXT) { it.indexed && it.text.isBlank() }
         }
         return out
     }

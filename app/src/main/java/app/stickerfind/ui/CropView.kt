@@ -14,6 +14,7 @@ import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
+import app.stickerfind.R
 import app.stickerfind.sound.StickerArt
 import kotlin.math.max
 import kotlin.math.min
@@ -65,7 +66,7 @@ class CropView(ctx: Context) : View(ctx) {
     init {
         setLayerType(LAYER_TYPE_SOFTWARE, null) // the outline's shadow needs it
         isFocusable = true
-        contentDescription = "Photo framing. Drag to move, pinch to zoom, double-tap to start over."
+        contentDescription = ctx.getString(R.string.crop_say)
     }
 
     private val units get() = width / StickerArt.SIDE.toFloat()
@@ -215,9 +216,9 @@ class CropView(ctx: Context) : View(ctx) {
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(info)
         if (bitmap == null || shape == StickerArt.Shape.WHOLE) return
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(ZOOM_IN, "Zoom in"))
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(ZOOM_OUT, "Zoom out"))
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(RESET, "Start over"))
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(ZOOM_IN, context.getString(R.string.crop_in)))
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(ZOOM_OUT, context.getString(R.string.crop_out)))
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(RESET, context.getString(R.string.crop_reset)))
     }
 
     override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean {

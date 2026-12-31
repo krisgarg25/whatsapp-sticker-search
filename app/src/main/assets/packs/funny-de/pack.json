@@ -1,0 +1,106 @@
+{
+ "id": "funny-de",
+ "name": "Lustige Tiere",
+ "stickers": [
+  {
+   "file": "aayein",
+   "name": "Was?!",
+   "emoji": [
+    "😳",
+    "🤨"
+   ],
+   "about": "Was?!",
+   "ms": 1463
+  },
+  {
+   "file": "nahiii",
+   "name": "Neeein!",
+   "emoji": [
+    "🙀",
+    "😫"
+   ],
+   "about": "Neeein!",
+   "ms": 1497
+  },
+  {
+   "file": "main-chala",
+   "name": "Ich bin dann mal weg",
+   "emoji": [
+    "🐧",
+    "🚶"
+   ],
+   "about": "Ich bin dann mal weg",
+   "ms": 4512
+  },
+  {
+   "file": "kaun-hai-tu",
+   "name": "Wer bist du?",
+   "emoji": [
+    "🐐",
+    "🤔"
+   ],
+   "about": "Wer bist du?",
+   "ms": 2438
+  },
+  {
+   "file": "phir-se-bol",
+   "name": "Sag das noch mal",
+   "emoji": [
+    "🦉",
+    "😑"
+   ],
+   "about": "Sag das noch mal",
+   "ms": 967
+  },
+  {
+   "file": "mujhe-kya",
+   "name": "Na und?",
+   "emoji": [
+    "🐪",
+    "🤷"
+   ],
+   "about": "Na und?",
+   "ms": 2106
+  },
+  {
+   "file": "monday",
+   "name": "Montag?!",
+   "emoji": [
+    "😾",
+    "📆"
+   ],
+   "about": "Montag?!",
+   "ms": 3400
+  },
+  {
+   "file": "neend",
+   "name": "Noch 5 Minuten",
+   "emoji": [
+    "😴",
+    "⏰"
+   ],
+   "about": "Noch 5 Minuten",
+   "ms": 3995
+  },
+  {
+   "file": "jaan-hai-tu",
+   "name": "Hab dich lieb",
+   "emoji": [
+    "❤️",
+    "🦭"
+   ],
+   "about": "Hab dich lieb",
+   "ms": 2092
+  },
+  {
+   "file": "uth-jaa",
+   "name": "Aufstehen!",
+   "emoji": [
+    "🐓",
+    "⏰"
+   ],
+   "about": "Aufstehen!",
+   "ms": 3000
+  }
+ ]
+}

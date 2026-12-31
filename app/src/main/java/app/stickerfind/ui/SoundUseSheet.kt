@@ -17,6 +17,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import app.stickerfind.Prefs
 import app.stickerfind.R
 import app.stickerfind.Thumbs
 import app.stickerfind.data.Made
@@ -47,12 +48,13 @@ object SoundUseSheet {
     private val io = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
 
-    fun show(activity: Activity, made: Made, playNow: Boolean, toWhatsApp: AddToWhatsApp) {
+    fun show(activity: Activity, made: Made, playNow: Boolean, toWhatsApp: AddToWhatsApp, onEdit: (Made) -> Unit) {
         val ctx = activity
         val dp = { v: Int -> Ui.dp(ctx, v) }
         val dim = Ui.color(ctx, com.google.android.material.R.attr.colorOnSurfaceVariant)
         val sheet = BottomSheetDialog(ctx)
         val column = LinearLayout(ctx).apply {
+            Ui.readsLikeTheApp(this)
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), 0, dp(20), dp(20))
         }
@@ -74,7 +76,7 @@ object SoundUseSheet {
         head.addView(tile, LinearLayout.LayoutParams(dp(120), dp(120)))
         val info = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         val title = TextView(ctx).apply {
-            text = made.label
+            text = made.title(ctx)
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
             maxLines = 2
         }
@@ -223,6 +225,10 @@ object SoundUseSheet {
             column.addView(r, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         }
         column.addView(View(ctx), LinearLayout.LayoutParams(MATCH_PARENT, dp(12)))
+        row(R.drawable.ic_edit, R.string.use_edit, R.string.use_edit_detail) {
+            sheet.dismiss()
+            onEdit(made)
+        }
         row(R.drawable.ic_save_alt, R.string.use_maker, R.string.use_maker_detail) { saveForMaker(activity, made) }
         row(R.drawable.ic_movie, R.string.use_share_video, R.string.use_share_video_detail) {
             share(activity, made, video = true)
@@ -230,7 +236,7 @@ object SoundUseSheet {
         row(R.drawable.ic_music_note, R.string.use_share_sound, R.string.use_share_sound_detail) {
             share(activity, made, video = false)
         }
-        row(R.drawable.ic_edit, R.string.use_rename, null) {
+        row(R.drawable.ic_text, R.string.use_rename, null) {
             val (box, input) = Ui.textField(ctx, R.string.maker_name_hint, made.name)
             MaterialAlertDialogBuilder(ctx)
                 .setTitle(R.string.use_rename)
@@ -246,7 +252,7 @@ object SoundUseSheet {
         }
         row(R.drawable.ic_delete, R.string.use_delete, null) {
             MaterialAlertDialogBuilder(ctx)
-                .setTitle(ctx.getString(R.string.use_delete_title, made.label))
+                .setTitle(ctx.getString(R.string.use_delete_title, made.title(ctx)))
                 .setMessage(R.string.use_delete_body)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.use_delete) { _, _ ->
@@ -404,7 +410,7 @@ object SoundUseSheet {
                     return@post
                 }
                 MadeRepo.markUsed(made.id)
-                activity.startActivity(SoundExport.shareIntent(activity, file, if (video) "video/mp4" else "audio/mp4", made.label))
+                activity.startActivity(SoundExport.shareIntent(activity, file, if (video) "video/mp4" else "audio/mp4", made.title(activity), if (video && Prefs.videoCredit(ctx)) activity.getString(R.string.use_video_credit, Links.address("video")) else null))
             }
         }
     }

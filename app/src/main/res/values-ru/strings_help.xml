@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">Подробнее: %1$s</string>
+    <string name="help_done">Понятно</string>
+    <string name="help_try">Попробовать</string>
+    <string name="help_button_title">Круглая кнопка</string>
+    <string name="help_button_line">Висит над клавиатурой в WhatsApp.</string>
+    <string-array name="help_button_steps">
+        <item>Нажмите круглую кнопку в любом чате.</item>
+        <item>Напечатайте, что ищете, на своей клавиатуре.</item>
+        <item>Нажмите на стикер. Отправлено.</item>
+    </string-array>
+    <string name="help_button_tip">Мешает? Перетащите куда угодно. Размер меняется в настройках.</string>
+    <string name="help_hold_title">Много и быстро</string>
+    <string name="help_hold_line">Стикеры на месте клавиатуры, весь чат на виду.</string>
+    <string-array name="help_hold_steps">
+        <item>Удерживайте круглую кнопку.</item>
+        <item>Нажимайте стикеры один за другим.</item>
+        <item>Нажмите “Назад к клавиатуре”, чтобы снова печатать.</item>
+    </string-array>
+    <string name="help_hold_tip">Без кнопки: переключитесь на клавиатуру Sticker Search клавишей с глобусом.</string>
+    <string name="help_select_title">Превратите слово в стикер</string>
+    <string name="help_select_line">С любой клавиатурой, прямо там, где печатаете.</string>
+    <string-array name="help_select_steps">
+        <item>Напечатайте слово в чате и выделите его.</item>
+        <item>Нажмите “Найти стикер”. Может быть под ⋮.</item>
+        <item>Выберите стикер. Он встанет на место слова.</item>
+    </string-array>
+    <string name="help_select_tip">“все”, “животные”, “gifs” или имя друга открывают всю группу.</string>
+    <string name="help_tile_title">Из быстрых настроек</string>
+    <string name="help_tile_line">Стикеры под рукой в любом приложении.</string>
+    <string-array name="help_tile_steps">
+        <item>Один раз добавьте кнопку “Стикеры” в настройках.</item>
+        <item>Проведите вниз от верхнего края экрана и нажмите её.</item>
+        <item>Выберите стикер, затем чат.</item>
+    </string-array>
+    <string name="help_search_title">Ищите так, как говорите</string>
+    <string name="help_search_line">Не нужно помнить, откуда взялся стикер.</string>
+    <string-array name="help_search_steps">
+        <item>По словам на нём: “доброе утро”.</item>
+        <item>По картинке: “кот плачет”.</item>
+        <item>По тому, кто на нём: имя друга.</item>
+    </string-array>
+    <string name="help_search_tip">Ищите на своём языке. Что изображено на стикере, приложение угадывает, поэтому если первое слово не сработало, попробуйте другое.</string>
+    <string name="help_people_title">Кто на ваших стикерах</string>
+    <string name="help_people_line">Приложение группирует стикеры по лицам, всё на телефоне.</string>
+    <string-array name="help_people_steps">
+        <item>Нажмите на лицо, чтобы увидеть только его стикеры.</item>
+        <item>Удерживайте лицо, чтобы дать ему имя.</item>
+        <item>С этого момента имя находит их все.</item>
+    </string-array>
+    <string name="help_people_tip">Один человек дважды? Дайте обоим одно имя, и они станут одним.</string>
+    <string name="help_groups_title">Группы, которые собираются сами</string>
+    <string name="help_groups_line">Новые стикеры сразу попадают куда нужно.</string>
+    <string-array name="help_groups_steps">
+        <item>Нажмите «Животные», «Еда», «Надписи» или другую группу.</item>
+        <item>Печатайте, чтобы искать внутри неё.</item>
+        <item>Нажмите ещё раз, чтобы увидеть всё.</item>
+    </string-array>
+    <string name="help_groups_tip">“Анимация” двигается, “Звук” говорит, а “Сохранённые” хранит для вас WhatsApp.</string>
+    <string name="help_tag_title">Ваши собственные слова</string>
+    <string name="help_tag_line">Дайте стикеру метку, как сами его называете.</string>
+    <string-array name="help_tag_steps">
+        <item>Нажмите на стикер и напишите метку, например “понедельник”.</item>
+        <item>Для нескольких сразу удерживайте один, выберите другие и нажмите «Метка».</item>
+        <item>Ищите своё слово когда угодно.</item>
+    </string-array>
+    <string name="help_many_title">До десяти сразу</string>
+    <string name="help_many_line">Выберите здесь, отправьте разом.</string>
+    <string-array name="help_many_steps">
+        <item>Удерживайте стикер, затем нажмите на другие.</item>
+        <item>Нажмите «Отправить» и откройте чат.</item>
+        <item>Нажмите “Отправить стикеры сюда”.</item>
+    </string-array>
+    <string name="help_pack_title">Ваш собственный набор WhatsApp</string>
+    <string name="help_pack_line">Любимые стикеры в панели WhatsApp.</string>
+    <string-array name="help_pack_steps">
+        <item>Удерживайте стикер, затем нажмите ещё хотя бы на два.</item>
+        <item>Нажмите «Набор» и дайте название.</item>
+        <item>Он появится в WhatsApp рядом с другими наборами.</item>
+    </string-array>
+    <string name="help_pack_tip">Сначала нажмите на лицо, и можно сделать набор только с этим другом.</string>
+    <string name="help_sound_title">Говорящие стикеры</string>
+    <string name="help_sound_line">Картинка плюс ваш голос или любой звук.</string>
+    <string-array name="help_sound_steps">
+        <item>Возьмите фото или один из своих стикеров.</item>
+        <item>Запишите, напечатайте слова или возьмите песню или видео.</item>
+        <item>Нажмите “Добавить в WhatsApp”. Получатель нажимает и слышит.</item>
+    </string-array>
+    <string name="help_sound_tip">Когда сделаете ещё, нажмите “Обновить в WhatsApp”, чтобы добавить новые.</string>
+    <string name="help_fit_title">Движущиеся продолжают двигаться</string>
+    <string name="help_fit_line">WhatsApp замораживает стикеры не того размера.</string>
+    <string-array name="help_fit_steps">
+        <item>Он проигрывает только стикеры 512 × 512 меньше 500 КБ.</item>
+        <item>Приложение подгоняет ваши прямо перед отправкой.</item>
+        <item>Оригиналы никогда не меняются.</item>
+    </string-array>
+    <string name="guide_send">Отправить в WhatsApp</string>
+    <string name="guide_find">Найти нужный</string>
+    <string name="guide_more">И ещё много всего</string>
+    <string name="guide_trouble">Что-то не так?</string>
+    <string name="guide_watch">Нажмите на карточку, чтобы посмотреть</string>
+    <string name="guide_pick_button">Нажать</string>
+    <string name="guide_pick_hold">Удерживать</string>
+    <string name="guide_pick_select">Выделить слово</string>
+    <string name="trouble_button">Нет круглой кнопки в WhatsApp</string>
+    <string name="trouble_button_body">Ей нужен помощник, и видна она при открытой клавиатуре.</string>
+    <string name="trouble_grey">Переключатель помощника серый</string>
+    <string name="trouble_grey_body">На некоторых телефонах Android его блокирует. Вот как разрешить.</string>
+    <string name="trouble_frozen">Анимированные стикеры приходят застывшими</string>
+    <string name="trouble_frozen_body">Посмотрите, как приложение подгоняет их под правила WhatsApp.</string>
+    <string name="trouble_missing">Не хватает некоторых стикеров</string>
+    <string name="trouble_missing_body">Добавьте в настройках другие папки WhatsApp или свои.</string>
+</resources>

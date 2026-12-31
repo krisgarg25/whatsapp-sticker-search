@@ -36,6 +36,8 @@ import app.stickerfind.StickerTile
 import app.stickerfind.ads.Ads
 import app.stickerfind.ads.DayOff
 import app.stickerfind.ads.VideoAd
+import app.stickerfind.update.Notices
+import app.stickerfind.update.Updates
 import app.stickerfind.bubble.BubbleService
 import app.stickerfind.data.Repo
 import app.stickerfind.data.Sticker
@@ -111,6 +113,13 @@ class SettingsActivity : AppCompatActivity() {
 
     private val repoListener: () -> Unit = { if (!isDestroyed) build() }
 
+    private val updateFlow = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { Updates.answered(it.resultCode) }
+
+    private val askNotices = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        Notices.answered(this, granted)
+        build()
+    }
+
     private val toWhatsApp = AddToWhatsApp(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -148,6 +157,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         root.addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         setContentView(root)
+        Ui.readsLikeTheApp(window.decorView)
         WindowInsetsControllerCompat(window, root).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
@@ -163,10 +173,12 @@ class SettingsActivity : AppCompatActivity() {
         super.onStart()
         // Counts on this screen change as folders are read.
         Repo.addListener(repoListener)
+        Updates.addListener(repoListener)
     }
 
     override fun onStop() {
         Repo.removeListener(repoListener)
+        Updates.removeListener(repoListener)
         super.onStop()
     }
 
@@ -174,6 +186,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onResume()
         // The keyboard and the helper are switched on in Android's own settings; show what's true now.
         build()
+        Updates.check(this)
         // The helper reports in a moment after this screen comes back.
         scroll.postDelayed({ if (!isDestroyed) build() }, 700)
     }
@@ -195,37 +208,42 @@ class SettingsActivity : AppCompatActivity() {
         column.addView(sendingCard(keyboard, helper), LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(16) })
 
         section(
-            R.drawable.ic_send, Topic.BUTTON, "Sending",
+            R.drawable.ic_language, null, R.string.set_app,
+            row(getString(R.string.set_language), languageNow()) { Languages.ask(this) },
+            updateRow(),
+            notifyRow(),
+        )
+
+        section(
+            R.drawable.ic_send, Topic.BUTTON, R.string.set_sending,
             row(
-                "Sticker keyboard",
-                if (keyboard) "You never type on it. It is how Android lets a sticker into a chat." else "Needed to put a sticker straight into a chat. You never type on it.",
+                getString(R.string.set_keyboard),
+                getString(if (keyboard) R.string.set_keyboard_on else R.string.set_keyboard_off),
                 good = keyboard,
             ) { Setup.openKeyboardSettings(this) },
             row(
-                "Helper",
-                if (helper) "Delivers the sticker you pick, and can show the round button." else "Needed to send for you. Open Accessibility, then “Installed apps”, then “Sticker Search button”.",
+                getString(R.string.set_helper),
+                getString(if (helper) R.string.set_helper_on else R.string.set_helper_off),
                 good = helper,
             ) { Setup.openHelperSettings(this) },
-            if (helper) null else row("Helper switch greyed out?", "Android blocks it for some installs. Tap the greyed-out switch once first, then see how to allow it.") { Setup.explainRestricted(this) },
-            switchRow(
-                "Keep stickers open after sending",
-                "Send as many as you like, then tap the message box to type again. Turn off to go back to your keyboard after each one.",
-                Prefs.stayOpen(this),
-            ) { Prefs.setStayOpen(this, it) },
+            if (helper) null else row(getString(R.string.set_grey), getString(R.string.set_grey_body)) { Setup.explainRestricted(this) },
+            switchRow(R.string.set_stay, getString(R.string.set_stay_body), Prefs.stayOpen(this)) { Prefs.setStayOpen(this, it) },
         )
 
         val sizes = listOf(Prefs.SMALL, Prefs.MEDIUM, Prefs.LARGE)
-        val sizeLabels = listOf("Small", "Medium", "Large")
+        val sizeLabels = listOf(getString(R.string.size_small), getString(R.string.size_medium), getString(R.string.size_large))
         val bubble = Prefs.bubbleOn(this)
         section(
-            R.drawable.ic_sticker, Topic.HOLD, "Ways to open your stickers",
+            R.drawable.ic_sticker, Topic.HOLD, R.string.set_ways,
             switchRow(
-                "Round button above the keyboard",
-                when {
-                    !helper -> "Needs the helper to be on."
-                    bubble -> "Shows in WhatsApp whenever the keyboard is up. Tap it for your stickers."
-                    else -> "Hidden. The helper still sends what you pick; open your stickers one of the other ways."
-                },
+                R.string.set_button,
+                getString(
+                    when {
+                        !helper -> R.string.set_button_needs
+                        bubble -> R.string.set_button_on
+                        else -> R.string.set_button_off
+                    },
+                ),
                 bubble,
                 enabled = helper,
                 rebuild = true,
@@ -234,116 +252,83 @@ class SettingsActivity : AppCompatActivity() {
                 BubbleService.refresh()
             },
             choiceRow(
-                "A tap on it opens",
+                R.string.set_tap,
                 listOf(Prefs.BUBBLE_SEARCH, Prefs.BUBBLE_STICKERS),
-                listOf("Search", "All stickers"),
-                listOf(
-                    "The search sheet, typed with your own keyboard.",
-                    "Your stickers in the keyboard's place, with the chat in full view.",
-                ),
+                listOf(getString(R.string.set_tap_search), getString(R.string.set_tap_all)),
+                listOf(getString(R.string.set_tap_search_note), getString(R.string.set_tap_all_note)),
                 Prefs.bubbleOpens(this),
                 enabled = helper && bubble,
             ) { Prefs.setBubbleOpens(this, it) },
-            choiceRow("Button size", sizes, sizeLabels, null, Prefs.bubbleSize(this), enabled = helper && bubble) {
+            choiceRow(R.string.set_button_size, sizes, sizeLabels, null, Prefs.bubbleSize(this), enabled = helper && bubble) {
                 Prefs.setBubbleSize(this, it)
                 BubbleService.refresh()
             },
-            row("Move the button back", "You can drag it anywhere. This returns it to where it started.", enabled = helper && bubble) {
+            row(getString(R.string.set_button_back), getString(R.string.set_button_back_body), enabled = helper && bubble) {
                 Prefs.setBubblePosition(this, -1, -1)
                 BubbleService.refresh()
-                Toast.makeText(this, "Button moved back", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.set_button_moved, Toast.LENGTH_SHORT).show()
             },
-            switchRow(
-                "“Find sticker” when you select text",
-                "Type a word in any chat, select it, and choose Find sticker (it may be under ⋮). Works with any keyboard.",
-                entryOn(FROM_SELECTION),
-            ) { setEntry(FROM_SELECTION, it) },
-            switchRow(
-                "Sticker Search in the Share menu",
-                "For apps whose text-selection menu doesn't offer Find sticker.",
-                entryOn(FROM_SHARE),
-            ) { setEntry(FROM_SHARE, it) },
-            row(
-                "Button in Quick Settings",
-                "Swipe down from the top of the screen and tap “Stickers”, in any app. Needs no permission.",
-            ) { addTile() },
-            row("How to use the app", "Every feature as a short demo, and a box to try it in.") { startActivity(Intent(this, GuideActivity::class.java)) },
+            switchRow(R.string.set_select, getString(R.string.set_select_body), entryOn(FROM_SELECTION)) { setEntry(FROM_SELECTION, it) },
+            switchRow(R.string.set_share_menu, getString(R.string.set_share_menu_body), entryOn(FROM_SHARE)) { setEntry(FROM_SHARE, it) },
+            row(getString(R.string.set_tile), getString(R.string.set_tile_body)) { addTile() },
+            row(getString(R.string.set_guide), getString(R.string.set_guide_body)) { startActivity(Intent(this, GuideActivity::class.java)) },
         )
 
         section(
-            R.drawable.ic_search, Topic.SEARCH, "Sticker sheet",
+            R.drawable.ic_search, Topic.SEARCH, R.string.set_sheet,
             choiceRow(
-                "Opens",
+                R.string.set_opens,
                 listOf(Prefs.OPEN_TYPING, Prefs.OPEN_BROWSING),
-                listOf("Ready to type", "Ready to browse"),
-                listOf(
-                    "Your keyboard stays up while you search, and is still up in the chat after you send.",
-                    "Taller, with the keyboard down until you tap the search box. It stays down after you send.",
-                ),
+                listOf(getString(R.string.set_opens_type), getString(R.string.set_opens_browse)),
+                listOf(getString(R.string.set_opens_type_note), getString(R.string.set_opens_browse_note)),
                 Prefs.sheetOpens(this),
             ) { Prefs.setSheetOpens(this, it) },
-            choiceRow("Sticker size", sizes, sizeLabels, listOf("More on screen at once.", "", "Easier to see and tap."), Prefs.sheetSize(this)) {
-                Prefs.setSheetSize(this, it)
-            },
-            switchRow(
-                "Show people's faces",
-                "A row of the people found in your stickers. Tap a face to see only theirs.",
-                Prefs.facesInSheet(this),
-            ) { Prefs.setFacesInSheet(this, it) },
-            switchRow(
-                "Play animations while browsing",
-                "Turn off to save battery; stickers still move once sent.",
-                Prefs.playInLists(this),
-            ) { Prefs.setPlayInLists(this, it) },
+            choiceRow(
+                R.string.set_size,
+                sizes,
+                sizeLabels,
+                listOf(getString(R.string.set_size_small_note), "", getString(R.string.set_size_large_note)),
+                Prefs.sheetSize(this),
+            ) { Prefs.setSheetSize(this, it) },
+            switchRow(R.string.set_faces, getString(R.string.set_faces_body), Prefs.facesInSheet(this)) { Prefs.setFacesInSheet(this, it) },
+            switchRow(R.string.set_play, getString(R.string.set_play_body), Prefs.playInLists(this)) { Prefs.setPlayInLists(this, it) },
         )
 
-        val forms = listOf(Prefs.AS_STICKER, Prefs.AS_GIF, Prefs.AS_WEBP)
-        val formLabels = listOf("WhatsApp sticker", "GIF", "Plain animated image")
-        val formNotes = listOf(
-            "Goes in directly, with a see-through background.",
-            "WhatsApp shows a preview first, and the background turns solid.",
-            "For chat apps that take neither of the others.",
-        )
         val fit = Prefs.fit(this)
         val asSticker = Prefs.animatedAs(this) == Prefs.AS_STICKER
         val prepared = Outbox.fittedBytes(this)
         section(
-            R.drawable.ic_play, Topic.FIT, "Animated stickers",
-            choiceRow("Send as", forms, formLabels, formNotes, Prefs.animatedAs(this)) { Prefs.setAnimatedAs(this, it) },
-            switchRow(
-                "Fit stickers to WhatsApp's rules",
-                "WhatsApp only plays a sticker from another app if it is exactly 512 × 512 and under 500 KB. " +
-                    "Many of yours aren't, and arrive frozen or get refused. This fixes them before sending; your originals aren't touched.",
-                fit,
-                rebuild = true,
-            ) { Prefs.setFit(this, it) },
+            R.drawable.ic_play, Topic.FIT, R.string.set_moving,
             choiceRow(
-                "Small stickers",
+                R.string.set_send_as,
+                listOf(Prefs.AS_STICKER, Prefs.AS_GIF, Prefs.AS_WEBP),
+                listOf(getString(R.string.set_as_sticker), getString(R.string.set_as_gif), getString(R.string.set_as_image)),
+                listOf(getString(R.string.set_as_sticker_note), getString(R.string.set_as_gif_note), getString(R.string.set_as_image_note)),
+                Prefs.animatedAs(this),
+            ) { Prefs.setAnimatedAs(this, it) },
+            switchRow(R.string.set_fit, getString(R.string.set_fit_body), fit, rebuild = true) { Prefs.setFit(this, it) },
+            choiceRow(
+                R.string.set_little,
                 listOf("enlarge", "exact"),
-                listOf("Enlarge to full size", "Keep exact pixels"),
-                listOf("Looks the same size in the chat as it always did.", "No quality lost, but it shows up smaller in the chat."),
+                listOf(getString(R.string.set_little_enlarge), getString(R.string.set_little_exact)),
+                listOf(getString(R.string.set_little_enlarge_note), getString(R.string.set_little_exact_note)),
                 if (Prefs.enlargeSmall(this)) "enlarge" else "exact",
                 enabled = fit && asSticker,
             ) { Prefs.setEnlargeSmall(this, it == "enlarge") },
-            switchRow(
-                "Get stickers ready in the background",
-                "So the first send of each one isn't slow.",
-                Prefs.prepareAhead(this),
-                enabled = fit,
-            ) { Prefs.setPrepareAhead(this, it) },
+            switchRow(R.string.set_ahead, getString(R.string.set_ahead_body), Prefs.prepareAhead(this), enabled = fit) { Prefs.setPrepareAhead(this, it) },
             row(
-                if (preparing) "Getting stickers ready…" else "Get all stickers ready now",
-                prepareNote ?: "Fits every sticker that needs it, so none is slow the first time.",
+                getString(if (preparing) R.string.set_ready_working else R.string.set_ready_now),
+                prepareNote ?: getString(R.string.set_ready_now_body),
                 enabled = fit && !preparing,
                 summaryInto = { prepareSummary = it },
             ) { prepareAll() },
             if (prepared == 0L || preparing) {
                 null
             } else {
-                row("Clear prepared stickers", "Using ${megabytes(prepared)}. They are made again when needed.") {
+                row(getString(R.string.set_clear), getString(R.string.set_clear_body, megabytes(prepared))) {
                     Outbox.clearFitted(this)
                     prepareNote = null
-                    Toast.makeText(this, "Prepared stickers cleared", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.set_cleared, Toast.LENGTH_SHORT).show()
                     build()
                 }
             },
@@ -358,24 +343,25 @@ class SettingsActivity : AppCompatActivity() {
         val kept = everything.count { it.source == Sticker.KEPT }
         val packsOn = Prefs.packsUri(this) != null
         val savedOn = Prefs.savedUri(this) != null
+        val add = getString(R.string.more_add)
         section(
-            R.drawable.ic_folder, Topic.GROUPS, "Your stickers",
+            R.drawable.ic_folder, Topic.GROUPS, R.string.set_library,
             row(
-                "Stickers from your chats",
-                if (folder) "$chats stickers you've sent or received. Tap to choose a different folder." else "Not chosen yet. Tap to choose the “WhatsApp Stickers” folder.",
+                getString(R.string.set_chats),
+                if (folder) count(R.plurals.set_chats_on, chats) else getString(R.string.set_chats_off),
                 good = folder,
-                offLabel = "Choose",
+                offLabel = getString(R.string.set_choose),
             ) { pickFolder.launch(whatsAppFolder(this, "Media/WhatsApp Stickers")) },
             row(
-                "WhatsApp's own packs",
+                getString(R.string.set_packs),
                 when {
-                    !packsOn -> "Stickers from packs you added in WhatsApp's sticker shop. Tap, then choose “WhatsApp Backup Excluded Stickers”."
-                    packs == 0 && running -> "Reading them now…"
-                    else -> "$packs stickers. Tap to stop showing them."
+                    !packsOn -> getString(R.string.set_packs_off)
+                    packs == 0 && running -> getString(R.string.set_reading_them)
+                    else -> count(R.plurals.set_folder_on, packs)
                 },
                 enabled = folder,
                 good = packsOn,
-                offLabel = "Add",
+                offLabel = add,
             ) {
                 if (!packsOn) {
                     pickPacks.launch(whatsAppFolder(this, "Media/WhatsApp Backup Excluded Stickers"))
@@ -387,16 +373,16 @@ class SettingsActivity : AppCompatActivity() {
                 }
             },
             row(
-                "Know which ones WhatsApp has saved",
+                getString(R.string.set_saved),
                 when {
-                    !savedOn -> "Your favourites, recent ones and ones you made. WhatsApp keeps that list to itself, but its backup folder names them. Tap, then choose “Backups”, then “Stickers”."
-                    saved == 0 && running -> "Checking now…"
-                    else -> "$saved of your stickers are saved in WhatsApp. They get a “Saved” group, and stay here even if their chat is deleted" +
-                        (if (kept > 0) " ($kept so far)" else "") + ". Tap to stop checking."
+                    !savedOn -> getString(R.string.set_saved_off)
+                    saved == 0 && running -> getString(R.string.set_checking)
+                    kept > 0 -> getString(R.string.set_saved_kept, saved, kept)
+                    else -> getString(R.string.set_saved_on, saved)
                 },
                 enabled = folder,
                 good = savedOn,
-                offLabel = "Add",
+                offLabel = add,
             ) {
                 if (!savedOn) {
                     pickSaved.launch(whatsAppFolder(this, "Backups/Stickers"))
@@ -411,10 +397,10 @@ class SettingsActivity : AppCompatActivity() {
             // Two WhatsApps, two sticker folders: the first row has the one, this offers the other.
             if (folder && WhatsApp.installed(this).size > 1 && Prefs.moreFolders(this).none { Folders.place(it).contains(WhatsApp.BUSINESS) }) {
                 row(
-                    "WhatsApp Business stickers",
-                    "The ones from your business chats. Tap, then choose “WhatsApp Business Stickers”.",
+                    getString(R.string.set_business),
+                    getString(R.string.set_business_body),
                     good = false,
-                    offLabel = "Add",
+                    offLabel = add,
                 ) { pickMore.launch(whatsAppFolder(this, "Media/WhatsApp Stickers", business = true)) }
             } else {
                 null
@@ -422,31 +408,24 @@ class SettingsActivity : AppCompatActivity() {
             *Prefs.moreFolders(this).map { uri ->
                 val prefix = uri.toString()
                 val n = everything.count { it.source == Sticker.ADDED && it.uri.startsWith(prefix) }
-                row(Folders.name(uri), if (n == 0 && running) "Reading it now…" else "$n stickers. Tap to stop showing them.", good = true) { dropFolder(uri) }
+                row(Folders.name(uri), if (n == 0 && running) getString(R.string.set_reading_them) else count(R.plurals.set_folder_on, n), good = true) { dropFolder(uri) }
             }.toTypedArray(),
             row(
-                "Add another folder",
-                "Stickers from other apps, downloads or ones you made: WebP, PNG, JPEG or GIF.",
+                getString(R.string.set_folder_add),
+                getString(R.string.set_folder_add_body),
                 enabled = folder,
                 good = false,
-                offLabel = "Add",
+                offLabel = add,
             ) {
                 // Otherwise Android starts where the last folder was picked, which is WhatsApp's.
                 pickMore.launch(DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Pictures"))
             },
-            if (savedOn) {
-                row(
-                    "A favourite isn't showing?",
-                    "WhatsApp doesn't let other apps read a favourite that has never been in a chat. Send it once, to yourself for instance, and it stays here from then on.",
-                )
-            } else {
-                null
-            },
+            if (savedOn) row(getString(R.string.set_missing), getString(R.string.set_missing_body)) else null,
             choiceRow(
-                "Show",
+                R.string.set_show,
                 listOf("all", "saved"),
-                listOf("All of them", "Only the ones saved in WhatsApp"),
-                listOf("Everything from the folders above.", "Just your favourites, recent ones and ones you made."),
+                listOf(getString(R.string.set_show_all), getString(R.string.set_show_saved)),
+                listOf(getString(R.string.set_show_all_note), getString(R.string.set_show_saved_note)),
                 if (Prefs.onlySaved(this)) "saved" else "all",
                 enabled = savedOn && saved > 0,
             ) {
@@ -454,20 +433,16 @@ class SettingsActivity : AppCompatActivity() {
                 Repo.rechoose()
             },
             switchRow(
-                "Show copies once",
-                if (Repo.copiesHidden > 0) {
-                    "WhatsApp often saves the same sticker more than once. ${Repo.copiesHidden} copies are tucked away."
-                } else {
-                    "WhatsApp often saves the same sticker more than once."
-                },
+                R.string.set_once,
+                if (Repo.copiesHidden > 0) count(R.plurals.set_once_hidden, Repo.copiesHidden) else getString(R.string.set_once_body),
                 Prefs.showOnce(this),
             ) {
                 Prefs.setShowOnce(this, it)
                 Repo.rechoose()
             },
-            row("Look for new stickers now", if (running) "Reading now…" else "They are picked up by themselves; this checks your folders right away.", enabled = folder && !running) {
+            row(getString(R.string.set_look), getString(if (running) R.string.set_reading_them else R.string.set_look_body), enabled = folder && !running) {
                 Indexer.kick(this, force = true)
-                Toast.makeText(this, "Checking your folders", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.set_look_toast, Toast.LENGTH_SHORT).show()
                 build()
             },
         )
@@ -475,9 +450,9 @@ class SettingsActivity : AppCompatActivity() {
         val own = OwnPacks.all(this)
         if (own.isNotEmpty()) {
             section(
-            R.drawable.ic_library_add, Topic.PACK, "WhatsApp packs you made",
+                R.drawable.ic_library_add, Topic.PACK, R.string.set_own_packs,
                 *own.map { p ->
-                    row(p.name, "${p.stickers.size} stickers, ${megabytes(OwnPacks.bytes(this, p.id))}. Tap to add it to WhatsApp again or delete it.") { packTapped(p) }
+                    row(p.name, resources.getQuantityString(R.plurals.set_own_pack, p.stickers.size, p.stickers.size, megabytes(OwnPacks.bytes(this, p.id)))) { packTapped(p) }
                 }.toTypedArray(),
             )
         }
@@ -485,21 +460,17 @@ class SettingsActivity : AppCompatActivity() {
         val last = Prefs.lastSend(this)
         if (last.isNotBlank()) {
             section(
-            R.drawable.ic_help, null, "If a sticker arrived looking wrong",
-                row("What was sent last", "$last\n\nTap to copy.") {
+                R.drawable.ic_help, null, R.string.set_wrong,
+                // The details stay in English: they are for reporting a problem.
+                row(getString(R.string.set_last), "$last\n\n${getString(R.string.set_last_copy)}") {
                     (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Last send", last))
-                    Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.set_copied, Toast.LENGTH_SHORT).show()
                 },
             )
         }
         section(
-            R.drawable.ic_bolt, null, "Ads",
-            switchRow(
-                "Show ads",
-                "Optional. Now and then among your stickers, under one you open and in the Sounds tab. Never in chats, the sticker keyboard, the search sheet or search results. A video ad only ever plays if you say yes to that one.",
-                Prefs.adsOn(this),
-                rebuild = true,
-            ) { Ads.turn(this, it) },
+            R.drawable.ic_bolt, null, R.string.set_ads,
+            switchRow(R.string.set_ads_show, getString(R.string.set_ads_body), Prefs.adsOn(this), rebuild = true) { Ads.turn(this, it) },
             when {
                 !Prefs.adsOn(this) || !VideoAd.exists(this, VideoAd.For.DAY_OFF) -> null
                 DayOff.now(this) -> row(
@@ -509,7 +480,7 @@ class SettingsActivity : AppCompatActivity() {
                 else -> row(getString(R.string.day_off_title), getString(R.string.day_off_summary)) { AskDayOff.ask(this) { build() } }
             },
             if (Prefs.adsOn(this) && Ads.hasPrivacyForm(this)) {
-                row("Ad privacy choices", "See or change what you agreed to in Google's form.") { Ads.showPrivacyForm(this) }
+                row(getString(R.string.set_ads_privacy), getString(R.string.set_ads_privacy_body)) { Ads.showPrivacyForm(this) }
             } else {
                 null
             },
@@ -518,32 +489,66 @@ class SettingsActivity : AppCompatActivity() {
         SupportCard(this, support, onUse = { Prefs.setStarAsked(this, true) })
         column.addView(support, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(28) })
         section(
-            R.drawable.ic_heart, null, "Tell others, or tell me",
-            row("Share the app", "Send a friend the link.") { Links.share(this) },
-            row("Report a problem", "Or ask for something you miss, on GitHub.") { Links.report(this) },
+            R.drawable.ic_heart, null, R.string.set_tell,
+            row(getString(R.string.set_invite), getString(R.string.set_invite_body)) { Links.share(this) },
+            switchRow(R.string.set_credit, getString(R.string.set_credit_body), Prefs.videoCredit(this)) { Prefs.setVideoCredit(this, it) },
+            row(getString(R.string.set_report), getString(R.string.set_report_body)) { Links.report(this) },
         )
         section(
-            R.drawable.ic_lock, null, "Privacy",
-            row(
-                "Your stickers stay on this phone",
-                "Your stickers, the words and faces found in them, your tags and what you search for are all kept here and nowhere else.",
-            ),
-            row(
-                "Ads are optional",
-                if (Prefs.adsOn(this)) {
-                    "They're on, and the only thing here that uses the internet. Google gets your phone's advertising ID and IP address, never your stickers, searches, tags or chats."
-                } else {
-                    "They're off, so the app stays offline."
-                },
-            ),
-            row(
-                "Your folders are only read",
-                "The app can look at the sticker folders you chose and nothing else on the phone. It never changes or deletes what is in them.",
-            ),
-            row("Privacy policy", "In full, on the website.") { Links.privacy(this) },
+            R.drawable.ic_lock, null, R.string.set_privacy,
+            row(getString(R.string.set_private), getString(R.string.set_private_body)),
+            row(getString(R.string.set_ads_optional), getString(if (Prefs.adsOn(this)) R.string.set_ads_are_on else R.string.set_ads_are_off)),
+            row(getString(R.string.set_read_only), getString(R.string.set_read_only_body)),
+            row(getString(R.string.ads_policy), getString(R.string.set_policy_body)) { Links.privacy(this) },
         )
-        column.addView(about())
+        column.addView(View(this), LinearLayout.LayoutParams(MATCH_PARENT, dp(16)))
         scroll.post { scroll.scrollTo(0, keep) }
+    }
+
+    private fun count(plural: Int, n: Int) = resources.getQuantityString(plural, n, n)
+
+    // ---- the app itself: its language and its version ----
+
+    private fun languageNow() = Languages.current()?.let(Languages::nameOf) ?: getString(R.string.set_language_phone)
+
+    /** Which version this is, and whether Google Play has a newer one. Looked up when tapped, and as the screen opens. */
+    private fun updateRow(): View {
+        val version = try {
+            packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+        } catch (e: PackageManager.NameNotFoundException) {
+            ""
+        }
+        val state = Updates.state
+        val says = when (state) {
+            Updates.State.CHECKING -> R.string.set_version_checking
+            Updates.State.LATEST -> R.string.set_version_latest
+            Updates.State.NEW -> R.string.set_version_new
+            Updates.State.LOADING -> R.string.update_loading
+            Updates.State.READY -> R.string.update_done_body
+            Updates.State.NO_ANSWER -> R.string.set_version_unknown
+            Updates.State.UNKNOWN -> R.string.set_version_body
+        }
+        return row(getString(R.string.set_version, version), getString(says)) {
+            when (state) {
+                Updates.State.NEW -> Updates.start(this, updateFlow)
+                Updates.State.READY -> Updates.restart(this)
+                Updates.State.NO_ANSWER -> Links.store(this)
+                Updates.State.LOADING, Updates.State.CHECKING -> Unit
+                else -> Updates.check(this, asked = true)
+            }
+        }
+    }
+
+    private fun notifyRow(): View {
+        val blocked = Prefs.tellUpdates(this) && !Notices.allowed(this)
+        return switchRow(
+            R.string.set_notify,
+            getString(if (blocked) R.string.set_notify_blocked else R.string.set_notify_body),
+            Prefs.tellUpdates(this) && !blocked,
+            rebuild = true,
+        ) { on ->
+            if (!on) Notices.turnOff(this) else if (blocked) Notices.openSettings(this) else Notices.turnOn(this, askNotices)
+        }
     }
 
     /**
@@ -557,18 +562,20 @@ class SettingsActivity : AppCompatActivity() {
         val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         texts.addView(
             TextView(this).apply {
-                text = if (direct) "Stickers go straight into the chat" else "Stickers are copied for you to paste"
+                setText(if (direct) R.string.set_direct_title else R.string.set_paste_title)
                 setTextAppearance(R.style.TextAppearance_App_CardTitle)
                 setTextColor(ink)
             },
         )
         texts.addView(
             TextView(this).apply {
-                text = when {
-                    direct -> "Tap a sticker and it is sent. The helper does this quietly, whether or not its round button is showing."
-                    keyboard -> "One switch left: turn on the helper and a sticker you pick goes straight in."
-                    else -> "Turn on the sticker keyboard, then the helper, and a sticker you pick goes straight in."
-                }
+                setText(
+                    when {
+                        direct -> R.string.set_direct_body
+                        keyboard -> R.string.set_paste_one
+                        else -> R.string.set_paste_two
+                    },
+                )
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium)
                 setTextColor(ink)
                 setPadding(0, dp(4), 0, 0)
@@ -604,43 +611,30 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    /** Which build this is. What the app promises is the Privacy section just above. */
-    private fun about(): View = TextView(this).apply {
-        val version = try {
-            packageManager.getPackageInfo(packageName, 0).versionName
-        } catch (e: PackageManager.NameNotFoundException) {
-            null
-        }
-        text = getString(R.string.app_name) + if (version != null) " · Version $version" else ""
-        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
-        setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant))
-        setPadding(dp(8), dp(28), dp(8), dp(8))
-    }
-
     private fun megabytes(bytes: Long): String {
         val mb = bytes / (1024 * 1024)
-        return if (mb < 1) "less than 1 MB" else "$mb MB"
+        return if (mb < 1) getString(R.string.size_under_mb) else getString(R.string.size_mb, mb.toInt())
     }
 
     private fun prepareAll() {
         if (preparing) return
         preparing = true
-        prepareNote = "Starting…"
+        prepareNote = getString(R.string.set_ready_starting)
         if (::column.isInitialized) build()
         val app = applicationContext
         io.execute {
             val result = Outbox.prepareAll(app, gentle = false) { done, total ->
                 runOnUiThread {
-                    prepareNote = "$done of $total"
+                    prepareNote = getString(R.string.set_ready_progress, done, total)
                     prepareSummary?.text = prepareNote
                 }
             }
             runOnUiThread {
                 preparing = false
                 prepareNote = when {
-                    result == null -> "Already under way in the background. Try again in a minute."
-                    result.failed > 0 -> "${result.fine} already fine, ${result.fitted} fitted, ${result.failed} couldn't be fitted and will go as they are."
-                    else -> "${result.fine} already fine, ${result.fitted} fitted. All ${result.total} are ready."
+                    result == null -> getString(R.string.set_ready_busy)
+                    result.failed > 0 -> getString(R.string.set_ready_some, result.fine, result.fitted, result.failed)
+                    else -> getString(R.string.set_ready_done, result.fine, result.fitted)
                 }
                 if (!isDestroyed) build()
             }
@@ -650,7 +644,7 @@ class SettingsActivity : AppCompatActivity() {
     // ---- rows ----
 
     /** A group of rows under its name, with an "i" where there is a demo of what they are about. */
-    private fun section(icon: Int, help: Topic?, title: String, vararg rows: View?) {
+    private fun section(icon: Int, help: Topic?, title: Int, vararg rows: View?) {
         val heading = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -667,7 +661,7 @@ class SettingsActivity : AppCompatActivity() {
         )
         heading.addView(
             TextView(this).apply {
-                text = title
+                setText(title)
                 setTextAppearance(R.style.TextAppearance_App_Section)
                 ViewCompat.setAccessibilityHeading(this, true)
             },
@@ -709,14 +703,14 @@ class SettingsActivity : AppCompatActivity() {
 
     /**
      * [good] puts a mark at the end of the row: "On" for done, and for still to do a filled pill
-     * reading [offLabel], which says what a tap will do.
+     * reading [offLabel], which says what a tap will do ("Turn on" unless told otherwise).
      */
     private fun row(
         title: String,
         summary: String,
         enabled: Boolean = true,
         good: Boolean? = null,
-        offLabel: String = "Turn on",
+        offLabel: String = getString(R.string.turn_on),
         trailing: View? = null,
         summaryInto: ((TextView) -> Unit)? = null,
         onClick: (() -> Unit)? = null,
@@ -750,7 +744,7 @@ class SettingsActivity : AppCompatActivity() {
         line.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         val end = trailing ?: good?.let { on ->
             TextView(this).apply {
-                text = if (on) "On" else offLabel
+                text = if (on) getString(R.string.set_on) else offLabel
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
                 setPadding(dp(14), dp(6), dp(14), dp(6))
                 setTextColor(color(if (on) com.google.android.material.R.attr.colorOnPrimaryContainer else com.google.android.material.R.attr.colorOnPrimary))
@@ -769,7 +763,7 @@ class SettingsActivity : AppCompatActivity() {
 
     /** [rebuild] when other rows depend on this switch and need drawing again. */
     private fun switchRow(
-        title: String,
+        title: Int,
         summary: String,
         checked: Boolean,
         enabled: Boolean = true,
@@ -783,7 +777,7 @@ class SettingsActivity : AppCompatActivity() {
             isClickable = false
             isFocusable = false
         }
-        return row(title, summary, enabled, trailing = toggle) {
+        return row(getString(title), summary, enabled, trailing = toggle) {
             toggle.isChecked = !toggle.isChecked
             onChange(toggle.isChecked)
             if (rebuild) toggle.postDelayed({ if (!isDestroyed) build() }, 220)
@@ -791,7 +785,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun choiceRow(
-        title: String,
+        title: Int,
         values: List<String>,
         labels: List<String>,
         notes: List<String>?,
@@ -800,7 +794,7 @@ class SettingsActivity : AppCompatActivity() {
         onPick: (String) -> Unit,
     ): View {
         val at = values.indexOf(current).coerceAtLeast(0)
-        return row(title, labels[at], enabled) {
+        return row(getString(title), labels[at], enabled) {
             val list = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(0, dp(8), 0, 0)

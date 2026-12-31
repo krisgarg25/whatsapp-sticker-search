@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">Informazioni: %1$s</string>
+    <string name="help_done">Ho capito</string>
+    <string name="help_try">Prova ora</string>
+    <string name="help_button_title">Il pulsante rotondo</string>
+    <string name="help_button_line">Sta sopra la tua tastiera in WhatsApp.</string>
+    <string-array name="help_button_steps">
+        <item>Tocca il pulsante rotondo in una chat.</item>
+        <item>Scrivi cosa cerchi, con la tua tastiera.</item>
+        <item>Tocca uno sticker. È inviato.</item>
+    </string-array>
+    <string name="help_button_tip">Dà fastidio? Trascinalo dove vuoi. La dimensione è nelle Impostazioni.</string>
+    <string name="help_hold_title">Inviane tanti, in fretta</string>
+    <string name="help_hold_line">I tuoi sticker al posto della tastiera, con tutta la chat in vista.</string>
+    <string-array name="help_hold_steps">
+        <item>Tieni premuto il pulsante rotondo.</item>
+        <item>Tocca uno sticker dopo l’altro.</item>
+        <item>Tocca “Torna alla tastiera” per scrivere di nuovo.</item>
+    </string-array>
+    <string name="help_hold_tip">Senza il pulsante: passa alla tastiera di Sticker Search con il tasto globo della tua tastiera.</string>
+    <string name="help_select_title">Trasforma una parola in uno sticker</string>
+    <string name="help_select_line">Con qualsiasi tastiera, proprio dove scrivi.</string>
+    <string-array name="help_select_steps">
+        <item>Scrivi una parola nella chat e selezionala.</item>
+        <item>Tocca “Trova sticker”. Può essere sotto ⋮.</item>
+        <item>Scegline uno. Prende il posto della parola.</item>
+    </string-array>
+    <string name="help_select_tip">“tutti”, “animali”, “gifs” o il nome di un amico apre tutto il gruppo.</string>
+    <string name="help_tile_title">Dalle Impostazioni rapide</string>
+    <string name="help_tile_line">I tuoi sticker, a un gesto di distanza in ogni app.</string>
+    <string-array name="help_tile_steps">
+        <item>Aggiungi una volta il pulsante “Sticker”, nelle Impostazioni.</item>
+        <item>Scorri dall’alto dello schermo verso il basso e toccalo.</item>
+        <item>Scegli uno sticker, poi la chat.</item>
+    </string-array>
+    <string name="help_search_title">Cerca come lo diresti</string>
+    <string name="help_search_line">Non serve ricordare da dove arriva uno sticker.</string>
+    <string-array name="help_search_steps">
+        <item>Dalle parole: “buongiorno”.</item>
+        <item>Da cosa mostra: “gatto piange”.</item>
+        <item>Da chi c’è sopra: il nome di un amico.</item>
+    </string-array>
+    <string name="help_search_tip">Cerca nella tua lingua. Quello che mostra uno sticker è un’ipotesi, quindi prova un’altra parola se la prima non va.</string>
+    <string name="help_people_title">Chi c’è nei tuoi sticker</string>
+    <string name="help_people_line">L’app raggruppa gli sticker per volto, tutto sul tuo telefono.</string>
+    <string-array name="help_people_steps">
+        <item>Tocca un volto per vedere solo i suoi sticker.</item>
+        <item>Tieni premuto un volto per dargli un nome.</item>
+        <item>Da allora, il nome li trova tutti.</item>
+    </string-array>
+    <string name="help_people_tip">La stessa persona due volte? Dai a entrambe lo stesso nome e diventano una.</string>
+    <string name="help_groups_title">Gruppi che si ordinano da soli</string>
+    <string name="help_groups_line">I nuovi sticker finiscono subito al posto giusto.</string>
+    <string-array name="help_groups_steps">
+        <item>Tocca Animali, Cibo, Parole o un altro gruppo.</item>
+        <item>Scrivi per cercare al suo interno.</item>
+        <item>Toccalo di nuovo per vedere tutto.</item>
+    </string-array>
+    <string name="help_groups_tip">Gli “Animati” si muovono, quelli con “Suono” parlano, e i “Salvati” sono quelli che WhatsApp tiene per te.</string>
+    <string name="help_tag_title">Le tue parole</string>
+    <string name="help_tag_line">Dai a uno sticker l’etichetta con cui lo chiameresti.</string>
+    <string-array name="help_tag_steps">
+        <item>Tocca uno sticker e scrivi un’etichetta, come “lunedì”.</item>
+        <item>Per tanti insieme, tieni premuto uno, scegline altri, poi tocca Etichetta.</item>
+        <item>Cerca la tua parola quando vuoi.</item>
+    </string-array>
+    <string name="help_many_title">Inviane fino a dieci insieme</string>
+    <string name="help_many_line">Sceglili qui, inviali in una volta.</string>
+    <string-array name="help_many_steps">
+        <item>Tieni premuto uno sticker, poi tocca gli altri.</item>
+        <item>Tocca Invia e apri la chat.</item>
+        <item>Tocca “Invia sticker qui”.</item>
+    </string-array>
+    <string name="help_pack_title">Il tuo pacchetto WhatsApp</string>
+    <string name="help_pack_line">I tuoi preferiti nel vassoio degli sticker di WhatsApp.</string>
+    <string-array name="help_pack_steps">
+        <item>Tieni premuto uno sticker, poi toccane almeno altri due.</item>
+        <item>Tocca Pacchetto e dagli un nome.</item>
+        <item>Lo trovi in WhatsApp, accanto agli altri pacchetti.</item>
+    </string-array>
+    <string name="help_pack_tip">Tocca prima un volto e puoi creare un pacchetto solo di quella persona.</string>
+    <string name="help_sound_title">Sticker che parlano</string>
+    <string name="help_sound_line">Un’immagine, più la tua voce o qualsiasi suono.</string>
+    <string-array name="help_sound_steps">
+        <item>Scegli una foto o uno dei tuoi sticker.</item>
+        <item>Registra, scrivi parole da far dire, o usa una canzone o un video.</item>
+        <item>Tocca “Aggiungi a WhatsApp”. Chi lo riceve lo tocca per ascoltarlo.</item>
+    </string-array>
+    <string name="help_sound_tip">Quando ne crei altri, tocca “Aggiorna in WhatsApp” per portare anche i nuovi.</string>
+    <string name="help_fit_title">Quelli animati restano animati</string>
+    <string name="help_fit_line">WhatsApp blocca gli sticker della misura sbagliata.</string>
+    <string-array name="help_fit_steps">
+        <item>Anima solo sticker 512 × 512 sotto i 500 KB.</item>
+        <item>L’app adatta i tuoi subito prima dell’invio.</item>
+        <item>Gli originali non vengono mai toccati.</item>
+    </string-array>
+    <string name="guide_send">Invia in WhatsApp</string>
+    <string name="guide_find">Trova quello giusto</string>
+    <string name="guide_more">Fai di più</string>
+    <string name="guide_trouble">Qualcosa non va?</string>
+    <string name="guide_watch">Tocca una scheda per guardarla</string>
+    <string name="guide_pick_button">Toccalo</string>
+    <string name="guide_pick_hold">Tienilo premuto</string>
+    <string name="guide_pick_select">Seleziona</string>
+    <string name="trouble_button">Nessun pulsante rotondo in WhatsApp</string>
+    <string name="trouble_button_body">Serve l’aiutante, e si vede quando la tastiera è aperta.</string>
+    <string name="trouble_grey">L’interruttore dell’aiutante è grigio</string>
+    <string name="trouble_grey_body">Android lo blocca in alcune installazioni. Ecco come consentirlo.</string>
+    <string name="trouble_frozen">Gli sticker animati arrivano fermi</string>
+    <string name="trouble_frozen_body">Guarda come l’app li adatta alle regole di WhatsApp.</string>
+    <string name="trouble_missing">Mancano alcuni sticker</string>
+    <string name="trouble_missing_body">Aggiungi le altre cartelle di WhatsApp, o una delle tue, nelle Impostazioni.</string>
+</resources>

@@ -51,7 +51,7 @@ class ReadyPackCard(
         }
         column.addView(
             TextView(activity).apply {
-                text = pack.name
+                text = pack.title(activity)
                 setTextAppearance(R.style.TextAppearance_App_CardTitle)
                 setPadding(dp(16), 0, dp(16), 0)
                 androidx.core.view.ViewCompat.setAccessibilityHeading(this, true)

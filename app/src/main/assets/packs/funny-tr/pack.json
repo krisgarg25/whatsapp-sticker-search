@@ -1,0 +1,106 @@
+{
+ "id": "funny-tr",
+ "name": "Komik hayvanlar",
+ "stickers": [
+  {
+   "file": "aayein",
+   "name": "Ne?!",
+   "emoji": [
+    "😳",
+    "🤨"
+   ],
+   "about": "Ne?!",
+   "ms": 1463
+  },
+  {
+   "file": "nahiii",
+   "name": "Hayııır!",
+   "emoji": [
+    "🙀",
+    "😫"
+   ],
+   "about": "Hayııır!",
+   "ms": 1497
+  },
+  {
+   "file": "main-chala",
+   "name": "Ben kaçtım",
+   "emoji": [
+    "🐧",
+    "🚶"
+   ],
+   "about": "Ben kaçtım",
+   "ms": 4512
+  },
+  {
+   "file": "kaun-hai-tu",
+   "name": "Sen kimsin?",
+   "emoji": [
+    "🐐",
+    "🤔"
+   ],
+   "about": "Sen kimsin?",
+   "ms": 2438
+  },
+  {
+   "file": "phir-se-bol",
+   "name": "Bir daha söyle",
+   "emoji": [
+    "🦉",
+    "😑"
+   ],
+   "about": "Bir daha söyle",
+   "ms": 967
+  },
+  {
+   "file": "mujhe-kya",
+   "name": "Bana ne?",
+   "emoji": [
+    "🐪",
+    "🤷"
+   ],
+   "about": "Bana ne?",
+   "ms": 2106
+  },
+  {
+   "file": "monday",
+   "name": "Pazartesi mi?!",
+   "emoji": [
+    "😾",
+    "📆"
+   ],
+   "about": "Pazartesi mi?!",
+   "ms": 3400
+  },
+  {
+   "file": "neend",
+   "name": "5 dakika daha",
+   "emoji": [
+    "😴",
+    "⏰"
+   ],
+   "about": "5 dakika daha",
+   "ms": 3995
+  },
+  {
+   "file": "jaan-hai-tu",
+   "name": "Canımsın",
+   "emoji": [
+    "❤️",
+    "🦭"
+   ],
+   "about": "Canımsın",
+   "ms": 2092
+  },
+  {
+   "file": "uth-jaa",
+   "name": "Uyan!",
+   "emoji": [
+    "🐓",
+    "⏰"
+   ],
+   "about": "Uyan!",
+   "ms": 3000
+  }
+ ]
+}

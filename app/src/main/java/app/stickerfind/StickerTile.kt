@@ -7,6 +7,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import app.stickerfind.ui.FindActivity
+import app.stickerfind.ui.Languages
 
 /**
  * A button in Android's Quick Settings: swipe down in any app, tap it, and the sticker sheet opens
@@ -17,7 +18,7 @@ class StickerTile : TileService() {
     override fun onStartListening() {
         qsTile?.apply {
             state = Tile.STATE_INACTIVE
-            label = getString(R.string.tile_label)
+            label = Languages.speaking(this@StickerTile).getString(R.string.tile_label)
             updateTile()
         }
     }

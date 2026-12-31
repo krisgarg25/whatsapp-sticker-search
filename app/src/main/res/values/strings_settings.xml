@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Settings screen, the names of the groups, and the short messages of the keyboard, the sheet and the main screen. -->
+<resources>
+    <!-- Groups of stickers, as chips above the grid -->
+    <string name="group_all">All</string>
+    <string name="group_saved">Saved</string>
+    <string name="group_people">People</string>
+    <string name="group_kids">Kids</string>
+    <string name="group_characters">Characters</string>
+    <string name="group_animals">Animals</string>
+    <string name="group_food">Food</string>
+    <string name="group_emoji">Emoji</string>
+    <string name="group_words">Words</string>
+    <string name="group_things">Things</string>
+    <string name="group_packs">WhatsApp packs</string>
+    <string name="group_added">Other folders</string>
+    <string name="group_tagged">Tagged</string>
+    <string name="group_no_text">No text</string>
+
+    <!-- Main screen: the line under the app's name -->
+    <string name="status_private">Your stickers stay on this phone</string>
+    <string name="status_reading">Reading stickers · %1$s of %2$s</string>
+    <string name="status_resting">Paused to let the phone cool · %1$s of %2$s</string>
+    <plurals name="count_stickers">
+        <item quantity="one">%s sticker</item>
+        <item quantity="other">%s stickers</item>
+    </plurals>
+    <string name="status_with_text">%s with text</string>
+    <plurals name="count_people">
+        <item quantity="one">%s person</item>
+        <item quantity="other">%s people</item>
+    </plurals>
+    <plurals name="count_selected">
+        <item quantity="one">%s selected</item>
+        <item quantity="other">%s selected</item>
+    </plurals>
+    <string name="setup_count">%1$d of %2$d done</string>
+
+    <!-- Things that went wrong while reading -->
+    <string name="problem_folder">Can’t read the sticker folder. Choose it again.</string>
+    <string name="problem_reading">Something went wrong while reading your stickers</string>
+    <string name="problem_pictures">Picture search isn’t working on this phone</string>
+    <string name="problem_faces">Grouping by face isn’t working on this phone</string>
+
+    <!-- People -->
+    <string name="person_ask">Name?</string>
+    <string name="person_someone">Someone</string>
+    <string name="person_name_them">Name them</string>
+    <string name="person_rename">Rename</string>
+    <string name="person_who">Who is this?</string>
+    <string name="person_rename_title">Rename %1$s</string>
+    <plurals name="person_explain">
+        <item quantity="one">Their name will find their %s sticker, and new ones as they arrive. Use the same name twice to merge two faces into one person.</item>
+        <item quantity="other">Their name will find all %s of their stickers, and new ones as they arrive. Use the same name twice to merge two faces into one person.</item>
+    </plurals>
+    <plurals name="person_unnamed">
+        <item quantity="one">Unnamed person, %s sticker</item>
+        <item quantity="other">Unnamed person, %s stickers</item>
+    </plurals>
+
+    <!-- Tagging several -->
+    <plurals name="tag_title">
+        <item quantity="one">Tag %s sticker</item>
+        <item quantity="other">Tag %s stickers</item>
+    </plurals>
+    <string name="tag_explain">Tags are words you can search by. They are added to any tags these stickers already have.</string>
+
+    <!-- When there is nothing to show -->
+    <string name="empty_folder_title">No stickers in that folder yet</string>
+    <string name="empty_folder_body">Stickers you send or receive in WhatsApp show up here by themselves.</string>
+    <string name="empty_folder_action">Choose a different folder</string>
+    <string name="empty_search_title">Nothing matches “%1$s”</string>
+    <string name="empty_search_group">Try searching all your stickers instead of just this group.</string>
+    <string name="empty_search_all">Try another word, or describe what the sticker shows.</string>
+    <string name="empty_search_everything">Search everything</string>
+    <string name="empty_group_title">Nothing here yet</string>
+    <string name="empty_group_body">No stickers fall into this group.</string>
+    <string name="empty_group_named">Nothing in “%1$s” yet</string>
+    <string name="empty_person_group">None of their stickers are in “%1$s”</string>
+    <string name="empty_choose_folder">Tap to choose your sticker folder</string>
+    <string name="empty_not_read">No stickers have been read yet. Tap to open Sticker Search.</string>
+    <string name="empty_open_app">Open Sticker Search once to choose your sticker folder.</string>
+
+    <!-- Read out by a screen reader -->
+    <string name="say_sticker">Sticker</string>
+    <string name="say_with_sound">%1$s, with sound</string>
+    <string name="say_selected">%1$s, selected</string>
+    <string name="crop_say">Photo framing. Drag to move, pinch to zoom, double-tap to start over.</string>
+    <string name="crop_in">Zoom in</string>
+    <string name="crop_out">Zoom out</string>
+    <string name="crop_reset">Start over</string>
+    <string name="wave_say">Sound plays from %1$s to %2$s, %3$s long</string>
+    <string name="wave_earlier">Start a second earlier</string>
+    <string name="wave_later">Start a second later</string>
+    <string name="wave_longer">Make it a second longer</string>
+    <string name="wave_shorter">Make it a second shorter</string>
+
+    <!-- The sticker keyboard -->
+    <string name="ime_no_stickers">This box doesn’t take stickers</string>
+    <string name="ime_save_tags">Save tags</string>
+    <string name="ime_more">Show more stickers</string>
+    <string name="ime_letters">Show letters</string>
+    <string name="ime_home">Back to your keyboard</string>
+    <string name="ime_space">space</string>
+    <string name="ime_tag">Tag: %1$s</string>
+    <string name="ime_preparing">Preparing</string>
+    <string name="ime_failed">Couldn’t send it</string>
+    <string name="sticker_unreadable">Couldn’t read that sticker</string>
+
+    <!-- Settings: sending -->
+    <string name="set_on">On</string>
+    <string name="set_choose">Choose</string>
+    <string name="set_copied">Copied</string>
+    <string name="set_direct_title">Stickers go straight into the chat</string>
+    <string name="set_direct_body">Tap a sticker and it is sent. The helper does this quietly, whether or not its round button is showing.</string>
+    <string name="set_paste_title">Stickers are copied for you to paste</string>
+    <string name="set_paste_one">One switch left: turn on the helper and a sticker you pick goes straight in.</string>
+    <string name="set_paste_two">Turn on the sticker keyboard, then the helper, and a sticker you pick goes straight in.</string>
+    <string name="set_sending">Sending</string>
+    <string name="set_keyboard">Sticker keyboard</string>
+    <string name="set_keyboard_on">You never type on it. It is how Android lets a sticker into a chat.</string>
+    <string name="set_keyboard_off">Needed to put a sticker straight into a chat. You never type on it.</string>
+    <string name="set_helper">Helper</string>
+    <string name="set_helper_on">Delivers the sticker you pick, and can show the round button.</string>
+    <string name="set_helper_off">Needed to send for you. Open Accessibility, then “Installed apps”, then “Sticker Search button”.</string>
+    <string name="set_grey">Helper switch greyed out?</string>
+    <string name="set_grey_body">Android blocks it for some installs. Tap the greyed-out switch once first, then see how to allow it.</string>
+    <string name="set_stay">Keep stickers open after sending</string>
+    <string name="set_stay_body">Send as many as you like, then tap the message box to type again. Turn off to go back to your keyboard after each one.</string>
+
+    <!-- Settings: ways in -->
+    <string name="set_ways">Ways to open your stickers</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="set_button">Round button above the keyboard</string>
+    <string name="set_button_needs">Needs the helper to be on.</string>
+    <string name="set_button_on">Shows in WhatsApp whenever the keyboard is up. Tap it for your stickers.</string>
+    <string name="set_button_off">Hidden. The helper still sends what you pick; open your stickers one of the other ways.</string>
+    <string name="set_tap">A tap on it opens</string>
+    <string name="set_tap_search">Search</string>
+    <string name="set_tap_search_note">The search sheet, typed with your own keyboard.</string>
+    <string name="set_tap_all">All stickers</string>
+    <string name="set_tap_all_note">Your stickers in the keyboard’s place, with the chat in full view.</string>
+    <string name="set_button_size">Button size</string>
+    <string name="set_button_back">Move the button back</string>
+    <string name="set_button_back_body">You can drag it anywhere. This returns it to where it started.</string>
+    <string name="set_button_moved">Button moved back</string>
+    <string name="set_select">“Find sticker” when you select text</string>
+    <string name="set_select_body">Type a word in any chat, select it, and choose Find sticker (it may be under ⋮). Works with any keyboard.</string>
+    <string name="set_share_menu">Sticker Search in the Share menu</string>
+    <string name="set_share_menu_body">For apps whose text-selection menu doesn’t offer Find sticker.</string>
+    <string name="set_tile">Button in Quick Settings</string>
+    <string name="set_tile_body">Swipe down from the top of the screen and tap “Stickers”, in any app. Needs no permission.</string>
+    <string name="set_guide">How to use the app</string>
+    <string name="set_guide_body">Every feature as a short demo, and a box to try it in.</string>
+
+    <!-- Settings: the sheet -->
+    <string name="set_sheet">Sticker sheet</string>
+    <string name="set_opens">Opens</string>
+    <string name="set_opens_type">Ready to type</string>
+    <string name="set_opens_type_note">Your keyboard stays up while you search, and is still up in the chat after you send.</string>
+    <string name="set_opens_browse">Ready to browse</string>
+    <string name="set_opens_browse_note">Taller, with the keyboard down until you tap the search box. It stays down after you send.</string>
+    <string name="set_size">Sticker size</string>
+    <string name="set_size_small_note">More on screen at once.</string>
+    <string name="set_size_large_note">Easier to see and tap.</string>
+    <string name="set_faces">Show people’s faces</string>
+    <string name="set_faces_body">A row of the people found in your stickers. Tap a face to see only theirs.</string>
+    <string name="set_play">Play animations while browsing</string>
+    <string name="set_play_body">Turn off to save battery; stickers still move once sent.</string>
+
+    <!-- Settings: animated stickers -->
+    <string name="set_moving">Animated stickers</string>
+    <string name="set_send_as">Send as</string>
+    <string name="set_as_sticker">WhatsApp sticker</string>
+    <string name="set_as_sticker_note">Goes in directly, with a see-through background.</string>
+    <string name="set_as_gif">GIF</string>
+    <string name="set_as_gif_note">WhatsApp shows a preview first, and the background turns solid.</string>
+    <string name="set_as_image">Plain animated image</string>
+    <string name="set_as_image_note">For chat apps that take neither of the others.</string>
+    <string name="set_fit">Fit stickers to WhatsApp’s rules</string>
+    <string name="set_fit_body">WhatsApp only plays a sticker from another app if it is exactly 512 × 512 and under 500 KB. Many of yours aren’t, and arrive frozen or get refused. This fixes them before sending; your originals aren’t touched.</string>
+    <string name="set_little">Small stickers</string>
+    <string name="set_little_enlarge">Enlarge to full size</string>
+    <string name="set_little_enlarge_note">Looks the same size in the chat as it always did.</string>
+    <string name="set_little_exact">Keep exact pixels</string>
+    <string name="set_little_exact_note">No quality lost, but it shows up smaller in the chat.</string>
+    <string name="set_ahead">Get stickers ready in the background</string>
+    <string name="set_ahead_body">So the first send of each one isn’t slow.</string>
+    <string name="set_ready_now">Get all stickers ready now</string>
+    <string name="set_ready_now_body">Fits every sticker that needs it, so none is slow the first time.</string>
+    <string name="set_ready_working">Getting stickers ready…</string>
+    <string name="set_ready_starting">Starting…</string>
+    <string name="set_ready_progress">%1$d of %2$d</string>
+    <string name="set_ready_busy">Already under way in the background. Try again in a minute.</string>
+    <string name="set_ready_done">Already fine: %1$d. Fitted: %2$d. All of them are ready.</string>
+    <string name="set_ready_some">Already fine: %1$d. Fitted: %2$d. Couldn’t be fitted, so they go as they are: %3$d.</string>
+    <string name="set_clear">Clear prepared stickers</string>
+    <string name="set_clear_body">Using %1$s. They are made again when needed.</string>
+    <string name="set_cleared">Prepared stickers cleared</string>
+    <string name="size_under_mb">less than 1 MB</string>
+    <string name="size_mb">%1$d MB</string>
+
+    <!-- Settings: folders -->
+    <string name="set_library">Your stickers</string>
+    <string name="set_chats">Stickers from your chats</string>
+    <plurals name="set_chats_on">
+        <item quantity="one">%d sticker you’ve sent or received. Tap to choose a different folder.</item>
+        <item quantity="other">%d stickers you’ve sent or received. Tap to choose a different folder.</item>
+    </plurals>
+    <string name="set_chats_off">Not chosen yet. Tap to choose the “WhatsApp Stickers” folder.</string>
+    <string name="set_packs">WhatsApp’s own packs</string>
+    <string name="set_packs_off">Stickers from packs you added in WhatsApp’s sticker shop. Tap, then choose “WhatsApp Backup Excluded Stickers”.</string>
+    <string name="set_reading_them">Reading them now…</string>
+    <plurals name="set_folder_on">
+        <item quantity="one">%d sticker. Tap to stop showing it.</item>
+        <item quantity="other">%d stickers. Tap to stop showing them.</item>
+    </plurals>
+    <string name="set_saved">Know which ones WhatsApp has saved</string>
+    <string name="set_saved_off">Your favourites, recent ones and ones you made. WhatsApp keeps that list to itself, but its backup folder names them. Tap, then choose “Backups”, then “Stickers”.</string>
+    <string name="set_checking">Checking now…</string>
+    <string name="set_saved_on">Saved in WhatsApp: %1$d. They get a “Saved” group, and stay here even if their chat is deleted. Tap to stop checking.</string>
+    <string name="set_saved_kept">Saved in WhatsApp: %1$d. They get a “Saved” group, and stay here even if their chat is deleted (%2$d so far). Tap to stop checking.</string>
+    <string name="set_business">WhatsApp Business stickers</string>
+    <string name="set_business_body">The ones from your business chats. Tap, then choose “WhatsApp Business Stickers”.</string>
+    <string name="set_folder_add">Add another folder</string>
+    <string name="set_folder_add_body">Stickers from other apps, downloads or ones you made: WebP, PNG, JPEG or GIF.</string>
+    <string name="set_missing">A favourite isn’t showing?</string>
+    <string name="set_missing_body">WhatsApp doesn’t let other apps read a favourite that has never been in a chat. Send it once, to yourself for instance, and it stays here from then on.</string>
+    <string name="set_show">Show</string>
+    <string name="set_show_all">All of them</string>
+    <string name="set_show_all_note">Everything from the folders above.</string>
+    <string name="set_show_saved">Only the ones saved in WhatsApp</string>
+    <string name="set_show_saved_note">Just your favourites, recent ones and ones you made.</string>
+    <string name="set_once">Show copies once</string>
+    <string name="set_once_body">WhatsApp often saves the same sticker more than once.</string>
+    <plurals name="set_once_hidden">
+        <item quantity="one">WhatsApp often saves the same sticker more than once. %d copy is tucked away.</item>
+        <item quantity="other">WhatsApp often saves the same sticker more than once. %d copies are tucked away.</item>
+    </plurals>
+    <string name="set_look">Look for new stickers now</string>
+    <string name="set_look_body">They are picked up by themselves; this checks your folders right away.</string>
+    <string name="set_look_toast">Checking your folders</string>
+    <string name="set_own_packs">WhatsApp packs you made</string>
+    <plurals name="set_own_pack">
+        <item quantity="one">%1$d sticker, %2$s. Tap to add it to WhatsApp again or delete it.</item>
+        <item quantity="other">%1$d stickers, %2$s. Tap to add it to WhatsApp again or delete it.</item>
+    </plurals>
+    <string name="set_wrong">If a sticker arrived looking wrong</string>
+    <string name="set_last">What was sent last</string>
+    <string name="set_last_copy">Tap to copy.</string>
+
+    <!-- Settings: ads, telling others, privacy -->
+    <string name="set_ads">Ads</string>
+    <string name="set_ads_show">Show ads</string>
+    <string name="set_ads_body">Optional. Now and then among your stickers, under one you open and in the Sounds tab. Never in chats, the sticker keyboard, the search sheet or search results. A video ad only ever plays if you say yes to that one.</string>
+    <string name="set_ads_privacy">Ad privacy choices</string>
+    <string name="set_ads_privacy_body">See or change what you agreed to in Google’s form.</string>
+    <string name="set_tell">Tell others, or tell me</string>
+    <string name="set_invite">Tell a friend</string>
+    <string name="set_invite_body">Send them the link, in your language.</string>
+    <string name="set_credit">Link to the app under videos you share</string>
+    <string name="set_credit_body">Added as the caption, so friends can find the app too. You can still take it out before you send.</string>
+    <string name="set_report">Report a problem</string>
+    <string name="set_report_body">Or ask for something you miss, on GitHub.</string>
+    <string name="set_privacy">Privacy</string>
+    <string name="set_private">Your stickers stay on this phone</string>
+    <string name="set_private_body">Your stickers, the words and faces found in them, your tags and what you search for are all kept here and nowhere else.</string>
+    <string name="set_ads_optional">Ads are optional</string>
+    <string name="set_ads_are_on">They’re on, and the only thing here that uses the internet. Google gets your phone’s advertising ID and IP address, never your stickers, searches, tags or chats.</string>
+    <string name="set_ads_are_off">They’re off, so the app stays offline.</string>
+    <string name="set_read_only">Your folders are only read</string>
+    <string name="set_read_only_body">The app can look at the sticker folders you chose and nothing else on the phone. It never changes or deletes what is in them.</string>
+    <string name="set_policy_body">In full, on the website.</string>
+
+    <!-- Settings: language and version -->
+    <string name="set_app">The app</string>
+    <string name="set_language">Language</string>
+    <string name="set_language_phone">Same as the phone</string>
+    <string name="set_language_note">Search understands your language too. Change it any time.</string>
+    <string name="set_version">Version %1$s</string>
+    <string name="set_version_body">Tap to look for a newer one.</string>
+    <string name="set_version_latest">This is the newest version.</string>
+    <string name="set_version_checking">Looking…</string>
+    <string name="set_version_new">A newer version is ready. Tap to update.</string>
+    <string name="set_version_unknown">Couldn’t check. Tap to look in the Play Store.</string>
+    <string name="set_notify">Tell me about new versions</string>
+    <string name="set_notify_body">One notification when there is an update, and nothing else. Your phone’s Play Store does the looking.</string>
+    <string name="set_notify_blocked">Notifications are off for Sticker Search in Android’s settings. Tap to open them.</string>
+
+    <!-- A newer version on Google Play -->
+    <string name="update_channel">New versions</string>
+    <string name="update_title">A new version is ready</string>
+    <string name="update_body">It downloads while you carry on using the app.</string>
+    <string name="update_go">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_loading">Downloading the new version…</string>
+    <string name="update_done_title">The new version is here</string>
+    <string name="update_done_body">Restart the app to start using it. It takes a few seconds.</string>
+    <string name="update_restart">Restart</string>
+    <string name="update_failed">The update didn’t work this time. Try again from the Play Store.</string>
+    <string name="update_notice_title">New Sticker Search is out</string>
+    <string name="update_notice_body">Tap to see what’s new and update.</string>
+
+    <!-- What's new, once after an update; and asking whether to tell about the next one -->
+    <string name="news_title">New in this version</string>
+    <string name="news_1">Sticker Search now speaks 16 languages, and you can search in yours</string>
+    <string name="news_2">Funny stickers with sound, written in your language</string>
+    <string name="news_3">Hear every voice before you choose it, and change it later without starting over</string>
+    <string name="news_4">Edit the sound stickers you’ve already made</string>
+    <string name="news_done">Got it</string>
+    <string name="news_notify">Tell me about the next one</string>
+    <string name="hear_title">Want to hear about new versions?</string>
+    <string name="hear_body">New features and sticker packs come out often. You’d get one notification per version, and nothing else.</string>
+    <string name="hear_yes">Yes, tell me</string>
+    <string name="hear_no">No thanks</string>
+    <string name="hear_on">You’ll hear when there’s a new version</string>
+
+    <!-- Words inside the moving demos. Keep them short: they are drawn very small. -->
+    <string name="demo_birthday">It’s my birthday!</string>
+    <string name="demo_birthday_word">birthday</string>
+    <string name="demo_seen">Did you see that?!</string>
+    <string name="demo_last_day">Last day today…</string>
+    <string name="demo_night">good night</string>
+    <string name="demo_copy">Copy</string>
+    <string name="demo_cat">crying cat</string>
+    <string name="demo_morning">good morning</string>
+    <string name="demo_by_words">by the words on it</string>
+    <string name="demo_by_look">by what it shows</string>
+    <string name="demo_monday">monday</string>
+    <string name="demo_funny">Send me the funny ones</string>
+    <string name="demo_my_cats">My cats</string>
+    <string name="demo_tray">In WhatsApp’s tray</string>
+    <string name="demo_happy">Happy birthday!</string>
+    <string name="demo_before">Before</string>
+    <string name="demo_after">With this app</string>
+    <string name="demo_frozen">frozen</string>
+    <string name="demo_message">Message</string>
+</resources>

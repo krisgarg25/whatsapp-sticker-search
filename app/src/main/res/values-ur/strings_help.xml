@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">معلومات: %1$s</string>
+    <string name="help_done">ٹھیک ہے</string>
+    <string name="help_try">ابھی آزمائیں</string>
+    <string name="help_button_title">گول بٹن</string>
+    <string name="help_button_line">یہ WhatsApp میں آپ کے کی بورڈ کے اوپر رہتا ہے۔</string>
+    <string-array name="help_button_steps">
+        <item>کسی بھی چیٹ میں گول بٹن پر ٹیپ کریں۔</item>
+        <item>اپنے ہی کی بورڈ سے لکھیں کہ کیا چاہیے۔</item>
+        <item>اسٹیکر پر ٹیپ کریں۔ بھیج دیا!</item>
+    </string-array>
+    <string name="help_button_tip">بیچ میں آ رہا ہے؟ جہاں چاہیں کھینچ دیں۔ سائز سیٹنگز میں ہے۔</string>
+    <string name="help_hold_title">ڈھیر سارے بھیجیں، فٹافٹ</string>
+    <string name="help_hold_line">کی بورڈ کی جگہ آپ کے اسٹیکرز، اور پوری چیٹ سامنے۔</string>
+    <string-array name="help_hold_steps">
+        <item>گول بٹن دبا کر رکھیں۔</item>
+        <item>ایک کے بعد ایک اسٹیکر پر ٹیپ کریں۔</item>
+        <item>پھر ٹائپ کرنے کے لیے “کی بورڈ پر واپس” پر ٹیپ کریں۔</item>
+    </string-array>
+    <string name="help_hold_tip">بٹن کے بغیر: اپنے کی بورڈ کے گلوب بٹن سے Sticker Search کی بورڈ پر جائیں۔</string>
+    <string name="help_select_title">لفظ کو اسٹیکر بنائیں</string>
+    <string name="help_select_line">ہر کی بورڈ کے ساتھ، وہیں جہاں آپ ٹائپ کرتے ہیں۔</string>
+    <string-array name="help_select_steps">
+        <item>چیٹ میں کوئی لفظ لکھیں اور اسے منتخب کریں۔</item>
+        <item>“اسٹیکر ڈھونڈیں” پر ٹیپ کریں۔ یہ ⋮ کے اندر ہو سکتا ہے۔</item>
+        <item>ایک چنیں۔ وہ لفظ کی جگہ لے لے گا۔</item>
+    </string-array>
+    <string name="help_select_tip">“سب”، “جانور”، “gifs” یا دوست کا نام لکھیں تو وہ پورا گروپ کھلتا ہے۔</string>
+    <string name="help_tile_title">فوری ترتیبات سے</string>
+    <string name="help_tile_line">کسی بھی ایپ میں، بس ایک سوائپ دور۔</string>
+    <string-array name="help_tile_steps">
+        <item>سیٹنگز میں ایک بار “اسٹیکرز” بٹن شامل کریں۔</item>
+        <item>اسکرین کے اوپر سے نیچے سوائپ کر کے اس پر ٹیپ کریں۔</item>
+        <item>اسٹیکر چنیں، پھر وہ چیٹ جس میں بھیجنا ہے۔</item>
+    </string-array>
+    <string name="help_search_title">ویسے ڈھونڈیں جیسے بولتے ہیں</string>
+    <string name="help_search_line">اسٹیکر کہاں سے آیا تھا، یاد رکھنے کی ضرورت نہیں۔</string>
+    <string-array name="help_search_steps">
+        <item>لکھے ہوئے الفاظ سے: “صبح بخیر”۔</item>
+        <item>جو دکھتا ہے اس سے: “روتی بلی”۔</item>
+        <item>جو اس میں ہے اس سے: دوست کا نام۔</item>
+    </string-array>
+    <string name="help_search_tip">اپنی زبان میں ڈھونڈیں۔ اسٹیکر میں کیا دکھتا ہے یہ ایک اندازہ ہے، پہلا لفظ نہ چلے تو دوسرا آزمائیں۔</string>
+    <string name="help_people_title">آپ کے اسٹیکرز میں کون ہے</string>
+    <string name="help_people_line">ایپ چہرے سے اسٹیکرز کے گروپ بناتی ہے، سب آپ کے فون پر۔</string>
+    <string-array name="help_people_steps">
+        <item>کسی چہرے پر ٹیپ کریں، صرف اس کے اسٹیکرز دکھیں گے۔</item>
+        <item>چہرے کو دبا کر نام دیں۔</item>
+        <item>اس کے بعد نام سے سب مل جاتے ہیں۔</item>
+    </string-array>
+    <string name="help_people_tip">ایک ہی شخص دو بار؟ دونوں کو ایک ہی نام دیں، وہ ایک ہو جائیں گے۔</string>
+    <string name="help_groups_title">خود بخود بننے والے گروپ</string>
+    <string name="help_groups_line">نئے اسٹیکرز آتے ہی صحیح جگہ پہنچ جاتے ہیں۔</string>
+    <string-array name="help_groups_steps">
+        <item>جانور، کھانا، الفاظ یا کسی اور گروپ پر ٹیپ کریں۔</item>
+        <item>اس کے اندر ڈھونڈنے کے لیے ٹائپ کریں۔</item>
+        <item>سب دیکھنے کے لیے دوبارہ ٹیپ کریں۔</item>
+    </string-array>
+    <string name="help_groups_tip">“متحرک” والے ہلتے ہیں، “آواز” والے بولتے ہیں، اور “محفوظ” وہ ہیں جو WhatsApp آپ کے لیے رکھتا ہے۔</string>
+    <string name="help_tag_title">آپ کے اپنے الفاظ</string>
+    <string name="help_tag_line">اسٹیکر کو وہی ٹیگ دیں جو آپ اسے بلاتے ہیں۔</string>
+    <string-array name="help_tag_steps">
+        <item>اسٹیکر پر ٹیپ کریں اور ٹیگ لکھیں، جیسے “پیر”۔</item>
+        <item>ایک ساتھ کئی کے لیے: ایک کو دبا کر رکھیں، اور چنیں، پھر ٹیگ پر ٹیپ کریں۔</item>
+        <item>اپنا لفظ کبھی بھی ڈھونڈیں۔</item>
+    </string-array>
+    <string name="help_many_title">ایک ساتھ دس تک بھیجیں</string>
+    <string name="help_many_line">یہاں چنیں، ایک بار میں بھیجیں۔</string>
+    <string-array name="help_many_steps">
+        <item>ایک اسٹیکر دبا کر رکھیں، پھر باقی پر ٹیپ کریں۔</item>
+        <item>بھیجیں پر ٹیپ کریں اور چیٹ کھولیں۔</item>
+        <item>“اسٹیکرز یہاں بھیجیں” پر ٹیپ کریں۔</item>
+    </string-array>
+    <string name="help_pack_title">آپ کا اپنا WhatsApp پیک</string>
+    <string name="help_pack_line">آپ کے پسندیدہ، WhatsApp کی اپنی اسٹیکر ٹرے میں۔</string>
+    <string-array name="help_pack_steps">
+        <item>ایک اسٹیکر دبا کر رکھیں، پھر کم از کم دو اور پر ٹیپ کریں۔</item>
+        <item>پیک پر ٹیپ کریں اور نام دیں۔</item>
+        <item>WhatsApp میں باقی پیکس کے ساتھ دیکھیں۔</item>
+    </string-array>
+    <string name="help_pack_tip">پہلے کسی چہرے پر ٹیپ کریں تو صرف اس دوست کا پیک بنا سکتے ہیں۔</string>
+    <string name="help_sound_title">بولنے والے اسٹیکرز</string>
+    <string name="help_sound_line">ایک تصویر، ساتھ میں آپ کی یا کوئی بھی آواز۔</string>
+    <string-array name="help_sound_steps">
+        <item>کوئی فوٹو یا اپنا اسٹیکر چنیں۔</item>
+        <item>ریکارڈ کریں، بولنے کے لیے الفاظ لکھیں، یا گانا یا ویڈیو لیں۔</item>
+        <item>“WhatsApp میں شامل کریں” پر ٹیپ کریں۔ جسے ملے وہ ٹیپ کر کے سنتا ہے۔</item>
+    </string-array>
+    <string name="help_sound_tip">اور بنانے کے بعد نئے والے بھی لے جانے کے لیے “WhatsApp میں اپ ڈیٹ کریں” پر ٹیپ کریں۔</string>
+    <string name="help_fit_title">ہلتے اسٹیکرز ہلتے رہیں</string>
+    <string name="help_fit_line">غلط سائز کے اسٹیکرز WhatsApp میں جم جاتے ہیں۔</string>
+    <string-array name="help_fit_steps">
+        <item>وہ صرف 512 × 512 اور 500 KB سے کم والے چلاتا ہے۔</item>
+        <item>ایپ بھیجنے سے ٹھیک پہلے آپ کے اسٹیکرز کو ویسا بناتی ہے۔</item>
+        <item>اصل اسٹیکرز کبھی نہیں چھوئے جاتے۔</item>
+    </string-array>
+    <string name="guide_send">WhatsApp میں بھیجیں</string>
+    <string name="guide_find">صحیح والا ڈھونڈیں</string>
+    <string name="guide_more">اور بھی بہت کچھ کریں</string>
+    <string name="guide_trouble">کچھ ٹھیک نہیں؟</string>
+    <string name="guide_watch">دیکھنے کے لیے کسی کارڈ پر ٹیپ کریں</string>
+    <string name="guide_pick_button">ٹیپ کریں</string>
+    <string name="guide_pick_hold">دبا کر رکھیں</string>
+    <string name="guide_pick_select">لفظ منتخب کریں</string>
+    <string name="trouble_button">WhatsApp میں گول بٹن نہیں دکھتا</string>
+    <string name="trouble_button_body">اس کے لیے مددگار چاہیے، اور یہ کی بورڈ کھلا ہونے پر دکھتا ہے۔</string>
+    <string name="trouble_grey">مددگار کا سوئچ دھندلا ہے</string>
+    <string name="trouble_grey_body">کچھ فونز پر Android اسے روک دیتا ہے۔ اجازت ایسے دیں۔</string>
+    <string name="trouble_frozen">ہلتے اسٹیکرز جمے ہوئے پہنچتے ہیں</string>
+    <string name="trouble_frozen_body">دیکھیں کہ ایپ انہیں WhatsApp کے اصولوں میں کیسے ڈھالتی ہے۔</string>
+    <string name="trouble_missing">کچھ اسٹیکرز نہیں دکھ رہے</string>
+    <string name="trouble_missing_body">سیٹنگز میں WhatsApp کے دوسرے فولڈرز، یا اپنا کوئی فولڈر شامل کریں۔</string>
+</resources>

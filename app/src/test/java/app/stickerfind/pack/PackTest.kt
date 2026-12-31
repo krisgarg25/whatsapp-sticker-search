@@ -25,13 +25,24 @@ class PackTest {
             assertEquals("no file twice", p.stickers.size, p.stickers.map { it.picture }.toSet().size)
             for (s in p.stickers) {
                 assertNull("${s.picture} in $id", PackRules.pictureProblem(File(assets, "$id/${s.picture}").readBytes(), animated = false))
-                assertNull("${s.sound} in $id", PackRules.soundProblem(File(assets, "$id/${s.sound}").readBytes()))
+                assertNull("${s.sound} in $id", PackRules.soundProblem(File("src/main/assets", Packs.assetPath(id, s.sound!!)).readBytes()))
                 assertTrue(s.emojis.size in 1..3)
                 assertTrue(s.about.isNotBlank() && s.about.length <= PackRules.MAX_ABOUT)
                 assertTrue(s.name.isNotBlank())
             }
         }
         assertTrue(File(assets, Pack.TRAY).length() in 1..PackRules.MAX_TRAY_BYTES.toLong())
+    }
+
+    @Test
+    fun `people are shown packs in the languages they read`() {
+        assertEquals(listOf("funny-es", "everyday", "funny-en"), Packs.shownTo(listOf("es", "en"), newYear = false))
+        assertEquals(listOf("new-year", "desi-memes", "office-memes", "yaari-memes", "everyday", "funny-en"), Packs.shownTo(listOf("en", "hi-Latn"), newYear = true))
+        assertEquals("funny-hi", Packs.shownTo(listOf("hi", "en", "hi-Latn"), newYear = false).first())
+        assertEquals(listOf("funny-en", "everyday"), Packs.shownTo(listOf("en"), newYear = false))
+        // A language there are no memes in yet.
+        assertEquals(listOf("everyday", "funny-en"), Packs.shownTo(listOf("ja"), newYear = false))
+        assertTrue(Packs.shownTo(Packs.FUNNY_LANGUAGES, newYear = true).all { it in Packs.SHIPPED })
     }
 
     @Test

@@ -21,6 +21,7 @@ class AdsChoiceActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_ads_choice)
+        Ui.readsLikeTheApp(window.decorView)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.adsRoot)) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)

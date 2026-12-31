@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">Hakkında: %1$s</string>
+    <string name="help_done">Anladım</string>
+    <string name="help_try">Şimdi dene</string>
+    <string name="help_button_title">Yuvarlak düğme</string>
+    <string name="help_button_line">WhatsApp’ta klavyenin üstünde durur.</string>
+    <string-array name="help_button_steps">
+        <item>Bir sohbette yuvarlak düğmeye dokun.</item>
+        <item>Aradığını kendi klavyenle yaz.</item>
+        <item>Bir çıkartmaya dokun. Gönderildi.</item>
+    </string-array>
+    <string name="help_button_tip">Engel mi oluyor? İstediğin yere sürükle. Boyutu Ayarlar’da.</string>
+    <string name="help_hold_title">Çok sayıda, hızlıca gönder</string>
+    <string name="help_hold_line">Klavyenin yerinde çıkartmaların, sohbetin tamamı görünür.</string>
+    <string-array name="help_hold_steps">
+        <item>Yuvarlak düğmeyi basılı tut.</item>
+        <item>Çıkartmalara art arda dokun.</item>
+        <item>Yeniden yazmak için “Klavyeye dön”e dokun.</item>
+    </string-array>
+    <string name="help_hold_tip">Düğmesiz: klavyendeki küre tuşuyla Sticker Search klavyesine geç.</string>
+    <string name="help_select_title">Bir kelimeyi çıkartmaya çevir</string>
+    <string name="help_select_line">Her klavyeyle, tam yazdığın yerde.</string>
+    <string-array name="help_select_steps">
+        <item>Sohbette bir kelime yaz ve seç.</item>
+        <item>“Çıkartma bul”a dokun. ⋮ altında olabilir.</item>
+        <item>Birini seç. Kelimenin yerini alır.</item>
+    </string-array>
+    <string name="help_select_tip">“tümü”, “hayvanlar”, “gifs” veya bir arkadaşının adı o grubun tamamını açar.</string>
+    <string name="help_tile_title">Hızlı Ayarlar’dan</string>
+    <string name="help_tile_line">Çıkartmaların her uygulamada bir kaydırma uzakta.</string>
+    <string-array name="help_tile_steps">
+        <item>Ayarlar’dan “Çıkartmalar” düğmesini bir kez ekle.</item>
+        <item>Ekranın üstünden aşağı kaydır ve ona dokun.</item>
+        <item>Bir çıkartma, sonra gideceği sohbeti seç.</item>
+    </string-array>
+    <string name="help_search_title">Söylediğin gibi ara</string>
+    <string name="help_search_line">Çıkartmanın nereden geldiğini hatırlaman gerekmez.</string>
+    <string-array name="help_search_steps">
+        <item>Üzerindeki yazıyla: “günaydın”.</item>
+        <item>Gösterdiği şeyle: “kedi ağlıyor”.</item>
+        <item>İçindeki kişiyle: bir arkadaşının adı.</item>
+    </string-array>
+    <string name="help_search_tip">Kendi dilinde ara. Bir çıkartmanın ne gösterdiği tahmindir; ilki olmazsa başka bir kelime dene.</string>
+    <string name="help_people_title">Çıkartmalarında kimler var</string>
+    <string name="help_people_line">Uygulama çıkartmaları yüze göre gruplar, hepsi telefonunda.</string>
+    <string-array name="help_people_steps">
+        <item>Yalnızca onun çıkartmalarını görmek için bir yüze dokun.</item>
+        <item>Ad vermek için yüzü basılı tut.</item>
+        <item>Bundan sonra adı hepsini bulur.</item>
+    </string-array>
+    <string name="help_people_tip">Aynı kişi iki kez mi var? İkisine aynı adı ver, bir olurlar.</string>
+    <string name="help_groups_title">Kendiliğinden düzenlenen gruplar</string>
+    <string name="help_groups_line">Yeni çıkartmalar gelir gelmez doğru yere girer.</string>
+    <string-array name="help_groups_steps">
+        <item>Hayvanlar, Yemek, Yazılar veya başka bir gruba dokun.</item>
+        <item>İçinde aramak için yaz.</item>
+        <item>Her şeyi görmek için yeniden dokun.</item>
+    </string-array>
+    <string name="help_groups_tip">“Hareketli” olanlar oynar, “Ses” olanlar konuşur, “Kayıtlı” olanlar WhatsApp’ın sana sakladıklarıdır.</string>
+    <string name="help_tag_title">Kendi kelimelerin</string>
+    <string name="help_tag_line">Çıkartmaya sen ne diyorsan o etiketi ver.</string>
+    <string-array name="help_tag_steps">
+        <item>Bir çıkartmaya dokun ve etiket yaz, “pazartesi” gibi.</item>
+        <item>Birçoğu için: birini basılı tut, diğerlerini seç, sonra Etiket’e dokun.</item>
+        <item>Kelimeni istediğin zaman ara.</item>
+    </string-array>
+    <string name="help_many_title">Tek seferde on taneye kadar</string>
+    <string name="help_many_line">Burada seç, bir kerede gönder.</string>
+    <string-array name="help_many_steps">
+        <item>Bir çıkartmayı basılı tut, sonra diğerlerine dokun.</item>
+        <item>Gönder’e dokun ve sohbeti aç.</item>
+        <item>“Çıkartmayı buraya gönder”e dokun.</item>
+    </string-array>
+    <string name="help_pack_title">Kendi WhatsApp paketin</string>
+    <string name="help_pack_line">Favorilerin WhatsApp’ın çıkartma tepsisinde.</string>
+    <string-array name="help_pack_steps">
+        <item>Bir çıkartmayı basılı tut, sonra en az iki tanesine daha dokun.</item>
+        <item>Paket’e dokun ve ad ver.</item>
+        <item>WhatsApp’ta diğer paketlerinin yanında bul.</item>
+    </string-array>
+    <string name="help_pack_tip">Önce bir yüze dokunursan yalnızca o arkadaşının paketini yapabilirsin.</string>
+    <string name="help_sound_title">Konuşan çıkartmalar</string>
+    <string name="help_sound_line">Bir resim, üstüne senin sesin ya da herhangi bir ses.</string>
+    <string-array name="help_sound_steps">
+        <item>Bir fotoğraf veya çıkartma seç.</item>
+        <item>Kaydet, söylenecek kelimeleri yaz ya da şarkı veya video kullan.</item>
+        <item>“WhatsApp’a ekle”ye dokun. Alan kişi dokunup dinler.</item>
+    </string-array>
+    <string name="help_sound_tip">Yenilerini yapınca onları da götürmek için “WhatsApp’ta güncelle”ye dokun.</string>
+    <string name="help_fit_title">Hareketliler hareketli kalır</string>
+    <string name="help_fit_line">WhatsApp yanlış boyuttaki çıkartmaları dondurur.</string>
+    <string-array name="help_fit_steps">
+        <item>Yalnızca 512 × 512 ve 500 KB altını oynatır.</item>
+        <item>Uygulama seninkileri göndermeden hemen önce uydurur.</item>
+        <item>Asıllarına asla dokunulmaz.</item>
+    </string-array>
+    <string name="guide_send">WhatsApp’ta gönder</string>
+    <string name="guide_find">Doğrusunu bul</string>
+    <string name="guide_more">Daha fazlasını yap</string>
+    <string name="guide_trouble">Bir sorun mu var?</string>
+    <string name="guide_watch">İzlemek için bir karta dokun</string>
+    <string name="guide_pick_button">Dokun</string>
+    <string name="guide_pick_hold">Basılı tut</string>
+    <string name="guide_pick_select">Kelime seç</string>
+    <string name="trouble_button">WhatsApp’ta yuvarlak düğme yok</string>
+    <string name="trouble_button_body">Yardımcı gerekir ve klavye açıkken görünür.</string>
+    <string name="trouble_grey">Yardımcının anahtarı gri</string>
+    <string name="trouble_grey_body">Android bazı kurulumlarda engeller. İzin vermenin yolu burada.</string>
+    <string name="trouble_frozen">Hareketli çıkartmalar donuk gidiyor</string>
+    <string name="trouble_frozen_body">Uygulamanın onları WhatsApp kurallarına nasıl uydurduğunu gör.</string>
+    <string name="trouble_missing">Bazı çıkartmalar eksik</string>
+    <string name="trouble_missing_body">Ayarlar’da WhatsApp’ın diğer klasörlerini veya kendi klasörlerini ekle.</string>
+</resources>

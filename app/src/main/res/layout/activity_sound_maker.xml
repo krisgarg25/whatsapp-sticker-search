@@ -221,6 +221,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:baselineAligned="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -230,7 +231,8 @@
                             android:id="@+id/pickPhoto"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="0dp"
-                            android:layout_height="56dp"
+                            android:layout_height="match_parent"
+                            android:minHeight="56dp"
                             android:layout_marginEnd="6dp"
                             android:layout_weight="1"
                             android:text="@string/maker_photo"
@@ -240,7 +242,8 @@
                             android:id="@+id/pickSticker"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="0dp"
-                            android:layout_height="56dp"
+                            android:layout_height="match_parent"
+                            android:minHeight="56dp"
                             android:layout_marginStart="6dp"
                             android:layout_weight="1"
                             android:paddingStart="12dp"
@@ -346,6 +349,18 @@
                                 android:orientation="horizontal" />
                         </HorizontalScrollView>
 
+                        <!-- For words that were typed: another voice, or other words, and all the rest stays. -->
+                        <Button
+                            android:id="@+id/changeVoice"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:minHeight="52dp"
+                            android:text="@string/maker_change_voice"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_volume" />
+
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/louder"
                             android:layout_width="match_parent"
@@ -373,6 +388,7 @@
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <LinearLayout
+                        android:baselineAligned="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
@@ -381,7 +397,7 @@
                             android:id="@+id/record"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_marginEnd="4dp"
                             android:layout_weight="1"
                             android:minHeight="72dp"
@@ -396,7 +412,7 @@
                             android:id="@+id/pickAudio"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_marginStart="4dp"
                             android:layout_marginEnd="4dp"
                             android:layout_weight="1"
@@ -412,7 +428,7 @@
                             android:id="@+id/pickVideo"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_marginStart="4dp"
                             android:layout_weight="1"
                             android:minHeight="72dp"
@@ -425,6 +441,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:baselineAligned="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -434,7 +451,8 @@
                             android:id="@+id/speak"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="0dp"
-                            android:layout_height="56dp"
+                            android:layout_height="match_parent"
+                            android:minHeight="56dp"
                             android:layout_marginStart="0dp"
                             android:layout_marginEnd="4dp"
                             android:layout_weight="1"
@@ -447,7 +465,8 @@
                             android:id="@+id/readySound"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="0dp"
-                            android:layout_height="56dp"
+                            android:layout_height="match_parent"
+                            android:minHeight="56dp"
                             android:layout_marginStart="4dp"
                             android:layout_marginEnd="0dp"
                             android:layout_weight="1"

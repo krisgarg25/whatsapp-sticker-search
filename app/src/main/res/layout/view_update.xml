@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One line under the header when Google Play has a newer version. Stays out of the way: it can be put off, and nothing waits for it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sun"
+    android:gravity="center_vertical"
+    android:minHeight="68dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_bolt"
+        app:tint="@color/on_sun" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/updateTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/update_title"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="@color/on_sun" />
+
+        <TextView
+            android:id="@+id/updateBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/update_body"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/on_sun" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/updateGo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/update_go"
+        android:textColor="@color/white_paper"
+        app:backgroundTint="@color/on_sun" />
+
+    <ImageButton
+        android:id="@+id/updateLater"
+        android:layout_width="44dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/update_later"
+        android:src="@drawable/ic_close"
+        app:tint="@color/on_sun" />
+</LinearLayout>

@@ -38,6 +38,7 @@ object StickerSheet {
         val dim = Ui.color(activity, com.google.android.material.R.attr.colorOnSurfaceVariant)
         val dialog = BottomSheetDialog(activity)
         val column = LinearLayout(activity).apply {
+            Ui.readsLikeTheApp(this)
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), 0, dp(20), dp(24))
         }
@@ -121,7 +122,7 @@ object StickerSheet {
         note(s.about)
 
         // Where it is filed: its group, who is in it, whether it moves or talks.
-        val labels = listOf(s.group, if (s.animated) activity.getString(R.string.animated) else "", if (s.hasSound) activity.getString(R.string.sound_group) else "") +
+        val labels = listOf(if (s.group.isEmpty()) "" else Groups.name(activity, app.stickerfind.data.Chips.GROUP + s.group), if (s.animated) activity.getString(R.string.animated) else "", if (s.hasSound) activity.getString(R.string.sound_group) else "") +
             s.people.split(',')
         val filed = ChipGroup(activity).apply {
             chipSpacingVertical = 0

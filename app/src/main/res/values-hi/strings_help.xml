@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">जानकारी: %1$s</string>
+    <string name="help_done">ठीक है</string>
+    <string name="help_try">अभी आज़माएँ</string>
+    <string name="help_button_title">गोल बटन</string>
+    <string name="help_button_line">यह WhatsApp में आपके कीबोर्ड के ऊपर रहता है।</string>
+    <string-array name="help_button_steps">
+        <item>किसी भी चैट में गोल बटन पर टैप करें।</item>
+        <item>अपने ही कीबोर्ड से लिखें कि क्या चाहिए।</item>
+        <item>स्टिकर पर टैप करें। भेज दिया!</item>
+    </string-array>
+    <string name="help_button_tip">बीच में आ रहा है? जहाँ चाहें खींच दें। साइज़ सेटिंग में है।</string>
+    <string name="help_hold_title">ढेर सारे भेजें, फटाफट</string>
+    <string name="help_hold_line">कीबोर्ड की जगह आपके स्टिकर, और पूरी चैट सामने।</string>
+    <string-array name="help_hold_steps">
+        <item>गोल बटन दबाकर रखें।</item>
+        <item>एक के बाद एक स्टिकर पर टैप करें।</item>
+        <item>फिर टाइप करने के लिए “कीबोर्ड पर वापस” पर टैप करें।</item>
+    </string-array>
+    <string name="help_hold_tip">बटन के बिना: अपने कीबोर्ड के ग्लोब बटन से Sticker Search कीबोर्ड पर जाएँ।</string>
+    <string name="help_select_title">शब्द को स्टिकर बनाएँ</string>
+    <string name="help_select_line">हर कीबोर्ड के साथ, वहीं जहाँ आप टाइप करते हैं।</string>
+    <string-array name="help_select_steps">
+        <item>चैट में कोई शब्द लिखें और उसे चुनें।</item>
+        <item>“स्टिकर ढूँढें” पर टैप करें। यह ⋮ के अंदर हो सकता है।</item>
+        <item>एक चुनें। वह शब्द की जगह ले लेगा।</item>
+    </string-array>
+    <string name="help_select_tip">“सभी”, “जानवर”, “gifs” या दोस्त का नाम लिखें तो वह पूरा ग्रुप खुलता है।</string>
+    <string name="help_tile_title">क्विक सेटिंग से</string>
+    <string name="help_tile_line">किसी भी ऐप में, बस एक स्वाइप दूर।</string>
+    <string-array name="help_tile_steps">
+        <item>सेटिंग में एक बार “स्टिकर” बटन जोड़ें।</item>
+        <item>स्क्रीन के ऊपर से नीचे स्वाइप करके उस पर टैप करें।</item>
+        <item>स्टिकर चुनें, फिर वह चैट जिसमें भेजना है।</item>
+    </string-array>
+    <string name="help_search_title">वैसे ढूँढें जैसे बोलते हैं</string>
+    <string name="help_search_line">स्टिकर कहाँ से आया था, याद रखने की ज़रूरत नहीं।</string>
+    <string-array name="help_search_steps">
+        <item>लिखे हुए शब्दों से: “सुप्रभात”।</item>
+        <item>जो दिखता है उससे: “रोती बिल्ली”।</item>
+        <item>जो उसमें है उससे: दोस्त का नाम।</item>
+    </string-array>
+    <string name="help_search_tip">अपनी भाषा में ढूँढें। स्टिकर में क्या दिखता है यह एक अंदाज़ा है, पहला शब्द न चले तो दूसरा आज़माएँ।</string>
+    <string name="help_people_title">आपके स्टिकर में कौन है</string>
+    <string name="help_people_line">ऐप चेहरे से स्टिकर के ग्रुप बनाता है, सब आपके फ़ोन पर।</string>
+    <string-array name="help_people_steps">
+        <item>किसी चेहरे पर टैप करें, सिर्फ़ उसके स्टिकर दिखेंगे।</item>
+        <item>चेहरे को दबाकर नाम दें।</item>
+        <item>इसके बाद नाम से सब मिल जाते हैं।</item>
+    </string-array>
+    <string name="help_people_tip">एक ही व्यक्ति दो बार? दोनों को एक ही नाम दें, वे एक हो जाएँगे।</string>
+    <string name="help_groups_title">अपने आप बनने वाले ग्रुप</string>
+    <string name="help_groups_line">नए स्टिकर आते ही सही जगह पहुँच जाते हैं।</string>
+    <string-array name="help_groups_steps">
+        <item>जानवर, खाना, शब्द या किसी और ग्रुप पर टैप करें।</item>
+        <item>उसके अंदर ढूँढने के लिए टाइप करें।</item>
+        <item>सब देखने के लिए फिर टैप करें।</item>
+    </string-array>
+    <string name="help_groups_tip">“एनिमेटेड” वाले चलते हैं, “आवाज़” वाले बोलते हैं, और “सेव किए” वे हैं जो WhatsApp आपके लिए रखता है।</string>
+    <string name="help_tag_title">आपके अपने शब्द</string>
+    <string name="help_tag_line">स्टिकर को वही टैग दें जो आप उसे बुलाते हैं।</string>
+    <string-array name="help_tag_steps">
+        <item>स्टिकर पर टैप करें और टैग लिखें, जैसे “सोमवार”।</item>
+        <item>एक साथ कई के लिए: एक को दबाकर रखें, और चुनें, फिर टैग पर टैप करें।</item>
+        <item>अपना शब्द कभी भी ढूँढें।</item>
+    </string-array>
+    <string name="help_many_title">एक साथ दस तक भेजें</string>
+    <string name="help_many_line">यहाँ चुनें, एक बार में भेजें।</string>
+    <string-array name="help_many_steps">
+        <item>एक स्टिकर दबाकर रखें, फिर बाकी पर टैप करें।</item>
+        <item>भेजें पर टैप करें और चैट खोलें।</item>
+        <item>“स्टिकर यहाँ भेजें” पर टैप करें।</item>
+    </string-array>
+    <string name="help_pack_title">आपका अपना WhatsApp पैक</string>
+    <string name="help_pack_line">आपके पसंदीदा, WhatsApp की अपनी स्टिकर ट्रे में।</string>
+    <string-array name="help_pack_steps">
+        <item>एक स्टिकर दबाकर रखें, फिर कम से कम दो और पर टैप करें।</item>
+        <item>पैक पर टैप करें और नाम दें।</item>
+        <item>WhatsApp में बाकी पैक के साथ देखें।</item>
+    </string-array>
+    <string name="help_pack_tip">पहले किसी चेहरे पर टैप करें, तो सिर्फ़ उस दोस्त का पैक बना सकते हैं।</string>
+    <string name="help_sound_title">बोलने वाले स्टिकर</string>
+    <string name="help_sound_line">एक तस्वीर, साथ में आपकी या कोई भी आवाज़।</string>
+    <string-array name="help_sound_steps">
+        <item>कोई फ़ोटो या अपना स्टिकर चुनें।</item>
+        <item>रिकॉर्ड करें, बोलने के लिए शब्द लिखें, या गाना या वीडियो लें।</item>
+        <item>“WhatsApp में जोड़ें” पर टैप करें। जिसे मिले, वह टैप करके सुनता है।</item>
+    </string-array>
+    <string name="help_sound_tip">और बनाने के बाद नए वाले भी ले जाने के लिए “WhatsApp में अपडेट करें” पर टैप करें।</string>
+    <string name="help_fit_title">चलते स्टिकर चलते रहें</string>
+    <string name="help_fit_line">गलत साइज़ के स्टिकर WhatsApp में जम जाते हैं।</string>
+    <string-array name="help_fit_steps">
+        <item>वह सिर्फ़ 512 × 512 और 500 KB से कम वाले चलाता है।</item>
+        <item>ऐप भेजने से ठीक पहले आपके स्टिकर को वैसा बनाता है।</item>
+        <item>असली स्टिकर कभी नहीं छुए जाते।</item>
+    </string-array>
+    <string name="guide_send">WhatsApp में भेजें</string>
+    <string name="guide_find">सही वाला ढूँढें</string>
+    <string name="guide_more">और भी बहुत कुछ करें</string>
+    <string name="guide_trouble">कुछ ठीक नहीं?</string>
+    <string name="guide_watch">देखने के लिए किसी कार्ड पर टैप करें</string>
+    <string name="guide_pick_button">टैप करें</string>
+    <string name="guide_pick_hold">दबाकर रखें</string>
+    <string name="guide_pick_select">शब्द चुनें</string>
+    <string name="trouble_button">WhatsApp में गोल बटन नहीं दिखता</string>
+    <string name="trouble_button_body">इसके लिए हेल्पर चाहिए, और यह कीबोर्ड खुला होने पर दिखता है।</string>
+    <string name="trouble_grey">हेल्पर का स्विच धुंधला है</string>
+    <string name="trouble_grey_body">कुछ फ़ोन पर Android इसे रोक देता है। अनुमति ऐसे दें।</string>
+    <string name="trouble_frozen">चलते स्टिकर जमे हुए पहुँचते हैं</string>
+    <string name="trouble_frozen_body">देखें कि ऐप उन्हें WhatsApp के नियमों में कैसे ढालता है।</string>
+    <string name="trouble_missing">कुछ स्टिकर नहीं दिख रहे</string>
+    <string name="trouble_missing_body">सेटिंग में WhatsApp के दूसरे फ़ोल्डर, या अपना कोई फ़ोल्डर जोड़ें।</string>
+</resources>

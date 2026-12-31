@@ -145,6 +145,17 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Only while Google Play has a newer version; over every tab, and gone with a tap. -->
+    <include
+        android:id="@+id/updateBar"
+        layout="@layout/view_update"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="12dp"
+        android:visibility="gone" />
+
     <!-- Welcome: the whole screen until there is a sticker folder to read. -->
     <ScrollView
         android:id="@+id/welcome"
@@ -162,6 +173,17 @@
             android:paddingTop="24dp"
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
+
+            <!-- By its own name, so it can be found by someone who can't read the rest. -->
+            <Button
+                android:id="@+id/welcomeLanguage"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="end"
+                android:layout_marginTop="-16dp"
+                android:layout_marginEnd="-12dp"
+                app:icon="@drawable/ic_language" />
 
             <!-- What it is all about, before a word is read. -->
             <app.stickerfind.ui.StickerFan
@@ -414,6 +436,16 @@
                     android:paddingTop="12dp"
                     app:layout_scrollFlags="scroll">
 
+                    <include
+                        android:id="@+id/newsCard"
+                        layout="@layout/view_news"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone" />
+
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/setupCard"
                         style="@style/Widget.App.Card"
@@ -659,14 +691,13 @@
                                 android:layout_width="44dp"
                                 android:layout_height="40dp" />
 
-                            <Space
-                                android:layout_width="0dp"
-                                android:layout_height="1dp"
-                                android:layout_weight="1" />
-
                             <TextView
-                                android:layout_width="wrap_content"
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:gravity="end"
+                                android:maxLines="2"
                                 android:text="@string/people_hint"
                                 android:textAppearance="?attr/textAppearanceBodySmall"
                                 android:textColor="?attr/colorOnSurfaceVariant" />

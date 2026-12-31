@@ -22,9 +22,11 @@ data class Made(
     val created: Long,
     val uses: Int = 0,
     val lastUsed: Long = 0,
+    /** The words it speaks and the voice, if they were typed; "" for any other sound. */
+    val said: String = "",
+    val voice: String = "",
 ) {
     val pictureUri: String get() = Uri.fromFile(File(picture)).toString()
-    val label: String get() = name.ifBlank { "Sound sticker" }
 }
 
 /** The sound stickers made in this app, held in memory like [Repo] holds the library. */
@@ -65,31 +67,46 @@ object MadeRepo {
 
     /**
      * Stores a finished sound sticker: [writePicture] and [writeSound] fill in the two files.
-     * Returns the new sticker, or null if either couldn't be written (nothing is left behind).
+     * With [replacing] it takes that one's place, under the same id. Returns the sticker, or null if
+     * either file couldn't be written (nothing is left behind, and an old one stays as it was).
      */
     fun add(
         ctx: Context,
         name: String,
         durationMs: Int,
         animated: Boolean,
+        said: String = "",
+        voice: String = "",
+        replacing: Made? = null,
         writePicture: (File) -> Unit,
         writeSound: (File) -> Unit,
     ): Made? {
         init(ctx)
-        val id = Repo.db.addMade(name.trim(), durationMs, animated, System.currentTimeMillis())
+        val now = System.currentTimeMillis()
+        val id = replacing?.id ?: Repo.db.addMade(name.trim(), durationMs, animated, now)
         val dir = folder(ctx, id)
-        val picture = File(dir, "sticker.webp")
-        val sound = File(dir, "sound.m4a")
+        // New names, so that nothing goes on showing or playing the old ones from memory.
+        val picture = File(dir, if (replacing == null) "sticker.webp" else "sticker-$now.webp")
+        val sound = File(dir, if (replacing == null) "sound.m4a" else "sound-$now.m4a")
         return try {
             writePicture(picture)
             writeSound(sound)
             check(picture.length() > 0 && sound.length() > 0) { "empty file" }
-            Repo.db.setMadeFiles(id, picture.absolutePath, sound.absolutePath)
+            Repo.db.setMade(Made(id, name.trim(), picture.absolutePath, sound.absolutePath, durationMs, animated, now, said = said, voice = voice))
+            if (replacing != null) {
+                File(replacing.picture).delete()
+                File(replacing.sound).delete()
+            }
             reload(ctx)
             all.firstOrNull { it.id == id }
         } catch (e: Exception) {
-            Repo.db.deleteMade(id)
-            dir.deleteRecursively()
+            if (replacing == null) {
+                Repo.db.deleteMade(id)
+                dir.deleteRecursively()
+            } else {
+                picture.delete()
+                sound.delete()
+            }
             null
         }
     }

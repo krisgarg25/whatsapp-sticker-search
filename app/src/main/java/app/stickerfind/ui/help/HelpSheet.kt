@@ -30,6 +30,7 @@ object HelpSheet {
         fun dp(v: Int) = Ui.dp(activity, v)
         val dialog = BottomSheetDialog(activity)
         val column = LinearLayout(activity).apply {
+            Ui.readsLikeTheApp(this)
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), 0, dp(20), dp(20))
         }

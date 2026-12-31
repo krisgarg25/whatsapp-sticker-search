@@ -206,6 +206,55 @@ object Prefs {
 
     fun setStarAsked(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("star_asked", on).apply()
 
+    /** The user wants one notification when there is a newer version. */
+    fun tellUpdates(ctx: Context) = prefs(ctx).getBoolean("tell_updates", false)
+
+    fun setTellUpdates(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("tell_updates", on).apply()
+
+    /** The card offering that notification has been answered or closed. */
+    fun hearAsked(ctx: Context) = prefs(ctx).getBoolean("hear_asked", false)
+
+    fun setHearAsked(ctx: Context) = prefs(ctx).edit().putBoolean("hear_asked", true).apply()
+
+    /** The newest version a notification has been shown for. */
+    fun toldVersion(ctx: Context) = prefs(ctx).getInt("told_version", 0)
+
+    fun setToldVersion(ctx: Context, code: Int) = prefs(ctx).edit().putInt("told_version", code).apply()
+
+    /** "Later" was said to version [code] of the app, and when; the line about it stays away for a few days. */
+    fun updateLater(ctx: Context, code: Int, now: Long) =
+        prefs(ctx).getInt("later_version", 0) == code && now - prefs(ctx).getLong("later_at", 0) in 0 until LATER_MS
+
+    fun setUpdateLater(ctx: Context, code: Int, now: Long) = prefs(ctx).edit().putInt("later_version", code).putLong("later_at", now).apply()
+
+    private const val LATER_MS = 3 * 24 * 60 * 60_000L
+
+    /**
+     * Notices that this is a newer version than last time, for the card saying what is new. Someone
+     * who has only just installed the app has nothing to catch up on. Versions before 0.9 left no
+     * mark of their own, but they did leave settings behind.
+     */
+    fun noteVersion(ctx: Context, code: Int) {
+        val p = prefs(ctx)
+        val before = p.getInt("version_seen", if (p.all.isEmpty()) code else 0)
+        if (before == code && p.contains("version_seen")) return
+        p.edit().putInt("version_seen", code).putBoolean("news", before in 0 until code).apply()
+    }
+
+    fun newsDue(ctx: Context) = prefs(ctx).getBoolean("news", false)
+
+    fun setNewsSeen(ctx: Context) = prefs(ctx).edit().putBoolean("news", false).apply()
+
+    /** The voice last chosen for spoken stickers, by the name the speech engine has for it. */
+    fun voice(ctx: Context): String = prefs(ctx).getString("voice", "") ?: ""
+
+    fun setVoice(ctx: Context, name: String) = prefs(ctx).edit().putString("voice", name).apply()
+
+    /** Videos shared from here carry a line with the app's address as their caption. */
+    fun videoCredit(ctx: Context) = prefs(ctx).getBoolean("video_credit", true)
+
+    fun setVideoCredit(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("video_credit", on).apply()
+
     /** Whether animated stickers move while being browsed. */
     fun playInLists(ctx: Context) = prefs(ctx).getBoolean("play_in_lists", true)
 

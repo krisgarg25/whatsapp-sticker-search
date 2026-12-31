@@ -20,8 +20,19 @@ android {
         applicationId = "app.stickerfind"
         minSdk = 29
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.8"
+        versionCode = 14
+        versionName = "0.9"
+
+        // The languages the app is written in (see ui/Languages.kt). Leaves out the hundred others the
+        // libraries bring, so a dialog never mixes two.
+        resourceConfigurations += listOf("en", "hi", "b+hi+Latn", "bn", "mr", "ta", "ur", "ar", "in", "es", "pt", "tr", "fr", "de", "it", "ru")
+    }
+
+    // Google Play would otherwise send each phone its own language only, and the one chosen in Settings wouldn't be there.
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     // The bundled models are large, so build one APK per CPU type: arm64 for current phones,
@@ -117,6 +128,9 @@ dependencies {
     // Nothing in either library runs before that; see ads/Ads.kt.
     implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
+
+    // Asks the Play Store on the phone whether there is a newer version, and has it fetched (update/Updates.kt).
+    implementation("com.google.android.play:app-update:2.1.0")
 
     testImplementation("junit:junit:4.13.2")
 }

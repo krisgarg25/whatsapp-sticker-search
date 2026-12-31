@@ -1,0 +1,106 @@
+{
+ "id": "funny-it",
+ "name": "Animali buffi",
+ "stickers": [
+  {
+   "file": "aayein",
+   "name": "Cosa?!",
+   "emoji": [
+    "😳",
+    "🤨"
+   ],
+   "about": "Cosa?!",
+   "ms": 1463
+  },
+  {
+   "file": "nahiii",
+   "name": "Nooooo!",
+   "emoji": [
+    "🙀",
+    "😫"
+   ],
+   "about": "Nooooo!",
+   "ms": 1497
+  },
+  {
+   "file": "main-chala",
+   "name": "Vabbè, io vado",
+   "emoji": [
+    "🐧",
+    "🚶"
+   ],
+   "about": "Vabbè, io vado",
+   "ms": 4512
+  },
+  {
+   "file": "kaun-hai-tu",
+   "name": "E tu chi sei?",
+   "emoji": [
+    "🐐",
+    "🤔"
+   ],
+   "about": "E tu chi sei?",
+   "ms": 2438
+  },
+  {
+   "file": "phir-se-bol",
+   "name": "Ripeti un po’",
+   "emoji": [
+    "🦉",
+    "😑"
+   ],
+   "about": "Ripeti un po’",
+   "ms": 967
+  },
+  {
+   "file": "mujhe-kya",
+   "name": "E allora?",
+   "emoji": [
+    "🐪",
+    "🤷"
+   ],
+   "about": "E allora?",
+   "ms": 2106
+  },
+  {
+   "file": "monday",
+   "name": "Lunedì?!",
+   "emoji": [
+    "😾",
+    "📆"
+   ],
+   "about": "Lunedì?!",
+   "ms": 3400
+  },
+  {
+   "file": "neend",
+   "name": "Altri 5 minuti",
+   "emoji": [
+    "😴",
+    "⏰"
+   ],
+   "about": "Altri 5 minuti",
+   "ms": 3995
+  },
+  {
+   "file": "jaan-hai-tu",
+   "name": "Ti voglio bene",
+   "emoji": [
+    "❤️",
+    "🦭"
+   ],
+   "about": "Ti voglio bene",
+   "ms": 2092
+  },
+  {
+   "file": "uth-jaa",
+   "name": "Sveglia!",
+   "emoji": [
+    "🐓",
+    "⏰"
+   ],
+   "about": "Sveglia!",
+   "ms": 3000
+  }
+ ]
+}

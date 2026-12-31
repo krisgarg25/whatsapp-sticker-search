@@ -45,14 +45,14 @@ import app.stickerfind.ads.Ads
 import app.stickerfind.data.Chips
 import app.stickerfind.data.MadeRepo
 import app.stickerfind.data.Repo
-import app.stickerfind.data.Search
-import app.stickerfind.data.Semantic
 import app.stickerfind.data.Sticker
 import app.stickerfind.index.IndexState
 import app.stickerfind.index.Indexer
 import app.stickerfind.ui.help.DemoView
 import app.stickerfind.ui.help.HelpSheet
 import app.stickerfind.ui.help.Topic
+import app.stickerfind.update.Notices
+import app.stickerfind.update.Updates
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -104,7 +104,7 @@ class MainActivity : AppCompatActivity() {
     private var imeUp = false
 
     private val adapter = GridAdapter()
-    private val peopleAdapter = FaceStrip(prompt = "Name?", onHold = ::namePerson) { card ->
+    private val peopleAdapter = FaceStrip(prompt = { getString(R.string.person_ask) }, onHold = ::namePerson) { card ->
         personKey = if (personKey == card.key) null else card.key
         render()
     }
@@ -137,6 +137,16 @@ class MainActivity : AppCompatActivity() {
     private val madeListener: () -> Unit = { if (::soundTab.isInitialized) soundTab.render() }
 
     private val toWhatsApp = AddToWhatsApp(this)
+
+    private lateinit var updateBar: View
+    private lateinit var newsCard: View
+    private var newsShown = ""
+    private val updateListener: () -> Unit = { renderUpdate() }
+    private val updateFlow = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { Updates.answered(it.resultCode) }
+    private val askNotices = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        Notices.answered(this, granted)
+        newsDone()
+    }
 
     private val makeSound = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val id = result.data?.getLongExtra(SoundMakerActivity.EXTRA_MADE_ID, -1) ?: -1
@@ -191,6 +201,7 @@ class MainActivity : AppCompatActivity() {
         Repo.init(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
+        Ui.readsLikeTheApp(window.decorView)
         pictures = PictureLookup(this) { render() }
 
         val root = findViewById<View>(R.id.root)
@@ -251,6 +262,7 @@ class MainActivity : AppCompatActivity() {
             this,
             sounds,
             onMake = { makeSound.launch(Intent(this, SoundMakerActivity::class.java)) },
+            onEdit = { makeSound.launch(Intent(this, SoundMakerActivity::class.java).putExtra(SoundMakerActivity.EXTRA_EDIT_ID, it.id)) },
             onShowChatSounds = {
                 chipId = Chips.SOUND
                 personKey = null
@@ -275,6 +287,21 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<View>(R.id.folderBtn).setOnClickListener { chooseFolder() }
+        findViewById<Button>(R.id.welcomeLanguage).apply {
+            // The one the screen is in, whether chosen here or taken from the phone.
+            text = Languages.spokenBy(this@MainActivity)
+            contentDescription = "$text. ${getString(R.string.welcome_language)}"
+            setOnClickListener { Languages.ask(this@MainActivity) }
+        }
+        updateBar = findViewById(R.id.updateBar)
+        findViewById<View>(R.id.updateGo).setOnClickListener { if (Updates.state == Updates.State.READY) Updates.restart(this) else Updates.start(this, updateFlow) }
+        findViewById<View>(R.id.updateLater).setOnClickListener {
+            Prefs.setUpdateLater(this, Updates.version, System.currentTimeMillis())
+            renderUpdate()
+        }
+        newsCard = findViewById(R.id.newsCard)
+        findViewById<View>(R.id.newsDone).setOnClickListener { newsDone() }
+        findViewById<View>(R.id.newsNotify).setOnClickListener { Notices.turnOn(this, askNotices).also { if (Prefs.tellUpdates(this)) newsDone() } }
         findViewById<View>(R.id.settings).setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         help.setOnClickListener { openGuide() }
         guideCard.setOnClickListener { openGuide() }
@@ -410,6 +437,12 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             OPEN_SOUNDS -> showTab(sounds = true)
+            OPEN_UPDATE -> {
+                // From the notification: "later" was about another day.
+                Notices.clear(this)
+                Prefs.setUpdateLater(this, 0, 0)
+                Updates.check(this, asked = true)
+            }
             OPEN_MAKE -> {
                 showTab(sounds = true)
                 makeSound.launch(Intent(this, SoundMakerActivity::class.java))
@@ -423,12 +456,15 @@ class MainActivity : AppCompatActivity() {
         MadeRepo.addListener(madeListener)
         Ads.addListener(adsListener)
         adsListener()
+        Updates.addListener(updateListener)
+        renderUpdate()
     }
 
     override fun onStop() {
         Repo.removeListener(repoListener)
         MadeRepo.removeListener(madeListener)
         Ads.removeListener(adsListener)
+        Updates.removeListener(updateListener)
         app.stickerfind.sound.Playback.stop()
         app.stickerfind.index.CarryOnWorker.ask(this)
         super.onStop()
@@ -481,6 +517,74 @@ class MainActivity : AppCompatActivity() {
         startActivity(Intent(this, AdsChoiceActivity::class.java))
     }
 
+    /** The line about a newer version: offered, then on its way, then ready to be put in place. */
+    private fun renderUpdate() {
+        val state = Updates.state
+        val ready = state == Updates.State.READY
+        val loading = state == Updates.State.LOADING
+        val offered = state == Updates.State.NEW && !Prefs.updateLater(this, Updates.version, System.currentTimeMillis())
+        updateBar.visibility = if (offered || loading || ready) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.updateTitle).setText(if (ready) R.string.update_done_title else if (loading) R.string.update_loading else R.string.update_title)
+        findViewById<TextView>(R.id.updateBody).setText(if (ready) R.string.update_done_body else R.string.update_body)
+        findViewById<Button>(R.id.updateGo).apply {
+            visibility = if (loading) View.GONE else View.VISIBLE
+            setText(if (ready) R.string.update_restart else R.string.update_go)
+        }
+        findViewById<View>(R.id.updateLater).visibility = if (offered) View.VISIBLE else View.GONE
+        // Without the cross the button is the last thing in the line, and wants the room the cross had.
+        updateBar.setPaddingRelative(updateBar.paddingStart, updateBar.paddingTop, dp(if (offered) 4 else 14), updateBar.paddingBottom)
+    }
+
+    /**
+     * What is new, once after an update. Later on, and only for people who use the app, the same
+     * card asks whether they want to hear about new versions. Returns whether it is showing.
+     */
+    private fun renderNews(quiet: Boolean): Boolean {
+        val told = Prefs.tellUpdates(this)
+        val what = when {
+            Prefs.newsDue(this) -> "news"
+            quiet && !told && !Prefs.hearAsked(this) && Repo.everything.sumOf { it.uses } >= SENT_SOME -> "hear"
+            else -> ""
+        }
+        newsCard.visibility = if (what.isEmpty()) View.GONE else View.VISIBLE
+        val key = "$what|$told"
+        if (what.isEmpty() || key == newsShown) return what.isNotEmpty()
+        newsShown = key
+        val news = what == "news"
+        findViewById<TextView>(R.id.newsTitle).setText(if (news) R.string.news_title else R.string.hear_title)
+        val lines = findViewById<LinearLayout>(R.id.newsLines)
+        lines.removeAllViews()
+        val ink = Ui.color(this, com.google.android.material.R.attr.colorOnPrimaryContainer)
+        for (line in if (news) listOf(R.string.news_1, R.string.news_2, R.string.news_3, R.string.news_4) else listOf(R.string.hear_body)) {
+            lines.addView(
+                TextView(this).apply {
+                    setText(line)
+                    setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium)
+                    setTextColor(ink)
+                    if (news) {
+                        setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check, 0, 0, 0)
+                        compoundDrawableTintList = android.content.res.ColorStateList.valueOf(ink)
+                        compoundDrawablePadding = dp(10)
+                    }
+                    setPadding(0, dp(4), 0, dp(4))
+                },
+            )
+        }
+        findViewById<Button>(R.id.newsNotify).apply {
+            visibility = if (news && told) View.GONE else View.VISIBLE
+            setText(if (news) R.string.news_notify else R.string.hear_yes)
+        }
+        findViewById<Button>(R.id.newsDone).setText(if (news) R.string.news_done else R.string.hear_no)
+        return true
+    }
+
+    private fun newsDone() {
+        // One card, one answer: the other question isn't put to them next.
+        Prefs.setHearAsked(this)
+        Prefs.setNewsSeen(this)
+        render()
+    }
+
     private fun starDone() {
         Prefs.setStarAsked(this, true)
         render()
@@ -506,6 +610,7 @@ class MainActivity : AppCompatActivity() {
         if (Setup.hasFolder(this) && !indexState.running) Outbox.prepareQuietly(this)
         askAboutAds()
         wantAds()
+        Updates.check(this)
     }
 
     override fun onDestroy() {
@@ -532,25 +637,24 @@ class MainActivity : AppCompatActivity() {
 
         renderTabs()
         help.visibility = if (folder) View.VISIBLE else View.GONE
-        welcomeError.text = indexState.error
+        welcomeError.text = indexState.error?.let(::getString)
         welcomeError.visibility = if (!folder && indexState.error != null) View.VISIBLE else View.GONE
 
         val n = NumberFormat.getIntegerInstance()
         val problem = folder && !indexState.running && indexState.error != null
         status.text = when {
-            indexState.running && indexState.resting != null ->
-                "Paused, ${indexState.resting} · ${n.format(indexState.done)} of ${n.format(indexState.total)}"
-            indexState.running -> "Reading stickers · ${n.format(indexState.done)} of ${n.format(indexState.total)}"
-            problem -> indexState.error
-            !folder -> "Your stickers stay on this phone"
+            indexState.running ->
+                getString(if (indexState.resting) R.string.status_resting else R.string.status_reading, n.format(indexState.done), n.format(indexState.total))
+            problem -> indexState.error?.let(::getString)
+            !folder -> getString(R.string.status_private)
             else -> {
                 val withText = all.count { it.text.isNotBlank() }
                 val named = Repo.people.map { it.name }.filter { it.isNotBlank() }.distinct().size
-                buildString {
-                    append("${n.format(all.size)} ${if (all.size == 1) "sticker" else "stickers"}")
-                    if (withText > 0) append(" · ${n.format(withText)} with text")
-                    if (named > 0) append(" · $named ${if (named == 1) "person" else "people"}")
-                }
+                listOfNotNull(
+                    resources.getQuantityString(R.plurals.count_stickers, all.size, n.format(all.size)),
+                    if (withText > 0) getString(R.string.status_with_text, n.format(withText)) else null,
+                    if (named > 0) resources.getQuantityString(R.plurals.count_people, named, n.format(named)) else null,
+                ).joinToString(" · ")
             }
         }
         status.setTextColor(getColor(if (problem) R.color.sun else R.color.on_header_dim))
@@ -563,6 +667,7 @@ class MainActivity : AppCompatActivity() {
         if (!folder) return
 
         // Direct sending is optional: once both switches are on, or the user has said "not now", the card goes.
+        val news = renderNews(quiet = Prefs.adsAsked(this) && Prefs.guideSeen(this))
         val setUp = keyboard && helper
         val showSetup = !setUp && !Prefs.setupSkipped(this)
         setupCard.visibility = if (showSetup) View.VISIBLE else View.GONE
@@ -576,7 +681,7 @@ class MainActivity : AppCompatActivity() {
         guideCard.visibility = if (!showSetup && !Prefs.guideSeen(this)) View.VISIBLE else View.GONE
 
         val showGuide = guideCard.visibility == View.VISIBLE
-        val showStar = !showSetup && !showMore && !showGuide && Prefs.adsAsked(this) && !Prefs.starAsked(this) &&
+        val showStar = !news && !showSetup && !showMore && !showGuide && Prefs.adsAsked(this) && !Prefs.starAsked(this) &&
             Repo.everything.sumOf { it.uses } >= SENT_ENOUGH
         starCard.visibility = if (showStar) View.VISIBLE else View.GONE
         if (showStar) support.play()
@@ -588,11 +693,12 @@ class MainActivity : AppCompatActivity() {
         peopleAdapter.submit(cards, personKey)
         personBar.visibility = if (person == null) View.GONE else View.VISIBLE
         if (person != null) {
-            personTitle.text = "${person.name.ifBlank { "Someone" }} · ${person.stickers} ${if (person.stickers == 1) "sticker" else "stickers"}"
-            personName.text = if (person.name.isBlank()) "Name them" else "Rename"
+            val theirs = resources.getQuantityString(R.plurals.count_stickers, person.stickers, n.format(person.stickers))
+            personTitle.text = "${person.name.ifBlank { getString(R.string.person_someone) }} · $theirs"
+            personName.setText(if (person.name.isBlank()) R.string.person_name_them else R.string.person_rename)
         }
 
-        val chips = Chips.build(all, Repo.people, extras = true)
+        val chips = Groups.chips(this, extras = true, all)
         val chip = chips.firstOrNull { it.id == chipId } ?: chips.first().also { chipId = it.id }
         renderChips(chips, chip.id, all)
 
@@ -605,9 +711,7 @@ class MainActivity : AppCompatActivity() {
         val shown = if (query.isEmpty()) {
             pool
         } else {
-            val byWords = Search.query(pool, query, limit = 2000)
-            val vector = pictures.get(query)
-            if (vector != null) Semantic.merge(byWords, Semantic.rank(pool, vector)) else byWords
+            Finder.find(this, pool, query, pictures.get(query), limit = 2000)
         }
         // Ads only where someone is browsing. Who searches is after something, and gets just that.
         adapter.submit(shown, room = query.isEmpty())
@@ -615,7 +719,7 @@ class MainActivity : AppCompatActivity() {
 
         selected.retainAll(all.mapTo(HashSet()) { it.id })
         selectionBar.visibility = if (selected.isEmpty()) View.GONE else View.VISIBLE
-        selectionCount.text = "${selected.size} selected"
+        selectionCount.text = resources.getQuantityString(R.plurals.count_selected, selected.size, n.format(selected.size))
         leaveSelection.isEnabled = selected.isNotEmpty()
     }
 
@@ -637,9 +741,9 @@ class MainActivity : AppCompatActivity() {
             noStickers ->
                 show(
                     R.drawable.art_smug_cat,
-                    "No stickers in that folder yet",
-                    "Stickers you send or receive in WhatsApp show up here by themselves.",
-                    "Choose a different folder",
+                    getString(R.string.empty_folder_title),
+                    getString(R.string.empty_folder_body),
+                    getString(R.string.empty_folder_action),
                     ::chooseFolder,
                 )
             query.isNotEmpty() && pictures.looking(query) ->
@@ -647,9 +751,9 @@ class MainActivity : AppCompatActivity() {
             query.isNotEmpty() ->
                 show(
                     R.drawable.art_crying_cat,
-                    "Nothing matches “$query”",
-                    if (narrowed) "Try searching all your stickers instead of just this group." else "Try another word, or describe what the sticker shows.",
-                    if (narrowed) "Search everything" else "Clear search",
+                    getString(R.string.empty_search_title, query),
+                    getString(if (narrowed) R.string.empty_search_group else R.string.empty_search_all),
+                    getString(if (narrowed) R.string.empty_search_everything else R.string.clear_search),
                 ) {
                     if (narrowed) {
                         chipId = Chips.ALL
@@ -660,7 +764,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             else ->
-                show(R.drawable.art_smug_cat, "Nothing here yet", "No stickers fall into this group.", "Show all") {
+                show(R.drawable.art_smug_cat, getString(R.string.empty_group_title), getString(R.string.empty_group_body), getString(R.string.show_all)) {
                     chipId = Chips.ALL
                     personKey = null
                     render()
@@ -702,7 +806,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun renderSetup(keyboard: Boolean, helper: Boolean) {
         val signature = "$keyboard|$helper"
-        setupCount.text = "${1 + (if (keyboard) 1 else 0) + (if (helper) 1 else 0)} of 3 done"
+        setupCount.text = getString(R.string.setup_count, 1 + (if (keyboard) 1 else 0) + (if (helper) 1 else 0), 3)
         if (signature == setupShown) return
         setupShown = signature
         setupSteps.removeAllViews()
@@ -822,17 +926,15 @@ class MainActivity : AppCompatActivity() {
                     },
                 )
             }
-            val buttons = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-            }
+            // Side by side where the words are short enough, one under the other where they aren't.
+            val buttons = com.google.android.material.chip.ChipGroup(this).apply { chipSpacingHorizontal = dp(4) }
             if (action != null) {
                 buttons.addView(
                     MaterialButton(this).apply {
                         text = action
                         setOnClickListener { onAction?.invoke() }
                     },
-                    LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT),
+                    ViewGroup.LayoutParams(WRAP_CONTENT, WRAP_CONTENT),
                 )
             }
             if (link != null) {
@@ -841,7 +943,7 @@ class MainActivity : AppCompatActivity() {
                         text = link
                         setOnClickListener { onLink?.invoke() }
                     },
-                    LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginStart = dp(4) },
+                    ViewGroup.LayoutParams(WRAP_CONTENT, WRAP_CONTENT),
                 )
             }
             column.addView(buttons)
@@ -873,8 +975,8 @@ class MainActivity : AppCompatActivity() {
     private fun tagSelected() {
         val (box, input) = Ui.textField(this, R.string.tags_hint, "", R.string.tags_helper)
         MaterialAlertDialogBuilder(this)
-            .setTitle("Tag ${selected.size} ${if (selected.size == 1) "sticker" else "stickers"}")
-            .setMessage("Tags are words you can search by. They are added to any tags these stickers already have.")
+            .setTitle(resources.getQuantityString(R.plurals.tag_title, selected.size, selected.size.toString()))
+            .setMessage(R.string.tag_explain)
             .setView(Ui.padded(box))
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.save) { _, _ ->
@@ -888,11 +990,8 @@ class MainActivity : AppCompatActivity() {
     private fun namePerson(card: PersonCard) {
         val (box, input) = Ui.textField(this, R.string.person_hint, card.name)
         MaterialAlertDialogBuilder(this)
-            .setTitle(if (card.name.isBlank()) "Who is this?" else "Rename ${card.name}")
-            .setMessage(
-                "Their name will find all ${card.stickers} of their stickers, and new ones as they arrive. " +
-                    "Use the same name twice to merge two faces into one person.",
-            )
+            .setTitle(if (card.name.isBlank()) getString(R.string.person_who) else getString(R.string.person_rename_title, card.name))
+            .setMessage(resources.getQuantityString(R.plurals.person_explain, card.stickers, card.stickers.toString()))
             .setView(Ui.padded(box))
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.save) { _, _ ->
@@ -911,21 +1010,27 @@ class MainActivity : AppCompatActivity() {
 
     private fun dp(v: Int) = Ui.dp(this, v)
 
-    private companion object {
-        const val STATE_SOUNDS = "on_sounds"
-        const val STATE_BEGUN = "just_begun"
+    companion object {
+        private const val STATE_SOUNDS = "on_sounds"
+        private const val STATE_BEGUN = "just_begun"
 
         /** Stickers sent before the app asks for a star or a rating. */
-        const val SENT_ENOUGH = 10
+        private const val SENT_ENOUGH = 10
 
-        const val STICKER = 0
-        const val AD = 1
+        /** And before it asks whether to tell about new versions. */
+        private const val SENT_SOME = 4
+
+        private const val STICKER = 0
+        private const val AD = 1
 
         /** Where a shortcut on the app's icon leads (res/xml/shortcuts.xml). */
         const val EXTRA_OPEN = "open"
-        const val OPEN_SEARCH = "search"
-        const val OPEN_SOUNDS = "sounds"
-        const val OPEN_MAKE = "make"
+        private const val OPEN_SEARCH = "search"
+        private const val OPEN_SOUNDS = "sounds"
+        private const val OPEN_MAKE = "make"
+
+        /** From the notification about a new version. */
+        const val OPEN_UPDATE = "update"
     }
 
     // ---- grid ----
@@ -1089,11 +1194,8 @@ class MainActivity : AppCompatActivity() {
             // Stills here: this grid can show dozens at once. They play in the detail view, the sheet and the keyboard.
             Thumbs.into(holder.image, s.uri, dp(96))
             val isSelected = s.id in selected
-            holder.image.contentDescription = buildString {
-                append(s.text.ifBlank { s.tags.ifBlank { "Sticker" } })
-                if (s.hasSound) append(", with sound")
-                if (isSelected) append(", selected")
-            }
+            val spoken = s.spoken(this@MainActivity)
+            holder.image.contentDescription = if (isSelected) getString(R.string.say_selected, spoken) else spoken
             val label = listOf(s.people, s.tags).filter { it.isNotBlank() }.joinToString(" ")
             holder.tag.text = label
             holder.tag.visibility = if (label.isBlank()) View.GONE else View.VISIBLE

@@ -1,0 +1,220 @@
+en|hi|hi-Latn|mr|bn|ta|ur|ar|es|pt|id|tr|fr|de|it|ru
+happy|खुश,प्रसन्न|khush,khushi|आनंदी,खुश|খুশি,আনন্দ|மகிழ்ச்சி,சந்தோஷம்|خوش,خوشی|سعيد,فرحان,مبسوط|feliz,contento,alegre|feliz,contente,alegre|senang,bahagia,gembira|mutlu,sevinçli|heureux,content,joyeux|glücklich,froh,fröhlich|felice,contento,allegro|счастливый,радость,рад
+sad|दुखी,उदास|dukhi,udaas,udas|दुःखी,उदास|দুঃখী,মন খারাপ|சோகம்,வருத்தம்|اداس,دکھی|حزين,زعلان|triste|triste|sedih|üzgün,hüzünlü|triste|traurig|triste|грустный,грусть,печаль
+crying|रोना,रो रहा,रो रही,रोते,रोती|rona,rone,ro raha,ro rahi|रडणे,रडतोय|কান্না,কাঁদছে|அழுகை,அழு,அழும்|رونا,رو رہا,رو رہی,روتی,روتا|يبكي,تبكي,بكاء,ببكي|llorando,llorar,lloro|chorando,chorar,choro|menangis,nangis|ağlayan,ağlamak,ağlıyor|pleure,pleurer,larmes|weinen,weinend,heulen|piangere,piange,pianto|плачет,плакать,слёзы,плач
+laughing|हंसी,हँसी,हंसना,हँसना|hasna,hasi,hansi,hans raha|हसणे,हसू|হাসি,হাসছে|சிரிப்பு,சிரி|ہنسی,ہنسنا|يضحك,ضحك,هههه|riendo,risa,reír,jajaja|rindo,rir,risada,kkkk|tertawa,ketawa,ngakak,wkwk|gülen,gülmek,gülüyor|rire,rigole,mdr|lachen,lachend|ridere,risata,ride|смеётся,смех,смеяться,ржёт
+smiling|मुस्कान,मुस्कुराना|muskaan,muskurana|हास्य,स्मित|মুচকি হাসি|புன்னகை|مسکراہٹ,مسکرانا|ابتسامة,يبتسم|sonrisa,sonriendo,sonreír|sorriso,sorrindo|senyum,tersenyum|gülümseme,gülümseyen|sourire,souriant|lächeln,lächelnd|sorriso,sorridere|улыбка,улыбается
+angry|गुस्सा,क्रोध,नाराज़|gussa,naraz,krodh|राग,रागावलेला|রাগ,রাগী|கோபம்|غصہ,ناراض|غاضب,غضب,معصب|enojado,enfadado,enojo,furioso|bravo,irritado,raiva,zangado|marah,kesal,ngamuk|kızgın,sinirli,öfkeli|colère,fâché,énervé|wütend,sauer,böse|arrabbiato,rabbia,incazzato|злой,злость,сердитый,бесит
+love|प्यार,मोहब्बत,इश्क|pyaar,pyar,mohabbat,ishq|प्रेम|ভালোবাসা,প্রেম|காதல்,அன்பு|پیار,محبت,عشق|حب,عشق|amor|amor|cinta,sayang|aşk,sevgi|amour|liebe|amore|любовь
+i love you|मैं तुमसे प्यार करता हूँ,आई लव यू|main tumse pyar karta hoon|मी तुझ्यावर प्रेम करतो|আমি তোমাকে ভালোবাসি|நான் உன்னை காதலிக்கிறேன்|میں تم سے پیار کرتا ہوں|أحبك,بحبك|te quiero,te amo|te amo,eu te amo|aku cinta kamu,aku sayang kamu|seni seviyorum|je t'aime|ich liebe dich,hab dich lieb|ti amo,ti voglio bene|я тебя люблю,люблю тебя
+heart|दिल|dil|हृदय,दिल|হৃদয়,দিল|இதயம்,ஹார்ட்|دل|قلب|corazón|coração|hati|kalp|cœur,coeur|herz|cuore|сердце
+broken heart|टूटा दिल,दिल टूटा|toota dil,dil toota,dil tuta|तुटलेले हृदय|ভাঙা মন|உடைந்த இதயம்|ٹوٹا دل|قلب مكسور|corazón roto|coração partido|patah hati|kırık kalp|cœur brisé|gebrochenes herz|cuore spezzato|разбитое сердце
+kiss|चुम्मा,चुंबन,पप्पी|chumma,pappi,chumban|चुंबन,पापा|চুমু|முத்தம்|بوسہ,چمی|بوسة,قبلة|beso,besos,besito|beijo,beijinho|cium,ciuman|öpücük,öpmek|bisou,baiser|kuss,küsschen|bacio,bacino|поцелуй,целую
+hug|गले लगाना,झप्पी,गले मिलना|jhappi,gale lagana,gale mil|मिठी|আলিঙ্গন,জড়িয়ে ধরা|கட்டிப்பிடி,அணைப்பு|گلے لگانا,جپھی|حضن,عناق|abrazo,abrazar|abraço,abraçar|peluk,pelukan|sarılmak,sarılma|câlin,étreinte|umarmung,umarmen|abbraccio,abbracciare|обнимашки,объятия,обнять
+shocked face|हैरान,चौंकना|hairan,chaunk,shock|आश्चर्यचकित,धक्का|অবাক,হতবাক|அதிர்ச்சி,ஆச்சரியம்|حیران|مصدوم,متفاجئ,صدمة|sorprendido,sorpresa,impactado|surpreso,chocado,surpresa|kaget,terkejut|şaşkın,şok|surpris,choqué|überrascht,geschockt,schock|sorpreso,scioccato|удивление,шок,удивлённый
+scared|डर,डरा हुआ|darr,dara hua,dar gaya|घाबरलेला,भीती|ভয়|பயம்|ڈر,خوفزدہ|خائف,خوف|asustado,miedo|assustado,medo|takut,ketakutan|korkmuş,korku|peur,effrayé|angst,ängstlich|spaventato,paura|страх,испуг,боюсь
+tired|थका हुआ,थकान|thaka,thak gaya,thakaan|थकलेला,दमलो|ক্লান্ত|சோர்வு,களைப்பு|تھکا ہوا,تھکن|تعبان,متعب|cansado|cansado|capek,lelah|yorgun|fatigué|müde,erschöpft|stanco|усталый,устал,устала
+sleeping|नींद,सोना,सो रहा|neend,sona,so raha,so rahi|झोप,झोपलेला|ঘুম,ঘুমাচ্ছে|தூக்கம்,தூங்கு|نیند,سو رہا|نوم,نايم,نعسان|durmiendo,dormir,sueño|dormindo,dormir,sono|tidur,ngantuk|uyuyan,uyku,uyumak|dormir,dodo,sommeil|schlafen,schlafend,schlaf|dormire,sonno,nanna|спит,сон,спать
+bored|बोर,ऊब|bore,bore ho raha|कंटाळा|বোর,বিরক্ত|போர்,சலிப்பு|بور|ملل,زهقان|aburrido|entediado,tédio|bosan|sıkılmış,sıkıldım|ennui,je m'ennuie|gelangweilt,langweilig|annoiato,noia|скучно,скука
+confused|उलझन,भ्रमित|confuse,uljhan|गोंधळलेला|বিভ্রান্ত|குழப்பம்|الجھن|محتار,مش فاهم|confundido|confuso|bingung|kafası karışık,şaşırmış|confus,perdu|verwirrt|confuso|растерян,не понимаю
+thinking|सोचना,सोच|sochna,soch,soch raha|विचार|ভাবছে,চিন্তা|யோசனை,சிந்தனை|سوچ,سوچنا|يفكر,تفكير|pensando,pensar|pensando,pensar|berpikir,mikir|düşünen,düşünüyor|réfléchir,pense|nachdenken,denken|pensare,pensando|думает,думать,мысли
+shy|शर्म,शर्मीला|sharam,sharma,sharmila|लाजणे,लाजाळू|লজ্জা|வெட்கம்|شرم,شرمیلا|خجول,خجل|tímido,vergüenza|tímido,vergonha|malu|utangaç,utanmış|timide,gêné|schüchtern,verlegen|timido,imbarazzato|стесняется,стыд,смущение
+excited|उत्साहित|josh,excited|उत्साही|উত্তেজিত|உற்சாகம்|پرجوش|متحمس|emocionado|animado,empolgado|semangat|heyecanlı|excité,impatient|aufgeregt|emozionato|восторг
+sick|बीमार|bimar,beemar,bimaar|आजारी|অসুস্থ|உடம்பு சரியில்லை|بیمار|مريض|enfermo|doente|sakit|hasta|malade|krank|malato|болен,болею,больной
+crazy|पागल|pagal,paagal|वेडा|পাগল|பைத்தியம்|پاگل|مجنون|loco,loca|louco,maluco|gila|deli,çılgın|fou,folle|verrückt|pazzo,matto|сумасшедший,псих
+cute|प्यारा,क्यूट|pyara,pyaara,cute|गोंडस|কিউট,মিষ্টি|அழகான குட்டி,க்யூட்|کیوٹ,پیارا|كيوت,لطيف|tierno,lindo|fofo,fofinho|imut,lucu banget|sevimli,tatlı|mignon|süß,niedlich|carino,tenero|милый,мило,няшный
+beautiful|सुंदर,खूबसूरत|sundar,khoobsurat,khubsurat|सुंदर|সুন্দর|அழகு,அழகான|خوبصورت|جميل,حلو|hermoso,bonito,guapa|lindo,bonito,linda|cantik,indah|güzel|beau,belle,joli|schön|bello,bella|красивый,красота
+funny|मज़ेदार,मजेदार|mazedar,mazak,mast|मजेदार,विनोदी|মজার|வேடிக்கை,காமெடி|مزاحیہ,مزے دار|مضحك|gracioso,chistoso,divertido|engraçado|lucu,kocak|komik|drôle,marrant,rigolo|lustig,witzig|divertente,buffo|смешной,смешно,прикол
+cool with sunglasses|कूल|bindaas,cool|भारी|কুল|கெத்து,மாஸ்|کول|كول,رايق|genial,chulo|maneiro,estiloso|keren|havalı|stylé,classe|lässig,cool|figo,fico|крутой,круто
+hungry|भूखा,भूख|bhookh,bhukh,bhook|भूक,भुकेला|ক্ষুধা,খিদে|பசி|بھوک,بھوکا|جوعان,جائع|hambre,hambriento|fome|lapar|aç,acıktım|faim|hunger,hungrig|fame,affamato|голодный,голод
+sorry|माफ़ करना,माफी,सॉरी|maaf,maafi,sorry|माफ कर,क्षमस्व|দুঃখিত,সরি,মাফ|மன்னிப்பு,மன்னிக்கவும்|معاف,معافی|آسف,سامحني|perdón,lo siento,disculpa|desculpa,perdão|maaf|özür dilerim,pardon|désolé,pardon|entschuldigung,tut mir leid|scusa,mi dispiace|прости,извини
+thank you|धन्यवाद,शुक्रिया|dhanyavaad,dhanyavad,shukriya|धन्यवाद,आभार|ধন্যবাদ|நன்றி|شکریہ|شكرا|gracias|obrigado,obrigada,valeu|terima kasih,makasih|teşekkürler,teşekkür ederim|merci|danke|grazie|спасибо
+hello|नमस्ते,नमस्कार,हैलो|namaste,namaskar|नमस्कार|নমস্কার,হ্যালো|வணக்கம்|السلام علیکم,ہیلو|مرحبا,السلام عليكم,هلا,أهلا|hola|oi,olá|halo,hai|merhaba,selam|bonjour,salut,coucou|hallo,moin|ciao,salve|привет,здравствуйте
+goodbye|अलविदा,बाय|alvida,tata|बाय,निघतो|বিদায়,টাটা|பை,போயிட்டு வரேன்|الوداع,خدا حافظ|مع السلامة,باي|adiós,chao|tchau,adeus|dadah,sampai jumpa|hoşça kal,görüşürüz|au revoir,salut bye|tschüss,auf wiedersehen|arrivederci,addio|пока,до свидания
+good morning|सुप्रभात,शुभ प्रभात,गुड मॉर्निंग|suprabhat,shubh prabhat|शुभ सकाळ,सुप्रभात|শুভ সকাল,সুপ্রভাত|காலை வணக்கம்,குட் மார்னிங்|صبح بخیر|صباح الخير|buenos días,buen día|bom dia|selamat pagi|günaydın|bonne matinée,bon matin|guten morgen|buongiorno|доброе утро
+good night|शुभ रात्रि,गुड नाइट|shubh ratri,shubhratri|शुभ रात्री|শুভ রাত্রি|இனிய இரவு,குட் நைட்|شب بخیر|تصبح على خير,ليلة سعيدة|buenas noches|boa noite|selamat malam,selamat tidur|iyi geceler|bonne nuit|gute nacht|buonanotte,buona notte|спокойной ночи
+good evening|शुभ संध्या|shubh sandhya|शुभ संध्याकाळ|শুভ সন্ধ্যা|மாலை வணக்கம்|شام بخیر|مساء الخير|buenas tardes|boa tarde|selamat sore,selamat siang|iyi akşamlar|bonsoir|guten abend|buonasera|добрый вечер
+happy birthday|जन्मदिन मुबारक,जन्मदिन की शुभकामनाएं,हैप्पी बर्थडे,जन्मदिन|janamdin mubarak,janamdin,janmdin,janmadin,birthday,bday|वाढदिवसाच्या शुभेच्छा,वाढदिवस|শুভ জন্মদিন,জন্মদিন|பிறந்தநாள் வாழ்த்துக்கள்,பிறந்தநாள்|سالگرہ مبارک,سالگرہ|عيد ميلاد سعيد,عيد ميلاد|feliz cumpleaños,cumpleaños,cumple|feliz aniversário,aniversário|selamat ulang tahun,ulang tahun,ultah|doğum günün kutlu olsun,iyi ki doğdun,doğum günü|joyeux anniversaire,anniversaire|alles gute zum geburtstag,geburtstag|buon compleanno,compleanno|с днём рождения,день рождения
+congratulations|बधाई,मुबारक|badhai,mubarak ho,mubarak|अभिनंदन|অভিনন্দন|வாழ்த்துக்கள்|مبارک ہو,مبارک|مبروك,مبارك|felicidades,felicitaciones|parabéns|selamat|tebrikler|félicitations,bravo|glückwunsch,herzlichen glückwunsch|congratulazioni,auguri,complimenti|поздравляю,поздравления
+happy new year|नया साल मुबारक,नव वर्ष,नया साल|naya saal mubarak,naya saal,nav varsh|नवीन वर्षाच्या शुभेच्छा,नवीन वर्ष|শুভ নববর্ষ,নতুন বছর|புத்தாண்டு வாழ்த்துக்கள்,புத்தாண்டு|نیا سال مبارک,نیا سال|سنة جديدة سعيدة,رأس السنة|feliz año nuevo,feliz año,año nuevo|feliz ano novo,ano novo|selamat tahun baru,tahun baru|mutlu yıllar,yeni yıl|bonne année,nouvel an|frohes neues jahr,silvester,neujahr|buon anno,capodanno|с новым годом,новый год
+merry christmas|क्रिसमस|christmas|नाताळ|বড়দিন|கிறிஸ்துமஸ்|کرسمس|عيد الميلاد,كريسماس|feliz navidad,navidad|feliz natal,natal|selamat natal|noel|joyeux noël,noël|frohe weihnachten,weihnachten|buon natale,natale|рождество,с рождеством
+eid mubarak|ईद मुबारक,ईद|eid mubarak,eid|ईद मुबारक,ईद|ঈদ মোবারক,ঈদ|ஈத் முபாரக்,ஈத்|عید مبارک,عید|عيد مبارك,عيد سعيد|feliz eid|feliz eid|selamat idul fitri,lebaran,idul fitri|bayramınız mübarek olsun,bayram|bonne fête de l'aïd,aïd moubarak|zuckerfest|buon eid|ураза байрам,с праздником
+diwali lamps|दिवाली,दीपावली,दिया|diwali,deepavali|दिवाळी|দীপাবলি|தீபாவளி|دیوالی|ديوالي|diwali|diwali|diwali|diwali|diwali|diwali|diwali|дивали
+ramadan moon and lantern|रमज़ान,रमजान|ramzan,ramadan|रमजान|রমজান|ரமலான்|رمضان|رمضان,رمضان كريم|ramadán|ramadã|ramadan,puasa|ramazan|ramadan|ramadan|ramadan|рамадан
+good luck|शुभकामनाएं,गुड लक|shubhkamnaye|शुभेच्छा|শুভকামনা|நல்வாழ்த்துகள்|نیک تمنائیں|حظ سعيد,بالتوفيق|suerte,buena suerte|boa sorte|semoga beruntung,semoga sukses|iyi şanslar,bol şans|bonne chance|viel glück|buona fortuna,in bocca al lupo|удачи
+miss you|याद आ रही है,याद|yaad aa rahi hai,yaad|आठवण येते,आठवण|মিস করছি,মনে পড়ছে|மிஸ் யூ,ஞாபகம்|یاد آ رہی ہے,یاد|وحشتني,اشتقت لك|te extraño,te echo de menos|saudade,sinto sua falta|kangen,rindu|seni özledim,özledim|tu me manques|vermisse dich,ich vermisse dich|mi manchi|скучаю,соскучился,соскучилась
+get well soon|जल्दी ठीक हो जाओ|jaldi theek ho jao,get well|लवकर बरा हो|তাড়াতাড়ি সুস্থ হও|சீக்கிரம் குணமாகு|جلد صحت یاب ہو|سلامتك,ألف سلامة|que te mejores|melhoras|semoga cepat sembuh,cepat sembuh|geçmiş olsun|bon rétablissement|gute besserung|guarisci presto|выздоравливай
+yes|हां,हाँ|haan,haanji|हो,होय|হ্যাঁ|ஆமாம்,ஆமா|ہاں,جی ہاں|نعم,أيوه|sí,claro|sim|iya,ya|evet|oui|ja,klar|sì,certo|да,ага
+no|नहीं,ना|nahi,nahin,nahiii|नाही,नको|না|இல்லை,வேண்டாம்|نہیں|لا,لأ|no|não|tidak,nggak,gak|hayır|non|nein|no|нет
+okay|ठीक है,ठीक|theek hai,thik hai|ठीक आहे,बरं|ঠিক আছে|சரி,ஓகே|ٹھیک ہے|حسنا,تمام,اوكي|vale,está bien|tá bom,beleza|oke,baiklah|tamam|d'accord,ça marche|in ordnung,passt|va bene,d'accordo|хорошо,ладно,ок
+wait|रुको,इंतज़ार|ruko,ruk,intezaar|थांब,थांबा|দাঁড়াও,অপেক্ষা|காத்திரு,இரு|رکو,انتظار|انتظر,استنى|espera,esperando|espera,espere|tunggu|bekle|attends,attendre|warte,warten|aspetta|подожди,жди
+stop|बस करो,बस,रुक जाओ|bas karo,bas kar|बस कर,थांबव|থামো|நிறுத்து,போதும்|بس کرو,روکو|توقف,بس|para,basta,alto|para,chega,pare|berhenti,stop|dur,yeter|arrête,stop|stopp,halt,hör auf|basta,fermo,smettila|стоп,хватит,стой
+let's go|चलो,चलें|chalo,chal|चला|চলো|போகலாம்,வா போலாம்|چلو,چلیں|يلا,هيا|vamos,vámonos|vamos,bora|ayo,yuk|hadi,gidelim|allons-y,on y va|los,auf geht's|andiamo,dai|поехали,пошли,погнали
+be quiet, finger on lips|चुप,चुप रहो|chup,chup raho,chup kar|गप्प,गप्प बस|চুপ|அமைதி,வாயை மூடு|چپ,خاموش|اسكت,هدوء|silencio,cállate|silêncio,cala a boca|diam|sus,sessiz|silence,tais-toi,chut|ruhe,leise,sei still|silenzio,zitto|тихо,молчи,тишина
+help|मदद,बचाओ|madad,bachao|मदत,वाचवा|সাহায্য,বাঁচাও|உதவி,காப்பாத்து|مدد,بچاؤ|مساعدة,ساعدني,النجدة|ayuda,socorro|ajuda,socorro|tolong,bantu|yardım,imdat|aide,au secours|hilfe|aiuto|помощь,помогите
+wow|वाह|waah,wah,are wah|वा,वाह|বাহ,ওয়াও|வாவ்,அடடா|واہ|واو,رائع|guau,increíble|uau,nossa|wah,gila keren|vay,vay be|waouh,génial|boah,wahnsinn|accidenti,fantastico|вау,ого
+party|पार्टी,जश्न|party,jashn|पार्टी|পার্টি|பார்ட்டி|پارٹی,جشن|حفلة|fiesta|festa|pesta|parti,kutlama|fête,soirée|feier,fete|festa|вечеринка,праздник
+dancing|नाच,नाचना,डांस|naach,nachna,nach|नाच,नाचणे|নাচ|நடனம்,டான்ஸ்|ناچ,ڈانس|رقص,يرقص|bailando,bailar,baile|dançando,dançar,dança|joget,menari,nari|dans,dans eden|danse,danser|tanzen,tanz|ballare,ballo|танец,танцует,танцы
+singing|गाना,गा रहा|gaana,gana,ga raha|गाणे,गाणं|গান|பாட்டு,பாடு|گانا,گا رہا|يغني,غناء,أغنية|cantando,cantar,canción|cantando,cantar,música|menyanyi,nyanyi,lagu|şarkı söyleyen,şarkı|chanter,chanson|singen,lied|cantare,canzone|поёт,песня,петь
+work|काम|kaam,kaam kar raha|काम|কাজ|வேலை|کام|شغل,عمل,دوام|trabajo,trabajando|trabalho,trabalhando|kerja,bekerja|iş,çalışmak|travail,boulot|arbeit,arbeiten|lavoro,lavorare|работа,работать
+office|ऑफिस,दफ्तर|office,daftar|ऑफिस,कार्यालय|অফিস|ஆபீஸ்,அலுவலகம்|دفتر|مكتب|oficina|escritório|kantor|ofis|bureau|büro|ufficio|офис
+studying|पढ़ाई,पढ़ना|padhai,padhna,padh raha|अभ्यास|পড়াশোনা|படிப்பு,படி|پڑھائی|دراسة,مذاكرة|estudiando,estudiar|estudando,estudar|belajar|ders çalışmak,ders|étudier,réviser|lernen|studiare,studio|учёба,учиться,учусь
+exam|परीक्षा,एग्जाम|pariksha,exam|परीक्षा|পরীক্ষা|பரீட்சை,தேர்வு|امتحان|امتحان,اختبار|examen|prova,exame|ujian|sınav|examen,contrôle|prüfung,klausur|esame|экзамен
+school|स्कूल,विद्यालय|school,iskool|शाळा|স্কুল,বিদ্যালয়|பள்ளி,ஸ்கூல்|اسکول|مدرسة|escuela,colegio|escola|sekolah|okul|école|schule|scuola|школа
+money|पैसा,पैसे,रुपये|paisa,paise,rupaye|पैसे|টাকা|பணம்,காசு|پیسہ,پیسے|فلوس,مال,نقود|dinero,plata|dinheiro,grana|uang,duit|para|argent,fric|geld|soldi,denaro|деньги,бабки
+phone|फ़ोन,मोबाइल|phone,mobile|फोन,मोबाईल|ফোন,মোবাইল|போன்,மொபைல்|فون,موبائل|هاتف,موبايل,جوال|teléfono,celular,móvil|telefone,celular|hp,ponsel,telepon|telefon,cep|téléphone,portable|handy,telefon|telefono,cellulare|телефон
+computer|कंप्यूटर,लैपटॉप|computer,laptop|संगणक,लॅपटॉप|কম্পিউটার,ল্যাপটপ|கணினி,லேப்டாப்|کمپیوٹر|كمبيوتر,لابتوب|computadora,ordenador|computador|komputer|bilgisayar|ordinateur,ordi|rechner,laptop|computer|компьютер,ноутбук
+food|खाना,भोजन|khana,khaana|जेवण,खाणे|খাবার|சாப்பாடு,உணவு|کھانا|طعام,أكل|comida|comida|makanan|yemek|nourriture,repas|essen,nahrung|cibo,mangiare|еда
+eating|खा रहा,खाते हुए|kha raha,kha rahi|खातोय|খাচ্ছে|சாப்பிடு|کھا رہا|يأكل,ياكل|comiendo,comer|comendo,comer|makan|yiyen,yemek yiyen|manger,mange|isst,am essen|mangia,mangiando|ест,кушает,кушать
+drinking|पीना,पी रहा|peena,pee raha,pi raha|पिणे|পান করছে|குடி|پینا,پی رہا|يشرب,شرب|bebiendo,beber,tomar|bebendo,beber|minum|içen,içmek|boire,boit|trinken|bere,beve|пьёт,пить
+coffee|कॉफ़ी,कॉफी|coffee,kaafi peeni|कॉफी|কফি|காபி|کافی|قهوة|café|café|kopi|kahve|café|kaffee|caffè|кофе
+tea|चाय|chai,chaai|चहा|চা|டீ,தேநீர்|چائے|شاي|té|chá|teh|çay|thé|tee|tè|чай
+beer|बीयर,दारू,शराब|daru,daaru,sharab|दारू,बिअर|বিয়ার,মদ|பீர்,சரக்கு|شراب,بیئر|بيرة|cerveza|cerveja|bir|bira|bière|bier|birra|пиво
+water|पानी|paani,pani|पाणी|জল,পানি|தண்ணீர்|پانی|ماء,مية|agua|água|air putih,air|su|eau|wasser|acqua|вода
+cake|केक|cake|केक|কেক|கேக்|کیک|كيك,كعكة,تورتة|pastel,torta,tarta|bolo|kue,kue ulang tahun|pasta,kek|gâteau|kuchen,torte|torta|торт
+pizza|पिज़्ज़ा|pizza|पिझ्झा|পিজ্জা|பீட்சா|پیزا|بيتزا|pizza|pizza|pizza,piza|pizza|pizza|pizza|pizza|пицца
+ice cream|आइसक्रीम,कुल्फी|icecream,kulfi|आईस्क्रीम|আইসক্রিম|ஐஸ்கிரீம்|آئس کریم|آيس كريم,بوظة|helado|sorvete|es krim|dondurma|glace|eis|gelato|мороженое
+chocolate|चॉकलेट|chocolate|चॉकलेट|চকোলেট|சாக்லேட்|چاکلیٹ|شوكولاتة|chocolate|chocolate|cokelat|çikolata|chocolat|schokolade|cioccolato|шоколад
+rice|चावल,बिरयानी|chawal,biryani|भात,बिर्याणी|ভাত,বিরিয়ানি|சாதம்,பிரியாணி|چاول,بریانی|رز,أرز|arroz|arroz|nasi|pilav,pirinç|riz|reis|riso|рис,плов
+bread|रोटी,ब्रेड|roti,bread|पोळी,भाकरी|রুটি|ரொட்டி|روٹی|خبز|pan|pão|roti|ekmek|pain|brot|pane|хлеб
+fruit|फल,आम,सेब|phal,aam,seb|फळ,आंबा|ফল,আম|பழம்,மாம்பழம்|پھل,آم|فاكهة|fruta|fruta|buah|meyve|fruit|obst,frucht|frutta|фрукты
+cat|बिल्ली,बिल्ला|billi,billa,billu|मांजर|বিড়াল|பூனை|بلی|قطة,قط,بسة|gato,gata|gato,gata|kucing|kedi|chat,chatte|katze,kater|gatto,gatta|кот,кошка,кошки,коты
+kitten|बिल्ली का बच्चा|billi ka bacha|मांजराचे पिल्लू|বিড়ালছানা|பூனைக்குட்டி|بلی کا بچہ|قطة صغيرة|gatito,gatita|gatinho,gatinha|anak kucing|yavru kedi|chaton|kätzchen|gattino|котёнок,котик
+dog|कुत्ता|kutta,kutte|कुत्रा|কুকুর|நாய்|کتا|كلب|perro,perra|cachorro,cão|anjing|köpek|chien|hund|cane|собака,пёс
+puppy|पिल्ला|pilla,kutte ka bacha|पिल्लू|কুকুরছানা|நாய்க்குட்டி|پلا|جرو|cachorrito,perrito|cachorrinho,filhote|anak anjing|yavru köpek|chiot|welpe,hündchen|cucciolo,cagnolino|щенок
+bird|चिड़िया,पक्षी|chidiya,panchhi|पक्षी,चिमणी|পাখি|பறவை|پرندہ,چڑیا|طائر,عصفور|pájaro|pássaro,passarinho|burung|kuş|oiseau|vogel|uccello|птица,птичка
+parrot|तोता|tota|पोपट|টিয়া|கிளி|طوطا|ببغاء|loro,perico|papagaio|burung beo|papağan|perroquet|papagei|pappagallo|попугай
+rooster|मुर्गा,मुर्गी|murga,murgi|कोंबडा,कोंबडी|মোরগ,মুরগি|சேவல்,கோழி|مرغا,مرغی|ديك,دجاجة|gallo,gallina,pollo|galo,galinha|ayam|horoz,tavuk|coq,poule|hahn,huhn|gallo,gallina|петух,курица
+cow|गाय|gaay,gai|गाय|গরু|பசு,மாடு|گائے|بقرة|vaca|vaca|sapi|inek|vache|kuh|mucca|корова
+buffalo|भैंस|bhains|म्हैस|মহিষ|எருமை|بھینس|جاموس|búfalo|búfalo|kerbau|manda|buffle|büffel|bufalo|буйвол
+goat|बकरी,बकरा|bakri,bakra|बकरी,बोकड|ছাগল|ஆடு|بکری,بکرا|ماعز,خروف|cabra|cabra,bode|kambing|keçi|chèvre|ziege|capra|коза,козёл
+horse|घोड़ा|ghoda,ghora|घोडा|ঘোড়া|குதிரை|گھوڑا|حصان|caballo|cavalo|kuda|at|cheval|pferd|cavallo|лошадь,конь
+donkey|गधा|gadha,gadhe|गाढव|গাধা|கழுதை|گدھا|حمار|burro|burro,jumento|keledai|eşek|âne|esel|asino|осёл
+elephant|हाथी|haathi,hathi|हत्ती|হাতি|யானை|ہاتھی|فيل|elefante|elefante|gajah|fil|éléphant|elefant|elefante|слон
+lion|शेर,सिंह|sher,singh sher|सिंह|সিংহ|சிங்கம்|شیر|أسد|león|leão|singa|aslan|lion|löwe|leone|лев
+tiger|बाघ|baagh,bagh|वाघ|বাঘ|புலி|چیتا,باگھ|نمر|tigre|tigre|harimau,macan|kaplan|tigre|tiger|tigre|тигр
+bear|भालू|bhalu,bhaalu|अस्वल|ভালুক|கரடி|ریچھ,بھالو|دب|oso|urso|beruang|ayı|ours|bär|orso|медведь,мишка
+panda|पांडा|panda|पांडा|পান্ডা|பாண்டா|پانڈا|باندا|panda|panda|panda|panda|panda|panda|panda|панда
+monkey|बंदर|bandar,bander|माकड|বাঁদর,বানর|குரங்கு|بندر|قرد|mono,chango|macaco|monyet|maymun|singe|affe|scimmia|обезьяна
+rabbit|खरगोश|khargosh|ससा|খরগোশ|முயல்|خرگوش|أرنب|conejo|coelho|kelinci|tavşan|lapin|hase,kaninchen|coniglio|заяц,кролик
+mouse animal|चूहा|chuha|उंदीर|ইঁদুর|எலி|چوہا|فأر|ratón,rata|rato|tikus|fare,sıçan|souris,rat|maus,ratte|topo|мышь,крыса
+snake|सांप,साँप|saanp,sanp|साप|সাপ|பாம்பு|سانپ|ثعبان,حية|serpiente|cobra,serpente|ular|yılan|serpent|schlange|serpente|змея
+frog|मेंढक|mendhak,mendak|बेडूक|ব্যাঙ|தவளை|مینڈک|ضفدع|rana,sapo|sapo,rã|katak,kodok|kurbağa|grenouille|frosch|rana|лягушка,жаба
+fish|मछली|machli,machhli|मासा,मासे|মাছ|மீன்|مچھلی|سمك,سمكة|pez,pescado|peixe|ikan|balık|poisson|fisch|pesce|рыба
+duck|बतख|batakh,battakh|बदक|হাঁস|வாத்து|بطخ|بطة|pato|pato|bebek|ördek|canard|ente|anatra,papera|утка
+penguin|पेंगुइन|penguin|पेंग्विन|পেঙ্গুইন|பென்குயின்|پینگوئن|بطريق|pingüino|pinguim|penguin,pinguin|penguen|pingouin,manchot|pinguin|pinguino|пингвин
+owl|उल्लू|ullu|घुबड|পেঁচা|ஆந்தை|الو|بومة|búho|coruja|burung hantu|baykuş|hibou,chouette|eule|gufo|сова
+butterfly|तितली|titli|फुलपाखरू|প্রজাপতি|பட்டாம்பூச்சி|تتلی|فراشة|mariposa|borboleta|kupu-kupu,kupu kupu|kelebek|papillon|schmetterling|farfalla|бабочка
+spider|मकड़ी|makdi|कोळी|মাকড়সা|சிலந்தி|مکڑی|عنكبوت|araña|aranha|laba-laba,laba laba|örümcek|araignée|spinne|ragno|паук
+pig|सूअर|suar,suwar|डुक्कर|শূকর|பன்றி|سور|خنزير|cerdo,puerco|porco|babi|domuz|cochon|schwein|maiale|свинья
+sheep|भेड़|bhed|मेंढी|ভেড়া|செம்மறி ஆடு|بھیڑ|خروف صوف,غنم|oveja|ovelha|domba|koyun|mouton|schaf|pecora|овца,баран
+camel|ऊंट,ऊँट|oont,unt|उंट|উট|ஒட்டகம்|اونٹ|جمل|camello|camelo|unta|deve|chameau|kamel|cammello|верблюд
+fox|लोमड़ी|lomdi|कोल्हा|শিয়াল|நரி|لومڑی|ثعلب|zorro|raposa|rubah|tilki|renard|fuchs|volpe|лиса
+wolf|भेड़िया|bhediya|लांडगा|নেকড়ে|ஓநாய்|بھیڑیا|ذئب|lobo|lobo|serigala|kurt|loup|wolf|lupo|волк
+dinosaur|डायनासोर|dinosaur|डायनासोर|ডাইনোসর|டைனோசர்|ڈائنوسار|ديناصور|dinosaurio|dinossauro|dinosaurus|dinozor|dinosaure|dinosaurier|dinosauro|динозавр
+unicorn|यूनिकॉर्न|unicorn|युनिकॉर्न|ইউনিকর্ন|யூனிகார்ன்|یونیکورن|يونيكورن|unicornio|unicórnio|unicorn,kuda poni|tek boynuzlu at|licorne|einhorn|unicorno|единорог
+animal|जानवर|janwar,jaanwar|प्राणी|প্রাণী,জন্তু|விலங்கு,மிருகம்|جانور|حيوان|animal|animal,bicho|hewan,binatang|hayvan|animal,animaux|tier,tiere|animale|животное,звери
+man|आदमी,मर्द|aadmi,admi|माणूस,पुरुष|লোক,পুরুষ|ஆண்,மனிதன்|آدمی,مرد|رجل|hombre|homem|pria,laki-laki,cowok|adam,erkek|homme|mann|uomo|мужчина,мужик
+woman|औरत,महिला|aurat,mahila|बाई,स्त्री|মহিলা,নারী|பெண்|عورت|امرأة,ست|mujer|mulher|wanita,perempuan,cewek|kadın|femme|frau|donna|женщина
+boy|लड़का|ladka,launda|मुलगा|ছেলে|பையன்|لڑکا|ولد|chico,niño|menino,garoto|anak laki-laki|erkek çocuk,oğlan|garçon|junge|ragazzo|мальчик,парень
+girl|लड़की|ladki,chhori|मुलगी|মেয়ে|பொண்ணு,சிறுமி|لڑکی|بنت|chica,niña|menina,garota|gadis,anak perempuan|kız|fille|mädchen|ragazza|девочка,девушка
+baby|बच्चा,शिशु|baccha,bachha,bacha|बाळ|বাচ্চা,শিশু|குழந்தை,பாப்பா|بچہ|طفل,بيبي|bebé|bebê,neném|bayi|bebek|bébé|baby,säugling|neonato,bimbo|малыш,младенец,ребёнок
+old man|बूढ़ा,दादा,दादाजी|budha,buddhe,dada ji|म्हातारा,आजोबा|বুড়ো,দাদু|தாத்தா|بوڑھا,دادا|عجوز,جدو|viejo,abuelo|velho,avô|kakek|yaşlı adam,dede|vieux,grand-père|alter mann,opa|vecchio,nonno|старик,дед,дедушка
+grandmother|दादी,नानी|dadi,nani|आजी|দিদা,ঠাকুমা|பாட்டி|دادی,نانی|جدة,تيتا|abuela|avó,vovó|nenek|büyükanne,nine,babaanne|grand-mère,mamie|oma,großmutter|nonna|бабушка
+mother|मां,माँ,मम्मी|maa,mummy,mummi|आई|মা|அம்மா|ماں,امی|أم,ماما|mamá,madre|mãe,mamãe|ibu,mama|anne|maman,mère|mutter,mama|mamma,madre|мама,мать
+father|पापा,पिता|papa ji,pitaji,baap|बाबा,वडील|বাবা|அப்பா|ابو,باپ|أب,بابا|papá,padre|pai,papai|ayah,bapak|baba|père,papa|vater,papa|papà,padre|папа,отец
+brother|भाई,भैया|bhai,bhaiya,bhaii|भाऊ|ভাই,দাদা|அண்ணா,தம்பி|بھائی|أخ,أخوي|hermano|irmão,mano|saudara,abang,kakak|kardeş,abi|frère,frérot|bruder|fratello|брат,братан
+sister|बहन,दीदी|behen,didi|बहीण,ताई|বোন,দিদি|அக்கா,தங்கை|بہن|أخت|hermana|irmã|adik perempuan|abla,kız kardeş|sœur,soeur|schwester|sorella|сестра
+friends together|दोस्त,यार,दोस्ती|dost,yaar,dosti|मित्र,दोस्त|বন্ধু|நண்பன்,நண்பர்கள்|دوست,یار|صديق,صاحب,أصدقاء|amigo,amigos,amiga|amigo,amigos,amiga|teman,sahabat|arkadaş,arkadaşlar,dost|ami,amis,copain|freund,freunde,freundin|amico,amici,amica|друг,друзья,подруга
+couple in love|जोड़ा,कपल|jodi,couple|जोडपे|যুগল|ஜோடி|جوڑا|زوجين,كابل|pareja,novios|casal,namorados|pasangan,pacar|çift,sevgili|couple,amoureux|paar,pärchen|coppia,fidanzati|пара,влюблённые
+wedding|शादी,दुल्हन,दूल्हा|shaadi,shadi,dulhan,dulha|लग्न,नवरी|বিয়ে,বউ|கல்யாணம்,திருமணம்|شادی,دلہن|زواج,عرس,عروس|boda,novia|casamento,noiva|pernikahan,nikah|düğün,gelin|mariage,mariée|hochzeit,braut|matrimonio,sposa|свадьба,невеста
+family|परिवार|parivar,family|कुटुंब|পরিবার|குடும்பம்|خاندان|عائلة|familia|família|keluarga|aile|famille|familie|famiglia|семья
+king with crown|राजा,बादशाह|raja,badshah|राजा|রাজা|ராஜா,அரசன்|بادشاہ,راجا|ملك|rey|rei|raja|kral|roi|könig|re|король,царь
+queen with crown|रानी,महारानी|raani,maharani|राणी|রানী|ராணி,அரசி|ملکہ,رانی|ملكة|reina|rainha|ratu|kraliçe|reine|königin|regina|королева,царица
+police officer|पुलिस|police,pulis|पोलीस|পুলিশ|போலீஸ்|پولیس|شرطة,شرطي|policía|polícia,policial|polisi|polis|policier,police|polizei,polizist|polizia,poliziotto|полиция,полицейский
+doctor|डॉक्टर|doctor,daktar|डॉक्टर|ডাক্তার|டாக்டர்|ڈاکٹر|دكتور,طبيب|médico,doctor|médico,doutor|dokter|doktor|médecin,docteur|arzt,ärztin|medico,dottore|врач,доктор
+teacher|शिक्षक,टीचर|teacher,masterji,guruji|शिक्षक|শিক্ষক|ஆசிரியர்,டீச்சர்|استاد|معلم,أستاذ|profesor,maestro|professor|guru|öğretmen|professeur,prof|lehrer|insegnante,maestro|учитель
+superhero|सुपरहीरो|superhero|सुपरहिरो|সুপারহিরো|சூப்பர் ஹீரோ|سپر ہیرو|بطل خارق|superhéroe|super-herói|pahlawan super|süper kahraman|super-héros|superheld|supereroe|супергерой
+clown|जोकर|jokar,joker|विदूषक,जोकर|জোকার|கோமாளி,ஜோக்கர்|جوکر,مسخرہ|مهرج|payaso|palhaço|badut|palyaço|clown|clown|pagliaccio|клоун
+ghost|भूत|bhoot,bhut|भूत|ভূত|பேய்|بھوت|شبح|fantasma|fantasma|hantu|hayalet|fantôme|geist,gespenst|fantasma|призрак,привидение
+devil|शैतान,राक्षस|shaitan,rakshas|सैतान,राक्षस|শয়তান|பிசாசு,அரக்கன்|شیطان|شيطان|diablo,demonio|diabo,demônio|setan,iblis|şeytan|diable,démon|teufel|diavolo|дьявол,чёрт
+angel|फ़रिश्ता,परी|farishta,pari|देवदूत,परी|পরী|தேவதை|فرشتہ,پری|ملاك|ángel|anjo|malaikat|melek|ange|engel|angelo|ангел
+god statue|भगवान,देवता|bhagwan,bhagwaan|देव|ভগবান,ঠাকুর|கடவுள்,சாமி|خدا,اللہ|الله|dios|deus|tuhan,dewa|tanrı|dieu|gott|dio|бог
+skeleton|कंकाल,खोपड़ी|kankaal,khopdi|सांगाडा|কঙ্কাল|எலும்புக்கூடு|ڈھانچہ|هيكل عظمي,جمجمة|esqueleto,calavera|esqueleto,caveira|tengkorak|iskelet,kuru kafa|squelette|skelett,totenkopf|scheletro,teschio|скелет,череп
+robot|रोबोट|robot|रोबोट|রোবট|ரோபோ|روبوٹ|روبوت|robot|robô|robot|robot|robot|roboter|robot|робот
+alien|एलियन|alien|एलियन|এলিয়েন|ஏலியன்|خلائی مخلوق|فضائي|extraterrestre|alienígena,extraterrestre|alien|uzaylı|extraterrestre|außerirdischer|alieno|инопланетянин
+running|दौड़ना,भागना,भाग रहा|bhaag,bhaagna,daudna,bhag raha|पळणे,धावणे|দৌড়|ஓடு,ஓட்டம்|بھاگنا,دوڑنا|يركض,يجري|corriendo,correr|correndo,correr|lari,berlari|koşan,koşmak|courir,court|rennen,laufen|correre,corre|бежит,бег,бегать
+jumping|कूदना|koodna,kudna|उडी|লাফ|குதி|کودنا|يقفز,قفز|saltando,saltar|pulando,pular|lompat,melompat|zıplayan,zıplamak|sauter,saute|springen,hüpfen|saltare,salta|прыгает,прыжок
+fighting|लड़ाई,झगड़ा|ladai,jhagda|भांडण,मारामारी|মারামারি,ঝগড়া|சண்டை|لڑائی,جھگڑا|قتال,خناقة|pelea,peleando|briga,brigando|berantem,berkelahi|kavga|bagarre,combat|kampf,kämpfen|lotta,litigare|драка,бой
+slap|थप्पड़,चांटा|thappad,chaanta,chamat|थप्पड,चापट|চড়,থাপ্পড়|அறை,பளார்|تھپڑ|صفعة,كف|bofetada,cachetada|tapa|tampar|tokat|gifle,claque|ohrfeige|schiaffo|пощёчина
+clapping hands|ताली,तालियां|taali,taliyan,tali|टाळ्या|হাততালি|கைதட்டல்|تالی,تالیاں|تصفيق,يصفق|aplausos,aplaudir|palmas,aplausos|tepuk tangan|alkış|applaudir,applaudissements|applaus,klatschen|applausi,applauso|аплодисменты,хлопает
+thumbs up|बहुत बढ़िया,शाबाश|badhiya,shabash,mast hai|शाब्बास,छान|দারুণ,সাবাশ|சூப்பர்,அருமை|شاباش,بہت خوب|أحسنت,ممتاز|pulgar arriba,muy bien|joinha,muito bem|jempol,mantap|aferin,harika|pouce levé,bien joué|daumen hoch,super|pollice in su,bravo|палец вверх,молодец,класс
+thumbs down|बेकार|bekar,bakwas,bakwaas|वाईट|বাজে|மோசம்|بیکار|سيء|pulgar abajo,mal|ruim,péssimo|jelek|kötü|nul,pouce baissé|daumen runter,schlecht|pollice in giù|палец вниз,плохо
+praying hands|प्रार्थना,पूजा|prarthana,pooja,puja|प्रार्थना|প্রার্থনা|பிரார்த்தனை,கும்பிடு|دعا,عبادت|دعاء,صلاة|rezando,rezar,orar|rezando,oração|berdoa,doa|dua,dua eden|prier,prière|beten,gebet|pregare,preghiera|молитва,молится
+waving hand|हाथ हिलाना|haath hilana|हात हलवणे|হাত নাড়া|கையசை|ہاتھ ہلانا|يلوح|saludando,saludar|acenando,tchauzinho|melambai|el sallayan|coucou de la main,saluer|winken,winkt|saluta,salutare|машет рукой,машет
+facepalm|सिर पीटना,माथा पकड़ना|sar peetna,matha pakadna|कपाळावर हात|মাথায় হাত|தலையில் அடி|سر پیٹنا|يا ساتر|facepalm|facepalm|tepok jidat|alın tokadı|facepalm|facepalm,hand vors gesicht|facepalm|рукалицо,фейспалм
+winking|आंख मारना,आँख मारना|aankh maarna,aankh mar|डोळा मारणे|চোখ মারা|கண்ணடி|آنکھ مارنا|غمزة,يغمز|guiño,guiñando|piscando,piscadela|kedip,mengedip|göz kırpan|clin d'œil,clin d'oeil|zwinkern|occhiolino|подмигивает
+eyes looking|आंखें,आँख,देखना|aankhen,aankh,dekh|डोळे,बघ|চোখ,দেখো|கண்,பாரு|آنکھیں,دیکھو|عيون,عين|ojos,mirando|olhos,olhando|mata,lihat|gözler,bakan|yeux,regarde|augen,schau|occhi,guarda|глаза,смотрит
+cooking|खाना बनाना,पकाना|khana banana,pakana|स्वयंपाक|রান্না|சமையல்|پکانا|طبخ,يطبخ|cocinando,cocinar|cozinhando,cozinhar|masak,memasak|yemek yapan|cuisiner,cuisine|kochen|cucinare|готовит,готовить
+swimming|तैरना|tairna|पोहणे|সাঁতার|நீச்சல்|تیرنا|سباحة,يسبح|nadando,nadar|nadando,nadar|renang,berenang|yüzen,yüzmek|nager,natation|schwimmen|nuotare|плавает,плавать
+shopping|खरीदारी|kharidari,shopping|खरेदी|কেনাকাটা|ஷாப்பிங்|خریداری|تسوق|de compras,compras|compras|belanja|alışveriş|shopping,courses|einkaufen|spesa,compere|покупки,шопинг
+gym workout|जिम,कसरत|gym,kasrat|व्यायाम,जिम|ব্যায়াম,জিম|ஜிம்,உடற்பயிற்சி|ورزش,جم|جيم,تمرين|gimnasio,ejercicio|academia,treino|olahraga,ngegym|spor,spor salonu|sport,muscu|training,fitness|palestra,allenamento|спорт,тренировка,качалка
+car|गाड़ी,कार|gaadi,gadi,car|गाडी,कार|গাড়ি|கார்,வண்டி|گاڑی,کار|سيارة|coche,carro,auto|carro|mobil|araba|voiture|auto|macchina,automobile|машина,авто
+motorcycle|मोटरसाइकिल,बाइक|bike,motorcycle|बाईक,दुचाकी|মোটরসাইকেল,বাইক|பைக்|موٹر سائیکل|دراجة نارية,موتوسيكل|moto,motocicleta|moto|motor,sepeda motor|motosiklet,motor|moto|motorrad|moto|мотоцикл
+train|ट्रेन,रेलगाड़ी|train,railgaadi|रेल्वे,ट्रेन|ট্রেন|ரயில்|ٹرین,ریل|قطار|tren|trem|kereta|tren|train|zug,bahn|treno|поезд
+airplane|हवाई जहाज़,जहाज|hawai jahaz,jahaz|विमान|বিমান,প্লেন|விமானம்|ہوائی جہاز|طائرة|avión|avião|pesawat|uçak|avion|flugzeug|aereo|самолёт
+house|घर|ghar|घर|বাড়ি,ঘর|வீடு|گھر|بيت,منزل|casa|casa|rumah|ev|maison|haus|casa|дом
+flower|फूल|phool,phul|फूल,फुल|ফুল|பூ,மலர்|پھول|وردة,زهرة|flor,flores|flor,flores|bunga|çiçek|fleur,fleurs|blume,blumen|fiore,fiori|цветок,цветы
+red rose|गुलाब|gulab|गुलाब|গোলাপ|ரோஜா|گلاب|ورد أحمر,ورد|rosa roja,rosas|rosa vermelha|mawar|gül|rose rouge|rote rose|rosa rossa|роза,розы
+tree|पेड़|ped,pedh|झाड|গাছ|மரம்|درخت|شجرة|árbol|árvore|pohon|ağaç|arbre|baum|albero|дерево
+sun|सूरज,धूप|suraj,dhoop|सूर्य|সূর্য|சூரியன்|سورج,دھوپ|شمس|sol|sol|matahari|güneş|soleil|sonne|sole|солнце
+moon|चांद,चाँद|chaand,chand|चंद्र|চাঁদ|நிலா|چاند|قمر|luna|lua|bulan|ay dede,dolunay|lune|mond|luna|луна
+star|सितारा,तारा|sitara,taara|तारा|তারা|நட்சத்திரம்|ستارہ,تارا|نجمة|estrella|estrela|bintang|yıldız|étoile|stern|stella|звезда
+rain|बारिश,बरसात|baarish,barish,barsaat|पाऊस|বৃষ্টি|மழை|بارش|مطر|lluvia,lloviendo|chuva|hujan|yağmur|pluie|regen|pioggia|дождь
+snow, feeling cold|बर्फ,ठंड,सर्दी|thand,sardi,barf|थंडी,बर्फ|বরফ,ঠান্ডা,শীত|குளிர்,பனி|برف,ٹھنڈ,سردی|ثلج,برد,بردان|nieve,frío|neve,frio|salju,dingin|kar,soğuk|neige,froid|schnee,kalt|neve,freddo|снег,холод,холодно
+fire|आग|aag|आग|আগুন|நெருப்பு,தீ|آگ|نار|fuego,incendio|fogo|api|ateş,yangın|feu|feuer|fuoco|огонь,пожар
+beach and sea|समुद्र,समंदर|samundar,samandar|समुद्र|সমুদ্র,সাগর|கடல்|سمندر|بحر,شاطئ|playa,mar|praia,mar|pantai,laut|deniz,plaj|plage,mer|strand,meer|spiaggia,mare|море,пляж
+knife|चाकू,छुरी|chaaku,chaku,churi|चाकू,सुरी|ছুরি|கத்தி|چاقو,چھری|سكين|cuchillo|faca|pisau|bıçak|couteau|messer|coltello|нож
+gun|बंदूक|bandook,banduk|बंदूक|বন্দুক|துப்பாக்கி|بندوق|مسدس,بندقية|pistola|arma,pistola|pistol,tembak|silah,tabanca|pistolet,flingue|pistole,waffe|pistola,fucile|пистолет,ружьё
+bomb explosion|बम,धमाका|dhamaka|बॉम्ब,स्फोट|বোমা|வெடிகுண்டு|بم,دھماکہ|قنبلة,انفجار|bomba,explosión|bomba,explosão|bom,ledakan|bomba,patlama|bombe,explosion|bombe,explosion|bomba,esplosione|бомба,взрыв
+balloons|गुब्बारा,गुब्बारे|gubbara,gubbare|फुगा,फुगे|বেলুন|பலூன்|غبارہ,غبارے|بالون,بالونات|globo,globos|balão,balões|balon|balon|ballon,ballons|luftballon,luftballons|palloncino,palloncini|шарик,шарики
+gift box|तोहफ़ा,तोहफा,उपहार|tohfa,gift|भेट,भेटवस्तू|উপহার|பரிசு|تحفہ|هدية|regalo|presente|kado,hadiah|hediye|cadeau|geschenk|regalo|подарок
+glasses|चश्मा|chashma|चष्मा|চশমা|கண்ணாடி|چشمہ,عینک|نظارة|gafas,lentes|óculos|kacamata|gözlük|lunettes|brille|occhiali|очки
+clock|घड़ी|ghadi|घड्याळ|ঘড়ি|கடிகாரம்|گھڑی|ساعة|reloj|relógio|jam|saat|horloge,montre|uhr|orologio|часы
+camera selfie|कैमरा,सेल्फी,फोटो|camera,selfie,photo khicho|कॅमेरा,सेल्फी|ক্যামেরা,ছবি|கேமரா,செல்ஃபி|کیمرہ,تصویر|كاميرا,سيلفي,صورة|cámara,foto,selfi|câmera,foto|kamera,foto|kamera,fotoğraf|appareil photo,photo|kamera,foto|fotocamera,foto|камера,фото,селфи
+book|किताब,पुस्तक|kitaab,kitab|पुस्तक|বই|புத்தகம்|کتاب|كتاب|libro|livro|buku|kitap|livre|buch|libro|книга
+soccer football|फुटबॉल|football|फुटबॉल|ফুটবল|கால்பந்து|فٹبال|كرة قدم,كورة|fútbol|futebol|sepak bola,bola|futbol,maç|foot,football|fußball|calcio|футбол
+cricket player|क्रिकेट|cricket|क्रिकेट|ক্রিকেট|கிரிக்கெட்|کرکٹ|كريكيت|críquet|críquete|kriket|kriket|cricket|kricket|cricket|крикет
+goal, winner with trophy|जीत,जीत गए|jeet,jeet gaye|जिंकलो,विजय|জিতেছি,জয়|வெற்றி|جیت,جیت گئے|فوز,فزنا|ganamos,campeón,victoria|ganhamos,campeão,vitória|menang,juara|kazandık,şampiyon|gagné,champion,victoire|gewonnen,sieger,sieg|vinto,campione,vittoria|победа,чемпион,ура
+video game|गेम,गेमिंग|game,gaming,khel|खेळ,गेम|গেম|கேம்|گیم|لعبة,ألعاب|videojuego,jugando|videogame,jogando|main game,game|oyun|jeu vidéo,jeu|videospiel,zocken|videogioco|игра,играет
+guitar music|गिटार,संगीत|guitar,sangeet|गिटार,संगीत|গিটার,সঙ্গীত|கிட்டார்,இசை|گٹار,موسیقی|جيتار,موسيقى|guitarra,música|violão,guitarra|gitar,musik|gitar,müzik|guitare,musique|gitarre,musik|chitarra,musica|гитара,музыка
+bed|बिस्तर,पलंग|bistar,palang|बेड,पलंग|বিছানা|படுக்கை|بستر|سرير|cama|cama|kasur,ranjang|yatak|lit|bett|letto|кровать
+toilet|टॉयलेट,शौचालय|toilet,potty|शौचालय|টয়লেট|கழிப்பறை|ٹوائلٹ|حمام,تواليت|baño,inodoro|banheiro,privada|toilet,wc|tuvalet|toilettes,wc|klo,toilette|bagno,gabinetto|туалет
+poop|पॉटी,गोबर|tatti,gobar|शेण|গু|மலம்|گوبر|براز,كاكا|caca,popó|cocô,cocozinho|tai,eek|kaka,bok|caca,crotte|kacke,kackhaufen|cacca|какашка,какашки
+strong muscles|ताकत,ताकतवर|taakat,takat|ताकद|শক্তি|பலம்,வலிமை|طاقت|قوة,قوي,عضلات|fuerte,fuerza,músculos|forte,força,músculos|kuat,otot|güçlü,kas|fort,muscles|stark,kraft,muskeln|forte,forza,muscoli|сила,сильный,мышцы
+moustache and beard|मूंछ,मूँछ,दाढ़ी|moochh,mooch,daadhi,dadhi|मिशी,दाढी|গোঁফ,দাড়ি|மீசை,தாடி|مونچھ,داڑھی|شارب,لحية|bigote,barba|bigode,barba|kumis,jenggot|bıyık,sakal|moustache,barbe|bart,schnurrbart|baffi,barba|усы,борода
+tongue out|जीभ|jeebh|जीभ|জিভ|நாக்கு|زبان|لسان|lengua fuera,lengua|língua|lidah,melet|dil çıkaran|langue tirée,langue|zunge|linguaccia,lingua|язык
+fat|मोटा|mota,moti|जाडा|মোটা|குண்டு|موٹا|سمين,تخين|gordo|gordo|gendut|şişman|gros|dick|grasso,ciccione|толстый
+old|पुराना|purana|जुना|পুরনো|பழைய|پرانا|قديم|antiguo|antigo|tua,lama|eski|ancien|alt|antico|старый
+red|लाल|laal|लाल|লাল|சிவப்பு|لال,سرخ|أحمر|rojo|vermelho|merah|kırmızı|rouge|rot|rosso|красный
+blue|नीला|neela|निळा|নীল|நீலம்|نیلا|أزرق|azul|azul|biru|mavi|bleu|blau|blu,azzurro|синий,голубой
+green|हरा|hara|हिरवा|সবুজ|பச்சை|سبز,ہرا|أخضر|verde|verde|hijau|yeşil|vert|grün|verde|зелёный
+yellow|पीला|peela|पिवळा|হলুদ|மஞ்சள்|پیلا|أصفر|amarillo|amarelo|kuning|sarı|jaune|gelb|giallo|жёлтый
+black|काला|kaala,kala|काळा|কালো|கருப்பு|کالا,سیاہ|أسود|negro|preto|hitam|siyah|noir|schwarz|nero|чёрный
+white|सफ़ेद,सफेद|safed|पांढरा|সাদা|வெள்ளை|سفید|أبيض|blanco|branco|putih|beyaz|blanc|weiß,weiss|bianco|белый
+pink|गुलाबी|gulabi|गुलाबी|গোলাপি|இளஞ்சிவப்பு|گلابی|وردي,زهري|rosado|cor-de-rosa|merah muda|pembe|rose|rosa|rosa|розовый
+kids|बच्चे|bachche,bachhe,bacche|मुले,मुलं|বাচ্চারা|குழந்தைகள்|بچے|أطفال|niños,niñas|crianças|anak-anak,anak anak|çocuklar,çocuk|enfants,enfant|kinder,kind|bambini,bambino|дети
+people|लोग|logon,sab log|लोक|মানুষ|மக்கள்|لوگ|ناس|gente,personas|pessoas,gente|orang|insanlar,insan|gens,personnes|leute,menschen|persone,gente|люди
+india flag|तिरंगा,भारत|tiranga,bharat|तिरंगा,भारत|ভারত|இந்தியா|بھارت,ہندوستان|الهند|india|índia|india|hindistan|inde|indien|india|индия
+rich, throwing money|अमीर|ameer,amir|श्रीमंत|ধনী,বড়লোক|பணக்காரன்|امیر|غني|rico|rico|kaya|zengin|riche|reich|ricco|богатый
+poor, empty pockets|गरीब|gareeb,garib|गरीब|গরিব|ஏழை|غریب|فقير,مفلس|pobre|pobre,duro|miskin,bokek|fakir,parasız|pauvre,fauché|arm,pleite|povero,al verde|бедный,нищий
+lazy|आलसी|aalsi,alsi|आळशी|অলস|சோம்பேறி|سست|كسول,كسلان|perezoso,flojo|preguiçoso,preguiça|malas,mager|tembel|paresseux,flemme|faul|pigro|ленивый,лень
+liar|झूठा,झूठ|jhootha,jhooth,jhutha|खोटारडा,खोटं|মিথ্যুক,মিথ্যা|பொய்,பொய்யன்|جھوٹا,جھوٹ|كذاب,كذب|mentiroso,mentira|mentiroso,mentira|bohong,pembohong|yalancı,yalan|menteur,mensonge|lügner,lüge|bugiardo,bugia|врун,ложь,врёшь
+stupid|बेवकूफ,मूर्ख|bewakoof,bevkuf,murkh|मूर्ख|বোকা|முட்டாள்|بے وقوف,احمق|غبي|tonto,estúpido|burro mesmo,idiota,bobo|bodoh,bego|aptal,salak|stupide,bête,idiot|dumm,blöd|stupido,scemo|глупый,дурак
+hot, sweating|गर्मी,गरम|garmi,garam,paseena|गरमी,उकाडा|গরম|வெயில்,சூடு|گرمی,گرم|حر,حار,حران|calor|calor|panas,gerah|sıcak,terleyen|chaud,chaleur|heiß,schwitzen|caldo,sudare|жарко,жара
+weekend|वीकेंड,छुट्टी|chhutti,chutti|सुट्टी|ছুটি|விடுமுறை,லீவு|چھٹی|إجازة,عطلة|fin de semana,finde|fim de semana,sextou|libur,akhir pekan|hafta sonu,tatil|week-end,vacances|wochenende,urlaub|vacanza,fine settimana|выходные,отпуск
+monday, tired at work|सोमवार|somvaar,somwar,monday|सोमवार|সোমবার|திங்கள்,திங்கட்கிழமை|پیر,سوموار|الاثنين|lunes|segunda-feira,segunda|senin|pazartesi|lundi|montag|lunedì|понедельник
+what, confused face|क्या|kya,kyaa|काय|কী,কি|என்ன|کیا|ماذا,ايش,شو|qué|quê,o quê|apa|ne|quoi|was|cosa,che cosa|что,чего
+why|क्यों|kyun,kyon,kyu|का,कशाला|কেন|ஏன்|کیوں|لماذا,ليش,ليه|por qué|por quê,por que|kenapa,mengapa|neden,niye|pourquoi|warum,wieso|perché|почему,зачем
+cheers with drinks|चीयर्स|cheers|चीयर्स|চিয়ার্স|சியர்ஸ்|چیئرز|في صحتك|salud,brindis|saúde,brinde|bersulang|şerefe|santé,tchin|prost|salute,cin cin|за здоровье,будем
+funny face|मज़ाक,मजाक|mazaak,mazaq|गंमत,चेष्टा|মজা,ইয়ার্কি|கிண்டல்,நக்கல்|مذاق|مزح,نكتة|broma,chiste|brincadeira,piada|bercanda,lelucon|şaka|blague|witz,spaß|scherzo,battuta|шутка,прикольно

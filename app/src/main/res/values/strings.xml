@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Sticker Search</string>
+    <string name="app_name" translatable="false">Sticker Search</string>
+
+    <!-- Which of the app's languages this file is in: "en" here, "hi" in values-hi and so on. Not for translating. -->
+    <string name="language_tag">en</string>
 
     <!-- Shared -->
     <string name="settings">Settings</string>
@@ -24,6 +27,7 @@
     <string name="folder_title">Start with your sticker folder</string>
     <string name="folder_body">The picker opens on WhatsApp’s sticker folder. Tap “Use this folder”, then “Allow”. Access is read-only.</string>
     <string name="folder_action">Choose sticker folder</string>
+    <string name="welcome_language">Change the language</string>
     <string name="welcome_sounds">Or start with stickers that make a sound</string>
     <string name="looking_title">Looking at the pictures…</string>
     <string name="looking_body">No sticker has “%1$s” written on it. Checking what they show.</string>
@@ -184,7 +188,8 @@
     <string name="star_body">It’s made by one person and free for everyone.</string>
     <string name="star_rate">Rate on Google Play</string>
     <string name="star_github">Star on GitHub</string>
-    <string name="share_text">Sticker Search finds any WhatsApp sticker by its words, what it shows or who’s in it: %1$s</string>
+    <string name="star_tell">Tell a friend</string>
+    <string name="share_text">I use Sticker Search to find WhatsApp stickers by what they say or show, and to make ones that talk. It’s free: %1$s</string>
     <string name="details_share">Share</string>
     <string name="details_also">Also found by: %1$s</string>
     <string name="details_tags">Your tags</string>

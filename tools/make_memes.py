@@ -125,7 +125,7 @@ def cutout(m):
     return Image.open(f).convert("RGBA")
 
 
-def make(m, out=None):
+def make(m, out=None, most=60_000):
     n = S * SS
     pad, edge = 14 * SS, 9 * SS
     room = n - 2 * (pad + edge)
@@ -155,7 +155,7 @@ def make(m, out=None):
     f = out or OUT / f"{m['file']}.webp"
     for q in range(90, 40, -6):
         done.save(f, "WEBP", quality=q, method=6)
-        if f.stat().st_size < 60_000:  # WhatsApp allows 100 KB; the app has to carry them all
+        if f.stat().st_size < most:  # WhatsApp allows 100 KB; the app has to carry them all
             break
     return f.stat().st_size
 

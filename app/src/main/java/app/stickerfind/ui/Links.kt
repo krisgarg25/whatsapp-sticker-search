@@ -17,6 +17,12 @@ object Links {
         if (!open(ctx, "market://details?id=app.stickerfind", quiet = true)) open(ctx, STORE)
     }
 
+    /** The same page, for getting a newer version from. */
+    fun store(ctx: Context) = rate(ctx)
+
+    /** The app's page, saying where whoever follows it came from ([from] shows up in Play Console, and nothing about them). */
+    fun address(from: String) = "$STORE&referrer=utm_source%3D$from%26utm_medium%3Dapp"
+
     fun star(ctx: Context) = open(ctx, GITHUB)
 
     fun report(ctx: Context) = open(ctx, "$GITHUB/issues")
@@ -24,7 +30,7 @@ object Links {
     fun privacy(ctx: Context) = open(ctx, PRIVACY)
 
     fun share(ctx: Context) {
-        val text = ctx.getString(R.string.share_text, STORE)
+        val text = ctx.getString(R.string.share_text, address("friend"))
         ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
     }
 

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">حول: %1$s</string>
+    <string name="help_done">فهمت</string>
+    <string name="help_try">جرّبه الآن</string>
+    <string name="help_button_title">الزر الدائري</string>
+    <string name="help_button_line">يطفو فوق لوحة مفاتيحك في واتساب.</string>
+    <string-array name="help_button_steps">
+        <item>اضغط الزر الدائري في أي دردشة.</item>
+        <item>اكتب ما تريده بلوحة مفاتيحك.</item>
+        <item>اضغط ملصقًا. أُرسل.</item>
+    </string-array>
+    <string name="help_button_tip">يعيقك؟ اسحبه حيث تشاء. وحجمه في الإعدادات.</string>
+    <string name="help_hold_title">أرسل الكثير بسرعة</string>
+    <string name="help_hold_line">ملصقاتك مكان لوحة المفاتيح، والدردشة ظاهرة كاملة.</string>
+    <string-array name="help_hold_steps">
+        <item>اضغط مطولًا على الزر الدائري.</item>
+        <item>اضغط الملصقات واحدًا تلو الآخر.</item>
+        <item>اضغط “العودة إلى لوحة المفاتيح” لتكتب من جديد.</item>
+    </string-array>
+    <string name="help_hold_tip">بدون الزر: انتقل إلى لوحة مفاتيح Sticker Search بزر الكرة الأرضية في لوحتك.</string>
+    <string name="help_select_title">حوّل كلمة إلى ملصق</string>
+    <string name="help_select_line">مع أي لوحة مفاتيح، في مكان الكتابة نفسه.</string>
+    <string-array name="help_select_steps">
+        <item>اكتب كلمة في الدردشة وحدّدها.</item>
+        <item>اضغط “بحث عن ملصق”. قد يكون تحت ⋮.</item>
+        <item>اختر واحدًا فيحل محل الكلمة.</item>
+    </string-array>
+    <string name="help_select_tip">“الكل” أو “حيوانات” أو “gifs” أو اسم صديق يفتح المجموعة كاملة.</string>
+    <string name="help_tile_title">من الإعدادات السريعة</string>
+    <string name="help_tile_line">ملصقاتك على بُعد سحبة في أي تطبيق.</string>
+    <string-array name="help_tile_steps">
+        <item>أضف زر “الملصقات” مرة واحدة من الإعدادات.</item>
+        <item>اسحب إلى الأسفل من أعلى الشاشة واضغطه.</item>
+        <item>اختر ملصقًا ثم الدردشة التي يذهب إليها.</item>
+    </string-array>
+    <string name="help_search_title">ابحث كما تتكلم</string>
+    <string name="help_search_line">لا داعي لتذكر من أين جاء الملصق.</string>
+    <string-array name="help_search_steps">
+        <item>بالكلمات المكتوبة عليه: “صباح الخير”.</item>
+        <item>بما يُظهره: “قطة تبكي”.</item>
+        <item>بمن فيه: اسم صديق.</item>
+    </string-array>
+    <string name="help_search_tip">ابحث بلغتك. ما يُظهره الملصق تخمين، فجرّب كلمة أخرى إن لم تنجح الأولى.</string>
+    <string name="help_people_title">من في ملصقاتك</string>
+    <string name="help_people_line">يجمع التطبيق الملصقات حسب الوجه، كله على هاتفك.</string>
+    <string-array name="help_people_steps">
+        <item>اضغط وجهًا لترى ملصقاته فقط.</item>
+        <item>اضغط مطولًا على وجه لتعطيه اسمًا.</item>
+        <item>بعد ذلك يجدها الاسم كلها.</item>
+    </string-array>
+    <string name="help_people_tip">الشخص نفسه مرتين؟ أعطِ الاثنين الاسم نفسه فيصبحان واحدًا.</string>
+    <string name="help_groups_title">مجموعات ترتب نفسها</string>
+    <string name="help_groups_line">تصل الملصقات الجديدة إلى مكانها الصحيح فورًا.</string>
+    <string-array name="help_groups_steps">
+        <item>اضغط حيوانات أو طعام أو كلمات أو أي مجموعة أخرى.</item>
+        <item>اكتب للبحث داخلها.</item>
+        <item>اضغطها ثانية لترى كل شيء.</item>
+    </string-array>
+    <string name="help_groups_tip">“المتحركة” تتحرك، و“صوت” تتكلم، و“المحفوظة” هي ما يحتفظ به واتساب لك.</string>
+    <string name="help_tag_title">كلماتك أنت</string>
+    <string name="help_tag_line">أعطِ الملصق وسمًا بالاسم الذي تسميه به.</string>
+    <string-array name="help_tag_steps">
+        <item>اضغط ملصقًا واكتب وسمًا، مثل “الاثنين”.</item>
+        <item>لعدة ملصقات: اضغط مطولًا على واحد واختر المزيد ثم اضغط وسم.</item>
+        <item>ابحث عن كلمتك متى شئت.</item>
+    </string-array>
+    <string name="help_many_title">أرسل حتى عشرة معًا</string>
+    <string name="help_many_line">اخترها هنا وأرسلها دفعة واحدة.</string>
+    <string-array name="help_many_steps">
+        <item>اضغط مطولًا على ملصق ثم اضغط البقية.</item>
+        <item>اضغط إرسال وافتح الدردشة.</item>
+        <item>اضغط “إرسال الملصقات هنا”.</item>
+    </string-array>
+    <string name="help_pack_title">حزمتك الخاصة في واتساب</string>
+    <string name="help_pack_line">ملصقاتك المفضلة في درج ملصقات واتساب.</string>
+    <string-array name="help_pack_steps">
+        <item>اضغط مطولًا على ملصق ثم اضغط اثنين آخرين على الأقل.</item>
+        <item>اضغط حزمة وأعطها اسمًا.</item>
+        <item>تجدها في واتساب بجانب حزمك الأخرى.</item>
+    </string-array>
+    <string name="help_pack_tip">اضغط وجهًا أولًا ويمكنك صنع حزمة لذلك الصديق وحده.</string>
+    <string name="help_sound_title">ملصقات تتكلم</string>
+    <string name="help_sound_line">صورة، ومعها صوتك أو أي صوت.</string>
+    <string-array name="help_sound_steps">
+        <item>اختر صورة أو أحد ملصقاتك.</item>
+        <item>سجّل، أو اكتب كلمات لتُقال، أو استخدم أغنية أو فيديو.</item>
+        <item>اضغط “إضافة إلى واتساب”. ومن يصله يضغطه ليسمعه.</item>
+    </string-array>
+    <string name="help_sound_tip">بعد أن تصنع المزيد، اضغط “تحديث في واتساب” لنقل الجديد.</string>
+    <string name="help_fit_title">المتحركة تبقى متحركة</string>
+    <string name="help_fit_line">يجمّد واتساب الملصقات ذات الحجم الخطأ.</string>
+    <string-array name="help_fit_steps">
+        <item>لا يحرّك إلا ملصقات ٥١٢ × ٥١٢ أقل من ٥٠٠ كيلوبايت.</item>
+        <item>يلائم التطبيق ملصقاتك قبل الإرسال مباشرة.</item>
+        <item>لا يُمس الأصل أبدًا.</item>
+    </string-array>
+    <string name="guide_send">الإرسال في واتساب</string>
+    <string name="guide_find">العثور على المناسب</string>
+    <string name="guide_more">المزيد من الإمكانات</string>
+    <string name="guide_trouble">هل هناك مشكلة؟</string>
+    <string name="guide_watch">اضغط أي بطاقة لمشاهدتها</string>
+    <string name="guide_pick_button">اضغط</string>
+    <string name="guide_pick_hold">اضغط مطولًا</string>
+    <string name="guide_pick_select">حدّد كلمة</string>
+    <string name="trouble_button">لا يظهر الزر الدائري في واتساب</string>
+    <string name="trouble_button_body">يحتاج إلى المساعد، ويظهر عندما تكون لوحة المفاتيح مفتوحة.</string>
+    <string name="trouble_grey">مفتاح المساعد رمادي</string>
+    <string name="trouble_grey_body">يمنعه أندرويد على بعض الهواتف. إليك كيف تسمح به.</string>
+    <string name="trouble_frozen">الملصقات المتحركة تصل جامدة</string>
+    <string name="trouble_frozen_body">شاهد كيف يلائمها التطبيق مع قواعد واتساب.</string>
+    <string name="trouble_missing">بعض الملصقات ناقصة</string>
+    <string name="trouble_missing_body">أضف مجلدات واتساب الأخرى، أو أي مجلد لك، من الإعدادات.</string>
+</resources>

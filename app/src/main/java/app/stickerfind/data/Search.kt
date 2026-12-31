@@ -4,15 +4,22 @@ import java.text.Normalizer
 import kotlin.math.abs
 
 object Search {
-    private val LATIN_DIACRITICS = Regex("[\\u0300-\\u036f]")
+    /** Accents on Latin and Cyrillic letters, and Arabic's vowel marks, hamzas and stretching. */
+    private val ACCENTS = Regex("[\\u0300-\\u036f\\u0640\\u064b-\\u065f\\u0670]")
     private val SEPARATORS = Regex("[^\\p{L}\\p{M}\\p{N}]+")
 
-    /** Lowercase, strip Latin accents, and collapse anything that isn't a letter or digit to one space. */
-    fun normalize(s: String): String =
-        Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
-            .replace(LATIN_DIACRITICS, "")
-            .replace(SEPARATORS, " ")
-            .trim()
+    /** Letters people type one for the other: Arabic's and Urdu's own forms of the same letter, and a few European ones. */
+    private val SAME = mapOf(
+        'ى' to "ي", 'ی' to "ي", 'ک' to "ك", 'ہ' to "ه", 'ھ' to "ه", 'ۃ' to "ه", 'ة' to "ه", 'ں' to "ن",
+        'ß' to "ss", 'ı' to "i", 'œ' to "oe", 'æ' to "ae", 'ø' to "o",
+    )
+
+    /** Lowercase, strip accents, and collapse anything that isn't a letter or digit to one space. */
+    fun normalize(s: String): String {
+        val plain = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(ACCENTS, "").replace(SEPARATORS, " ").trim()
+        if (plain.none { it in SAME }) return plain
+        return buildString { for (c in plain) append(SAME[c] ?: c) }
+    }
 
     fun words(s: String): List<String> = normalize(s).split(' ').filter { it.isNotEmpty() }
 
@@ -64,6 +71,13 @@ object Search {
             )
             .take(limit)
             .map { it.first }
+    }
+
+    /** Stickers with every word of [phrase] on them or in their tags, spelled out in full: for words the user didn't type, a guess isn't enough. */
+    fun exactly(all: List<Sticker>, phrase: String): List<Sticker> {
+        val tokens = words(phrase)
+        if (tokens.isEmpty()) return emptyList()
+        return all.filter { s -> tokens.all { it in s.textWords || it in s.tagWords } }
     }
 
     private fun score(s: Sticker, t: String): Int {

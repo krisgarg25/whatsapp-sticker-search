@@ -67,11 +67,15 @@
     <string name="speak_loading">Looking for voices…</string>
     <string name="speak_language">Language</string>
     <string name="speak_voice">Voice %1$d</string>
-    <string name="speak_go">Say it</string>
+    <string name="speak_pick">Tap a voice to hear it</string>
+    <string name="speak_hear">Hear voice %1$d</string>
+    <string name="speak_sample">Hi! This is how I sound.</string>
+    <string name="speak_use">Use this voice</string>
     <string name="speak_working">Speaking…</string>
     <string name="speak_failed">Your phone couldn’t say that. Try another voice.</string>
     <string name="speak_none">Your phone has no voice that works without the internet yet. Android can download one.</string>
     <string name="speak_get">Get a voice</string>
+    <string name="speak_more">Get more voices</string>
     <string name="speak_from">“%1$s”</string>
 
     <!-- The sounds that come with the app -->
@@ -85,6 +89,7 @@
     <string name="maker_play">Play the chosen part</string>
     <string name="maker_stop">Stop</string>
     <string name="maker_remove">Remove</string>
+    <string name="maker_change_voice">Change voice or words</string>
     <string name="maker_louder">Make it louder</string>
     <string name="maker_length">%1$s of up to %2$d s</string>
     <string name="maker_range">%1$s to %2$s · %3$s</string>
@@ -114,6 +119,12 @@
     <string name="maker_discard_body">The picture and sound you chose haven’t been saved.</string>
     <string name="maker_keep_editing">Keep editing</string>
     <string name="maker_discard">Throw away</string>
+    <string name="maker_edit_title">Edit sound sticker</string>
+    <string name="maker_from_saved">its sound so far</string>
+    <string name="maker_save_changes">Save changes</string>
+    <string name="maker_leave_title">Leave without saving?</string>
+    <string name="maker_leave_body">Your changes haven’t been saved. The sticker stays as it was.</string>
+    <string name="maker_leave">Leave</string>
 
     <!-- The microphone -->
     <string name="mic_why_title">Use the microphone?</string>
@@ -165,12 +176,15 @@
     <string name="use_share_video_detail">Plays with its sound in any app</string>
     <string name="use_share_sound">Share the sound</string>
     <string name="use_share_sound_detail">As an audio file</string>
+    <string name="use_edit">Edit</string>
+    <string name="use_edit_detail">Change the picture, the voice, the words or the sound</string>
     <string name="use_rename">Rename</string>
     <string name="use_delete">Delete</string>
     <string name="use_delete_title">Delete “%1$s”?</string>
     <string name="use_delete_body">It is removed from Sticker Search, and from your “My sounds” pack the next time you update it in WhatsApp. Copies saved to your phone, and ones already sent, stay where they are.</string>
     <string name="use_making_video">Making the video…</string>
     <string name="use_preparing">Getting it ready…</string>
+    <string name="use_video_credit">Made with Sticker Search: %1$s</string>
     <string name="use_share_failed">Couldn’t get it ready to share</string>
 
     <!-- Sticker packs in WhatsApp's own tray -->
@@ -202,6 +216,11 @@
         <item quantity="other">%1$d stickers. Tap one to try it.</item>
     </plurals>
     <string name="pack_open">Open this pack</string>
+    <string name="pack_new_year">New Year sounds</string>
+    <string name="pack_everyday">Everyday sounds</string>
+    <string name="pack_desi">Desi memes</string>
+    <string name="pack_office">Office memes</string>
+    <string name="pack_yaari">Memes for friends</string>
 
     <!-- The question before a video ad. AdMob wants what is watched and what is given said plainly, every time, and an easy no. Never ask people to watch to help out. -->
     <string name="video_title">Do you want to watch a video ad?</string>

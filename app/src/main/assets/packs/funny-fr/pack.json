@@ -1,0 +1,106 @@
+{
+ "id": "funny-fr",
+ "name": "Animaux rigolos",
+ "stickers": [
+  {
+   "file": "aayein",
+   "name": "Quoi ?!",
+   "emoji": [
+    "😳",
+    "🤨"
+   ],
+   "about": "Quoi ?!",
+   "ms": 1463
+  },
+  {
+   "file": "nahiii",
+   "name": "Noooon !",
+   "emoji": [
+    "🙀",
+    "😫"
+   ],
+   "about": "Noooon !",
+   "ms": 1497
+  },
+  {
+   "file": "main-chala",
+   "name": "Bon, j’y vais",
+   "emoji": [
+    "🐧",
+    "🚶"
+   ],
+   "about": "Bon, j’y vais",
+   "ms": 4512
+  },
+  {
+   "file": "kaun-hai-tu",
+   "name": "T’es qui ?",
+   "emoji": [
+    "🐐",
+    "🤔"
+   ],
+   "about": "T’es qui ?",
+   "ms": 2438
+  },
+  {
+   "file": "phir-se-bol",
+   "name": "Répète un peu",
+   "emoji": [
+    "🦉",
+    "😑"
+   ],
+   "about": "Répète un peu",
+   "ms": 967
+  },
+  {
+   "file": "mujhe-kya",
+   "name": "Et alors ?",
+   "emoji": [
+    "🐪",
+    "🤷"
+   ],
+   "about": "Et alors ?",
+   "ms": 2106
+  },
+  {
+   "file": "monday",
+   "name": "Lundi ?!",
+   "emoji": [
+    "😾",
+    "📆"
+   ],
+   "about": "Lundi ?!",
+   "ms": 3400
+  },
+  {
+   "file": "neend",
+   "name": "Encore 5 minutes",
+   "emoji": [
+    "😴",
+    "⏰"
+   ],
+   "about": "Encore 5 minutes",
+   "ms": 3995
+  },
+  {
+   "file": "jaan-hai-tu",
+   "name": "Je t’aime",
+   "emoji": [
+    "❤️",
+    "🦭"
+   ],
+   "about": "Je t’aime",
+   "ms": 2092
+  },
+  {
+   "file": "uth-jaa",
+   "name": "Debout !",
+   "emoji": [
+    "🐓",
+    "⏰"
+   ],
+   "about": "Debout !",
+   "ms": 3000
+  }
+ ]
+}

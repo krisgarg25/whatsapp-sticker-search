@@ -11,14 +11,14 @@ object OpenPack {
     fun ask(activity: Activity, pack: Pack, onOpen: () -> Unit) {
         PackLock.asked(activity, pack.id)
         val n = pack.stickers.size
-        fun say(text: Int) = AskVideo.say(activity, activity.getString(text, pack.name))
+        fun say(text: Int) = AskVideo.say(activity, activity.getString(text, pack.title(activity)))
         fun open(text: Int) {
             PackLock.open(activity, pack.id)
             say(text)
             onOpen()
         }
         AskVideo.ask(
-            activity, VideoAd.For.PACK, activity.resources.getQuantityString(R.plurals.video_body, n, n, pack.name),
+            activity, VideoAd.For.PACK, activity.resources.getQuantityString(R.plurals.video_body, n, n, pack.title(activity)),
             onNo = { say(R.string.video_tomorrow) },
         ) { end ->
             when (end) {

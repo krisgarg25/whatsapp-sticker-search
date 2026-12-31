@@ -5,7 +5,7 @@ Limits are Google Play's: app name 30 characters, short description 80, full des
 
 Written for Play search as well as for people: the phrases people type when looking for this kind of app ("sticker search", "find stickers", "sticker finder", "sound stickers", "stickers with sound", "audio stickers", "sticker maker", "WhatsApp stickers", "Hindi stickers", "animated stickers") each appear where they naturally belong, early and a few times, never as a list of keywords, which Play's metadata policy forbids. WhatsApp is named only to say what the app works with, never in the app name, and the description ends with the not-affiliated line.
 
-Other languages (Hindi, Indonesian, Arabic, Spanish, Brazilian Portuguese, Turkish, French, German, Italian, Russian, Bengali, Urdu, Marathi, Tamil) are in [listing-translations.json](listing-translations.json). Each says that the app itself is in English.
+Other languages (Hindi, Indonesian, Arabic, Spanish, Brazilian Portuguese, Turkish, French, German, Italian, Russian, Bengali, Urdu, Marathi, Tamil) are in [listing-translations.json](listing-translations.json). Since 0.9 the app is in all of them, and each says so.
 
 ## App name
 
@@ -29,16 +29,17 @@ Sticker Search finds the right WhatsApp sticker in seconds. Search your stickers
 SEARCH STICKERS THREE WAYS
 
 • By text. The app reads the words on every sticker, in English and Hindi. Type "good night", "happy birthday" or "kya baat" and the matching stickers appear.
-• By picture. Describe it: "crying cat", "chai", "thumbs up". Sticker Search works out what each sticker shows, so you never have to tag anything.
+• By picture. Describe it: "crying cat", "chai", "thumbs up". Your own language works too: "gato llorando", "ro rahi billi". Sticker Search works out what each sticker shows, so you never have to tag anything.
 • By face. Stickers of people are grouped by who is in them. Name a friend once, then find every sticker they are in.
 
 MAKE STICKERS WITH SOUND
 
 • Pick a photo, or use any sticker you already have, animated ones too.
-• Record your voice, pick a song, take the sound from a video, or type words and your phone says them.
+• Record your voice, pick a song, take the sound from a video, or type words and pick a voice to say them, after hearing each one.
+• Edit a sticker later: new voice, new words, same picture.
 • Make it squeaky, deep, fast, echoing, robotic or backwards.
 • Tap "Add to WhatsApp" and your sound stickers are in WhatsApp's own sticker tray, sound and all.
-• Start with 57 ready-made sound stickers: desi memes, everyday reactions and Happy New Year 2027.
+• Start with 207 ready-made sound stickers in 16 languages: funny animals, desi memes, everyday reactions and Happy New Year 2027.
 
 SEND AS MANY AS YOU LIKE
 
@@ -79,6 +80,7 @@ The optional "Sticker Search button" accessibility service is used only to put t
 
 GOOD TO KNOW
 
+• In 16 languages, Hindi and Hinglish too.
 • Needs Android 10 or newer.
 • The download is large because the models that read your stickers are inside it. That is what lets it work offline.
 • Very stylised lettering can be missed, and picture search is a best guess.
@@ -86,6 +88,16 @@ GOOD TO KNOW
 • Search tag in WhatsApp's sticker store: WAStickerApps
 
 Sticker Search is an independent app. It is not affiliated with, sponsored by or endorsed by WhatsApp or Meta. WhatsApp is a trademark of its owner.
+```
+
+## Release notes (0.9)
+
+```
+New: the app speaks 16 languages, and search understands them too: try “gato llorando” or “ro rahi billi”.
+Voices for the words you type: tap one to hear it, and change it later without starting again.
+Sound stickers you made can now be edited: picture, voice, words or sound.
+Funny animals with sound, in your language.
+The app can tell you when there is a new version, if you want.
 ```
 
 ## Release notes (0.8)

@@ -24,6 +24,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import app.stickerfind.R
 import app.stickerfind.Thumbs
+import app.stickerfind.data.Made
 import app.stickerfind.data.MadeRepo
 import app.stickerfind.data.Repo
 import app.stickerfind.data.Sticker
@@ -32,6 +33,7 @@ import app.stickerfind.sound.AudioCodec
 import app.stickerfind.sound.Effect
 import app.stickerfind.sound.Pcm
 import app.stickerfind.sound.Playback
+import app.stickerfind.sound.Said
 import app.stickerfind.sound.StickerArt
 import app.stickerfind.sound.Trim
 import com.google.android.material.button.MaterialButton
@@ -40,6 +42,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
+import java.io.File
 import java.util.concurrent.Executors
 
 /**
@@ -86,6 +89,13 @@ class SoundMakerActivity : AppCompatActivity() {
     private var loud: Pcm? = null
     private var trim = Trim(0, 0)
     private var soundFrom = ""
+
+    /** The words and the voice, while the sound is one that was typed. */
+    private var said: Said? = null
+
+    /** The finished sticker being changed, or null while making a new one; and how it was when opened. */
+    private var editing: Made? = null
+    private var asItWas: Any? = null
     private var busy = false
     private var nameTouched = false
 
@@ -130,13 +140,22 @@ class SoundMakerActivity : AppCompatActivity() {
         }
     }
 
+    /** Everything that makes the sticker what it is. The same as before means there is nothing to save, or to lose. */
+    private fun asItIs(): Any = listOf(photo, sticker, source, effect, trim, louder.isChecked, name.text?.toString()?.trim())
+
     private val discard = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
+            val changing = editing != null
+            if (changing && asItIs() == asItWas) {
+                isEnabled = false
+                finish()
+                return
+            }
             MaterialAlertDialogBuilder(this@SoundMakerActivity)
-                .setTitle(R.string.maker_discard_title)
-                .setMessage(R.string.maker_discard_body)
+                .setTitle(if (changing) R.string.maker_leave_title else R.string.maker_discard_title)
+                .setMessage(if (changing) R.string.maker_leave_body else R.string.maker_discard_body)
                 .setNegativeButton(R.string.maker_keep_editing, null)
-                .setPositiveButton(R.string.maker_discard) { _, _ ->
+                .setPositiveButton(if (changing) R.string.maker_leave else R.string.maker_discard) { _, _ ->
                     isEnabled = false
                     finish()
                 }
@@ -150,6 +169,7 @@ class SoundMakerActivity : AppCompatActivity() {
         MadeRepo.init(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_sound_maker)
+        Ui.readsLikeTheApp(window.decorView)
         val head = findViewById<View>(R.id.head)
         androidx.core.view.WindowInsetsControllerCompat(window, head).isAppearanceLightStatusBars = false
         app.stickerfind.ui.help.HelpSheet.wire(this, findViewById(R.id.makerInfo), app.stickerfind.ui.help.Topic.SOUND, getColor(R.color.on_header))
@@ -200,10 +220,14 @@ class SoundMakerActivity : AppCompatActivity() {
         findViewById<View>(R.id.pickVideo).setOnClickListener { pickVideo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
         findViewById<View>(R.id.speak).setOnClickListener {
             Playback.stop()
-            SpeakSheet.show(this) { p, text ->
-                suggest(text)
-                useSound(p, getString(R.string.speak_from, text))
+            SpeakSheet.show(this) { p, words ->
+                suggest(words.text)
+                useSound(p, getString(R.string.speak_from, words.text), words)
             }
+        }
+        findViewById<View>(R.id.changeVoice).setOnClickListener {
+            Playback.stop()
+            SpeakSheet.show(this, said) { p, words -> speakAnew(p, words) }
         }
         findViewById<View>(R.id.readySound).setOnClickListener {
             Playback.stop()
@@ -214,6 +238,7 @@ class SoundMakerActivity : AppCompatActivity() {
             pcm = null
             source = null
             loud = null
+            said = null
             render()
         }
         playSound.setOnClickListener { if (Playback.playing == KEY) Playback.stop() else playPreview() }
@@ -246,6 +271,10 @@ class SoundMakerActivity : AppCompatActivity() {
         // Opened from a sticker's details with "Add a sound": that sticker is the picture.
         intent.getLongExtra(EXTRA_STICKER_ID, -1).takeIf { it >= 0 }?.let { id ->
             Repo.everything.firstOrNull { it.id == id }?.let(::loadSticker)
+        }
+        // Opened with "Edit" from a finished one: everything about it, ready to be changed.
+        intent.getLongExtra(EXTRA_EDIT_ID, -1).takeIf { it >= 0 }?.let { id ->
+            MadeRepo.all.firstOrNull { it.id == id }?.let(::loadMade)
         }
         render()
     }
@@ -319,6 +348,44 @@ class SoundMakerActivity : AppCompatActivity() {
         }
     }
 
+    private fun loadMade(m: Made) {
+        editing = m
+        findViewById<TextView>(R.id.title).setText(R.string.maker_edit_title)
+        nameTouched = true
+        name.setText(m.name)
+        working(true)
+        io.execute {
+            val read = try {
+                File(m.picture).readBytes() to AudioCodec.decode(this, Uri.fromFile(File(m.sound)))
+            } catch (e: Throwable) {
+                android.util.Log.w("StickerSound", "couldn't open it for changing", e)
+                null
+            }
+            runOnUiThread {
+                working(false)
+                if (read == null) {
+                    toast(R.string.maker_sticker_failed)
+                    finish()
+                    return@runOnUiThread
+                }
+                val (bytes, sound) = read
+                sticker = bytes
+                stickerUri = m.pictureUri
+                setAnimated(m.animated)
+                Thumbs.into(preview, m.pictureUri, dp(320), animated)
+                val words = if (m.said.isEmpty()) null else Said(m.said, m.voice)
+                useSound(sound, if (words == null) getString(R.string.maker_from_saved) else getString(R.string.speak_from, words.text), words, play = false)
+                // It was trimmed when it was made: all of it is what plays.
+                trim = Trim.fitted(Trim(0, sound.durationMs), sound.durationMs, maxMs)
+                wave.trim = trim
+                render()
+                asItWas = asItIs()
+                // One that speaks is most likely opened to have it say something else, or in another voice.
+                if (words != null) showSound()
+            }
+        }
+    }
+
     private fun setAnimated(on: Boolean) {
         if (animated == on) return
         animated = on
@@ -388,7 +455,23 @@ class SoundMakerActivity : AppCompatActivity() {
         }
     }
 
-    private fun useSound(p: Pcm, from: String) {
+    /** The same sticker with another voice or other words: its effect and loudness carry over, and its name if that was the user's. */
+    private fun speakAnew(p: Pcm, words: Said) {
+        val same = effect
+        val up = louder.isChecked
+        suggest(words.text)
+        useSound(p, getString(R.string.speak_from, words.text), words, play = same == Effect.NONE && !up)
+        if (up) {
+            quiet = true
+            louder.isChecked = true
+            quiet = false
+        }
+        if (same != Effect.NONE) applyEffect(same) else if (up) playPreview()
+    }
+
+    private fun useSound(p: Pcm, from: String, words: Said? = null, play: Boolean = true) {
+        said = words
+        findViewById<View>(R.id.changeVoice).visibility = if (words == null) View.GONE else View.VISIBLE
         source = p
         effect = Effect.NONE
         shown = Effect.NONE
@@ -404,8 +487,13 @@ class SoundMakerActivity : AppCompatActivity() {
         wave.trim = trim
         wave.source = p
         render()
-        playPreview()
-        // The editor has just appeared further down; bring it into view.
+        if (!play && editing != null && asItWas == null) return
+        if (play) playPreview()
+        showSound()
+    }
+
+    /** The editor has just appeared further down; bring it into view. */
+    private fun showSound() {
         soundEditor.post { findViewById<android.widget.ScrollView>(R.id.scroll).smoothScrollTo(0, (soundEditor.parent.parent as View).top) }
     }
 
@@ -496,6 +584,11 @@ class SoundMakerActivity : AppCompatActivity() {
         val frame = crop.crop()
         val photo = photo
         val sticker = sticker
+        val old = editing
+        val words = said
+        // A sound nobody touched is kept as it is, rather than squeezed a second time.
+        val before = asItWas as? List<*>
+        val soundSame = old != null && before != null && before.subList(2, 6) == (asItIs() as List<*>).subList(2, 6)
         io.execute {
             val made = try {
                 val exif = StickerArt.exif(label)
@@ -510,8 +603,11 @@ class SoundMakerActivity : AppCompatActivity() {
                     label,
                     clip.durationMs,
                     WebpFrames.isAnimated(picture),
+                    said = words?.text.orEmpty(),
+                    voice = words?.voice.orEmpty(),
+                    replacing = old,
                     writePicture = { it.writeBytes(picture) },
-                    writeSound = { AudioCodec.encodeAac(clip, it) },
+                    writeSound = { if (soundSame) File(old!!.sound).copyTo(it, overwrite = true) else AudioCodec.encodeAac(clip, it) },
                 )
             } catch (e: Throwable) {
                 android.util.Log.w("StickerSound", "couldn't save", e)
@@ -579,7 +675,7 @@ class SoundMakerActivity : AppCompatActivity() {
     private fun working(on: Boolean) {
         busy = on
         save.isEnabled = !on && (photo != null || sticker != null) && pcm != null
-        save.text = getString(if (on) R.string.maker_working else R.string.maker_save)
+        save.text = getString(if (on) R.string.maker_working else if (editing != null) R.string.maker_save_changes else R.string.maker_save)
     }
 
     private fun displayName(uri: Uri): String? = try {
@@ -597,6 +693,9 @@ class SoundMakerActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_MADE_ID = "made_id"
         const val EXTRA_STICKER_ID = "sticker_id"
+
+        /** The finished sound sticker to change. */
+        const val EXTRA_EDIT_ID = "edit_id"
         const val MAX_STILL_MS = 10_000
         const val MAX_ANIMATED_MS = 5_000
         private const val RECORD_MAX_MS = 30_000

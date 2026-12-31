@@ -55,7 +55,6 @@ import kotlin.math.abs
  * It looks at which app and keyboard are on screen and nothing else.
  */
 class BubbleService : AccessibilityService() {
-
     private val ui = Handler(Looper.getMainLooper())
     private val io = Executors.newSingleThreadExecutor()
 
@@ -275,7 +274,7 @@ class BubbleService : AccessibilityService() {
         val view = ImageView(this).apply {
             setImageResource(R.drawable.ic_sticker)
             scaleType = ImageView.ScaleType.CENTER
-            contentDescription = getString(R.string.bubble_label)
+            contentDescription = app.stickerfind.ui.Languages.speaking(context).getString(R.string.bubble_label)
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(getColor(R.color.brand))
@@ -672,7 +671,7 @@ class BubbleService : AccessibilityService() {
                 }
                 Toast.makeText(
                     this,
-                    if (ok) getString(R.string.find_copied) else "Couldn't read that sticker",
+                    app.stickerfind.ui.Languages.speaking(this).getString(if (ok) R.string.find_copied else R.string.sticker_unreadable),
                     Toast.LENGTH_SHORT,
                 ).show()
             }

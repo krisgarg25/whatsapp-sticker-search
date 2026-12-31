@@ -38,8 +38,6 @@ import app.stickerfind.Thumbs
 import app.stickerfind.bubble.BubbleService
 import app.stickerfind.data.Chips
 import app.stickerfind.data.Repo
-import app.stickerfind.data.Search
-import app.stickerfind.data.Semantic
 import app.stickerfind.data.Sticker
 import app.stickerfind.index.Indexer
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -102,7 +100,7 @@ class FindActivity : AppCompatActivity() {
             intent.getBooleanExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false)
 
         // A word that names a group or a person opens that group; "all" opens everything.
-        val chips = Chips.build(Repo.all, Repo.people, extras = false)
+        val chips = Groups.chips(this, extras = false)
         val shortcut = Chips.forWord(selected, chips)
         if (shortcut != null) chipId = shortcut.id
 
@@ -313,7 +311,7 @@ class FindActivity : AppCompatActivity() {
 
     private fun render() {
         val all = Repo.all
-        val chips = Chips.build(all, Repo.people, extras = false)
+        val chips = Groups.chips(this, extras = false, all)
         var chip = chips.firstOrNull { it.id == chipId } ?: chips.first().also { chipId = it.id }
         val q = search.text.toString().trim()
         val vector = pictures.get(q)
@@ -328,8 +326,7 @@ class FindActivity : AppCompatActivity() {
         fun find(within: app.stickerfind.data.Chip): List<Sticker> {
             var pool = if (within.id == Chips.ALL) all else all.filter(within.matches)
             if (person != null) pool = pool.filter(person::has)
-            val byWords = Search.query(pool, q)
-            return if (vector != null) Semantic.merge(byWords, Semantic.rank(pool, vector)) else byWords
+            return Finder.find(this, pool, q, vector)
         }
         var results = find(chip)
         if (results.isEmpty() && q.isNotEmpty() && chip.id != Chips.ALL) {
@@ -345,11 +342,11 @@ class FindActivity : AppCompatActivity() {
 
         empty.text = when {
             results.isNotEmpty() -> ""
-            all.isEmpty() -> "Open Sticker Search once to choose your sticker folder."
-            q.isEmpty() && person != null -> "None of their stickers are in ${chip.label}"
-            q.isEmpty() -> "Nothing in ${chip.label} yet"
+            all.isEmpty() -> getString(R.string.empty_open_app)
+            q.isEmpty() && person != null -> getString(R.string.empty_person_group, chip.label)
+            q.isEmpty() -> getString(R.string.empty_group_named, chip.label)
             pictures.looking(q) -> getString(R.string.looking_title)
-            else -> "Nothing matches “$q”"
+            else -> getString(R.string.empty_search_title, q)
         }
 
         val signature = chips.joinToString("|") { it.id } + ">" + chip.id
@@ -415,7 +412,7 @@ class FindActivity : AppCompatActivity() {
                 if (ok) Repo.markUsed(s.id)
                 // Android 13+ shows its own "copied" preview; older versions need telling.
                 if (!ok || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                    Toast.makeText(app, if (ok) getString(R.string.find_parked) else "Couldn't read that sticker", Toast.LENGTH_LONG).show()
+                    Toast.makeText(app, getString(if (ok) R.string.find_parked else R.string.sticker_unreadable), Toast.LENGTH_LONG).show()
                 }
                 if (!isFinishing && !isDestroyed) sheet.dismiss()
             }
@@ -492,7 +489,7 @@ class FindActivity : AppCompatActivity() {
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val s = items[position]
             Thumbs.into(holder.image, s.uri, thumbPx, s.animated && playing)
-            holder.image.contentDescription = s.text.ifBlank { s.tags.ifBlank { "Sticker" } } + if (s.hasSound) ", with sound" else ""
+            holder.image.contentDescription = s.spoken(this@FindActivity)
             holder.sound.visibility = if (s.hasSound) View.VISIBLE else View.GONE
             holder.cell.setOnClickListener { pick(s) }
         }

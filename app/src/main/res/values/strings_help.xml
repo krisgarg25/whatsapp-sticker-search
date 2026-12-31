@@ -47,7 +47,7 @@
         <item>By what it shows: “crying cat”.</item>
         <item>By who is in it: a friend’s name.</item>
     </string-array>
-    <string name="help_search_tip">It reads English and Hindi. What a sticker shows is a best guess, so try another word if the first misses.</string>
+    <string name="help_search_tip">Search in your own language. What a sticker shows is a best guess, so try another word if the first misses.</string>
 
     <string name="help_people_title">Who’s in your stickers</string>
     <string name="help_people_line">The app groups stickers by face, all on your phone.</string>

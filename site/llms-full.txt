@@ -2121,9 +2121,9 @@ Summary: Your stickers, searches and tags never leave your phone. What Google re
 
 # Privacy policy
 
-By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 31 December 2026.
 
-Effective 30 December 2026, for Sticker Search for Android, version 0.5 and later.
+Effective 31 December 2026, for Sticker Search for Android, version 0.5 and later.
 
 In shortYour stickers, searches, tags and the names you give people never leave your phone. Up to version 0.5 the app has no ads and no internet permission at all. From version 0.6 ads are optional: the app asks once. If you say no, there are none and the app stays offline. If you say yes, Google AdMob supplies them and receives the data described under Ads.
 
@@ -2164,6 +2164,10 @@ All of this is used to choose, show and measure ads, and to prevent fraud, and m
 In the European Economic Area, the UK and Switzerland, Google's consent form also asks before any ad is requested. You can come back to it under Settings > Ads > Ad privacy choices.
 
 To stop, turn off Settings > Ads > Show ads. You can also reset or delete your advertising ID in Android's settings, under Privacy or Google.
+
+## New versions, from version 0.9
+
+To tell you when there is a newer version, the app asks the Google Play Store app that is already on your phone. The Play Store does the looking, under Google's own privacy policy: it uses technical information about your phone and which version of Sticker Search you have, to find out whether there is an update and how large it is. Google says this is encrypted, not passed on to others and deleted after a fixed time. Sticker Search itself makes no connection for this, and the developer receives nothing. A notification about a new version is only shown if you turn on Settings > The app > Tell me about new versions.
 
 ## Files the app writes to your phone
 

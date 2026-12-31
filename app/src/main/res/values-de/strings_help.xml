@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">Info: %1$s</string>
+    <string name="help_done">Alles klar</string>
+    <string name="help_try">Jetzt testen</string>
+    <string name="help_button_title">Der runde Knopf</string>
+    <string name="help_button_line">Er schwebt in WhatsApp über deiner Tastatur.</string>
+    <string-array name="help_button_steps">
+        <item>Tippe in einem Chat auf den runden Knopf.</item>
+        <item>Schreib, was du suchst, auf deiner eigenen Tastatur.</item>
+        <item>Tippe auf einen Sticker. Gesendet.</item>
+    </string-array>
+    <string name="help_button_tip">Im Weg? Zieh ihn, wohin du willst. Die Größe steht in den Einstellungen.</string>
+    <string name="help_hold_title">Viele senden, schnell</string>
+    <string name="help_hold_line">Deine Sticker statt der Tastatur, mit dem ganzen Chat im Blick.</string>
+    <string-array name="help_hold_steps">
+        <item>Halte den runden Knopf.</item>
+        <item>Tippe einen Sticker nach dem anderen an.</item>
+        <item>Tippe auf “Zurück zur Tastatur”, um wieder zu schreiben.</item>
+    </string-array>
+    <string name="help_hold_tip">Ohne den Knopf: wechsle mit der Weltkugel-Taste zur Sticker-Search-Tastatur.</string>
+    <string name="help_select_title">Mach aus einem Wort einen Sticker</string>
+    <string name="help_select_line">Mit jeder Tastatur, genau da, wo du tippst.</string>
+    <string-array name="help_select_steps">
+        <item>Tippe im Chat ein Wort und markiere es.</item>
+        <item>Tippe auf “Sticker finden”. Evtl. unter ⋮.</item>
+        <item>Wähle einen. Er ersetzt das Wort.</item>
+    </string-array>
+    <string name="help_select_tip">“alle”, “tiere”, “gifs” oder der Name eines Freundes öffnet die ganze Gruppe.</string>
+    <string name="help_tile_title">Aus den Schnelleinstellungen</string>
+    <string name="help_tile_line">Deine Sticker, in jeder App nur einen Wisch entfernt.</string>
+    <string-array name="help_tile_steps">
+        <item>Füge den Knopf “Sticker” einmal in den Einstellungen hinzu.</item>
+        <item>Wisch vom oberen Rand nach unten und tippe darauf.</item>
+        <item>Wähle einen Sticker, dann den Chat.</item>
+    </string-array>
+    <string name="help_search_title">Such so, wie du sprichst</string>
+    <string name="help_search_line">Du musst nicht wissen, woher ein Sticker kam.</string>
+    <string-array name="help_search_steps">
+        <item>Nach dem Text: “guten Morgen”.</item>
+        <item>Nach dem, was er zeigt: “Katze weinen”.</item>
+        <item>Nach dem, wer darauf ist: der Name eines Freundes.</item>
+    </string-array>
+    <string name="help_search_tip">Such in deiner eigenen Sprache. Was ein Sticker zeigt, ist geschätzt; versuch ein anderes Wort, wenn das erste nichts bringt.</string>
+    <string name="help_people_title">Wer in deinen Stickern ist</string>
+    <string name="help_people_line">Die App gruppiert Sticker nach Gesichtern, alles auf deinem Handy.</string>
+    <string-array name="help_people_steps">
+        <item>Tippe auf ein Gesicht, um nur dessen Sticker zu sehen.</item>
+        <item>Halte ein Gesicht, um ihm einen Namen zu geben.</item>
+        <item>Ab dann findet der Name sie alle.</item>
+    </string-array>
+    <string name="help_people_tip">Dieselbe Person zweimal? Gib beiden denselben Namen, dann werden sie eine.</string>
+    <string name="help_groups_title">Gruppen, die sich selbst ordnen</string>
+    <string name="help_groups_line">Neue Sticker landen gleich am richtigen Platz.</string>
+    <string-array name="help_groups_steps">
+        <item>Tippe auf Tiere, Essen, Wörter oder eine andere Gruppe.</item>
+        <item>Tippe, um darin zu suchen.</item>
+        <item>Tippe sie noch einmal an, um alles zu sehen.</item>
+    </string-array>
+    <string name="help_groups_tip">“Animiert” bewegt sich, “Ton” spricht, und “Gespeichert” sind die, die WhatsApp für dich behält.</string>
+    <string name="help_tag_title">Deine eigenen Wörter</string>
+    <string name="help_tag_line">Gib einem Sticker den Tag, wie du ihn nennen würdest.</string>
+    <string-array name="help_tag_steps">
+        <item>Tippe auf einen Sticker und schreib einen Tag, etwa “montag”.</item>
+        <item>Für viele auf einmal halte einen, wähle weitere und tippe auf Tag.</item>
+        <item>Such dein Wort, wann du willst.</item>
+    </string-array>
+    <string name="help_many_title">Bis zu zehn auf einmal</string>
+    <string name="help_many_line">Hier auswählen, auf einmal senden.</string>
+    <string-array name="help_many_steps">
+        <item>Halte einen Sticker und tippe die anderen an.</item>
+        <item>Tippe auf Senden und öffne den Chat.</item>
+        <item>Tippe auf “Sticker hier senden”.</item>
+    </string-array>
+    <string name="help_pack_title">Dein eigenes WhatsApp-Paket</string>
+    <string name="help_pack_line">Deine Lieblinge in der Sticker-Leiste von WhatsApp.</string>
+    <string-array name="help_pack_steps">
+        <item>Halte einen Sticker und tippe mindestens zwei weitere an.</item>
+        <item>Tippe auf Paket und gib ihm einen Namen.</item>
+        <item>Du findest es in WhatsApp neben deinen anderen Paketen.</item>
+    </string-array>
+    <string name="help_pack_tip">Tippe erst auf ein Gesicht, dann kannst du ein Paket nur von dieser Person machen.</string>
+    <string name="help_sound_title">Sticker, die sprechen</string>
+    <string name="help_sound_line">Ein Bild, dazu deine Stimme oder ein anderer Ton.</string>
+    <string-array name="help_sound_steps">
+        <item>Nimm ein Foto oder einen deiner Sticker.</item>
+        <item>Nimm auf, tippe Wörter zum Sprechen oder nimm ein Lied oder Video.</item>
+        <item>Tippe auf “Zu WhatsApp hinzufügen”. Wer ihn bekommt, tippt ihn an und hört ihn.</item>
+    </string-array>
+    <string name="help_sound_tip">Wenn du mehr machst, tippe auf “In WhatsApp aktualisieren”, um die neuen mitzunehmen.</string>
+    <string name="help_fit_title">Bewegte bleiben bewegt</string>
+    <string name="help_fit_line">WhatsApp friert Sticker in falscher Größe ein.</string>
+    <string-array name="help_fit_steps">
+        <item>Es spielt nur Sticker mit 512 × 512 unter 500 KB ab.</item>
+        <item>Die App passt deine kurz vor dem Senden an.</item>
+        <item>Deine Originale bleiben unberührt.</item>
+    </string-array>
+    <string name="guide_send">In WhatsApp senden</string>
+    <string name="guide_find">Den richtigen finden</string>
+    <string name="guide_more">Mehr damit machen</string>
+    <string name="guide_trouble">Stimmt etwas nicht?</string>
+    <string name="guide_watch">Tippe auf eine Karte, um sie anzusehen</string>
+    <string name="guide_pick_button">Antippen</string>
+    <string name="guide_pick_hold">Halten</string>
+    <string name="guide_pick_select">Wort markieren</string>
+    <string name="trouble_button">Kein runder Knopf in WhatsApp</string>
+    <string name="trouble_button_body">Er braucht den Helfer und zeigt sich, wenn die Tastatur offen ist.</string>
+    <string name="trouble_grey">Der Schalter des Helfers ist ausgegraut</string>
+    <string name="trouble_grey_body">Android sperrt ihn bei manchen Installationen. So erlaubst du es.</string>
+    <string name="trouble_frozen">Animierte Sticker kommen eingefroren an</string>
+    <string name="trouble_frozen_body">Sieh, wie die App sie an die Regeln von WhatsApp anpasst.</string>
+    <string name="trouble_missing">Einige Sticker fehlen</string>
+    <string name="trouble_missing_body">Füge in den Einstellungen die anderen Ordner von WhatsApp oder eigene hinzu.</string>
+</resources>

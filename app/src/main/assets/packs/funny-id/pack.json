@@ -1,0 +1,106 @@
+{
+ "id": "funny-id",
+ "name": "Hewan kocak",
+ "stickers": [
+  {
+   "file": "aayein",
+   "name": "Hah?!",
+   "emoji": [
+    "😳",
+    "🤨"
+   ],
+   "about": "Hah?!",
+   "ms": 1463
+  },
+  {
+   "file": "nahiii",
+   "name": "Tidaaak!",
+   "emoji": [
+    "🙀",
+    "😫"
+   ],
+   "about": "Tidaaak!",
+   "ms": 1497
+  },
+  {
+   "file": "main-chala",
+   "name": "Aku pergi dulu",
+   "emoji": [
+    "🐧",
+    "🚶"
+   ],
+   "about": "Aku pergi dulu",
+   "ms": 4512
+  },
+  {
+   "file": "kaun-hai-tu",
+   "name": "Kamu siapa?",
+   "emoji": [
+    "🐐",
+    "🤔"
+   ],
+   "about": "Kamu siapa?",
+   "ms": 2438
+  },
+  {
+   "file": "phir-se-bol",
+   "name": "Coba ulangi",
+   "emoji": [
+    "🦉",
+    "😑"
+   ],
+   "about": "Coba ulangi",
+   "ms": 967
+  },
+  {
+   "file": "mujhe-kya",
+   "name": "Terus aku harus gimana?",
+   "emoji": [
+    "🐪",
+    "🤷"
+   ],
+   "about": "Terus aku harus gimana?",
+   "ms": 2106
+  },
+  {
+   "file": "monday",
+   "name": "Senin?!",
+   "emoji": [
+    "😾",
+    "📆"
+   ],
+   "about": "Senin?!",
+   "ms": 3400
+  },
+  {
+   "file": "neend",
+   "name": "5 menit lagi...",
+   "emoji": [
+    "😴",
+    "⏰"
+   ],
+   "about": "5 menit lagi...",
+   "ms": 3995
+  },
+  {
+   "file": "jaan-hai-tu",
+   "name": "Sayang kamu",
+   "emoji": [
+    "❤️",
+    "🦭"
+   ],
+   "about": "Sayang kamu",
+   "ms": 2092
+  },
+  {
+   "file": "uth-jaa",
+   "name": "Bangun!",
+   "emoji": [
+    "🐓",
+    "⏰"
+   ],
+   "about": "Bangun!",
+   "ms": 3000
+  }
+ ]
+}

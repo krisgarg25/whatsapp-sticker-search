@@ -45,6 +45,7 @@ class GuideActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_guide)
+        Ui.readsLikeTheApp(window.decorView)
         val scroll = findViewById<ScrollView>(R.id.scroll)
 
         // The teal band runs up behind the clock, so the clock is written in white.

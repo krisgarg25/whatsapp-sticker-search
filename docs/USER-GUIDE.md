@@ -77,19 +77,20 @@ They have a speaker in the corner of their tile, and a **Sound** group (type `so
 Open the **Sounds** tab and tap **Make a sound sticker**, or tap any sticker in the library and choose **Add a sound**.
 
 1. **Picture**: **Photo** opens the phone's photo picker (the app sees only the photo you pick). Drag to move it, pinch to zoom, double-tap to start over, and choose **Rounded**, **Circle** or **Whole**, with or without the **White outline**. Or choose one of **Your stickers**; moving ones stay moving.
-2. **Sound**: **Record** (the first time, the app explains and Android asks for the microphone), **Audio file**, **From a video**, **Type words** (your phone says them with its own voice, offline; choose the language and voice), or one of the **Ready sounds**. Chips under the wave change the voice: squeaky, deep, fast, echo, robot, backwards. Drag the highlighted part of the wave to choose what plays, or drag its edges. A still sticker can have up to 10 s and a moving one 5 s, as in WhatsApp. **Make it louder** helps quiet recordings. The speaker on the picture plays it the way WhatsApp will: three times over.
+2. **Sound**: **Record** (the first time, the app explains and Android asks for the microphone), **Audio file**, **From a video**, **Type words** (your phone says them with its own voice, offline; tap a voice to hear it, then **Use this voice**; **Change voice or words** goes back to it and keeps everything else), or one of the **Ready sounds**. Chips under the wave change the voice: squeaky, deep, fast, echo, robot, backwards. Drag the highlighted part of the wave to choose what plays, or drag its edges. A still sticker can have up to 10 s and a moving one 5 s, as in WhatsApp. **Make it louder** helps quiet recordings. The speaker on the picture plays it the way WhatsApp will: three times over.
 3. **Name** it, and **Save sound sticker**.
 
 It is kept in the Sounds tab under **Made here**. Tap the speaker on a tile to hear it, or the tile for:
 
 - **Add to WhatsApp**: WhatsApp opens and asks whether to add the **My sounds** pack. Tap **Add**, and everything you made here is in WhatsApp's sticker tray, sound and all. WhatsApp doesn't notice by itself when you make another, so the button then says **Update in WhatsApp**; tap it, then **Update**. WhatsApp wants at least three stickers in a pack, so until you have made three, ready-made ones keep yours company. Needs WhatsApp from December 2026 (2.26.48.10) or newer.
 - **Use WhatsApp's own sticker maker**, if your WhatsApp is older: the picture is saved to Pictures › Sticker Search and the sound to Downloads › Sticker Search (a moving sticker is saved as a video, with the sound inside, to Movies › Sticker Search), and the app shows the taps: in a chat, open stickers and tap **Create sticker**, pick the picture, tap **Add sound** › **File** and pick the sound, then **Use this sound** and send.
+- **Edit**: opens it again as you made it. Change the picture, the voice, the words, the effect or the name, then **Save changes**. If it is already in WhatsApp, tap **Update in WhatsApp** afterwards.
 - **Share as a video**: plays with its sound in any app.
 - **Share the sound**, **Rename**, **Delete**. Deleting removes it from the app, and from **My sounds** the next time you update that in WhatsApp. Anything saved to the phone or already sent stays.
 
 ### Ready-made ones
 
-The Sounds tab also has packs that are ready to use: **Desi memes**, **Office memes**, **Yaari memes**, **Everyday sounds**, and **New Year sounds** from 10 December to 15 January. Tap a sticker to hear it, and **Add to WhatsApp** to put the whole pack in WhatsApp's tray. To remove a pack, open the stickers in WhatsApp, tap the three dots beside its name and choose **Remove**.
+The Sounds tab also has packs that are ready to use: **Desi memes**, **Office memes**, **Yaari memes**, **Everyday sounds**, **Funny animals** in the languages you use, and **New Year sounds** from 10 December to 15 January. Tap a sticker to hear it, and **Add to WhatsApp** to put the whole pack in WhatsApp's tray. To remove a pack, open the stickers in WhatsApp, tap the three dots beside its name and choose **Remove**.
 
 If you said yes to ads, **Office memes** and **Yaari memes** start closed, though you can hear every sticker in them. **Open this pack** asks whether you want to watch a video ad to open it now. If you choose **No thanks**, it opens by itself the next day. With ads off, every pack is open.
 
@@ -99,6 +100,7 @@ Tired of the ads among your stickers? Settings › Ads › **A day without ads**
 
 The card at the top says which of the two is true right now, "Stickers go straight into the chat" or "Stickers are copied for you to paste", and carries the button for whichever switch is still off.
 
+- **The app**: its language; which version this is and whether there is a newer one; and whether a notification tells you about new versions (one per version, off until you turn it on).
 - **Sending**: whether the keyboard and helper are on; what to do if the helper's switch is greyed out; whether your stickers stay open after a send.
 - **Ways to open your stickers**: each can be switched off by itself: the round button (with its size, position and what a tap opens), "Find sticker" in the text-selection menu, and the Share menu entry. Also the way back to **How to send a sticker**.
 - **Sticker sheet**: whether it opens ready to type (your keyboard stays up) or ready to browse (taller); sticker size; whether the row of faces shows; whether animations play while browsing.
@@ -106,7 +108,7 @@ The card at the top says which of the two is true right now, "Stickers go straig
 - **Your stickers**: the folders to read, whether copies show once, and whether to show everything or only what WhatsApp has saved.
 - **WhatsApp packs you made**: add one to WhatsApp again, or delete it here.
 - **If a sticker arrived looking wrong**: what was sent last and what was done to it. Tap to copy.
-- **Privacy**: what stays on the phone (everything), and why nothing can leave it.
+- **Privacy**: what stays on the phone, and what the optional ads change.
 
 ## Organising
 
@@ -125,6 +127,7 @@ On the main screen the search box and the group chips stay put; the setup card a
 - Stickers shared to WhatsApp from another app's share menu arrive as pictures; WhatsApp takes real ones only from a keyboard or a pack. That is why **Send** goes through the sticker keyboard.
 - A sticker over 500 KB loses some quality, and a very long one some frames, when it is fitted.
 - A GIF has no see-through background once WhatsApp plays it, and WhatsApp may show its GIF preview before sending.
-- Hindi recognition on stylised lettering is hit and miss.
+- Hindi recognition on stylised lettering is hit and miss. Arabic, Urdu, Bengali, Tamil and Russian lettering isn't read; find those stickers by what they show, or tag them.
+- Searching for what a sticker shows works in all 16 languages for everyday words; for anything rarer, use English.
 - Sound stickers were tried on one phone (Galaxy S25, WhatsApp 2.26.49): adding both kinds of pack, sending, playing and updating all worked. WhatsApp Business, and recording with a phone's own microphone, have yet to be tried. The 5 s limit for moving stickers comes from reports of WhatsApp's own maker.
 - Picture search and grouping were tuned on a small set of photos; expect some wrong guesses on drawn stickers.

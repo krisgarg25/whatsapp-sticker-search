@@ -39,6 +39,7 @@ class SoundTab(
     private val activity: Activity,
     root: View,
     private val onMake: () -> Unit,
+    private val onEdit: (Made) -> Unit,
     private val onShowChatSounds: () -> Unit,
     private val toWhatsApp: AddToWhatsApp,
 ) {
@@ -169,16 +170,16 @@ class SoundTab(
         }
     }
 
-    /** New Year stickers are only worth offering around New Year; the other packs always are. */
+    /** New Year stickers are only worth offering around New Year; for the rest it depends on what the user reads. */
     private fun readyIds(): List<String> {
         val today = java.time.LocalDate.now()
         val season = (today.monthValue == 12 && today.dayOfMonth >= 10) || (today.monthValue == 1 && today.dayOfMonth <= 15)
-        return Packs.SHIPPED.filter { season || it != Packs.NEW_YEAR }
+        return Packs.shownTo(Finder.tongues(activity), season)
     }
 
     /** Opens the sheet for a sticker just made, so the next step is right there. */
     fun open(id: Long) {
-        MadeRepo.all.firstOrNull { it.id == id }?.let { SoundUseSheet.show(activity, it, playNow = true, toWhatsApp) }
+        MadeRepo.all.firstOrNull { it.id == id }?.let { SoundUseSheet.show(activity, it, playNow = true, toWhatsApp, onEdit) }
     }
 
     private fun dp(v: Int) = Ui.dp(activity, v)
@@ -271,11 +272,11 @@ class SoundTab(
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val m = items[position]
             Thumbs.into(holder.image, m.pictureUri, dp(160), m.animated)
-            holder.name.text = m.label
+            holder.name.text = m.title(activity)
             holder.length.text = activity.getString(R.string.sounds_tile_length, WaveView.seconds(m.durationMs))
             val playing = Playback.playing == m.sound
             holder.play.setImageResource(if (playing) R.drawable.ic_stop else R.drawable.ic_volume)
-            holder.play.contentDescription = activity.getString(if (playing) R.string.maker_stop else R.string.sounds_play_named, m.label)
+            holder.play.contentDescription = activity.getString(if (playing) R.string.maker_stop else R.string.sounds_play_named, m.title(activity))
             holder.play.setOnClickListener {
                 if (Playback.playing == m.sound) {
                     Playback.stop()
@@ -288,9 +289,9 @@ class SoundTab(
                 }
                 refresh(holder)
             }
-            holder.card.contentDescription = activity.getString(R.string.sounds_tile_description, m.label, WaveView.seconds(m.durationMs))
-            holder.card.setOnClickListener { SoundUseSheet.show(activity, m, playNow = false, toWhatsApp) }
-            (holder.image.parent as View).setOnClickListener { SoundUseSheet.show(activity, m, playNow = false, toWhatsApp) }
+            holder.card.contentDescription = activity.getString(R.string.sounds_tile_description, m.title(activity), WaveView.seconds(m.durationMs))
+            holder.card.setOnClickListener { SoundUseSheet.show(activity, m, playNow = false, toWhatsApp, onEdit) }
+            (holder.image.parent as View).setOnClickListener { SoundUseSheet.show(activity, m, playNow = false, toWhatsApp, onEdit) }
         }
     }
 }

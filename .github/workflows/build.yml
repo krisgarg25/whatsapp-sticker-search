@@ -25,5 +25,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v5
+      - name: Nothing missing in any language
+        run: python3 tools/l10n.py check
       - name: Unit tests and debug build
         run: ./gradlew testDebugUnitTest assembleDebug

@@ -128,10 +128,29 @@ class Stage(private val ctx: Context) {
         paint.style = Paint.Style.FILL
     }
 
-    fun text(s: String, x: Float, y: Float, size: Float, color: Int, strong: Boolean = false, align: Paint.Align = Paint.Align.LEFT, alpha: Float = 1f) {
+    /** One of the app's texts, in the language it is speaking. */
+    fun word(id: Int): String = ctx.getString(id)
+
+    fun stickers(n: Int): String = ctx.resources.getQuantityString(R.plurals.count_stickers, n, n.toString())
+
+    fun chosen(n: Int): String = ctx.resources.getQuantityString(R.plurals.count_selected, n, n.toString())
+
+    /** Never wider than [room]: words that are longer in another language are drawn smaller. */
+    fun text(
+        s: String,
+        x: Float,
+        y: Float,
+        size: Float,
+        color: Int,
+        strong: Boolean = false,
+        align: Paint.Align = Paint.Align.LEFT,
+        alpha: Float = 1f,
+        room: Float = Float.MAX_VALUE,
+    ) {
+        val wide = if (room == Float.MAX_VALUE) 0f else width(s, size, strong)
         paint.style = Paint.Style.FILL
         paint.typeface = if (strong) bold else plain
-        paint.textSize = size
+        paint.textSize = if (wide > room) size * room / wide else size
         paint.textAlign = align
         see(alpha, color)
         c.drawText(s, x, y, paint)
@@ -198,9 +217,9 @@ class Stage(private val ctx: Context) {
         art(R.drawable.art_party_girl, L + 20, 31f, 15f)
         text(name, L + 34, 35f, 10.5f, white, strong = true)
         if (says != null) {
-            val w = width(says, 9f) + 16
+            val w = min(width(says, 9f), 160f) + 16
             fill(L + 7, 51f, L + 7 + w, 69f, 8f, card)
-            text(says, L + 15, 63f, 9f, ink)
+            text(says, L + 15, 63f, 9f, ink, room = 160f)
         }
     }
 
@@ -216,7 +235,7 @@ class Stage(private val ctx: Context) {
 
     fun messageBox(text: String, caret: Boolean = true, bottom: Float = KEYS) {
         fill(L + 6, bottom - 26, RIGHT - 32, bottom - 6, 10f, card)
-        if (text.isEmpty()) this.text("Message", L + 17, bottom - 12.5f, 9.5f, dim) else this.text(text, L + 17, bottom - 12.5f, 9.5f, ink)
+        if (text.isEmpty()) this.text(word(R.string.demo_message), L + 17, bottom - 12.5f, 9.5f, dim) else this.text(text, L + 17, bottom - 12.5f, 9.5f, ink)
         if (caret && text.isNotEmpty()) fill(L + 18 + width(text, 9.5f), bottom - 22, L + 19.2f + width(text, 9.5f), bottom - 10, 0f, teal)
         oval(RIGHT - 17, bottom - 16, 10.5f, teal)
         icon(R.drawable.ic_mic, RIGHT - 17, bottom - 16, 12f, white)
@@ -247,7 +266,7 @@ class Stage(private val ctx: Context) {
     fun searchPill(top: Float, query: String, color: Int) {
         fill(L + 8, top, RIGHT - 8, top + 18, 9f, color)
         icon(R.drawable.ic_search, L + 19, top + 9, 11f, dim)
-        if (query.isEmpty()) text("Search your stickers", L + 29, top + 12.4f, 9f, dim) else text(query, L + 29, top + 12.4f, 9.5f, ink)
+        if (query.isEmpty()) text(word(R.string.search_hint), L + 29, top + 12.4f, 9f, dim, room = 156f) else text(query, L + 29, top + 12.4f, 9.5f, ink, room = 156f)
     }
 
     fun tileX(i: Int) = L + 28 + i * 48f
@@ -256,7 +275,7 @@ class Stage(private val ctx: Context) {
     fun app(query: String = "") {
         fill(L, 18f, RIGHT, 62f, 0f, ctx.getColor(R.color.header))
         fill(L, 50f, RIGHT, 68f, 12f, ctx.getColor(R.color.header))
-        text("Sticker Search", L + 10, 33f, 10f, white, strong = true)
+        text(word(R.string.app_name).removeSuffix(" dev"), L + 10, 33f, 10f, white, strong = true)
         searchPill(41f, query, if (night) screen else white)
     }
 
@@ -284,11 +303,11 @@ class Stage(private val ctx: Context) {
         icon(R.drawable.ic_check, x, y, r * 1.4f, white)
     }
 
-    fun chip(label: String, x: Float, y: Float, on: Float): Float {
-        val w = width(label, 9f) + 16
+    fun chip(label: String, x: Float, y: Float, on: Float, size: Float = 9f): Float {
+        val w = width(label, size) + 16
         fill(x, y, x + w, y + 17, 8.5f, card)
         if (on > 0f) fill(x, y, x + w, y + 17, 8.5f, if (night) sun else teal, on)
-        text(label, x + 8, y + 11.8f, 9f, if (on > 0.5f) (if (night) dark else white) else ink)
+        text(label, x + 8, y + 11.8f, size, if (on > 0.5f) (if (night) dark else white) else ink)
         return x + w + 5
     }
 

@@ -100,13 +100,14 @@ object SoundExport {
         null
     }
 
-    /** A file of ours, lent to whichever app the user shares it with. */
-    fun shareIntent(ctx: Context, file: File, mime: String, title: String): Intent {
+    /** A file of ours, lent to whichever app the user shares it with. [caption] is a suggestion the user can still change there. */
+    fun shareIntent(ctx: Context, file: File, mime: String, title: String, caption: String? = null): Intent {
         val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", file)
         val send = Intent(Intent.ACTION_SEND)
             .setType(mime)
             .putExtra(Intent.EXTRA_STREAM, uri)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        if (caption != null) send.putExtra(Intent.EXTRA_TEXT, caption)
         send.clipData = android.content.ClipData.newUri(ctx.contentResolver, title, uri)
         return Intent.createChooser(send, title)
     }

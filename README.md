@@ -31,8 +31,9 @@ It all happens on your phone, with no account. Your stickers are never uploaded.
 
 ## Highlights
 
-- 🔤 **Search by the text on a sticker**, in English and Hindi (typed the way people chat: `kya baat` finds क्या बात).
+- 🔤 **Search by the text on a sticker**, in English, Hindi and other languages written in Latin letters (Hindi typed the way people chat: `kya baat` finds क्या बात).
 - 🖼️ **Search by what it shows**: describe it, and an on-device CLIP model finds it. No tagging.
+- 🌍 **In 16 languages**: the app and the search. `gato llorando`, `кот плачет` and `ro rahi billi` all find the crying cat.
 - 🙂 **Search by face**: stickers are grouped by who is in them. Name a friend once.
 - 🔊 **Make sound stickers**: a photo or sticker plus your voice, a song or a video's sound.
 - 💬 **Works inside WhatsApp, with your own keyboard**: select a word, choose *Find sticker*.
@@ -55,7 +56,7 @@ It all happens on your phone, with no account. Your stickers are never uploaded.
 | Search by | Type something like | What happens |
 | --- | --- | --- |
 | **Text** | `good night`, `happy birthday`, `kya baat` | Every sticker's lettering has been read, in English and Hindi. Hindi also matches the Latin spelling people type in chat. Digits that are really letters (`101` for `LOL`) are handled too. |
-| **Picture** | `crying cat`, `chai`, `thumbs up` | MobileCLIP has worked out what each sticker shows, so drawings and reaction pictures with no text are found too. |
+| **Picture** | `crying cat`, `gato llorando`, `ro rahi billi` | MobileCLIP has worked out what each sticker shows, so drawings and reaction pictures with no text are found too. It knows English; a word list inside the app covers everyday words in the other languages. |
 | **Face** | tap a face, or a name you gave it | Stickers of people are grouped by who is in them, with on-device face recognition. |
 
 Word matches always come first; picture matches follow. Your tags, the description a sticker's maker typed in WhatsApp, and sticker pack names are searchable as well.
@@ -76,10 +77,11 @@ WhatsApp now has sound stickers: stickers that play a short sound when tapped. S
 - **Finds the ones you have.** WhatsApp marks a sound sticker inside its file; those get a 🔊 on their tile and their own **Sound** group (type `sound` or `audio`). They are sent untouched, so WhatsApp can add their sound back.
 - **Makes new ones** in the **Sounds** tab:
   1. **Picture**: a photo, framed by dragging and pinching into a circle, rounded square or whole picture with a white outline; or any sticker you already have, animated ones too.
-  2. **Sound**: record your voice, pick a song or audio file, take the sound from a video, type words for your phone to say (offline), or use a ready sound. Add an effect: squeaky, deep, fast, echo, robot, backwards. Drag the highlighted part of the wave to choose what plays: up to 10 s, or 5 s for an animated sticker, matching WhatsApp. Long songs get a zoomed view with an overview strip.
+  2. **Sound**: record your voice, pick a song or audio file, take the sound from a video, type words for your phone to say (offline; tap each voice to hear it first), or use a ready sound. Add an effect: squeaky, deep, fast, echo, robot, backwards. Drag the highlighted part of the wave to choose what plays: up to 10 s, or 5 s for an animated sticker, matching WhatsApp. Long songs get a zoomed view with an overview strip.
   3. **Keep it**: your sound stickers stay in the app, ready to play (three times over, as WhatsApp does), share as a video that plays with sound anywhere, or put into WhatsApp.
 - **Into WhatsApp with their sound** . **Add to WhatsApp** puts everything you made into WhatsApp's own sticker tray as a pack called **My sounds**, each with its sound. After you make more, **Update in WhatsApp** takes them along. Needs WhatsApp from December 2026 or newer; for an older one the app saves the picture and the sound and lists the taps in WhatsApp's own maker.
-- **Comes with some.** **Desi memes**, **Office memes**, **Yaari memes**, **Everyday sounds** and **New Year sounds**: 57 ready-made sound stickers to hear and add with one tap.
+- **Comes with some.** **Desi memes**, **Office memes**, **Yaari memes**, **Everyday sounds**, **New Year sounds**, and **Funny animals** in 15 languages: 207 ready-made sound stickers to hear and add with one tap. The app shows the ones in the languages you use.
+- **Edit one later**: another voice, other words, another picture or sound, without starting again.
 
 How WhatsApp stores and sends sound stickers, and how an app hands one over, is written up in **[docs/SOUND-STICKERS.md](docs/SOUND-STICKERS.md)**, from WhatsApp's own code and the public reports. For a step-by-step version, see the guide **[How to make WhatsApp sound stickers](https://stickersearch.krisgarg.in/sound-stickers/)**.
 
@@ -107,6 +109,7 @@ Sticker Search fits each sticker before it goes out, by the gentlest means that 
 - **Ads are optional.** Since 0.6 the app asks once. Say yes and there is an ad now and then in the sticker list, about two screens apart, and in the Sounds tab. They come from Google AdMob, which gets your advertising ID and IP address. Say no and Google's ad library is never started, so the app makes no connection at all. There are never ads in the keyboard, the search sheet or a chat.
 - Your stickers, the text and faces found in them, your tags, sounds and searches stay on the phone.
 - No account, no sign-in, no analytics.
+- To say when there is a new version, the app asks the Play Store app on your phone, which does the looking. A notification about it is off until you turn it on.
 - The app only reads the sticker folders you choose, and never changes or deletes what is in them.
 - The microphone is used only while you record a sound, and asked for only then.
 
@@ -240,8 +243,11 @@ Both are optional and only used for one-tap sending. Android lets only a keyboar
 **Why does it ask for the microphone?**
 Only to record a sound for a sound sticker, and only when you tap Record. Everything else works without it, and an audio file or a video's sound can be used instead.
 
-**Which languages can it read?**
-English and Hindi. Very stylised lettering can be missed.
+**Which languages does it speak?**
+English, Hindi, Hinglish, Bengali, Marathi, Tamil, Urdu, Arabic, Indonesian, Spanish, Portuguese, Turkish, French, German, Italian and Russian. It follows the phone; Settings › The app › Language changes it.
+
+**Which languages can it read on a sticker?**
+Those written in Latin letters (English, Spanish, Turkish, Indonesian and so on) and in Devanagari (Hindi, Marathi). It can't read Arabic, Urdu, Bengali, Tamil or Russian lettering yet; those stickers are found by what they show. Very stylised lettering can be missed.
 
 **How accurate is picture search?**
 It is a best guess, and more often wrong on drawn stickers than on photos. Word matches are always listed first.
@@ -257,7 +263,8 @@ No. Sticker Search is Android only.
 - WhatsApp's rules for stickers were read out of WhatsApp 2.26.39 and confirmed by sending on one phone (Galaxy S25, Android 16). A later WhatsApp may change them.
 - Sound stickers were worked out from WhatsApp 2.26.46 and tested on the emulator; sending one with its sound and the hand-off to WhatsApp's maker have yet to be tried on a phone.
 - A sticker over 500 KB loses some quality, and a very long one some frames, when it is fitted.
-- Hindi recognition on stylised lettering is hit and miss.
+- Hindi recognition on stylised lettering is hit and miss, and Arabic, Urdu, Bengali, Tamil and Russian lettering isn't read at all.
+- Picture search in languages other than English goes through a list of about 220 everyday meanings. For anything rarer, describe it in English.
 - Picture search and grouping were tuned on a small set of photos; expect some wrong guesses on drawn stickers.
 
 The [user guide](docs/USER-GUIDE.md#known-limits) has the full list.

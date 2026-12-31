@@ -7,7 +7,7 @@ import android.view.animation.OvershootInterpolator
 import app.stickerfind.R
 
 /**
- * The sunny card that asks for a rating or a star (view_support.xml). Both open the page and nothing
+ * The sunny card that asks for a rating, a star or a word to a friend (view_support.xml). Each opens the page and nothing
  * more: what someone does there, and how many stars they give, is up to them.
  */
 class SupportCard(private val activity: Activity, private val view: View, onUse: () -> Unit = {}, onClose: (() -> Unit)? = null) {
@@ -17,6 +17,10 @@ class SupportCard(private val activity: Activity, private val view: View, onUse:
         view.findViewById<View>(R.id.supportRate).setOnClickListener {
             onUse()
             Links.rate(activity)
+        }
+        view.findViewById<View>(R.id.supportTell).setOnClickListener {
+            onUse()
+            Links.share(activity)
         }
         view.findViewById<View>(R.id.supportGithub).setOnClickListener {
             onUse()

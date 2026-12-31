@@ -46,8 +46,8 @@ REVISED = {
     **{p: "2026-12-25" for p in ["send-stickers-with-any-keyboard/", "make-whatsapp-sticker-pack/"]},
     # 26 Dec 2026: version 0.6, with optional ads.
     **{p: "2026-12-26" for p in ["faq/", "how-it-works/"]},
-    # 30 Dec 2026: version 0.7 is out; the privacy policy says how video ads will work from 0.8.
-    "privacy/": "2026-12-30",
+    # 31 Dec 2026: the privacy policy says how 0.9 will look for new versions.
+    "privacy/": "2026-12-31",
     # 31 Dec 2026: version 0.8 is on Google Play.
     **{p: "2026-12-31" for p in ["", "changelog/", "download/", "features/"]},
     # 25 Dec 2026: sound stickers to hear and download, in six languages, and a taste of them on each sound guide.
@@ -358,11 +358,54 @@ def alternates_for(path):
     return {}
 
 
+# What the translated pages said while the app was only in English, and say since it isn't (0.9).
+NOW_TRANSLATED = {
+    'La app está en inglés; los nombres de los botones van entre paréntesis.': 'La app está en español.',
+    'La app está en inglés.': 'La app está en español.',
+    'Gratis para Android, en inglés.': 'Gratis para Android, en español.',
+    'O app está em inglês; os nomes dos botões vão entre parênteses.': 'O app está em português.',
+    'O app está em inglês.': 'O app está em português.',
+    'Grátis para Android, em inglês.': 'Grátis para Android, em português.',
+    'ऐप अंग्रेज़ी में है; बटनों के नाम कोष्ठक में दिए हैं।': 'ऐप हिन्दी और Hinglish दोनों में है।',
+    'ऐप अंग्रेज़ी में है।': 'ऐप हिन्दी और Hinglish दोनों में है।',
+    'Aplikasinya berbahasa Inggris; nama tombolnya ditulis dalam kurung.': 'Aplikasinya berbahasa Indonesia.',
+    'Aplikasinya berbahasa Inggris.': 'Aplikasinya berbahasa Indonesia.',
+    'Gratis untuk Android, berbahasa Inggris.': 'Gratis untuk Android, berbahasa Indonesia.',
+    'واجهة التطبيق بالإنجليزية؛ أسماء الأزرار مكتوبة بين قوسين.': 'التطبيق متوفر بالعربية.',
+    'واجهة التطبيق بالإنجليزية.': 'التطبيق متوفر بالعربية.',
+    'مجاني لأندرويد، وواجهته بالإنجليزية.': 'مجاني لأندرويد، وبالعربية.',
+}
+
+
+def in_app(lang, x):
+    """[x], a page or its structured data, with the app's buttons called what they are called in that language."""
+    if lang == "en" or not since("0.9", True, False):
+        return x
+    if isinstance(x, (list, tuple)):
+        return [in_app(lang, i) for i in x]
+    if isinstance(x, dict):
+        return {k: in_app(lang, v) for k, v in x.items()}
+    if not isinstance(x, str):
+        return x
+    for old, new in NOW_TRANSLATED.items():
+        x = x.replace(old, new)
+    res = ROOT / "app/src/main/res"
+    def names(folder):
+        text = (res / folder / "strings_sound.xml").read_text(encoding="utf-8")
+        return {n: re.search(f'<string name="{n}">(.*?)</string>', text)[1].replace("\\'", "'") for n in ("sounds_make", "pack_add", "pack_update", "pack_mine", "tab_sounds")}
+    english, theirs = names("values"), names({"id": "values-in"}.get(lang, f"values-{lang}"))
+    for n, name in english.items():
+        # "Sounds" is an ordinary word; only a button's name in bold is surely the tab.
+        x = x.replace(f"<strong>{name}</strong>", f"<strong>{theirs[n]}</strong>") if n == "tab_sounds" else x.replace(name, theirs[n])
+    return x
+
+
 def page(path, title, description, body, ld=(), current="", og_type="website", card=None, index=True, lang="en"):
     """Writes one page. card = (kicker, headline, screen name, [sticker ids]) for its share picture."""
+    description, body, ld = in_app(lang, description), in_app(lang, body), in_app(lang, ld)
     url = LIVE + path
     slug = slug_of(path)
-    c = CHROME[lang]
+    c = in_app(lang, CHROME[lang])
     nav = "".join(
         f'<a href="{BASE}{p}"{" aria-current=page" if p == current else ""}>{n}</a>' for p, n in NAV
     ) if lang == "en" else "".join(
@@ -890,14 +933,14 @@ features_body = f"""<article class="doc"><div class="wrap">
 <h2>At a glance</h2>
 <div class="table-wrap"><table>
 <tr><th>What</th><th>Detail</th></tr>
-<tr><td>Search by</td><td>Text on the sticker (English and Hindi), what it shows, who is in it, your tags, the description a sticker's maker typed in WhatsApp, and pack names</td></tr>
-<tr><td>Sound stickers</td><td>Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker{since("0.5", '; says words you type; voice effects; ' + since("0.8", "57 ready-made ones, 35 of them desi memes", "22 ready-made ones") + '; one tap into WhatsApp', '')}</td></tr>
+<tr><td>Search by</td><td>Text on the sticker ({since("0.9", "Latin letters and Devanagari", "English and Hindi")}), what it shows{since("0.9", " (described in any of 16 languages)", "")}, who is in it, your tags, the description a sticker's maker typed in WhatsApp, and pack names</td></tr>
+<tr><td>Sound stickers</td><td>Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker{since("0.5", '; says words you type; voice effects; ' + since("0.9", "207 ready-made ones in 16 languages, 35 of them desi memes", since("0.8", "57 ready-made ones, 35 of them desi memes", "22 ready-made ones")) + '; one tap into WhatsApp', '')}</td></tr>
 <tr><td>Ways in</td><td>Find sticker in the text-selection menu, Share, a round button above the keyboard, the Sticker Search keyboard{since("0.5", ", a Quick Settings button, shortcuts on the app's icon", "")}</td></tr>
 {since("0.5", '<tr><td>Sending</td><td>Your stickers stay open for as many as you like; up to ten picked in the app go into a chat with one tap; any selection can become a WhatsApp sticker pack of 3 to 30</td></tr>', "")}
 <tr><td>Animated stickers</td><td>Fitted to 512 × 512, under 500 KB, frames of at least 8 ms and loops of at most 10 s before sending; originals never changed</td></tr>
 <tr><td>Library</td><td>Groups: People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound; tags; WhatsApp packs; Saved{since("0.5", '; any other sticker folder you add; copies of the same sticker shown once', '')}</td></tr>
 {since("0.7", '<tr><td>Help</td><td>An “i” button next to each feature plays a short moving demo of it; How to use shows every way to send, with a box to try them</td></tr>\n', "")}<tr><td>Privacy</td><td>{since("0.6", "Stickers never uploaded, no account, no analytics; ads are optional", "No internet permission, no account, no ads, no analytics")}</td></tr>
-<tr><td>Needs</td><td>Android 10 or newer, about {since("0.8", "120", "150")} MB; WhatsApp or WhatsApp Business</td></tr>
+{since("0.9", '<tr><td>Languages</td><td>English, Hindi, Hinglish, Bengali, Marathi, Tamil, Urdu, Arabic, Indonesian, Spanish, Portuguese, Turkish, French, German, Italian, Russian</td></tr>', "")}<tr><td>Needs</td><td>Android 10 or newer, about {since("0.8", "120", "150")} MB; WhatsApp or WhatsApp Business</td></tr>
 <tr><td>Price and licence</td><td>Free; MIT open source</td></tr>
 </table></div>
 </div>
@@ -2252,6 +2295,7 @@ how_ld = [
 ALL_FAQ = [
     ("Searching", HOME_FAQ[:2] + [
         ("Can I search WhatsApp stickers by the text on them?", "Yes. Sticker Search reads the words on every sticker with on-device text recognition, in English and Hindi, and also matches Hindi typed in Latin letters."),
+        *since("0.9", [("Which languages does Sticker Search speak?", "Sixteen: English, Hindi, Hinglish, Bengali, Marathi, Tamil, Urdu, Arabic, Indonesian, Spanish, Portuguese, Turkish, French, German, Italian and Russian. Search understands everyday words in all of them, so gato llorando finds the crying cat. On the stickers themselves it reads Latin letters and Devanagari, not Arabic, Bengali, Tamil or Russian lettering.")], []),
         ("Can I find a sticker with no words on it?", "Yes. Describe what it shows, like crying cat or thumbs up. An on-device picture model compares your words with every sticker."),
         ("Can I search by who is in a sticker?", "Yes. Stickers made from photos of people are grouped by face. Tap a face, or type a name you gave it."),
         ("Does it find WhatsApp sticker packs and favourites?", "Add WhatsApp's packs folder and its backup folder in Settings; pack stickers get their own group, and stickers WhatsApp has saved get a Saved group."),
@@ -2377,6 +2421,8 @@ privacy_body = article(
 <p>All of this is used to choose, show and measure ads, and to prevent fraud, and may be shared with Google's advertising partners. Google explains this in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and its <a href="https://policies.google.com/privacy">privacy policy</a>. Sticker Search never gives Google your stickers, the text or faces in them, your searches, tags, names or recordings.</p>
 <p>In the European Economic Area, the UK and Switzerland, Google's consent form also asks before any ad is requested. You can come back to it under <strong>Settings &gt; Ads &gt; Ad privacy choices</strong>.</p>
 <p>To stop, turn off <strong>Settings &gt; Ads &gt; Show ads</strong>. You can also reset or delete your advertising ID in Android's settings, under Privacy or Google.</p>
+<h2 id="updates">New versions, from version 0.9</h2>
+<p>To tell you when there is a newer version, the app asks the Google Play Store app that is already on your phone. The Play Store does the looking, under Google's own <a href="https://policies.google.com/privacy">privacy policy</a>: it uses technical information about your phone and which version of Sticker Search you have, to find out whether there is an update and how large it is. Google says this is encrypted, not passed on to others and deleted after a fixed time. Sticker Search itself makes no connection for this, and the developer receives nothing. A notification about a new version is only shown if you turn on <strong>Settings &gt; The app &gt; Tell me about new versions</strong>.</p>
 <h2>Files the app writes to your phone</h2>
 <p>Only when you tap <strong>Save to phone</strong> or <strong>Share</strong> on a sound sticker, the app saves its picture, sound or video in your phone's Pictures, Download or Movies folders (in a "Sticker Search" folder), or hands it to the app you choose to share with. It never changes or deletes the files in your sticker folders.</p>
 <h2>Optional keyboard and accessibility service</h2>

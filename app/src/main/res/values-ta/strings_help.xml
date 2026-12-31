@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n.py from a translation of values/strings_help.xml. -->
+<resources>
+    <string name="help_about">தகவல்: %1$s</string>
+    <string name="help_done">புரிந்தது</string>
+    <string name="help_try">இப்போதே முயன்று பார்</string>
+    <string name="help_button_title">வட்டப் பட்டன்</string>
+    <string name="help_button_line">WhatsApp-இல் உங்கள் கீபோர்டுக்கு மேல் இருக்கும்.</string>
+    <string-array name="help_button_steps">
+        <item>எந்த சாட்டிலும் வட்டப் பட்டனைத் தட்டுங்கள்.</item>
+        <item>உங்கள் கீபோர்டிலேயே தேடுவதை டைப் செய்யுங்கள்.</item>
+        <item>ஒரு ஸ்டிக்கரைத் தட்டுங்கள். அனுப்பியாச்சு!</item>
+    </string-array>
+    <string name="help_button_tip">இடையூறாக உள்ளதா? எங்கு வேண்டுமானாலும் இழுங்கள். அளவு அமைப்புகளில் உள்ளது.</string>
+    <string name="help_hold_title">நிறைய அனுப்புங்கள், வேகமாக</string>
+    <string name="help_hold_line">கீபோர்டு இருக்கும் இடத்தில் ஸ்டிக்கர்கள், முழு சாட்டும் தெரியும்.</string>
+    <string-array name="help_hold_steps">
+        <item>வட்டப் பட்டனை அழுத்திப் பிடியுங்கள்.</item>
+        <item>ஒன்றன் பின் ஒன்றாக ஸ்டிக்கர்களைத் தட்டுங்கள்.</item>
+        <item>மீண்டும் டைப் செய்ய “கீபோர்டுக்குத் திரும்பு” என்பதைத் தட்டுங்கள்.</item>
+    </string-array>
+    <string name="help_hold_tip">பட்டன் இல்லாமல்: உங்கள் கீபோர்டின் குளோப் பட்டனால் Sticker Search கீபோர்டுக்கு மாறுங்கள்.</string>
+    <string name="help_select_title">வார்த்தையை ஸ்டிக்கராக மாற்றுங்கள்</string>
+    <string name="help_select_line">எந்தக் கீபோர்டுடனும், நீங்கள் டைப் செய்யும் இடத்திலேயே.</string>
+    <string-array name="help_select_steps">
+        <item>சாட்டில் ஒரு வார்த்தையை டைப் செய்து தேர்ந்தெடுங்கள்.</item>
+        <item>“ஸ்டிக்கரைக் கண்டுபிடி” என்பதைத் தட்டுங்கள். ⋮ உள்ளே இருக்கலாம்.</item>
+        <item>ஒன்றைத் தேர்ந்தெடுங்கள். வார்த்தையின் இடத்தில் வரும்.</item>
+    </string-array>
+    <string name="help_select_tip">“எல்லாம்”, “விலங்குகள்”, “gifs” அல்லது நண்பரின் பெயர் அந்தக் குழு முழுவதையும் திறக்கும்.</string>
+    <string name="help_tile_title">விரைவு அமைப்புகளிலிருந்து</string>
+    <string name="help_tile_line">எந்த ஆப்ஸிலும், ஒரே ஸ்வைப் தூரத்தில்.</string>
+    <string-array name="help_tile_steps">
+        <item>அமைப்புகளில் “ஸ்டிக்கர்கள்” பட்டனை ஒருமுறை சேருங்கள்.</item>
+        <item>திரையின் மேலிருந்து கீழே ஸ்வைப் செய்து அதைத் தட்டுங்கள்.</item>
+        <item>ஸ்டிக்கரையும், அது செல்ல வேண்டிய சாட்டையும் தேர்ந்தெடுங்கள்.</item>
+    </string-array>
+    <string name="help_search_title">நீங்கள் பேசுவது போலவே தேடுங்கள்</string>
+    <string name="help_search_line">ஸ்டிக்கர் எங்கிருந்து வந்தது என நினைவில் வைக்கத் தேவையில்லை.</string>
+    <string-array name="help_search_steps">
+        <item>அதில் உள்ள வார்த்தையால்: “காலை வணக்கம்”.</item>
+        <item>அது காட்டுவதால்: “அழும் பூனை”.</item>
+        <item>அதில் இருப்பவரால்: நண்பரின் பெயர்.</item>
+    </string-array>
+    <string name="help_search_tip">உங்கள் மொழியிலேயே தேடுங்கள். ஸ்டிக்கர் காட்டுவது ஓர் ஊகம், எனவே முதல் வார்த்தை பலிக்காவிட்டால் வேறொன்றை முயலுங்கள்.</string>
+    <string name="help_people_title">உங்கள் ஸ்டிக்கர்களில் யார்</string>
+    <string name="help_people_line">ஆப்ஸ் முகம் வாரியாக ஸ்டிக்கர்களைக் குழுவாக்கும், எல்லாம் உங்கள் ஃபோனிலேயே.</string>
+    <string-array name="help_people_steps">
+        <item>ஒரு முகத்தைத் தட்டினால் அவருடைய ஸ்டிக்கர்கள் மட்டும் தெரியும்.</item>
+        <item>பெயரிட முகத்தை அழுத்திப் பிடியுங்கள்.</item>
+        <item>அதன் பிறகு பெயரே எல்லாவற்றையும் கண்டுபிடிக்கும்.</item>
+    </string-array>
+    <string name="help_people_tip">ஒரே நபர் இருமுறையா? இரண்டுக்கும் ஒரே பெயரைக் கொடுங்கள், ஒருவராகிவிடுவார்.</string>
+    <string name="help_groups_title">தானாக ஒழுங்காகும் குழுக்கள்</string>
+    <string name="help_groups_line">புதிய ஸ்டிக்கர்கள் வந்தவுடன் சரியான இடத்துக்குச் செல்லும்.</string>
+    <string-array name="help_groups_steps">
+        <item>விலங்குகள், உணவு, வார்த்தைகள் அல்லது வேறு குழுவைத் தட்டுங்கள்.</item>
+        <item>அதற்குள் தேட டைப் செய்யுங்கள்.</item>
+        <item>எல்லாவற்றையும் பார்க்க மீண்டும் தட்டுங்கள்.</item>
+    </string-array>
+    <string name="help_groups_tip">“அனிமேஷன்” அசையும், “ஒலி” பேசும், “சேமித்தவை” WhatsApp உங்களுக்காக வைத்திருப்பவை.</string>
+    <string name="help_tag_title">உங்கள் சொந்த வார்த்தைகள்</string>
+    <string name="help_tag_line">நீங்கள் அழைக்கும் பெயரிலேயே ஸ்டிக்கருக்கு டேக் இடுங்கள்.</string>
+    <string-array name="help_tag_steps">
+        <item>ஸ்டிக்கரைத் தட்டி ஒரு டேக் எழுதுங்கள், “திங்கள்” போல.</item>
+        <item>ஒரே நேரத்தில் பலவற்றுக்கு: ஒன்றை அழுத்திப் பிடித்து, மேலும் தேர்ந்தெடுத்து, டேக் என்பதைத் தட்டுங்கள்.</item>
+        <item>உங்கள் வார்த்தையை எப்போதும் தேடலாம்.</item>
+    </string-array>
+    <string name="help_many_title">ஒரே நேரத்தில் பத்து வரை அனுப்புங்கள்</string>
+    <string name="help_many_line">இங்கே தேர்ந்தெடுத்து, ஒரே முறையில் அனுப்புங்கள்.</string>
+    <string-array name="help_many_steps">
+        <item>ஒரு ஸ்டிக்கரை அழுத்திப் பிடித்து, மற்றவற்றைத் தட்டுங்கள்.</item>
+        <item>அனுப்பு என்பதைத் தட்டி சாட்டைத் திறங்கள்.</item>
+        <item>“ஸ்டிக்கர்களை இங்கே அனுப்பு” என்பதைத் தட்டுங்கள்.</item>
+    </string-array>
+    <string name="help_pack_title">உங்கள் சொந்த WhatsApp பேக்</string>
+    <string name="help_pack_line">உங்களுக்குப் பிடித்தவை WhatsApp-இன் ஸ்டிக்கர் தட்டில்.</string>
+    <string-array name="help_pack_steps">
+        <item>ஒரு ஸ்டிக்கரை அழுத்திப் பிடித்து, இன்னும் இரண்டையாவது தட்டுங்கள்.</item>
+        <item>பேக் என்பதைத் தட்டிப் பெயரிடுங்கள்.</item>
+        <item>WhatsApp-இல் மற்ற பேக்குகளுக்கு அருகில் காணலாம்.</item>
+    </string-array>
+    <string name="help_pack_tip">முதலில் ஒரு முகத்தைத் தட்டினால், அந்த நண்பருக்கு மட்டும் பேக் உருவாக்கலாம்.</string>
+    <string name="help_sound_title">பேசும் ஸ்டிக்கர்கள்</string>
+    <string name="help_sound_line">ஒரு படம், கூடவே உங்கள் குரல் அல்லது எந்த ஒலியும்.</string>
+    <string-array name="help_sound_steps">
+        <item>புகைப்படம் அல்லது உங்கள் ஸ்டிக்கரைத் தேர்ந்தெடுங்கள்.</item>
+        <item>பதிவு செய்யுங்கள், சொல்ல வேண்டியதை டைப் செய்யுங்கள், அல்லது பாடல், வீடியோவைப் பயன்படுத்துங்கள்.</item>
+        <item>“WhatsApp-இல் சேர்” என்பதைத் தட்டுங்கள். பெறுபவர் தட்டிக் கேட்பார்.</item>
+    </string-array>
+    <string name="help_sound_tip">மேலும் உருவாக்கிய பிறகு புதியவற்றையும் சேர்க்க “WhatsApp-இல் புதுப்பி” என்பதைத் தட்டுங்கள்.</string>
+    <string name="help_fit_title">அசைபவை அசைந்துகொண்டே இருக்கும்</string>
+    <string name="help_fit_line">தவறான அளவில் உள்ள ஸ்டிக்கர்களை WhatsApp உறைய வைக்கும்.</string>
+    <string-array name="help_fit_steps">
+        <item>500 KB-க்குக் குறைவான 512 × 512 ஸ்டிக்கர்களை மட்டுமே இயக்கும்.</item>
+        <item>அனுப்பும் முன் ஆப்ஸ் உங்களுடையவற்றை அப்படி மாற்றும்.</item>
+        <item>அசல்கள் ஒருபோதும் மாறாது.</item>
+    </string-array>
+    <string name="guide_send">WhatsApp-இல் அனுப்புங்கள்</string>
+    <string name="guide_find">சரியானதைக் கண்டுபிடியுங்கள்</string>
+    <string name="guide_more">இன்னும் நிறைய செய்யுங்கள்</string>
+    <string name="guide_trouble">ஏதாவது சரியில்லையா?</string>
+    <string name="guide_watch">பார்க்க ஒரு கார்டைத் தட்டுங்கள்</string>
+    <string name="guide_pick_button">தட்டுங்கள்</string>
+    <string name="guide_pick_hold">அழுத்திப் பிடி</string>
+    <string name="guide_pick_select">வார்த்தை தேர்வு</string>
+    <string name="trouble_button">WhatsApp-இல் வட்டப் பட்டன் இல்லை</string>
+    <string name="trouble_button_body">இதற்கு உதவியாளர் தேவை, கீபோர்டு திறந்திருக்கும்போது தெரியும்.</string>
+    <string name="trouble_grey">உதவியாளரின் சுவிட்ச் மங்கலாக உள்ளது</string>
+    <string name="trouble_grey_body">சில ஃபோன்களில் Android இதைத் தடுக்கும். இப்படி அனுமதிக்கலாம்.</string>
+    <string name="trouble_frozen">அசையும் ஸ்டிக்கர்கள் உறைந்து போகின்றன</string>
+    <string name="trouble_frozen_body">ஆப்ஸ் அவற்றை WhatsApp விதிகளுக்கு எப்படி ஏற்ப மாற்றுகிறது எனப் பாருங்கள்.</string>
+    <string name="trouble_missing">சில ஸ்டிக்கர்கள் இல்லை</string>
+    <string name="trouble_missing_body">அமைப்புகளில் WhatsApp-இன் மற்ற ஃபோல்டர்களை, அல்லது உங்களுடையதைச் சேருங்கள்.</string>
+</resources>
