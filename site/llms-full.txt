@@ -1,6 +1,6 @@
 # Sticker Search: every page as plain text
 
-Source: https://stickersearch.krisgarg.in/ (updated 2026-12-30). Cite the page URL given above each section.
+Source: https://stickersearch.krisgarg.in/ (updated 2026-12-31). Cite the page URL given above each section.
 
 URL: https://stickersearch.krisgarg.in/
 
@@ -148,7 +148,7 @@ Summary: Every Sticker Search feature: text, picture and face search, sound stic
 
 # Every Sticker Search feature
 
-Version 0.7, updated 30 December 2026.
+Version 0.8, updated 31 December 2026.
 
 Sticker Search is a free Android app that makes your WhatsApp stickers searchable and lets you make sound stickers. Here is everything it does, with a guide for each part.
 Search your WhatsApp stickers: Set it up once, then find any sticker from inside a chat.
@@ -203,7 +203,7 @@ Privacy, in the app's words
 
 | Search by | Text on the sticker (English and Hindi), what it shows, who is in it, your tags, the description a sticker's maker typed in WhatsApp, and pack names | 
 
-| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker; says words you type; voice effects; 22 ready-made ones; one tap into WhatsApp | 
+| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker; says words you type; voice effects; 57 ready-made ones, 35 of them desi memes; one tap into WhatsApp | 
 
 | Ways in | Find sticker in the text-selection menu, Share, a round button above the keyboard, the Sticker Search keyboard, a Quick Settings button, shortcuts on the app's icon | 
 
@@ -217,7 +217,7 @@ Privacy, in the app's words
 
 | Privacy | Stickers never uploaded, no account, no analytics; ads are optional | 
 
-| Needs | Android 10 or newer, about 150 MB; WhatsApp or WhatsApp Business | 
+| Needs | Android 10 or newer, about 120 MB; WhatsApp or WhatsApp Business | 
 
 | Price and licence | Free; MIT open source |
 
@@ -1792,9 +1792,9 @@ Summary: Get Sticker Search from Google Play, or as an APK: the free WhatsApp st
 
 # Download Sticker Search for Android
 
-By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 31 December 2026.
 
-Short answer: Install Sticker Search from Google Play. It is free, with optional ads, and needs Android 10 or newer. If you can't use the Play Store, version 0.8 is here as an APK.
+Short answer: Install Sticker Search from Google Play. It is free, with optional ads, and needs Android 10 or newer. If you can't use the Play Store, the same version is here as an APK.
 
 Get it on Google Play
 - 
@@ -1809,7 +1809,7 @@ APK 0.8 (arm64)
 
 | Installing | One tap | Android asks you to allow installs from your browser first | 
 
-| What you get | Version 0.7, for your phone's processor | Version 0.8, and you pick the file | 
+| What you get | Version 0.8, for your phone's processor | Version 0.8, and you pick the file | 
 
 Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.
 
@@ -2026,9 +2026,17 @@ Summary: Release notes for every version of Sticker Search, the free WhatsApp st
 
 # What's new in Sticker Search
 
-By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 31 December 2026.
 
-Latest: version 0.7A new look by day and by night, “i” buttons that show each feature in a short moving demo, and a guide you can watch. Ads stay optional; for people who said yes they now come now and then in the sticker list, and the app asks them again.
+Latest: version 0.835 desi meme stickers with sound in three packs, and a download about 30 MB smaller. Ads stay optional. For people who said yes, two packs can be opened with a video ad, or open by themselves the next day; the app asks every time.
+
+## 0.8 — Desi memes, and a smaller app (30 December 2026)
+- New: 35 desi meme stickers with sound, in three packs. Desi memes (Aayein?!, Kaun hai tu?, Phir se bol), Office memes (Sir, network issue hai; Kaam chal raha hai; Monday?!) and Yaari memes (Party kab dega?, Hum toh dost the!, Diet kal se). Tap one to hear it, and add a pack to WhatsApp with one tap.
+- The app is about 30 MB smaller to download. The model that looks at pictures is stored more tightly; it finds the same stickers, bar the odd borderline one.
+- Video ads, only if you want one. If you have ads on, Office memes and Yaari memes start closed. The app asks whether you want to watch a video ad to open one now. Say no and it opens by itself the next day. With ads off, every pack is open from the start.
+- A day without ads: in Settings, one video takes the ads among your stickers away for 24 hours. It asks first too.
+- For those who said yes to ads, there can also be one under a sticker you open and one between the ready-made packs. Still pictures only, and nothing covers the screen unless you said yes to that video. As the places have changed, the app asks once more whether ads are all right.
+- The speaker mark on a ready-made sticker no longer covers its words.
 
 ## 0.7 — A new look, and a guide you can watch (27 December 2026)
 
@@ -4056,7 +4064,7 @@ SendPicture
 
 ## Add them all at once
 
-The next version of the free Sticker Search app for Android, 0.8, brings all 35 as three packs that go into WhatsApp with one tap, sound included. It is waiting for Google Play's review. Today's version has 22 other sound stickers ready.
+All 35 are in the free Sticker Search app for Android, as three packs. Open its Sounds tab, tap Add to WhatsApp, and each sticker is in WhatsApp's own tray with its sound.
 
 ## Make one of your own gang
 
@@ -4080,7 +4088,7 @@ Q: How do I send them with sound?
 A: Save the picture and the sound under a sticker. In WhatsApp choose Create sticker, pick the picture, tap the sound button, choose File and pick the sound. With Send alone the sticker arrives silent, because WhatsApp takes no sound from a website.
 
 Q: Is there a pack I can add in one go?
-A: The next version of the free Sticker Search app for Android, 0.8, brings all 35 as three packs that go into WhatsApp with one tap, sound included. It is waiting for Google Play's review. Today's version has 22 other sound stickers ready.
+A: All 35 are in the free Sticker Search app for Android, as three packs. Open its Sounds tab, tap Add to WhatsApp, and each sticker is in WhatsApp's own tray with its sound.
 
 ---
 
@@ -4319,7 +4327,7 @@ This page in English
 
 ## सब एक साथ जोड़िए
 
-Android के मुफ़्त Sticker Search ऐप के अगले वर्शन 0.8 में ये सभी 35 तीन पैक में आएँगे और एक टैप में आवाज़ के साथ WhatsApp में जुड़ेंगे। वह अभी Google Play की जाँच में है। आज वाले वर्शन में 22 दूसरे साउंड स्टिकर तैयार हैं।
+सभी 35 स्टिकर Android के मुफ़्त Sticker Search ऐप में तीन पैक में मिलते हैं। Sounds टैब खोलिए, Add to WhatsApp दबाइए, और हर स्टिकर आवाज़ के साथ WhatsApp में।
 
 ## अपनी मंडली का स्टिकर बनाइए
 
@@ -4343,7 +4351,7 @@ Q: आवाज़ के साथ कैसे भेजें?
 A: स्टिकर के नीचे से तस्वीर और आवाज़ सेव कीजिए। WhatsApp में Create sticker खोलिए, तस्वीर चुनिए, साउंड बटन दबाइए और फ़ाइल चुनिए। सिर्फ़ "भेजें" दबाने पर स्टिकर बिना आवाज़ के जाता है, क्योंकि WhatsApp वेबसाइट से आवाज़ नहीं लेता।
 
 Q: क्या पूरा पैक एक साथ जोड़ सकते हैं?
-A: Android के मुफ़्त Sticker Search ऐप के अगले वर्शन 0.8 में ये सभी 35 तीन पैक में आएँगे और एक टैप में आवाज़ के साथ WhatsApp में जुड़ेंगे। वह अभी Google Play की जाँच में है। आज वाले वर्शन में 22 दूसरे साउंड स्टिकर तैयार हैं।
+A: सभी 35 स्टिकर Android के मुफ़्त Sticker Search ऐप में तीन पैक में मिलते हैं। Sounds टैब खोलिए, Add to WhatsApp दबाइए, और हर स्टिकर आवाज़ के साथ WhatsApp में।
 
 ---
 

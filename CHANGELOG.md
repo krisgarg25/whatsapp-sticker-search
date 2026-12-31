@@ -2,7 +2,7 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
-## 0.8 — Desi memes, and a smaller app (30 December 2026 on GitHub, in review on Google Play)
+## 0.8 — Desi memes, and a smaller app (30 December 2026)
 
 - **New: 35 desi meme stickers with sound,** in three packs. **Desi memes** (Aayein?!, Kaun hai tu?, Phir se bol), **Office memes** (Sir, network issue hai; Kaam chal raha hai; Monday?!) and **Yaari memes** (Party kab dega?, Hum toh dost the!, Diet kal se). Tap one to hear it, and add a pack to WhatsApp with one tap.
 - **The app is about 30 MB smaller to download.** The model that looks at pictures is stored more tightly; it finds the same stickers, bar the odd borderline one.
