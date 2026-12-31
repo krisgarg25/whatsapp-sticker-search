@@ -2,7 +2,7 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
-## 0.9 — Your language, and voices you can hear first (January 2027)
+## 0.9 — Your language, and voices you can hear first (31 December 2026)
 
 **Languages**
 

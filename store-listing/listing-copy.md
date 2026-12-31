@@ -95,6 +95,7 @@ Sticker Search is an independent app. It is not affiliated with, sponsored by or
 ```
 New: the app speaks 16 languages, and search understands them too: try “gato llorando” or “ro rahi billi”.
 Voices for the words you type: tap one to hear it, and change it later without starting again.
+The round button in WhatsApp now comes up at once.
 Sound stickers you made can now be edited: picture, voice, words or sound.
 Funny animals with sound, in your language.
 The app can tell you when there is a new version, if you want.
