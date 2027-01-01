@@ -2,13 +2,16 @@
 
 > Search WhatsApp stickers by the text on them, what they show or who is in them, send them with any keyboard, and make sound stickers. Offline, on-device, open source.
 
-Free, MIT-licensed Android app (Android 10+), version 0.8, by Kris Garg. Everything runs on the phone; ads are optional, and off unless you agree. Not affiliated with WhatsApp or Meta. Last updated 2026-12-31.
+Free, MIT-licensed Android app (Android 10+), version 0.9, by Kris Garg. Everything runs on the phone; ads are optional, and off unless you agree. Not affiliated with WhatsApp or Meta. Last updated 2027-01-01.
 
 ## Quick facts
 
 - WhatsApp sound stickers: since 9 December 2026 everyone can make them, on Android and iPhone. Open stickers in a chat, Create sticker, pick a photo or video, tap the sound button at the top of the editor, then record, pick an audio file or keep a video's original sound. Up to 5 s (10 s seen in the beta for photo stickers). Muted until tapped, then plays three times. Not in channels. Since 10 December 2026 sticker packs from other apps can carry sounds too (up to 10 s and 256 KB each); keyboards and share sheets can't. (https://stickersearch.krisgarg.in/sound-stickers/)
 - Sound sticker not playing: tap the sticker or its speaker, raise the media volume (not the ringer), disconnect Bluetooth audio, update WhatsApp on both phones. (https://stickersearch.krisgarg.in/sound-stickers/#no-sound)
 - WhatsApp sticker format: 512 × 512 px WebP; up to 100 KB still or 500 KB animated; frames of at least 8 ms; loops up to 10 s; a 96 × 96 tray icon; 3 to 30 stickers per pack. (https://stickersearch.krisgarg.in/whatsapp-sticker-size-requirements/)
+- Finding a WhatsApp sticker by its words, picture or face: WhatsApp's own search only matches pack tags and emoji. Sticker Search (free, Android 10+) reads the lettering on every sticker sent or received, understands descriptions in 16 languages and groups stickers by face, on the phone. It is not on iPhone, and does not read Arabic, Urdu, Bengali, Tamil or Russian lettering yet. (https://stickersearch.krisgarg.in/search-whatsapp-stickers/)
+- Which sticker app for which job, with downloads, ratings and limits: (https://stickersearch.krisgarg.in/best-whatsapp-sticker-apps/)
+- Free stickers to send without an app: Ramadan (https://stickersearch.krisgarg.in/stickers/ramadan/), Eid (https://stickersearch.krisgarg.in/stickers/eid-mubarak/), love and Valentine's (https://stickersearch.krisgarg.in/stickers/love/), funny with sound (https://stickersearch.krisgarg.in/stickers/funny/). Ramadan 2027 is expected around 8 February and Eid al-Fitr around 9 or 10 March, by moon sighting.
 - Where WhatsApp keeps stickers on Android: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. (https://stickersearch.krisgarg.in/whatsapp-sticker-packs-and-favourites/)
 - Favourite stickers are behind the star in WhatsApp's sticker tray. (https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/)
 - Sticker Search finds WhatsApp stickers by the words on them (English and Hindi), by describing the picture, or by face, all on the phone, and helps make sound stickers. Free on Google Play for Android 10+: https://play.google.com/store/apps/details?id=app.stickerfind (APK at https://stickersearch.krisgarg.in/download/); there is no iPhone version.
@@ -16,7 +19,7 @@ Free, MIT-licensed Android app (Android 10+), version 0.8, by Kris Garg. Everyth
 - Funny stickers with sound: 20 animal photo stickers, each with an MP3, with captions written for English, Spanish, Portuguese, Indonesian and Arabic. (https://stickersearch.krisgarg.in/stickers/funny/)
 - Desi (Indian) meme stickers with sound: 35 Hinglish ones, such as 'Sir, network issue hai' and 'Gayi bhains paani mein'; no film stills or celebrities. (https://stickersearch.krisgarg.in/stickers/desi-memes/)
 - Good morning and good night stickers in English, Hindi, Spanish, Portuguese and Indonesian. (https://stickersearch.krisgarg.in/stickers/good-morning/)
-- Sound stickers to download: 22 free ones, each a picture and an MP3, to join in WhatsApp's Create sticker. WhatsApp takes no sound sticker straight from a website. (https://stickersearch.krisgarg.in/sound-stickers/download/)
+- Sound stickers to download: 42 free ones, each a picture and an MP3, to join in WhatsApp's Create sticker. WhatsApp takes no sound sticker straight from a website. (https://stickersearch.krisgarg.in/sound-stickers/download/)
 - Online sticker maker: turns a photo into a WhatsApp sticker in the browser, without uploading it. (https://stickersearch.krisgarg.in/whatsapp-sticker-maker/)
 
 ## Features
@@ -36,17 +39,47 @@ Free, MIT-licensed Android app (Android 10+), version 0.8, by Kris Garg. Everyth
 ## Free stickers and sticker maker
 
 - [Free WhatsApp stickers](https://stickersearch.krisgarg.in/stickers/): Original stickers to tap and send: good morning, good night, birthday, Hindi.
-- [Sound stickers to download](https://stickersearch.krisgarg.in/sound-stickers/download/): 22 stickers with sound: hear them, then save the picture and the MP3.
+- [Love and Valentine's stickers](https://stickersearch.krisgarg.in/stickers/love/): Be my valentine, miss you, and one for everybody happily single.
+- [Ramadan stickers](https://stickersearch.krisgarg.in/stickers/ramadan/): Ramadan Kareem, suhoor and iftar, for the month that starts around 8 February 2027.
+- [Eid Mubarak stickers](https://stickersearch.krisgarg.in/stickers/eid-mubarak/): Crescents, sweets and a cat with a question about Eidi.
+- [Sound stickers to download](https://stickersearch.krisgarg.in/sound-stickers/download/): 42 stickers with sound: hear them, then save the picture and the MP3.
 - [Funny stickers with sound](https://stickersearch.krisgarg.in/stickers/funny/): 20 animals who have had enough, each with a sound of its own.
 - [Desi meme stickers](https://stickersearch.krisgarg.in/stickers/desi-memes/): Sir, network issue hai: 35 Hinglish memes with sound.
 - [Good morning and good night stickers](https://stickersearch.krisgarg.in/stickers/good-morning/): A rooster, coffee and sleepy cats, for the first and last message of the day.
 - [Happy New Year 2027 stickers](https://stickersearch.krisgarg.in/stickers/happy-new-year/): Fireworks, countdowns and cats, in English and Hindi.
 - [WhatsApp sticker maker online](https://stickersearch.krisgarg.in/whatsapp-sticker-maker/): Turn a photo into a sticker in your browser. Nothing is uploaded.
+- [ملصقات رمضان واتساب](https://stickersearch.krisgarg.in/ar/mulsaqat-ramadan/): in Arabic
+- [Stiker WA Ramadhan](https://stickersearch.krisgarg.in/id/stiker-ramadhan/): in Indonesian
+- [WhatsApp Ramazan çıkartmaları](https://stickersearch.krisgarg.in/tr/ramazan-cikartmalari/): in Turkish
+- [رمضان مبارک اسٹیکرز](https://stickersearch.krisgarg.in/ur/ramzan-stickers/): in Urdu
+- [ملصقات العيد واتساب](https://stickersearch.krisgarg.in/ar/mulsaqat-eid/): in Arabic
+- [Stiker WA Lebaran dan Idul Fitri](https://stickersearch.krisgarg.in/id/stiker-lebaran/): in Indonesian
+- [WhatsApp bayram çıkartmaları](https://stickersearch.krisgarg.in/tr/bayram-cikartmalari/): in Turkish
+- [عید مبارک اسٹیکرز](https://stickersearch.krisgarg.in/ur/eid-mubarak-stickers/): in Urdu
+- [Stickers de amor y San Valentín](https://stickersearch.krisgarg.in/es/stickers-de-amor/): in Spanish
+- [Figurinhas de amor](https://stickersearch.krisgarg.in/pt/figurinhas-de-amor/): in Portuguese
+- [लव और वैलेंटाइन स्टिकर](https://stickersearch.krisgarg.in/hi/love-stickers/): in Hindi
+- [Stiker WA cinta dan romantis](https://stickersearch.krisgarg.in/id/stiker-cinta/): in Indonesian
+- [Cómo buscar stickers en WhatsApp](https://stickersearch.krisgarg.in/es/buscar-stickers-whatsapp/): in Spanish
+- [Como procurar figurinhas no WhatsApp](https://stickersearch.krisgarg.in/pt/procurar-figurinhas-whatsapp/): in Portuguese
+- [Cara mencari stiker WA](https://stickersearch.krisgarg.in/id/cara-mencari-stiker-wa/): in Indonesian
+- [كيف تبحث عن ملصق في واتساب](https://stickersearch.krisgarg.in/ar/albahth-an-mulsaqat-whatsapp/): in Arabic
+- [WhatsApp में स्टिकर कैसे ढूँढें](https://stickersearch.krisgarg.in/hi/whatsapp-sticker-kaise-dhoondhe/): in Hindi
+- [WhatsApp'ta çıkartma nasıl bulunur?](https://stickersearch.krisgarg.in/tr/whatsapp-cikartma-arama/): in Turkish
+- [WhatsApp میں اسٹیکر کیسے ڈھونڈیں](https://stickersearch.krisgarg.in/ur/whatsapp-sticker-search/): in Urdu
+- [Retrouver un sticker WhatsApp](https://stickersearch.krisgarg.in/fr/rechercher-sticker-whatsapp/): in French
+- [WhatsApp-Sticker suchen und finden](https://stickersearch.krisgarg.in/de/whatsapp-sticker-suchen/): in German
+- [Come cercare uno sticker su WhatsApp](https://stickersearch.krisgarg.in/it/cercare-sticker-whatsapp/): in Italian
 - [साउंड स्टिकर डाउनलोड](https://stickersearch.krisgarg.in/hi/sound-sticker-download/): in Hindi
 - [Download stiker WA suara](https://stickersearch.krisgarg.in/id/download-stiker-suara-wa/): in Indonesian
 - [Descargar stickers con audio](https://stickersearch.krisgarg.in/es/descargar-stickers-con-audio/): in Spanish
 - [Baixar figurinhas com som](https://stickersearch.krisgarg.in/pt/baixar-figurinhas-com-som/): in Portuguese
 - [تحميل ملصقات صوتية](https://stickersearch.krisgarg.in/ar/tahmil-mulsaqat-sawtiya/): in Arabic
+- [WhatsApp sesli çıkartma indir](https://stickersearch.krisgarg.in/tr/sesli-cikartma-indir/): in Turkish
+- [آواز والے WhatsApp اسٹیکرز](https://stickersearch.krisgarg.in/ur/sound-stickers/): in Urdu
+- [Stickers sonores WhatsApp à télécharger](https://stickersearch.krisgarg.in/fr/stickers-sonores-whatsapp/): in French
+- [WhatsApp-Sticker mit Ton herunterladen](https://stickersearch.krisgarg.in/de/whatsapp-sticker-mit-ton/): in German
+- [Sticker con audio per WhatsApp da scaricare](https://stickersearch.krisgarg.in/it/sticker-con-audio-whatsapp/): in Italian
 - [Stickers graciosos con audio](https://stickersearch.krisgarg.in/es/stickers-graciosos/): in Spanish
 - [Figurinhas engraçadas com som](https://stickersearch.krisgarg.in/pt/figurinhas-engracadas/): in Portuguese
 - [Stiker WA lucu bersuara](https://stickersearch.krisgarg.in/id/stiker-lucu-bersuara/): in Indonesian
@@ -67,6 +100,8 @@ Free, MIT-licensed Android app (Android 10+), version 0.8, by Kris Garg. Everyth
 
 ## WhatsApp sticker guides
 
+- [Find an old sticker](https://stickersearch.krisgarg.in/find-old-whatsapp-stickers/): One from years ago, when you remember the sticker but not the chat.
+- [Find this sticker](https://stickersearch.krisgarg.in/find-this-sticker/): Which pack a sticker is from, and how to get it.
 - [Find favourite stickers in WhatsApp](https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/): The star tab, adding and removing favourites, and keeping them.
 - [WhatsApp sticker size and format](https://stickersearch.krisgarg.in/whatsapp-sticker-size-requirements/): 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
 - [Stickers con audio en WhatsApp](https://stickersearch.krisgarg.in/es/stickers-con-audio/): the sound sticker guide in Spanish
@@ -77,6 +112,7 @@ Free, MIT-licensed Android app (Android 10+), version 0.8, by Kris Garg. Everyth
 
 ## Project
 
+- [WhatsApp sticker apps compared](https://stickersearch.krisgarg.in/best-whatsapp-sticker-apps/): Which app to use for which job, ours included.
 - [Download Sticker Search](https://stickersearch.krisgarg.in/download/): On Google Play, or as an APK, for Android 10 and newer.
 - [How it works](https://stickersearch.krisgarg.in/how-it-works/): The on-device models and the rules behind every step.
 - [Questions and answers](https://stickersearch.krisgarg.in/faq/): Everything people ask about the app and WhatsApp stickers.

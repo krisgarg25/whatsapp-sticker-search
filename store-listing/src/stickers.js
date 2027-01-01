@@ -369,6 +369,10 @@
     `<svg class="stk ${cls || ''}" viewBox="${box}" aria-hidden="true"><g filter="url(#diecut)">${inner}</g></svg>`;
 
   window.Stickers = {
+    /** The parts, for season.js. */
+    kit: { T, fit, cat, dog, face, heart, burst, line, eye, lid, blush, INK },
+    /** A die-cut sticker from a drawing that isn't in the list. */
+    cut: (inner) => wrap(inner, ''),
     ids: () => Object.keys(REG),
     /** A die-cut sticker, white edge and all. */
     svg: (id, cls) => {

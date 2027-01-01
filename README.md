@@ -87,7 +87,7 @@ How WhatsApp stores and sends sound stickers, and how an app hands one over, is 
 
 ### Free stickers and an online sticker maker
 
-The website has [free WhatsApp stickers](https://stickersearch.krisgarg.in/stickers/) to send without any app ([Happy New Year 2027](https://stickersearch.krisgarg.in/stickers/happy-new-year/), good morning, good night, birthday, Hindi), and a [sticker maker](https://stickersearch.krisgarg.in/whatsapp-sticker-maker/) that turns a photo into a sticker in the browser without uploading it. The art is drawn in [store-listing/src/stickers.js](store-listing/src/stickers.js).
+The website has [free WhatsApp stickers](https://stickersearch.krisgarg.in/stickers/) to send without any app: [Ramadan](https://stickersearch.krisgarg.in/stickers/ramadan/), [Eid Mubarak](https://stickersearch.krisgarg.in/stickers/eid-mubarak/), [love and Valentine's](https://stickersearch.krisgarg.in/stickers/love/), [funny ones with sound](https://stickersearch.krisgarg.in/stickers/funny/), good morning, birthday and Hindi. There are guides to [finding any sticker you were sent](https://stickersearch.krisgarg.in/search-whatsapp-stickers/) in 11 languages, and a [sticker maker](https://stickersearch.krisgarg.in/whatsapp-sticker-maker/) that turns a photo into a sticker in the browser without uploading it. The art is drawn in [store-listing/src/stickers.js](store-listing/src/stickers.js).
 
 ### Animated stickers that still move
 

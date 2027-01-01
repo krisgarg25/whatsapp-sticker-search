@@ -12,6 +12,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from season_words import EMOJI as SEASON_EMOJI
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "assets" / "stickers"
 NOTE = {
@@ -21,7 +23,7 @@ NOTE = {
     "android-app-store-link": "https://play.google.com/store/apps/details?id=app.stickerfind",
 }
 EMOJI = {"new-year": ["🎉", "🎆"], "good-morning": ["🌞"], "good-night": ["🌙", "😴"], "birthday": ["🎂", "🥳"],
-         "hindi": ["🙏", "😄"], "reactions": ["😂", "😮"]}
+         "hindi": ["🙏", "😄"], "reactions": ["😂", "😮"], **SEASON_EMOJI}
 
 
 def chunks(data):
@@ -48,7 +50,7 @@ def label(data, note, w=512, h=512):
 
 
 def main():
-    listed = json.loads((ROOT / "store-listing" / "free-stickers.json").read_text(encoding="utf-8"))
+    listed = [s for f in ("free-stickers.json", "season-stickers.json") for s in json.loads((ROOT / "store-listing" / f).read_text(encoding="utf-8"))]
     for s in listed:
         f = OUT / f"{s['file']}.webp"
         f.write_bytes(label(f.read_bytes(), {**NOTE, "emojis": EMOJI[s["cat"]]}))

@@ -514,4 +514,9 @@ footer a { color: var(--color-paper); text-decoration-color: var(--color-accent-
 .app-strip strong { display: block; font-family: var(--font-display, inherit); font-size: var(--text-xl); line-height: 1.15; }
 .app-strip p { margin: var(--space-xs) 0 0; }
 .app-strip .btn { justify-content: center; }
+.strip-find { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-top: var(--space-md); }
+.strip-q { display: inline-flex; align-items: center; gap: var(--space-xs); padding: .5rem 1rem; background: #fff; border: 2px solid var(--color-ink); border-radius: 999px; }
+.strip-q svg { width: 1.1em; height: 1.1em; flex: none; }
+.strip-hits { display: inline-flex; gap: var(--space-2xs, .25rem); }
+.strip-hits img { width: clamp(44px, 12vw, 64px); height: auto; }
 @media (min-width: 700px) { .app-strip { grid-template-columns: 1fr auto; } }

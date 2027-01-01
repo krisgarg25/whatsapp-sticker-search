@@ -1,6 +1,7 @@
 // Draws the free stickers people can download from the website, as WhatsApp wants them:
 // 512 x 512 WebP on a clear background, under 100 KB, into ../site/assets/stickers.
 //   node render-stickers.mjs && python ../tools/tag_stickers.py
+//   node render-stickers.mjs season   # only the Ramadan, Eid and love ones (season-stickers.json, src/season.js)
 // The list is free-stickers.json; tools/build_site.py reads the same one.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -20,7 +21,8 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const list = JSON.parse(fs.readFileSync(path.join(root, 'free-stickers.json'), 'utf8'));
+const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+const list = [...(process.argv[2] === 'season' ? [] : read('free-stickers.json')), ...read('season-stickers.json')];
 fs.mkdirSync(out, { recursive: true });
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--force-color-profile=srgb', '--hide-scrollbars'] });
 const page = await browser.newPage();
@@ -31,11 +33,11 @@ await page.evaluate(async () => { await window.ready; });
 for (const s of list) {
   // 18 px of clear space on every side: WhatsApp asks for a margin, and the white edge needs room.
   // A sticker with "pad" is drawn smaller, for hats and steam that reach past the edge.
-  await page.evaluate(async (id, pad) => {
-    document.body.innerHTML = Stickers.defs() + `<style>.lone .stk{overflow:visible}</style><div class="lone" style="width:512px;height:512px;padding:${pad}px">${Stickers.svg(id)}</div>`;
+  await page.evaluate(async (s, pad) => {
+    document.body.innerHTML = Stickers.defs() + `<style>.lone .stk{overflow:visible}</style><div class="lone" style="width:512px;height:512px;padding:${pad}px">${s.art ? Stickers.cut(Stickers.season(s.art, s.words)) : Stickers.svg(s.id)}</div>`;
     await document.fonts.ready;
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  }, s.id, s.pad || 18);
+  }, s, s.pad || 18);
   const file = path.join(out, s.file + '.webp');
   await page.screenshot({ path: file, type: 'webp', quality: 92, omitBackground: true, clip: { x: 0, y: 0, width: 512, height: 512 } });
 }

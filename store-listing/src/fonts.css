@@ -8,11 +8,11 @@
 @import url('../node_modules/@fontsource/noto-sans-devanagari/devanagari-400.css');
 @import url('../node_modules/@fontsource/noto-sans-devanagari/devanagari-500.css');
 @import url('../node_modules/@fontsource/caveat/latin-700.css');
-@import url('../node_modules/@fontsource/baloo-2/devanagari-800.css');
-@import url('../node_modules/@fontsource/baloo-2/latin-800.css');
+@import url('../node_modules/@fontsource/lalezar/arabic-400.css');
+@import url('../node_modules/@fontsource/baloo-2/800.css');
 @import url('../node_modules/@fontsource/rozha-one/devanagari-400.css');
 @import url('../node_modules/@fontsource/rozha-one/latin-400.css');
 @import url('../node_modules/@fontsource/bowlby-one/latin-400.css');
 @import url('../node_modules/@fontsource/bangers/latin-400.css');
-@import url('../node_modules/@fontsource/lilita-one/latin-400.css');
+@import url('../node_modules/@fontsource/lilita-one/400.css');
 @import url('../node_modules/@fontsource/kalam/devanagari-700.css');

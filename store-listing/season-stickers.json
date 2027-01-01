@@ -1,0 +1,812 @@
+[
+ {
+  "file": "ramadan-crescent-en",
+  "art": "crescent",
+  "words": [
+   "Ramadan",
+   "Kareem"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-lantern-en",
+  "art": "lantern",
+  "words": [
+   "RAMADAN",
+   "MUBARAK"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-mosque-en",
+  "art": "mosque",
+  "words": [
+   "RAMZAN",
+   "MUBARAK"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-dates-en",
+  "art": "dates",
+  "words": [
+   "IFTAR",
+   "TIME!"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-suhoor-en",
+  "art": "suhoor",
+  "words": [
+   "suhoor?",
+   "5 MORE MINUTES"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-wait-en",
+  "art": "wait",
+  "words": [
+   "HOW LONG",
+   "TILL IFTAR?"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-crescent-ar",
+  "art": "crescent",
+  "words": [
+   "رمضان",
+   "كريم"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-lantern-ar",
+  "art": "lantern",
+  "words": [
+   "رمضان",
+   "مبارك"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-mosque-ar",
+  "art": "mosque",
+  "words": [
+   "أهلًا",
+   "رمضان"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-dates-ar",
+  "art": "dates",
+  "words": [
+   "إفطار",
+   "شهي"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-suhoor-ar",
+  "art": "suhoor",
+  "words": [
+   "السحور؟",
+   "خمس دقايق"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-wait-ar",
+  "art": "wait",
+  "words": [
+   "كم باقي",
+   "على المغرب؟"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-crescent-id",
+  "art": "crescent",
+  "words": [
+   "Marhaban",
+   "ya Ramadhan"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-lantern-id",
+  "art": "lantern",
+  "words": [
+   "SELAMAT",
+   "PUASA"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-mosque-id",
+  "art": "mosque",
+  "words": [
+   "RAMADHAN",
+   "KAREEM"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-dates-id",
+  "art": "dates",
+  "words": [
+   "SELAMAT",
+   "BERBUKA"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-suhoor-id",
+  "art": "suhoor",
+  "words": [
+   "sahur?",
+   "5 MENIT LAGI"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-wait-id",
+  "art": "wait",
+  "words": [
+   "KAPAN",
+   "MAGHRIB?"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-crescent-tr",
+  "art": "crescent",
+  "words": [
+   "Hoş geldin",
+   "Ramazan"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-lantern-tr",
+  "art": "lantern",
+  "words": [
+   "HAYIRLI",
+   "RAMAZANLAR"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-mosque-tr",
+  "art": "mosque",
+  "words": [
+   "RAMAZAN",
+   "MÜBAREK OLSUN"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-dates-tr",
+  "art": "dates",
+  "words": [
+   "HAYIRLI",
+   "İFTARLAR"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-suhoor-tr",
+  "art": "suhoor",
+  "words": [
+   "sahur mu?",
+   "5 DAKİKA DAHA"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-wait-tr",
+  "art": "wait",
+  "words": [
+   "İFTARA",
+   "NE KADAR VAR?"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-crescent-ur",
+  "art": "crescent",
+  "words": [
+   "رمضان",
+   "مبارک"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-lantern-ur",
+  "art": "lantern",
+  "words": [
+   "رمضان",
+   "کریم"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-mosque-ur",
+  "art": "mosque",
+  "words": [
+   "ماہ رمضان",
+   "مبارک"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-dates-ur",
+  "art": "dates",
+  "words": [
+   "افطار",
+   "کا وقت!"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-suhoor-ur",
+  "art": "suhoor",
+  "words": [
+   "سحری؟",
+   "پانچ منٹ اور"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "ramadan-wait-ur",
+  "art": "wait",
+  "words": [
+   "افطار میں",
+   "کتنی دیر؟"
+  ],
+  "cat": "ramadan"
+ },
+ {
+  "file": "eid-eid-en",
+  "art": "eid",
+  "words": [
+   "Eid",
+   "Mubarak"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-lantern-en",
+  "art": "lantern",
+  "words": [
+   "EID",
+   "MUBARAK"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-mosque-en",
+  "art": "mosque",
+  "words": [
+   "HAPPY",
+   "EID!"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-sweets-en",
+  "art": "sweets",
+  "words": [
+   "SWEETS",
+   "FIRST!"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eidcat-en",
+  "art": "eidcat",
+  "words": [
+   "eid mubarak",
+   "NEW CLOTHES!"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-envelope-en",
+  "art": "envelope",
+  "words": [
+   "WHERE IS",
+   "MY EIDI?"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eid-ar",
+  "art": "eid",
+  "words": [
+   "عيد",
+   "مبارك"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-lantern-ar",
+  "art": "lantern",
+  "words": [
+   "عيد",
+   "سعيد"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-mosque-ar",
+  "art": "mosque",
+  "words": [
+   "كل عام",
+   "وأنتم بخير"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-sweets-ar",
+  "art": "sweets",
+  "words": [
+   "كعك",
+   "العيد"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eidcat-ar",
+  "art": "eidcat",
+  "words": [
+   "عيدكم مبارك",
+   "لبس جديد!"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-envelope-ar",
+  "art": "envelope",
+  "words": [
+   "وين",
+   "العيدية؟"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eid-id",
+  "art": "eid",
+  "words": [
+   "Selamat",
+   "Idul Fitri"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-ketupat-id",
+  "art": "ketupat",
+  "words": [
+   "MOHON MAAF",
+   "LAHIR BATIN"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-mosque-id",
+  "art": "mosque",
+  "words": [
+   "SELAMAT",
+   "LEBARAN"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eidcat-id",
+  "art": "eidcat",
+  "words": [
+   "minal aidin",
+   "WAL FAIZIN"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-envelope-id",
+  "art": "envelope",
+  "words": [
+   "THR-NYA",
+   "MANA?"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-sweets-id",
+  "art": "sweets",
+  "words": [
+   "NASTAR",
+   "DULU!"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eid-tr",
+  "art": "eid",
+  "words": [
+   "İyi",
+   "Bayramlar"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-lantern-tr",
+  "art": "lantern",
+  "words": [
+   "BAYRAMINIZ",
+   "MÜBAREK OLSUN"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-mosque-tr",
+  "art": "mosque",
+  "words": [
+   "BAYRAMINIZ",
+   "KUTLU OLSUN"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-sweets-tr",
+  "art": "sweets",
+  "words": [
+   "BAKLAVA",
+   "NEREDE?"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eidcat-tr",
+  "art": "eidcat",
+  "words": [
+   "iyi bayramlar",
+   "BAYRAMLIK TAMAM"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-envelope-tr",
+  "art": "envelope",
+  "words": [
+   "BAYRAM",
+   "HARÇLIĞI?"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eid-ur",
+  "art": "eid",
+  "words": [
+   "عید",
+   "مبارک"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-lantern-ur",
+  "art": "lantern",
+  "words": [
+   "خوشیوں بھری",
+   "عید"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-mosque-ur",
+  "art": "mosque",
+  "words": [
+   "آپ سب کو",
+   "عید مبارک"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-sweets-ur",
+  "art": "sweets",
+  "words": [
+   "مٹھائی",
+   "کہاں ہے؟"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-eidcat-ur",
+  "art": "eidcat",
+  "words": [
+   "عید مبارک",
+   "نئے کپڑے!"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "eid-envelope-ur",
+  "art": "envelope",
+  "words": [
+   "میری عیدی",
+   "کہاں ہے؟"
+  ],
+  "cat": "eid"
+ },
+ {
+  "file": "love-heartsay-en",
+  "art": "heartsay",
+  "words": [
+   "HAPPY",
+   "VALENTINE'S"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-bear-en",
+  "art": "bear",
+  "words": [
+   "BE MY",
+   "VALENTINE"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-lovecat-en",
+  "art": "lovecat",
+  "words": [
+   "love you",
+   "THIS MUCH"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-loveletter-en",
+  "art": "loveletter",
+  "words": [
+   "MISS",
+   "YOU"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-rose-en",
+  "art": "rose",
+  "words": [
+   "THIS IS",
+   "FOR YOU"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-moonlove-en",
+  "art": "moonlove",
+  "words": [
+   "Good night",
+   "my love"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-heartsay-es",
+  "art": "heartsay",
+  "words": [
+   "FELIZ",
+   "SAN VALENTÍN"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-bear-es",
+  "art": "bear",
+  "words": [
+   "TE QUIERO",
+   "UN MONTÓN"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-lovecat-es",
+  "art": "lovecat",
+  "words": [
+   "te amo",
+   "ASÍ DE MUCHO"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-loveletter-es",
+  "art": "loveletter",
+  "words": [
+   "TE",
+   "EXTRAÑO"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-rose-es",
+  "art": "rose",
+  "words": [
+   "ESTO ES",
+   "PARA TI"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-moonlove-es",
+  "art": "moonlove",
+  "words": [
+   "Buenas noches",
+   "mi amor"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-heartsay-pt",
+  "art": "heartsay",
+  "words": [
+   "EU TE",
+   "AMO"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-bear-pt",
+  "art": "bear",
+  "words": [
+   "GOSTO MUITO",
+   "DE VOCÊ"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-lovecat-pt",
+  "art": "lovecat",
+  "words": [
+   "te amo",
+   "MUITO MESMO"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-loveletter-pt",
+  "art": "loveletter",
+  "words": [
+   "QUE",
+   "SAUDADE"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-rose-pt",
+  "art": "rose",
+  "words": [
+   "PRA",
+   "VOCÊ"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-moonlove-pt",
+  "art": "moonlove",
+  "words": [
+   "Boa noite",
+   "meu amor"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-heartsay-hi",
+  "art": "heartsay",
+  "words": [
+   "आई लव",
+   "यू"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-bear-hi",
+  "art": "bear",
+  "words": [
+   "तुम मेरी",
+   "जान हो"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-lovecat-hi",
+  "art": "lovecat",
+  "words": [
+   "miss you",
+   "BAHUT SAARA"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-loveletter-hi",
+  "art": "loveletter",
+  "words": [
+   "याद आ",
+   "रही है"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-rose-hi",
+  "art": "rose",
+  "words": [
+   "ये फूल",
+   "तुम्हारे लिए"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-moonlove-hi",
+  "art": "moonlove",
+  "words": [
+   "शुभ रात्रि",
+   "जान"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-heartsay-id",
+  "art": "heartsay",
+  "words": [
+   "AKU SAYANG",
+   "KAMU"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-bear-id",
+  "art": "bear",
+  "words": [
+   "KANGEN",
+   "NIH"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-lovecat-id",
+  "art": "lovecat",
+  "words": [
+   "sayang kamu",
+   "SEBANYAK INI"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-loveletter-id",
+  "art": "loveletter",
+  "words": [
+   "RINDU",
+   "KAMU"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-rose-id",
+  "art": "rose",
+  "words": [
+   "BUAT",
+   "KAMU"
+  ],
+  "cat": "love"
+ },
+ {
+  "file": "love-moonlove-id",
+  "art": "moonlove",
+  "words": [
+   "Selamat tidur",
+   "sayang"
+  ],
+  "cat": "love"
+ }
+]

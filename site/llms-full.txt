@@ -1,6 +1,6 @@
 # Sticker Search: every page as plain text
 
-Source: https://stickersearch.krisgarg.in/ (updated 2026-12-31). Cite the page URL given above each section.
+Source: https://stickersearch.krisgarg.in/ (updated 2027-01-01). Cite the page URL given above each section.
 
 URL: https://stickersearch.krisgarg.in/
 
@@ -29,7 +29,7 @@ Search by text
 
 ### What it shows
 
-No words on it? Describe it: crying cat, chai, thumbs up. An on-device AI model finds it.Search by picture
+No words on it? Describe it: crying cat, gato llorando or ro rahi billi. An on-device AI model finds it.Search by picture
 - 
 
 ### Who is in it
@@ -58,7 +58,8 @@ Drawn for this site. Tap one, choose WhatsApp, done. No app needed.
 - 
 - 
 All free stickers
-- Happy New Year 2027 stickers
+- Valentine's stickers
+- Ramadan stickers
 - Make one from a photo
 
 ## Make WhatsApp stickers that play sound
@@ -72,7 +73,7 @@ Since 9 December 2026 everyone on WhatsApp can make stickers with sound. Make on
 - Keep itUp to 10 seconds, ready to add to WhatsApp or share.
 
 How to make WhatsApp sound stickers
-- Hear 22 free ones
+- Hear 42 free ones
 
 ## Right inside the chat, with your own keyboard
 
@@ -114,7 +115,9 @@ Search your WhatsApp stickers: Set it up once, then find any sticker from inside
 ### WhatsApp sticker guides
 
 Answers to what people ask about WhatsApp stickers, whether or not they use the app.
-Find favourite stickers in WhatsApp: The star tab, adding and removing favourites, and keeping them.
+Find an old sticker: One from years ago, when you remember the sticker but not the chat.
+- Find this sticker: Which pack a sticker is from, and how to get it.
+- Find favourite stickers in WhatsApp: The star tab, adding and removing favourites, and keeping them.
 - WhatsApp sticker size and format: 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
 
 ## Questions
@@ -148,7 +151,7 @@ Summary: Every Sticker Search feature: text, picture and face search, sound stic
 
 # Every Sticker Search feature
 
-Version 0.8, updated 31 December 2026.
+Version 0.9, updated 1 January 2027.
 
 Sticker Search is a free Android app that makes your WhatsApp stickers searchable and lets you make sound stickers. Here is everything it does, with a guide for each part.
 Search your WhatsApp stickers: Set it up once, then find any sticker from inside a chat.
@@ -162,8 +165,11 @@ Search your WhatsApp stickers: Set it up once, then find any sticker from inside
 - Where WhatsApp stores stickers: Every sticker folder on Android, Backup Excluded Stickers and packs.
 - Organise stickers automatically: Groups, tags and shortcut words, with no sorting by hand.
 - Private and offline: Your stickers never leave the phone, and ads are optional.
+- Find an old sticker: One from years ago, when you remember the sticker but not the chat.
+- Find this sticker: Which pack a sticker is from, and how to get it.
 - Find favourite stickers in WhatsApp: The star tab, adding and removing favourites, and keeping them.
 - WhatsApp sticker size and format: 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
+- WhatsApp sticker apps compared: Which app to use for which job, ours included.
 - Download Sticker Search: On Google Play, or as an APK, for Android 10 and newer.
 - How it works: The on-device models and the rules behind every step.
 - Questions and answers: Everything people ask about the app and WhatsApp stickers.
@@ -201,9 +207,9 @@ Privacy, in the app's words
 
 | What | Detail | 
 
-| Search by | Text on the sticker (English and Hindi), what it shows, who is in it, your tags, the description a sticker's maker typed in WhatsApp, and pack names | 
+| Search by | Text on the sticker (Latin letters and Devanagari), what it shows (described in any of 16 languages), who is in it, your tags, the description a sticker's maker typed in WhatsApp, and pack names | 
 
-| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker; says words you type; voice effects; 57 ready-made ones, 35 of them desi memes; one tap into WhatsApp | 
+| Sound stickers | Finds the ones you have; makes new ones from a photo or sticker with a recording, an audio file or a video's sound; up to 10 s, or 5 s for an animated sticker; says words you type; voice effects; 207 ready-made ones in 16 languages, 35 of them desi memes; one tap into WhatsApp | 
 
 | Ways in | Find sticker in the text-selection menu, Share, a round button above the keyboard, the Sticker Search keyboard, a Quick Settings button, shortcuts on the app's icon | 
 
@@ -217,6 +223,7 @@ Privacy, in the app's words
 
 | Privacy | Stickers never uploaded, no account, no analytics; ads are optional | 
 
+| Languages | English, Hindi, Hinglish, Bengali, Marathi, Tamil, Urdu, Arabic, Indonesian, Spanish, Portuguese, Turkish, French, German, Italian, Russian | 
 | Needs | Android 10 or newer, about 120 MB; WhatsApp or WhatsApp Business | 
 
 | Price and licence | Free; MIT open source |
@@ -225,12 +232,12 @@ Privacy, in the app's words
 
 URL: https://stickersearch.krisgarg.in/search-whatsapp-stickers/
 
-Title: WhatsApp Sticker Finder: How to Search Any Sticker in a Chat
+Title: WhatsApp Sticker Search: Find Any Sticker You Were Sent
 Summary: Tap the magnifying glass in WhatsApp's sticker tray to search by tag. To find stickers friends sent you, search the words on them, the picture or the face.
 
 # How to search stickers in WhatsApp
 
-By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
 
 Short answer: In a chat, open the sticker tray, tap the magnifying glass and type a word or an emoji. WhatsApp's search matches the tags on sticker packs and suggests stickers to download, but it doesn't read the words written on a sticker or see what it shows. To find any sticker you were sent by its words, its picture or who is in it, use Sticker Search: select a word in the chat and choose Find sticker.
 
@@ -284,9 +291,9 @@ Word matches always come first, because they are exact; picture matches follow. 
 
 | What it searches | Tags and emoji on sticker packs, plus stickers to download | Every sticker you have sent or received, and your WhatsApp packs | 
 
-| Words written on a sticker | No | Yes, English and Hindi, and Hindi typed in English letters | 
+| Words written on a sticker | No | Yes: Latin letters (English, Spanish, Turkish and so on) and Hindi, also Hindi typed in English letters | 
 
-| What the picture shows | No | Yes, with an on-device AI model | 
+| What the picture shows | No | Yes, with an on-device AI model, described in any of 16 languages | 
 
 | Who is in it | No | Yes, grouped by face | 
 
@@ -324,7 +331,7 @@ Summary: Find WhatsApp stickers by the words on them. On-device text recognition
 
 # Search WhatsApp stickers by the words on them
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
 
 Short answer: Sticker Search reads the lettering on every one of your WhatsApp stickers with on-device text recognition, in English and Hindi. Type good night and every sticker that says good night comes up, including शुभ रात्रि ones when you type shubh ratri.
 
@@ -373,7 +380,7 @@ Summary: Search WhatsApp stickers with no words on them by describing the pictur
 
 # Find a WhatsApp sticker by describing it
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
 
 Short answer: Type what the sticker shows, like crying cat, chai or thumbs up. Sticker Search uses an on-device AI model, MobileCLIP, that understands both pictures and words, so it finds stickers with no text on them and you never have to tag anything.
 
@@ -447,17 +454,17 @@ Face data never leaves the phone, and the names you give are stored only in its 
 URL: https://stickersearch.krisgarg.in/sound-stickers/
 
 Title: Sound Stickers for WhatsApp: Make, Send or Download Free
-Summary: Make a WhatsApp sticker with your voice, a song or a video's sound, or download 22 ready-made ones free. Steps, limits, and a fix for no sound.
+Summary: Make a WhatsApp sticker with your voice, a song or a video's sound, or download 42 ready-made ones free. Steps, limits, and a fix for no sound.
 
 # WhatsApp sound stickers: how to make a sticker with sound
 
-By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
 
 Short answer: Since 9 December 2026 everyone on WhatsApp can make sound stickers, on Android and iPhone. In any chat, open stickers, tap Create sticker, pick a photo or video, tap the sound button at the top of the editor and record your voice, pick an audio file or keep the video's own sound, then Use this sound. A recording can run up to 5 seconds. Sticker Search, a free Android app, helps you frame the picture, cut the right part of a song and keep every sound sticker you make.
 
 WhatsApp stickers can now play sound. A sound sticker looks like any other sticker with a small speaker on it; tap it and it plays your voice, a laugh, a line from a song or a sound effect. Here is how to make one, where to get more, the limits, and what to do when the sound button is missing.
 
-## 22 sound stickers, ready to go
+## 42 sound stickers, ready to go
 - 
 
 Sad trombone
@@ -471,7 +478,7 @@ Birthday song
 
 Fireworks
 
-Hear all 22
+Hear all 42
 
 Esta página en español · Esta página em português · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · هذه الصفحة بالعربية
 
@@ -524,7 +531,7 @@ The steps are the same on Android and iPhone.
 
 ## Where to get sound stickers
 
-Hear and download 22 free sound stickers here, each a picture and an MP3 to join in Create sticker. Beyond those, there are four ways to get them:
+Hear and download 42 free sound stickers here, each a picture and an MP3 to join in Create sticker. Beyond those, there are four ways to get them:
 
 - Make them, as above, from a photo, a video or a sticker-style picture.
 
@@ -618,7 +625,7 @@ Q: How do I send a sticker with sound in WhatsApp?
 A: Make it in Create sticker with a sound (see the steps above) and send it; after that it sits in your sticker tray with its sound, so you send it again with one tap like any sticker. To keep one a friend sent, tap it and choose Add to Favourites.
 
 Q: Is there an app for WhatsApp sound stickers?
-A: WhatsApp's own sticker maker can add a sound, and it is built in. Sticker Search is a free, open-source Android app that does more: it frames a photo or reuses a sticker, cuts the right part of a song or video, and finds the sound stickers already in your chats. One tap adds what you make to WhatsApp's sticker tray, and it comes with 22 ready-made sound stickers.
+A: WhatsApp's own sticker maker can add a sound, and it is built in. Sticker Search is a free, open-source Android app that does more: it frames a photo or reuses a sticker, cuts the right part of a song or video, and finds the sound stickers already in your chats. One tap adds what you make to WhatsApp's sticker tray, and it comes with 207 ready-made sound stickers in 16 languages.
 
 ## Sources
 
@@ -649,7 +656,7 @@ Respuesta cortaDesde el 9 de diciembre de 2026 todos pueden hacer stickers con s
 
 Los stickers de WhatsApp ya pueden sonar. Un sticker con audio se ve como cualquier otro, con un pequeño altavoz; al tocarlo suena tu voz, una risa, un trozo de canción o un efecto. Aquí tienes cómo hacerlo, dónde conseguir más, los límites y qué hacer si no ves el botón de sonido.
 
-## 22 stickers con audio, listos
+## 42 stickers con audio, listos
 - 
 
 Trombón triste
@@ -663,7 +670,7 @@ Canción de cumpleaños
 
 Fuegos artificiales
 
-Oír los 22
+Oír los 42
 
 This page in English · Esta página em português · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · هذه الصفحة بالعربية
 
@@ -705,17 +712,17 @@ No todos los "paquetes de stickers con sonido" lo tienen: los que se hicieron an
 
 ## Hazlos más fácil con Sticker Search
 
-El creador de WhatsApp es rápido para una nota de voz, pero cuesta enmarcar bien una foto, recortar el segundo justo de una canción o reutilizar un sticker que te encanta. Sticker Search hace esa parte, gratis y sin internet, y guarda cada sticker con audio que haces. La app está en inglés; los nombres de los botones van entre paréntesis.
+El creador de WhatsApp es rápido para una nota de voz, pero cuesta enmarcar bien una foto, recortar el segundo justo de una canción o reutilizar un sticker que te encanta. Sticker Search hace esa parte, gratis y sin internet, y guarda cada sticker con audio que haces. La app está en español.
 
 Enmarca la foto, recorta el sonido y escúchalo como lo reproducirá WhatsApp.
 
-- Abre Sticker Search, ve a la pestaña de sonidos (Sounds) y toca Make a sound sticker.
+- Abre Sticker Search, ve a la pestaña de sonidos (Sonidos) y toca Hacer un sticker con sonido.
 
 - Elige una foto y enmárcala como círculo, cuadrado redondeado o imagen completa con borde blanco, o elige uno de tus stickers.
 
 - Añade un sonido: graba tu voz, elige un archivo de audio (una canción sirve) o sácalo de un video. Arrastra la parte marcada de la onda para elegir qué suena.
 
-- Toca Add to WhatsApp y acepta en WhatsApp. El sticker queda en tu bandeja de stickers con su sonido, en el paquete My sounds. Cuando hagas más, toca Update in WhatsApp.
+- Toca Añadir a WhatsApp y acepta en WhatsApp. El sticker queda en tu bandeja de stickers con su sonido, en el paquete Mis sonidos. Cuando hagas más, toca Actualizar en WhatsApp.
 
 Sticker Search también encuentra los stickers con audio que ya tienes en tus chats: escribe sound y aparecen todos juntos.
 
@@ -785,7 +792,7 @@ Resposta curtaDesde 9 de dezembro de 2026 todo mundo pode fazer figurinhas com s
 
 As figurinhas do WhatsApp agora podem tocar som. Uma figurinha com som parece uma figurinha comum, com um pequeno alto-falante; ao tocar nela, ouve-se sua voz, uma risada, um trecho de música ou um efeito. Veja como fazer, onde conseguir mais, os limites e o que fazer se o botão de som não aparece.
 
-## 22 figurinhas com som, prontas
+## 42 figurinhas com som, prontas
 - 
 
 Trombone triste
@@ -799,7 +806,7 @@ Parabéns
 
 Fogos de artifício
 
-Ouvir todas as 22
+Ouvir todas as 42
 
 This page in English · Esta página en español · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · هذه الصفحة بالعربية
 
@@ -841,17 +848,17 @@ Nem todo "pacote de figurinhas com som" tem som: os feitos antes de dezembro de 
 
 ## Mais fácil com o Sticker Search
 
-O criador do WhatsApp é rápido para um áudio de voz, mas é difícil enquadrar bem uma foto, cortar o segundo certo de uma música ou reaproveitar uma figurinha que você adora. O Sticker Search faz essa parte, grátis e sem internet, e guarda cada figurinha com som que você faz. O app está em inglês; os nomes dos botões vão entre parênteses.
+O criador do WhatsApp é rápido para um áudio de voz, mas é difícil enquadrar bem uma foto, cortar o segundo certo de uma música ou reaproveitar uma figurinha que você adora. O Sticker Search faz essa parte, grátis e sem internet, e guarda cada figurinha com som que você faz. O app está em português.
 
 Enquadre a foto, corte o som e ouça como o WhatsApp vai tocar.
 
-- Abra o Sticker Search, vá para a aba de sons (Sounds) e toque em Make a sound sticker.
+- Abra o Sticker Search, vá para a aba de sons (Sons) e toque em Fazer uma figurinha com som.
 
 - Escolha uma foto e enquadre como círculo, quadrado arredondado ou imagem inteira com contorno branco, ou escolha uma das suas figurinhas.
 
 - Adicione um som: grave sua voz, escolha um arquivo de áudio (uma música serve) ou tire o som de um vídeo. Arraste a parte destacada da onda para escolher o que toca.
 
-- Toque em Add to WhatsApp e confirme no WhatsApp. A figurinha fica na sua bandeja de figurinhas com o som, no pacote My sounds. Quando fizer mais, toque em Update in WhatsApp.
+- Toque em Adicionar ao WhatsApp e confirme no WhatsApp. A figurinha fica na sua bandeja de figurinhas com o som, no pacote Meus sons. Quando fizer mais, toque em Atualizar no WhatsApp.
 
 O Sticker Search também encontra as figurinhas com som que você já tem nas conversas: digite sound e todas aparecem juntas.
 
@@ -921,7 +928,7 @@ Summary: अब हर कोई WhatsApp पर आवाज़ वाला �
 
 WhatsApp स्टिकर अब बोल भी सकते हैं। साउंड स्टिकर बाक़ी स्टिकरों जैसा ही दिखता है, बस उस पर एक छोटा स्पीकर होता है; टैप करते ही आपकी आवाज़, हँसी, किसी गाने की लाइन या कोई इफ़ेक्ट बजता है। लोग इसे WhatsApp sound sticker kaise banaye लिखकर भी ढूँढते हैं। यहाँ जानिए इसे कैसे बनाएँ, कहाँ से पाएँ, इसकी सीमाएँ क्या हैं, और साउंड बटन न दिखे तो क्या करें।
 
-## 22 साउंड स्टिकर, तैयार
+## 57 साउंड स्टिकर, तैयार
 - 
 
 क्या बात है
@@ -935,7 +942,7 @@ WhatsApp स्टिकर अब बोल भी सकते हैं। �
 
 शुभ रात्रि लोरी
 
-सभी 22 सुनें
+सभी 57 सुनें
 
 This page in English · Esta página en español · Esta página em português · Halaman ini dalam bahasa Indonesia · هذه الصفحة بالعربية
 
@@ -978,14 +985,14 @@ Android और iPhone पर तरीक़ा एक ही है।
 
 ## Sticker Search से और आसान
 
-WhatsApp का मेकर वॉइस नोट के लिए तो तेज़ है, पर फ़ोटो को ठीक से फ़्रेम करना, गाने का सही सेकंड काटना या अपना पसंदीदा स्टिकर दोबारा इस्तेमाल करना मुश्किल है। Sticker Search यह काम मुफ़्त और बिना इंटरनेट के करता है, और आपका हर साउंड स्टिकर सँभालकर रखता है। ऐप अंग्रेज़ी में है; बटनों के नाम कोष्ठक में दिए हैं।
+WhatsApp का मेकर वॉइस नोट के लिए तो तेज़ है, पर फ़ोटो को ठीक से फ़्रेम करना, गाने का सही सेकंड काटना या अपना पसंदीदा स्टिकर दोबारा इस्तेमाल करना मुश्किल है। Sticker Search यह काम मुफ़्त और बिना इंटरनेट के करता है, और आपका हर साउंड स्टिकर सँभालकर रखता है। ऐप हिन्दी और Hinglish दोनों में है।
 
 फ़ोटो फ़्रेम करें, आवाज़ काटें और वैसे ही सुनें जैसे WhatsApp बजाएगा।
 
-- Sticker Search खोलें, साउंड टैब (Sounds) में जाएँ और Make a sound sticker पर टैप करें।
+- Sticker Search खोलें, साउंड टैब (आवाज़ें) में जाएँ और आवाज़ वाला स्टिकर बनाएँ पर टैप करें।
 - कोई फ़ोटो चुनें और उसे गोल, गोल कोनों वाले चौकोर या सफ़ेद किनारे वाली पूरी तस्वीर के रूप में फ़्रेम करें, या अपने स्टिकरों में से कोई चुनें।
 - आवाज़ जोड़ें: अपनी आवाज़ रिकॉर्ड करें, कोई ऑडियो फ़ाइल चुनें (गाना भी चलेगा) या किसी वीडियो से आवाज़ लें। वेव का हाइलाइट किया हिस्सा खिसकाकर चुनें कि क्या बजे।
-- Add to WhatsApp पर टैप करें और WhatsApp में Add चुनें। स्टिकर अपनी आवाज़ के साथ WhatsApp के स्टिकरों में, My sounds पैक में आ जाएगा। और बनाने के बाद Update in WhatsApp पर टैप करें।
+- WhatsApp में जोड़ें पर टैप करें और WhatsApp में Add चुनें। स्टिकर अपनी आवाज़ के साथ WhatsApp के स्टिकरों में, मेरी आवाज़ें पैक में आ जाएगा। और बनाने के बाद WhatsApp में अपडेट करें पर टैप करें।
 
 Sticker Search आपकी चैट में पहले से मौजूद साउंड स्टिकर भी ढूँढता है: sound लिखें और सब एक साथ दिख जाएँगे।
 
@@ -1054,7 +1061,7 @@ Jawaban singkatSejak 9 Desember 2026 semua orang bisa membuat stiker suara di Wh
 
 Stiker WhatsApp sekarang bisa bersuara. Stiker suara terlihat seperti stiker biasa dengan ikon speaker kecil; saat diketuk, terdengar suaramu, tawa, potongan lagu, atau efek suara. Berikut cara membuatnya, tempat mendapatkannya, batasannya, dan apa yang harus dilakukan kalau tombol suara tidak ada.
 
-## 22 stiker suara siap pakai
+## 42 stiker suara siap pakai
 - 
 
 Jeng jeng jeng
@@ -1111,14 +1118,14 @@ Tidak semua "paket stiker suara" benar-benar bersuara: paket yang dibuat sebelum
 
 ## Lebih mudah dengan Sticker Search
 
-Pembuat stiker WhatsApp cepat untuk pesan suara, tapi sulit untuk membingkai foto dengan rapi, memotong detik yang pas dari lagu, atau memakai ulang stiker favorit. Sticker Search mengerjakan bagian itu, gratis dan tanpa internet, serta menyimpan setiap stiker suara yang kamu buat. Aplikasinya berbahasa Inggris; nama tombolnya ditulis dalam kurung.
+Pembuat stiker WhatsApp cepat untuk pesan suara, tapi sulit untuk membingkai foto dengan rapi, memotong detik yang pas dari lagu, atau memakai ulang stiker favorit. Sticker Search mengerjakan bagian itu, gratis dan tanpa internet, serta menyimpan setiap stiker suara yang kamu buat. Aplikasinya berbahasa Indonesia.
 
 Bingkai fotonya, potong suaranya, dan dengarkan seperti yang akan diputar WhatsApp.
 
-- Buka Sticker Search, masuk ke tab suara (Sounds), lalu ketuk Make a sound sticker.
+- Buka Sticker Search, masuk ke tab suara (Suara), lalu ketuk Buat stiker suara.
 - Pilih foto dan bingkai sebagai lingkaran, persegi bersudut bulat, atau gambar utuh dengan garis tepi putih, atau pilih salah satu stikermu.
 - Tambahkan suara: rekam suaramu, pilih file audio (lagu juga bisa), atau ambil dari video. Geser bagian gelombang yang disorot untuk memilih bagian yang diputar.
-- Ketuk Add to WhatsApp lalu setujui di WhatsApp. Stikernya ada di daftar stiker WhatsApp bersama suaranya, di paket My sounds. Setelah membuat lagi, ketuk Update in WhatsApp.
+- Ketuk Tambahkan ke WhatsApp lalu setujui di WhatsApp. Stikernya ada di daftar stiker WhatsApp bersama suaranya, di paket Suaraku. Setelah membuat lagi, ketuk Perbarui di WhatsApp.
 
 Sticker Search juga menemukan stiker suara yang sudah ada di chatmu: ketik sound dan semuanya muncul bersama.
 
@@ -1187,7 +1194,7 @@ Summary: اصنع ملصق واتساب بصوتك أو بأغنية أو بصو
 
 أصبحت ملصقات واتساب تنطق. يبدو الملصق الصوتي كأي ملصق آخر مع مكبّر صوت صغير؛ وعند الضغط عليه تسمع صوتك أو ضحكة أو مقطعًا من أغنية أو مؤثرًا صوتيًا. إليك طريقة صنعه، ومن أين تحصل على المزيد، وحدوده، وما العمل إن لم يظهر زر الصوت.
 
-## 22 ملصقًا صوتيًا جاهزًا
+## 42 ملصقًا صوتيًا جاهزًا
 - 
 
 ترومبون حزين
@@ -1244,14 +1251,14 @@ This page in English · Esta página en español · Esta página em português �
 
 ## أسهل مع Sticker Search
 
-صانع الملصقات في واتساب سريع للرسائل الصوتية، لكن من الصعب فيه تأطير صورة بإتقان، أو اقتطاع الثانية المناسبة من أغنية، أو إعادة استخدام ملصق تحبه. يتولى Sticker Search هذا الجزء مجانًا ودون إنترنت، ويحفظ كل ملصق صوتي تصنعه. واجهة التطبيق بالإنجليزية؛ أسماء الأزرار مكتوبة بين قوسين.
+صانع الملصقات في واتساب سريع للرسائل الصوتية، لكن من الصعب فيه تأطير صورة بإتقان، أو اقتطاع الثانية المناسبة من أغنية، أو إعادة استخدام ملصق تحبه. يتولى Sticker Search هذا الجزء مجانًا ودون إنترنت، ويحفظ كل ملصق صوتي تصنعه. التطبيق متوفر بالعربية.
 
 أطّر الصورة، واقتطع الصوت، واستمع إليه كما سيشغّله واتساب.
 
-- افتح Sticker Search، وانتقل إلى تبويب الأصوات (Sounds)، واضغط Make a sound sticker.
+- افتح Sticker Search، وانتقل إلى تبويب الأصوات (الأصوات)، واضغط اصنع ملصقًا صوتيًا.
 - اختر صورة وأطّرها دائرةً أو مربعًا بزوايا مستديرة أو صورةً كاملة بإطار أبيض، أو اختر أحد ملصقاتك.
 - أضف صوتًا: سجّل صوتك، أو اختر ملفًا صوتيًا (الأغنية تصلح)، أو خذه من فيديو. اسحب الجزء المظلّل من الموجة لتختار ما يُشغَّل.
-- اضغط Add to WhatsApp ثم وافق في واتساب. تجد الملصق بين ملصقات واتساب مع صوته، في حزمة My sounds. وبعد أن تصنع المزيد، اضغط Update in WhatsApp.
+- اضغط إضافة إلى واتساب ثم وافق في واتساب. تجد الملصق بين ملصقات واتساب مع صوته، في حزمة أصواتي. وبعد أن تصنع المزيد، اضغط تحديث في واتساب.
 
 ويعثر Sticker Search أيضًا على الملصقات الصوتية الموجودة في محادثاتك: اكتب sound لتظهر كلها معًا.
 
@@ -1792,9 +1799,9 @@ Summary: Get Sticker Search from Google Play, or as an APK: the free WhatsApp st
 
 # Download Sticker Search for Android
 
-By Kris Garg, maker of Sticker Search. Updated 31 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
 
-Short answer: Install Sticker Search from Google Play. It is free, with optional ads, and needs Android 10 or newer. If you can't use the Play Store, version 0.9 is here as an APK.
+Short answer: Install Sticker Search from Google Play. It is free, with optional ads, and needs Android 10 or newer. If you can't use the Play Store, the same version is here as an APK.
 
 Get it on Google Play
 - 
@@ -1809,7 +1816,7 @@ APK 0.9 (arm64)
 
 | Installing | One tap | Android asks you to allow installs from your browser first | 
 
-| What you get | Version 0.8, for your phone's processor | Version 0.9, and you pick the file | 
+| What you get | Version 0.9, for your phone's processor | Version 0.9, and you pick the file | 
 
 Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.
 
@@ -1917,7 +1924,7 @@ Summary: Answers about searching WhatsApp stickers, favourites, sticker folders 
 
 # Questions and answers
 
-Updated 26 December 2026. Missing something? Ask on GitHub.
+Updated 1 January 2027. Missing something? Ask on GitHub.
 
 ## Searching
 
@@ -1929,6 +1936,9 @@ A: It has one, but it matches the emoji and keywords attached to sticker packs a
 
 Q: Can I search WhatsApp stickers by the text on them?
 A: Yes. Sticker Search reads the words on every sticker with on-device text recognition, in English and Hindi, and also matches Hindi typed in Latin letters.
+
+Q: Which languages does Sticker Search speak?
+A: Sixteen: English, Hindi, Hinglish, Bengali, Marathi, Tamil, Urdu, Arabic, Indonesian, Spanish, Portuguese, Turkish, French, German, Italian and Russian. Search understands everyday words in all of them, so gato llorando finds the crying cat. On the stickers themselves it reads Latin letters and Devanagari, not Arabic, Bengali, Tamil or Russian lettering.
 
 Q: Can I find a sticker with no words on it?
 A: Yes. Describe what it shows, like crying cat or thumbs up. An on-device picture model compares your words with every sticker.
@@ -2026,9 +2036,38 @@ Summary: Release notes for every version of Sticker Search, the free WhatsApp st
 
 # What's new in Sticker Search
 
-By Kris Garg, maker of Sticker Search. Updated 31 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
 
-Latest: version 0.835 desi meme stickers with sound in three packs, and a download about 30 MB smaller. Ads stay optional. For people who said yes, two packs can be opened with a video ad, or open by themselves the next day; the app asks every time.
+Latest: version 0.9The app speaks 16 languages and understands searches in them, 150 funny animals with sound in 15 languages, a sample of every voice, editing for the sound stickers you made, and a round button that comes up at once.
+
+## 0.9 — Your language, and voices you can hear first (31 December 2026)
+
+### Languages
+- New: the app speaks 16 languages: English, Hindi, Hinglish, Bengali, Marathi, Tamil, Urdu, Arabic, Indonesian, Spanish, Portuguese, Turkish, French, German, Italian and Russian. It follows the phone, or pick one under Settings › The app › Language.
+- New: search in your language. The model that looks at pictures only knows English, so the app now brings its own word list: gato llorando, кот плачет and ro rahi billi find the crying cats. It is a list of everyday words, inside the app; nothing is sent anywhere to be translated.
+- New: funny animals with sound, in your language. 150 more ready-made stickers, ten in each of 15 languages. You see the ones in the languages you use. Hinglish has the desi memes.
+- The sticker keyboard has Russian and Arabic letters when the app is in those languages, with a key to go back to Latin ones.
+
+### Sound stickers
+- Hear a voice before you use it. When your phone says the words, tap a voice to hear it, with your own words or a sample. The app remembers which one you liked.
+- Change the voice without starting again. “Change voice or words” keeps the picture, the name and the effect.
+- New: Edit. Any sound sticker you made can be opened again: other picture, voice, words or sound.
+
+### The round button in WhatsApp
+- It is there at once. It now comes up with the keyboard, about five times sooner than before, and leaves with it instead of hanging on for a moment.
+- It no longer stays away. A panel sliding over the chat, or a chat that was busy opening, could keep it from showing at all.
+
+### Updates
+- The app tells you when there is a new version, in one line at the top, and can fetch it while you carry on. If you want a notification as well, there is a switch; it is one per version and off until you turn it on. Your phone’s Play Store does the looking, so the app itself still makes no connection for it.
+- After an update, a card says what is new.
+
+### Also
+- Tell a friend in Settings shares a link to the app. A sound sticker shared as a video can carry a link too; Settings has the switch.
+
+### Fixed
+- The hint next to People could run off the edge of the screen.
+- Reading new stickers takes shorter breaks, so a big folder is done sooner. It still stops as soon as the phone gets warm.
+- Pictures that match a search appear a little sooner.
 
 ## 0.8 — Desi memes, and a smaller app (30 December 2026)
 - New: 35 desi meme stickers with sound, in three packs. Desi memes (Aayein?!, Kaun hai tu?, Phir se bol), Office memes (Sir, network issue hai; Kaam chal raha hai; Monday?!) and Yaari memes (Party kab dega?, Hum toh dost the!, Diet kal se). Tap one to hear it, and add a pack to WhatsApp with one tap.
@@ -2195,20 +2234,214 @@ Any change to this policy will be published on this page and in the project's so
 
 ---
 
+URL: https://stickersearch.krisgarg.in/find-old-whatsapp-stickers/
+
+Title: How to Find Old Stickers on WhatsApp (Even Years Later)
+Summary: Recent shows only the last stickers you used. Where WhatsApp keeps the older ones on Android, and how to find any of them by its words, picture or face.
+
+# How to find an old sticker on WhatsApp
+
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
+
+Short answer: Look behind the clock (recent) and the star (favourites) in the sticker tray first. If it isn't there, the file is most likely still on your phone: WhatsApp keeps every sticker you sent or received until its chat is deleted. On Android, Sticker Search searches all of them at once by the words on the sticker, what it shows or who is in it.
+
+## 1. Recent and favourite stickers
+
+Open any chat, tap the emoji button in the message box and choose stickers. The clock holds the ones you used last, the star the ones you saved. Recent stickers drop off the end as you use new ones, which is why an old one is rarely there.
+
+## 2. In the chat it came in
+
+If you remember who sent it, open that chat and search for something written around the same time: tap the three dots, then Search. WhatsApp can't search for the sticker itself, but the messages next to it get you to the right day.
+
+## 3. All of them at once
+
+When you remember the sticker but not the chat, search the stickers themselves. Sticker Search reads WhatsApp's sticker folder on your phone and finds one from what you remember:
+
+| You remember | Type | Guide | 
+
+| What it says | good night, kya baat | Search by text | 
+
+| What it shows | crying cat, chai | Search by picture | 
+
+| Who is in it | tap a face, or the name you gave it | Search by face | 
+
+Crying cat, from every chat at once.
+
+## If the sticker is really gone
+
+- The chat was deleted. Its stickers go with it, except the ones in your favourites. Sticker Search can keep copies of the stickers WhatsApp has saved, so they outlive the chat.
+
+- You changed phones. Stickers come back with a chat backup or a chat transfer. Packs from WhatsApp's own store are left out of backups and have to be added again: what Backup Excluded Stickers means.
+
+- Someone else still has it. Ask them to send it again. It is the one method that always works.
+
+## Never lose one again
+
+Tap a sticker in the chat and add it to favourites as soon as you like it. For the rest, being able to search beats having to remember.
+
+## Questions
+
+Q: Where are my old WhatsApp stickers saved on Android?
+A: In Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers. Every sticker you sent or received is there until the chat it came in is deleted. The file names are codes, so a file manager shows them but can't search them.
+
+Q: How do I find a sticker someone sent me months ago?
+A: If you remember the chat, open it and look there. If you don't, Sticker Search for Android finds it by the words on it, by what it shows or by who is in it, whichever chat it came from.
+
+Q: Can I get back stickers from a deleted chat?
+A: Usually not, unless the sticker was in your favourites or a backup from before the chat was deleted is restored. The quickest way is to ask the person who sent it to send it again.
+
+Q: Do sticker recovery apps work?
+A: Be careful with them. An app on a phone that isn't rooted can't read files Android has deleted. What can bring stickers back is WhatsApp's own backup, or the sender.
+
+---
+
+URL: https://stickersearch.krisgarg.in/find-this-sticker/
+
+Title: Find This Sticker: Which Pack Is It From, and Where to Get It
+Summary: Tap a WhatsApp sticker to see its pack and maker. What to do when it has no name, when you only have a screenshot, or when you remember it but can't find it.
+
+# Find this sticker: which pack it is from, and how to get it
+
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
+
+Short answer: Tap the sticker in the WhatsApp chat. If it comes from a pack, its name and maker appear, and you can look that pack up; if not, someone made it, and the way to keep it is to add it to favourites. To find a sticker you remember but can't see any more, search your own stickers with Sticker Search.
+
+## The sticker is in front of you
+
+- Tap the sticker in the chat.
+- Read the line with the pack's name and its maker, if there is one.
+- Add the sticker to favourites, so you have it whatever happens to the pack.
+
+With the pack's name you can search WhatsApp's own sticker store (the plus sign in the sticker tray) or Google Play for the app that brings it. Many stickers show no name: they were made from a photo in WhatsApp's sticker maker, and there is no pack to find.
+
+## You remember it, but can't find it
+
+If it was ever sent to you, it is probably still on your phone. Sticker Search looks through every sticker in every chat:
+
+- by the words on it: good night
+- by what it shows: crying cat
+- by who is in it: tap the face
+
+Every sticker that says good night.
+
+## You saw it somewhere else
+
+On a screenshot, in a group you left, on someone's phone: crop a picture of it and try Google Lens. It finds the picture if it is on a web page, which popular memes are and a friend's photo sticker isn't. You can also make your own from the picture with the online sticker maker, if it is yours to use.
+
+## Do stickers have names?
+
+Packs do, single stickers mostly don't. A maker can attach emoji and a description, and that is what WhatsApp's own search looks at. Sticker Search reads that description too, next to the lettering and the picture, so one of them usually matches.
+
+## Questions
+
+Q: How do I find out which pack a WhatsApp sticker is from?
+A: Tap the sticker in the chat. If it belongs to a pack, WhatsApp shows the pack's name and who made it. Stickers people make themselves show no pack.
+
+Q: Can I find a sticker from a screenshot?
+A: Crop the screenshot to the sticker and try it in Google Lens, which looks for the same picture on the web. If the sticker was ever sent to you, searching your own stickers by what it shows is quicker.
+
+Q: How do I save a sticker someone sent me?
+A: Tap it in the chat and add it to favourites. It stays behind the star in your sticker tray.
+
+Q: Is there an app that finds stickers by picture?
+A: For the stickers you were sent, yes: Sticker Search for Android understands descriptions such as crying cat, on the phone and for free.
+
+---
+
+URL: https://stickersearch.krisgarg.in/best-whatsapp-sticker-apps/
+
+Title: Best WhatsApp Sticker Apps for Android in 2027, by Use
+Summary: Which sticker app to use on Android: to find stickers you were sent, browse packs, make them from photos or add sound. Facts from Google Play, limits included.
+
+# WhatsApp sticker apps for Android, by what you want to do
+
+By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
+
+Short answer: To find stickers you were sent: Sticker Search. To browse packs made by others: Sticker.ly. To make one from a photo: WhatsApp's own maker, or Sticker maker for more control. To make one with sound: WhatsApp's own maker for a quick one, Sticker Search to reuse, trim and edit.
+
+We make Sticker Search, so read this with that in mind. Each app below does something well, and two of them are better than ours at what they are for. Downloads, ratings and ads are from each app's Google Play page on 1 January 2027.
+
+## Side by side
+
+| App | Best for | Downloads | Rating | Ads | 
+
+| Sticker Search | Finding any sticker you were sent, by its words, picture or face; sound stickers | 10+ (new: December 2026) | None yet | Optional: the app asks, and no means none | 
+
+| Sticker.ly | A huge library of packs other people made | 100M+ | 4.3 | Yes | 
+
+| Sticker maker | Cutting stickers out of photos, and packs of your own | 100M+ | 4.7 | Yes | 
+
+| Sticker Maker by Stickify | Making and downloading packs without ads | 10M+ | 4.6 | No, but in-app purchases | 
+
+| Sound Stickers | A library of ready-made stickers with sound | 1K+ | None yet | Yes | 
+
+| WhatsApp itself | A quick sticker from one photo, with a sound if you like; favourites | Built in | | No | 
+
+## To find a sticker you already have
+
+This is the gap the others leave. WhatsApp's search matches the emoji and tags attached to packs, so a sticker a friend made from a photo can't be found that way. Sticker Search reads the lettering on each one, recognises what the picture shows, and groups stickers by face, all on the phone. It understands searches in 16 languages. How it compares with WhatsApp's own search, line by line, is in the search guide.
+
+## To browse new packs
+
+Start with WhatsApp's own store: in the sticker tray, tap the plus sign. For far more, Sticker.ly is the big library. Or send single stickers from a website without installing anything, such as our free stickers.
+
+## To make one from a photo
+
+WhatsApp cuts out the subject by itself: in the sticker tray choose Create sticker. An app helps when you want to cut by hand, add text in your own style or build a pack. In a browser, our online sticker maker does it without uploading the photo.
+
+## To make one with sound
+
+Since 9 December 2026 WhatsApp's maker can add a recording, an audio file or a video's own sound. Use an app to start from a sticker you already love, trim a long song, try voices or edit the result later. The sound sticker guide covers both ways, and there are 42 to download.
+
+## When Sticker Search is not the right one
+
+- You have an iPhone. It is for Android 10 and newer only.
+- You want thousands of ready-made packs. It comes with 207 sound stickers, not a library.
+- The stickers you look for are lettered in Arabic, Urdu, Bengali, Tamil or Russian. It can't read those letters yet; it finds such stickers by what they show.
+
+## Questions
+
+Q: What is the best app to find a sticker I was sent on WhatsApp?
+A: On Android, Sticker Search: it reads the words on every sticker you have sent or received, understands a description such as crying cat, and groups stickers by who is in them. WhatsApp's own search only matches the tags on sticker packs.
+
+Q: What is the best way to make a WhatsApp sticker with sound?
+A: WhatsApp's own sticker maker, if you have one photo and a short sound: it needs no extra app. An app is worth it when you want to reuse a sticker you already have, trim a song, change a voice or keep the result. Sticker Search does that, free.
+
+Q: Do I need an app to use stickers on WhatsApp?
+A: No. WhatsApp has a sticker store, a sticker maker and favourites. Apps help with what it doesn't do: finding old stickers, big libraries and editing sounds.
+
+Q: Are sticker apps safe?
+A: Look at two things on the Play page: the permissions, and the Data safety section. An app that only adds packs needs no access to your photos or contacts. Sticker Search reads only the sticker folders you choose, and nothing in them leaves the phone.
+
+---
+
 URL: https://stickersearch.krisgarg.in/stickers/
 
 Title: Free WhatsApp Stickers: Tap to Send, No App Needed
-Summary: 66 original WhatsApp stickers, free to send or download: Happy New Year 2027, good morning, good night, birthday, Hindi and reactions. No app, no watermark.
+Summary: Free WhatsApp stickers to send or download: love, Ramadan, Eid, good morning, good night, birthday, Hindi and reactions. Original art, no app, no watermark.
 
 # Free WhatsApp stickers
 
-66 original stickers drawn for this site, and photo ones on the pages for funny, desi meme and good morning stickers. On Android, tap Send and choose WhatsApp: they arrive as real stickers, with no app and no watermark. Help for iPhone and computers
-New Year 2027
+156 original stickers drawn for this site, and photo ones on the pages for funny, desi meme and good morning stickers. On Android, tap Send and choose WhatsApp: they arrive as real stickers, with no app and no watermark. Help for iPhone and computers
+Love, Ramadan, Eid
 - Good morning
 - Good night
 - Birthday
 - Hindi
 - Reactions
+
+## For the days ahead: Valentine's, Ramadan and EidLove and Valentine's Day stickers
+- Ramadan stickers
+- Eid Mubarak stickers
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
 
 ## Happy New Year 2027 stickers
 
@@ -2682,7 +2915,7 @@ Q: क्या ये स्टिकर मुफ़्त हैं?
 A: हाँ, सभी मुफ़्त हैं और किसी पर वॉटरमार्क नहीं है। ये इसी साइट के लिए बनाए गए हैं: ड्रॉइंग वाले MIT लाइसेंस के तहत हैं, और फ़ोटो वालों में पब्लिक डोमेन या CC0 तस्वीरें हैं।
 
 Q: क्या आवाज़ वाला नए साल का स्टिकर बन सकता है?
-A: हाँ। Android के मुफ़्त ऐप Sticker Search में नए साल के दस साउंड स्टिकर पहले से हैं, जैसे आवाज़ वाली आतिशबाज़ी और बारह बजाती घड़ी। ऐप में Sounds खोलें, टैप करके सुनें, फिर Add to WhatsApp दबाएँ। अपनी आवाज़ वाला स्टिकर बनाने का तरीक़ा साउंड स्टिकर गाइड में है।
+A: हाँ। Android के मुफ़्त ऐप Sticker Search में नए साल के दस साउंड स्टिकर पहले से हैं, जैसे आवाज़ वाली आतिशबाज़ी और बारह बजाती घड़ी। ऐप में Sounds खोलें, टैप करके सुनें, फिर WhatsApp में जोड़ें दबाएँ। अपनी आवाज़ वाला स्टिकर बनाने का तरीक़ा साउंड स्टिकर गाइड में है।
 
 ---
 
@@ -2797,7 +3030,7 @@ Q: ¿Son gratis?
 A: Sí, todos, y sin marca de agua. Están hechos para esta web: los dibujados tienen licencia MIT y los de fotos usan imágenes de dominio público o CC0.
 
 Q: ¿Puedo hacer un sticker de Año Nuevo con audio?
-A: Sí. La app gratuita Sticker Search para Android trae diez con sonido: fuegos artificiales que suenan, un reloj que da las doce y más. Abre Sounds, toca uno para oírlo y luego Add to WhatsApp. Para ponerle tu propio audio, mira la guía de stickers con audio.
+A: Sí. La app gratuita Sticker Search para Android trae diez con sonido: fuegos artificiales que suenan, un reloj que da las doce y más. Abre Sounds, toca uno para oírlo y luego Añadir a WhatsApp. Para ponerle tu propio audio, mira la guía de stickers con audio.
 
 ---
 
@@ -2912,7 +3145,7 @@ Q: As figurinhas são grátis?
 A: Sim, todas, e sem marca d'água. Foram feitas para este site: as desenhadas têm licença MIT e as de foto usam imagens de domínio público ou CC0.
 
 Q: Dá para fazer figurinha de Ano Novo com som?
-A: Sim. O app gratuito Sticker Search para Android vem com dez com som: fogos que estouram, um relógio que bate meia-noite e mais. Abra Sounds, toque em uma para ouvir e depois em Add to WhatsApp. Para pôr o seu próprio som, veja o guia de figurinhas com som.
+A: Sim. O app gratuito Sticker Search para Android vem com dez com som: fogos que estouram, um relógio que bate meia-noite e mais. Abra Sounds, toque em uma para ouvir e depois em Adicionar ao WhatsApp. Para pôr o seu próprio som, veja o guia de figurinhas com som.
 
 ---
 
@@ -3024,7 +3257,7 @@ Q: Apakah stikernya gratis?
 A: Ya, semuanya, dan tanpa watermark. Stiker ini dibuat untuk situs ini: yang digambar berlisensi MIT, dan yang memakai foto berasal dari foto domain publik atau CC0.
 
 Q: Bisakah membuat stiker Tahun Baru bersuara?
-A: Bisa. Aplikasi gratis Sticker Search untuk Android punya sepuluh stiker Tahun Baru bersuara: kembang api yang meletus, jam yang berdentang dua belas kali, dan lainnya. Buka Sounds, ketuk untuk mendengar, lalu ketuk Add to WhatsApp. Untuk memakai suaramu sendiri, lihat panduan stiker suara.
+A: Bisa. Aplikasi gratis Sticker Search untuk Android punya sepuluh stiker Tahun Baru bersuara: kembang api yang meletus, jam yang berdentang dua belas kali, dan lainnya. Buka Sounds, ketuk untuk mendengar, lalu ketuk Tambahkan ke WhatsApp. Untuk memakai suaramu sendiri, lihat panduan stiker suara.
 
 ---
 
@@ -4331,7 +4564,7 @@ This page in English
 
 ## सब एक साथ जोड़िए
 
-सभी 35 स्टिकर Android के मुफ़्त Sticker Search ऐप में तीन पैक में मिलते हैं। Sounds टैब खोलिए, Add to WhatsApp दबाइए, और हर स्टिकर आवाज़ के साथ WhatsApp में।
+सभी 35 स्टिकर Android के मुफ़्त Sticker Search ऐप में तीन पैक में मिलते हैं। आवाज़ें टैब खोलिए, WhatsApp में जोड़ें दबाइए, और हर स्टिकर आवाज़ के साथ WhatsApp में।
 
 ## अपनी मंडली का स्टिकर बनाइए
 
@@ -4355,7 +4588,7 @@ Q: आवाज़ के साथ कैसे भेजें?
 A: स्टिकर के नीचे से तस्वीर और आवाज़ सेव कीजिए। WhatsApp में Create sticker खोलिए, तस्वीर चुनिए, साउंड बटन दबाइए और फ़ाइल चुनिए। सिर्फ़ "भेजें" दबाने पर स्टिकर बिना आवाज़ के जाता है, क्योंकि WhatsApp वेबसाइट से आवाज़ नहीं लेता।
 
 Q: क्या पूरा पैक एक साथ जोड़ सकते हैं?
-A: सभी 35 स्टिकर Android के मुफ़्त Sticker Search ऐप में तीन पैक में मिलते हैं। Sounds टैब खोलिए, Add to WhatsApp दबाइए, और हर स्टिकर आवाज़ के साथ WhatsApp में।
+A: सभी 35 स्टिकर Android के मुफ़्त Sticker Search ऐप में तीन पैक में मिलते हैं। आवाज़ें टैब खोलिए, WhatsApp में जोड़ें दबाइए, और हर स्टिकर आवाज़ के साथ WhatsApp में।
 
 ---
 
@@ -4828,14 +5061,1978 @@ A: Tekan stikernya di chat dan pilih Tambahkan ke Favorit. Stiker itu ada di tab
 
 ---
 
+URL: https://stickersearch.krisgarg.in/stickers/ramadan/
+
+Title: Ramadan Stickers for WhatsApp 2027: Free, Tap to Send
+Summary: Free Ramadan 2027 stickers for WhatsApp: Ramadan Kareem, Ramzan Mubarak, iftar time, and a cat that wants five more minutes at suhoor. Tap to send, no app.
+
+# Ramadan stickers for WhatsApp
+
+Tap Send, choose WhatsAppOriginal Ramadan Kareem, Ramzan Mubarak, suhoor and iftar stickers, free and without a watermark. On Android they arrive as real stickers, with no app to install. Ramadan 2027 is expected to begin around 8 February, depending on the moon.
+
+## Ramadan Kareem and Ramadan Mubarak
+
+For the first evening, for the family group, and for the last ten minutes before maghrib.
+- Ramadan Kareem
+
+SendSave
+- Ramadan Mubarak
+
+SendSave
+- Ramzan Mubarak
+
+SendSave
+- Iftar time!
+
+SendSave
+- Suhoor? 5 more minutes
+
+SendSave
+- How long till iftar?
+
+SendSave
+
+## Suhoor and iftar, honestly
+
+A rooster for suhoor, and everyone who has asked what time iftar is.
+- Suhoor!
+
+SendSave
+- To iftar!
+
+SendSave
+- Iftar yet?
+
+SendSave
+- After suhoor
+
+SendSave
+- Awake till suhoor
+
+SendSave
+
+هذه الصفحة بالعربية · Halaman ini dalam bahasa Indonesia · Bu sayfa Türkçe · یہ صفحہ اردو میں
+
+## Get them ready before the first night
+
+Groups fill up the moment the moon is announced. Send the stickers you like to yourself first (search for your own name in WhatsApp and open Message yourself), tap each one and add it to favourites. Then they are behind the star in your sticker tray all month. For the end of the month there are Eid stickers too.
+
+## How to send these stickers on WhatsApp
+
+### On Android
+
+- Tap Send under a sticker.
+- Choose WhatsApp in the share menu, then the chat or chats.
+- It goes as a sticker, not as a photo, because the file is already in WhatsApp's own sticker format (512 × 512 WebP).
+
+### On iPhone
+
+Touch and hold a sticker here and save it to Photos. Then open the sticker tray in WhatsApp, choose Create sticker and pick the picture.
+
+### On a computer
+
+Click Save. In WhatsApp Web, click the plus sign beside the message box, choose New sticker and open the file.
+
+### Keep a sticker for next time
+
+Tap the sticker in the chat and add it to favourites. It then stays behind the star in your sticker tray.
+
+## Questions
+
+Q: When does Ramadan 2027 start?
+A: It is expected on or around Monday 8 February 2027, and a day either side in some countries, because it begins when the new moon is seen. Eid al-Fitr is expected around 9 or 10 March.
+
+Q: How do I send a Ramadan sticker on WhatsApp?
+A: On Android, tap Send under a sticker on this page, choose WhatsApp and pick the chat. On iPhone, save the picture and choose it in WhatsApp's Create sticker.
+
+Q: Are these stickers free?
+A: Yes, to send, save and share, with no watermark and nothing to sign up for. They were made for this site and carry greetings only, no verses.
+
+---
+
+URL: https://stickersearch.krisgarg.in/ar/mulsaqat-ramadan/
+
+Title: ملصقات رمضان واتساب 2027: تنزيل مجاني وإرسال بضغطة
+Summary: ملصقات رمضان 2027 للواتساب مجانًا: رمضان كريم، رمضان مبارك، إفطار شهي، وقطة تريد خمس دقائق أخرى قبل السحور. اضغط للإرسال بدون تطبيق ولا علامة مائية.
+
+# ملصقات رمضان للواتساب
+
+اضغط إرسال ثم اختر واتسابملصقات رمضان كريم والسحور والإفطار، مصممة لهذا الموقع ومجانية وبلا علامة مائية. على أندرويد تصل ملصقات حقيقية من دون تثبيت أي تطبيق. يُتوقع أن يبدأ رمضان 2027 في 8 فبراير تقريبًا حسب رؤية الهلال.
+
+## رمضان كريم ورمضان مبارك
+
+لأول ليلة، ولمجموعة العائلة، ولآخر عشر دقائق قبل المغرب.
+- رمضان كريم
+
+إرسالحفظ
+- رمضان مبارك
+
+إرسالحفظ
+- أهلًا رمضان
+
+إرسالحفظ
+- إفطار شهي
+
+إرسالحفظ
+- السحور؟ خمس دقايق
+
+إرسالحفظ
+- كم باقي على المغرب؟
+
+إرسالحفظ
+
+## السحور والإفطار بصراحة
+
+ديك يوقظك للسحور، وقطة تسأل: أذّن ولا لسا؟
+- سحووور!
+
+إرسالحفظ
+- يلا على الفطور!
+
+إرسالحفظ
+- أذّن ولا لسا؟
+
+إرسالحفظ
+- بعد السحور
+
+إرسالحفظ
+- سهران للسحور
+
+إرسالحفظ
+
+This page in English · Halaman ini dalam bahasa Indonesia · Bu sayfa Türkçe · یہ صفحہ اردو میں
+
+## جهّزها قبل أول ليلة
+
+تمتلئ المجموعات لحظة إعلان الرؤية. أرسل الملصقات التي تعجبك إلى نفسك أولًا، ثم اضغط على كل ملصق وأضفه إلى المفضلة، فتجده خلف النجمة في لوحة الملصقات طوال الشهر. وللعيد ملصقات عيد مبارك.
+
+## كيف ترسل هذه الملصقات على واتساب
+
+### على أندرويد
+
+- اضغط إرسال تحت الملصق.
+- اختر واتساب من قائمة المشاركة ثم المحادثة.
+- يصل ملصقًا لا صورة، لأن الملف جاهز بصيغة ملصقات واتساب (WebP بمقاس 512 × 512).
+
+### على آيفون
+
+اضغط مطولًا على الملصق واحفظه في الصور. ثم افتح لوحة الملصقات في واتساب واختر إنشاء ملصق وحدّد الصورة.
+
+### على الكمبيوتر
+
+اضغط حفظ. في واتساب ويب اضغط علامة الزائد بجانب خانة الرسالة، واختر ملصقًا جديدًا وافتح الملف.
+
+### احتفظ بالملصق للمرة القادمة
+
+اضغط على الملصق في المحادثة وأضفه إلى المفضلة، فيبقى خلف النجمة في لوحة الملصقات.
+
+## أسئلة
+
+Q: متى يبدأ رمضان 2027؟
+A: من المتوقع أن يبدأ يوم الاثنين 8 فبراير 2027 تقريبًا، وقد يختلف بيوم من بلد إلى آخر حسب رؤية الهلال. ويُتوقع عيد الفطر في 9 أو 10 مارس تقريبًا.
+
+Q: كيف أرسل ملصق رمضان على واتساب؟
+A: على أندرويد اضغط إرسال تحت الملصق واختر واتساب ثم المحادثة. وعلى آيفون احفظ الصورة ثم اخترها من إنشاء ملصق داخل واتساب.
+
+Q: هل الملصقات مجانية؟
+A: نعم، للإرسال والحفظ والمشاركة، بلا علامة مائية ولا تسجيل. وهي تحمل تهاني فقط، بلا آيات.
+
+---
+
+URL: https://stickersearch.krisgarg.in/id/stiker-ramadhan/
+
+Title: Stiker WA Ramadhan 2027: Gratis, Langsung Kirim
+Summary: Stiker WA Ramadhan 2027 gratis: marhaban ya Ramadhan, selamat puasa, selamat berbuka, sampai ayam yang bangunin sahur. Ketuk kirim, tanpa aplikasi dan watermark.
+
+# Stiker WA Ramadhan 2027
+
+Ketuk Kirim, pilih WhatsAppStiker selamat puasa, sahur, dan bukber yang dibuat khusus untuk situs ini, gratis dan tanpa watermark. Di Android langsung terkirim sebagai stiker, tanpa pasang aplikasi. Ramadhan 2027 diperkirakan mulai sekitar 8 Februari, menunggu sidang isbat.
+
+## Marhaban ya Ramadhan
+
+Buat malam pertama, grup keluarga, dan sepuluh menit terakhir sebelum maghrib.
+- Marhaban ya Ramadhan
+
+KirimSimpan
+- Selamat puasa
+
+KirimSimpan
+- Ramadhan Kareem
+
+KirimSimpan
+- Selamat berbuka
+
+KirimSimpan
+- Sahur? 5 menit lagi
+
+KirimSimpan
+- Kapan maghrib?
+
+KirimSimpan
+
+## Sahur dan bukber apa adanya
+
+Ayam yang bangunin sahur, kucing yang tanya udah maghrib belum.
+- Sahuuur!
+
+KirimSimpan
+- Ayo bukber!
+
+KirimSimpan
+- Udah maghrib?
+
+KirimSimpan
+- Habis sahur
+
+KirimSimpan
+- Begadang sampai sahur
+
+KirimSimpan
+
+This page in English · هذه الصفحة بالعربية · Bu sayfa Türkçe · یہ صفحہ اردو میں
+
+## Siapkan sebelum malam pertama
+
+Begitu awal puasa diumumkan, grup langsung ramai. Kirim dulu stiker yang kamu suka ke dirimu sendiri, ketuk satu per satu, lalu tambahkan ke favorit. Selama sebulan stikernya ada di balik tanda bintang di panel stiker. Untuk Lebaran ada stiker Idul Fitri.
+
+## Cara mengirim stiker ini di WhatsApp
+
+### Di Android
+
+- Ketuk Kirim di bawah stiker.
+- Pilih WhatsApp di menu berbagi, lalu pilih chatnya.
+- Stiker terkirim sebagai stiker, bukan foto, karena filenya sudah dalam format stiker WhatsApp (WebP 512 × 512).
+
+### Di iPhone
+
+Tekan lama stikernya, lalu simpan ke Foto. Setelah itu buka panel stiker di WhatsApp, pilih menu buat stiker, dan pilih gambar tadi.
+
+### Di komputer
+
+Klik Simpan. Di WhatsApp Web, klik tanda plus di samping kotak pesan, pilih stiker baru, lalu buka filenya.
+
+### Simpan stiker untuk dipakai lagi
+
+Ketuk stiker di chat, lalu tambahkan ke favorit. Stiker itu akan ada di balik tanda bintang di panel stiker.
+
+## Pertanyaan
+
+Q: Kapan puasa Ramadhan 2027 dimulai?
+A: Diperkirakan sekitar Senin, 8 Februari 2027. Tanggal pastinya menunggu sidang isbat pemerintah. Idul Fitri diperkirakan sekitar 10 Maret 2027.
+
+Q: Bagaimana cara mengirim stiker Ramadhan di WA?
+A: Di Android, ketuk Kirim di bawah stiker, pilih WhatsApp, lalu pilih chatnya. Di iPhone, simpan gambarnya lalu pilih di menu Buat stiker di WhatsApp.
+
+Q: Apakah stikernya gratis?
+A: Ya, bebas dikirim, disimpan, dan dibagikan, tanpa watermark dan tanpa daftar. Isinya ucapan saja, tidak ada ayat.
+
+---
+
+URL: https://stickersearch.krisgarg.in/tr/ramazan-cikartmalari/
+
+Title: WhatsApp Ramazan Çıkartmaları 2027: Ücretsiz, Dokun Gönder
+Summary: WhatsApp için ücretsiz Ramazan 2027 çıkartmaları: hoş geldin Ramazan, hayırlı Ramazanlar, hayırlı iftarlar ve sahurda beş dakika isteyen kedi. Uygulama gerekmez.
+
+# WhatsApp için Ramazan çıkartmaları
+
+Gönder'e dokun, WhatsApp'ı seçBu site için çizilmiş Ramazan, sahur ve iftar çıkartmaları: ücretsiz ve filigransız. Android'de gerçek çıkartma olarak gider, uygulama kurman gerekmez. Ramazan 2027'nin 8 Şubat civarında başlaması bekleniyor.
+
+## Hoş geldin Ramazan
+
+İlk akşam için, aile grubu için ve ezana kalan son on dakika için.
+- Hoş geldin Ramazan
+
+GönderKaydet
+- Hayırlı Ramazanlar
+
+GönderKaydet
+- Ramazan mübarek olsun
+
+GönderKaydet
+- Hayırlı iftarlar
+
+GönderKaydet
+- Sahur mu? 5 dakika daha
+
+GönderKaydet
+- İftara ne kadar var?
+
+GönderKaydet
+
+## Dürüstçe sahur ve iftar
+
+Sahura kaldıran horoz ve "ezan okundu mu?" diye soran kedi.
+- Sahuuur!
+
+GönderKaydet
+- Haydi iftara!
+
+GönderKaydet
+- Ezan okundu mu?
+
+GönderKaydet
+- Sahurdan sonra
+
+GönderKaydet
+- Sahura kadar uyumak yok
+
+GönderKaydet
+
+This page in English · هذه الصفحة بالعربية · Halaman ini dalam bahasa Indonesia · یہ صفحہ اردو میں
+
+## İlk geceden önce hazırla
+
+Ramazan başlayınca gruplar dolup taşar. Beğendiğin çıkartmaları önce kendine gönder, her birine dokunup favorilere ekle. Bütün ay çıkartma panelindeki yıldızın altında dururlar. Bayram için de bayram çıkartmaları var.
+
+## Bu çıkartmalar WhatsApp'ta nasıl gönderilir?
+
+### Android'de
+
+- Bir çıkartmanın altındaki Gönder'e dokun.
+- Paylaşım menüsünde WhatsApp'ı, sonra sohbeti seç.
+- Fotoğraf olarak değil çıkartma olarak gider, çünkü dosya zaten WhatsApp'ın çıkartma biçimindedir (512 × 512 WebP).
+
+### iPhone'da
+
+Çıkartmaya basılı tut ve Fotoğraflar'a kaydet. Sonra WhatsApp'ta çıkartma panelini aç, çıkartma oluşturmayı seç ve resmi ekle.
+
+### Bilgisayarda
+
+Kaydet'e tıkla. WhatsApp Web'de mesaj kutusunun yanındaki artıya tıkla, yeni çıkartmayı seç ve dosyayı aç.
+
+### Bir dahaki sefere sakla
+
+Sohbetteki çıkartmaya dokun ve favorilere ekle. Çıkartma panelindeki yıldızın altında kalır.
+
+## Sorular
+
+Q: Ramazan 2027 ne zaman başlıyor?
+A: 8 Şubat 2027 Pazartesi civarında başlaması bekleniyor. Ramazan Bayramı da 9 Mart civarında bekleniyor; kesin tarih için resmî takvime bak.
+
+Q: Ramazan çıkartmasını WhatsApp'ta nasıl gönderirim?
+A: Android'de çıkartmanın altındaki Gönder'e dokun, WhatsApp'ı ve sohbeti seç. iPhone'da resmi kaydet ve WhatsApp'taki çıkartma oluşturma bölümünde seç.
+
+Q: Çıkartmalar ücretsiz mi?
+A: Evet: gönderebilir, kaydedebilir ve paylaşabilirsin. Filigran ve üyelik yok. Üzerlerinde yalnızca kutlama sözleri var, ayet yok.
+
+---
+
+URL: https://stickersearch.krisgarg.in/ur/ramzan-stickers/
+
+Title: رمضان مبارک WhatsApp اسٹیکرز 2027: مفت، ایک ٹیپ میں بھیجیں
+Summary: WhatsApp کے لیے رمضان 2027 کے مفت اسٹیکرز: رمضان مبارک، رمضان کریم، افطار کا وقت، اور سحری میں پانچ منٹ اور مانگتی بلی۔ نہ ایپ چاہیے، نہ واٹر مارک۔
+
+# WhatsApp کے لیے رمضان مبارک اسٹیکرز
+
+بھیجیں دبائیں، WhatsApp چنیںرمضان، سحری اور افطار کے اسٹیکرز جو اسی سائٹ کے لیے بنائے گئے ہیں: مفت اور بغیر واٹر مارک۔ Android پر یہ اصلی اسٹیکر بن کر جاتے ہیں، کوئی ایپ نہیں چاہیے۔ رمضان 2027 چاند نظر آنے پر 8 یا 9 فروری کے آس پاس متوقع ہے۔
+
+## رمضان مبارک اور رمضان کریم
+
+پہلی رات کے لیے، فیملی گروپ کے لیے، اور افطار سے پہلے کے آخری دس منٹ کے لیے۔
+- رمضان مبارک
+
+بھیجیںمحفوظ کریں
+- رمضان کریم
+
+بھیجیںمحفوظ کریں
+- ماہ رمضان مبارک
+
+بھیجیںمحفوظ کریں
+- افطار کا وقت!
+
+بھیجیںمحفوظ کریں
+- سحری؟ پانچ منٹ اور
+
+بھیجیںمحفوظ کریں
+- افطار میں کتنی دیر؟
+
+بھیجیںمحفوظ کریں
+
+## سحری اور افطاری، سچ سچ
+
+سحری پر جگانے والا مرغا، اور بلی جو پوچھتی ہے: اذان ہوئی کیا؟
+- سحری!
+
+بھیجیںمحفوظ کریں
+- چلو افطاری پر!
+
+بھیجیںمحفوظ کریں
+- اذان ہوئی کیا؟
+
+بھیجیںمحفوظ کریں
+- سحری کے بعد
+
+بھیجیںمحفوظ کریں
+- سحری تک جاگنا ہے
+
+بھیجیںمحفوظ کریں
+
+This page in English · هذه الصفحة بالعربية · Halaman ini dalam bahasa Indonesia · Bu sayfa Türkçe
+
+## چاند رات سے پہلے تیار رکھیں
+
+چاند کا اعلان ہوتے ہی گروپ بھر جاتے ہیں۔ پسند کے اسٹیکر پہلے خود کو بھیجیں، ہر ایک پر ٹیپ کر کے پسندیدہ میں شامل کریں۔ پورا مہینہ وہ اسٹیکر ٹرے میں ستارے کے پیچھے ملیں گے۔ عید کے لیے عید مبارک اسٹیکرز بھی ہیں۔
+
+## یہ اسٹیکر WhatsApp پر کیسے بھیجیں
+
+### Android پر
+
+- اسٹیکر کے نیچے بھیجیں دبائیں۔
+- شیئر مینو میں WhatsApp چنیں، پھر چیٹ چنیں۔
+- یہ تصویر نہیں بلکہ اسٹیکر بن کر جاتا ہے، کیونکہ فائل پہلے ہی WhatsApp کے اسٹیکر فارمیٹ (512 × 512 WebP) میں ہے۔
+
+### iPhone پر
+
+اسٹیکر کو دبا کر رکھیں اور Photos میں محفوظ کریں۔ پھر WhatsApp میں اسٹیکر ٹرے کھولیں، نیا اسٹیکر بنانے کا انتخاب کریں اور یہ تصویر چنیں۔
+
+### کمپیوٹر پر
+
+محفوظ کریں پر کلک کریں۔ WhatsApp Web میں پیغام کے خانے کے پاس پلس پر کلک کریں، نیا اسٹیکر چنیں اور فائل کھولیں۔
+
+### اگلی بار کے لیے رکھ لیں
+
+چیٹ میں اسٹیکر پر ٹیپ کریں اور اسے پسندیدہ میں شامل کریں۔ پھر وہ اسٹیکر ٹرے میں ستارے کے پیچھے رہتا ہے۔
+
+## سوال جواب
+
+Q: رمضان 2027 کب شروع ہو گا؟
+A: چاند نظر آنے پر 8 یا 9 فروری 2027 کے آس پاس متوقع ہے۔ عید الفطر 10 مارچ کے آس پاس متوقع ہے۔
+
+Q: WhatsApp پر رمضان کا اسٹیکر کیسے بھیجیں؟
+A: Android پر اسٹیکر کے نیچے بھیجیں دبائیں، WhatsApp اور پھر چیٹ چنیں۔ iPhone پر تصویر محفوظ کریں اور WhatsApp کے اسٹیکر بنانے والے حصے میں اسے چنیں۔
+
+Q: کیا یہ اسٹیکر مفت ہیں؟
+A: جی ہاں، بھیجنے، محفوظ کرنے اور شیئر کرنے کے لیے مفت، بغیر واٹر مارک۔ ان پر صرف مبارکباد ہے، کوئی آیت نہیں۔
+
+---
+
+URL: https://stickersearch.krisgarg.in/stickers/eid-mubarak/
+
+Title: Eid Mubarak Stickers for WhatsApp: Free, Tap to Send (2027)
+Summary: Free Eid Mubarak stickers for WhatsApp: crescents, lanterns, sweets first, new clothes and where is my Eidi. Tap to send on Android, no app, no watermark.
+
+# Eid Mubarak stickers for WhatsApp
+
+Tap Send, choose WhatsAppOriginal Eid stickers for the family group and for the cousin who still owes you Eidi. Free, without a watermark, and with no app to install. Eid al-Fitr 2027 is expected around 9 or 10 March, depending on the moon; the same stickers work for Eid al-Adha.
+
+## Eid Mubarak
+
+Crescents, lanterns and a plate of sweets that won't last the morning.
+- Eid Mubarak
+
+SendSave
+- Eid Mubarak
+
+SendSave
+- Happy Eid!
+
+SendSave
+- Sweets first!
+
+SendSave
+- Eid Mubarak new clothes!
+
+SendSave
+- Where is my eidi?
+
+SendSave
+
+## What Eid is really like
+
+Off to grandma's, no more food, and one cat with a question about Eidi.
+- Eid with the gang
+
+SendSave
+- Off to grandma's
+
+SendSave
+- No more food!
+
+SendSave
+- Eidi?
+
+SendSave
+
+هذه الصفحة بالعربية · Halaman ini dalam bahasa Indonesia · Bu sayfa Türkçe · یہ صفحہ اردو میں
+
+## Ready before chaand raat
+
+Send the ones you like to yourself, tap each and add it to favourites. On Eid morning they are one tap away in the sticker tray. You can also put the family photo on a sticker with the online sticker maker; the photo stays on your phone. For the month before, there are Ramadan stickers.
+
+## How to send these stickers on WhatsApp
+
+### On Android
+
+- Tap Send under a sticker.
+- Choose WhatsApp in the share menu, then the chat or chats.
+- It goes as a sticker, not as a photo, because the file is already in WhatsApp's own sticker format (512 × 512 WebP).
+
+### On iPhone
+
+Touch and hold a sticker here and save it to Photos. Then open the sticker tray in WhatsApp, choose Create sticker and pick the picture.
+
+### On a computer
+
+Click Save. In WhatsApp Web, click the plus sign beside the message box, choose New sticker and open the file.
+
+### Keep a sticker for next time
+
+Tap the sticker in the chat and add it to favourites. It then stays behind the star in your sticker tray.
+
+## Questions
+
+Q: When is Eid 2027?
+A: Eid al-Fitr is expected around 9 or 10 March 2027, and Eid al-Adha around 16 or 17 May. Both are confirmed by moon sighting, so they can differ by a day between countries.
+
+Q: How do I send an Eid Mubarak sticker on WhatsApp?
+A: On Android, tap Send under a sticker, choose WhatsApp and pick the chats. On iPhone, save the picture and choose it in WhatsApp's Create sticker.
+
+Q: Can I make an Eid sticker with my voice?
+A: Yes. Save a sticker from this page and add your voice in WhatsApp's sticker maker, or with the free Sticker Search app: the sound sticker guide has the steps.
+
+---
+
+URL: https://stickersearch.krisgarg.in/ar/mulsaqat-eid/
+
+Title: ملصقات العيد واتساب: عيد مبارك 2027، مجانًا وبدون تطبيق
+Summary: ملصقات عيد الفطر للواتساب مجانًا: عيد مبارك، عيد سعيد، كل عام وأنتم بخير، كعك العيد، ووين العيدية؟ اضغط للإرسال بدون تطبيق وبدون علامة مائية.
+
+# ملصقات العيد للواتساب
+
+اضغط إرسال ثم اختر واتسابملصقات عيد مبارك لمجموعة العائلة ولمن لم يدفع العيدية بعد. مجانية وبلا علامة مائية ولا تحتاج إلى تطبيق. يُتوقع عيد الفطر 2027 في 9 أو 10 مارس تقريبًا حسب رؤية الهلال.
+
+## عيد مبارك وكل عام وأنتم بخير
+
+هلال وفانوس وطبق كعك لن يصمد حتى الظهر.
+- عيد مبارك
+
+إرسالحفظ
+- عيد سعيد
+
+إرسالحفظ
+- كل عام وأنتم بخير
+
+إرسالحفظ
+- كعك العيد
+
+إرسالحفظ
+- عيدكم مبارك لبس جديد!
+
+إرسالحفظ
+- وين العيدية؟
+
+إرسالحفظ
+
+## العيد كما هو فعلًا
+
+رايح عند تيتا، شبعت خلاص، وقطة تسأل عن العيدية.
+- العيد مع الشلّة
+
+إرسالحفظ
+- رايح عند تيتا
+
+إرسالحفظ
+- شبعت خلاص!
+
+إرسالحفظ
+- والعيدية؟
+
+إرسالحفظ
+
+This page in English · Halaman ini dalam bahasa Indonesia · Bu sayfa Türkçe · یہ صفحہ اردو میں
+
+## جهّزها ليلة العيد
+
+أرسل ما يعجبك إلى نفسك ثم اضغط على كل ملصق وأضفه إلى المفضلة، فتجده صباح العيد بضغطة واحدة. ولأيام الصيام ملصقات رمضان.
+
+## كيف ترسل هذه الملصقات على واتساب
+
+### على أندرويد
+
+- اضغط إرسال تحت الملصق.
+- اختر واتساب من قائمة المشاركة ثم المحادثة.
+- يصل ملصقًا لا صورة، لأن الملف جاهز بصيغة ملصقات واتساب (WebP بمقاس 512 × 512).
+
+### على آيفون
+
+اضغط مطولًا على الملصق واحفظه في الصور. ثم افتح لوحة الملصقات في واتساب واختر إنشاء ملصق وحدّد الصورة.
+
+### على الكمبيوتر
+
+اضغط حفظ. في واتساب ويب اضغط علامة الزائد بجانب خانة الرسالة، واختر ملصقًا جديدًا وافتح الملف.
+
+### احتفظ بالملصق للمرة القادمة
+
+اضغط على الملصق في المحادثة وأضفه إلى المفضلة، فيبقى خلف النجمة في لوحة الملصقات.
+
+## أسئلة
+
+Q: متى عيد الفطر 2027؟
+A: من المتوقع أن يكون في 9 أو 10 مارس 2027، ويُحسم برؤية الهلال، وقد يختلف بيوم من بلد إلى آخر.
+
+Q: كيف أرسل ملصق عيد مبارك على واتساب؟
+A: على أندرويد اضغط إرسال تحت الملصق واختر واتساب ثم المحادثات. وعلى آيفون احفظ الصورة ثم اخترها من إنشاء ملصق داخل واتساب.
+
+Q: هل أستطيع صنع ملصق عيد بصوتي؟
+A: نعم. احفظ ملصقًا من هنا وأضف صوتك في صانع ملصقات واتساب أو في تطبيق Sticker Search المجاني. الخطوات في دليل الملصقات الصوتية.
+
+---
+
+URL: https://stickersearch.krisgarg.in/id/stiker-lebaran/
+
+Title: Stiker WA Lebaran & Idul Fitri 2027: Gratis, Tanpa Aplikasi
+Summary: Stiker WA Lebaran 2027 gratis: selamat Idul Fitri, mohon maaf lahir batin, minal aidin wal faizin, mudik yuk, sampai THR-nya mana. Ketuk kirim, tanpa watermark.
+
+# Stiker WA Lebaran dan Idul Fitri
+
+Ketuk Kirim, pilih WhatsAppStiker ucapan Lebaran untuk grup keluarga, teman kantor, dan siapa pun yang belum kasih THR. Gratis, tanpa watermark, tanpa pasang aplikasi. Idul Fitri 2027 diperkirakan sekitar 10 Maret, menunggu sidang isbat.
+
+## Mohon maaf lahir batin
+
+Ketupat, masjid, dan nastar yang tidak akan bertahan sampai siang.
+- Selamat Idul Fitri
+
+KirimSimpan
+- Mohon maaf lahir batin
+
+KirimSimpan
+- Selamat Lebaran
+
+KirimSimpan
+- Minal aidin wal faizin
+
+KirimSimpan
+- THR-nya mana?
+
+KirimSimpan
+- Nastar dulu!
+
+KirimSimpan
+
+## Lebaran yang sebenarnya
+
+Mudik yuk, kenyang banget, dan kucing yang tanya soal THR.
+- Mudik, yuk!
+
+KirimSimpan
+- OTW kampung
+
+KirimSimpan
+- Kenyang banget!
+
+KirimSimpan
+- THR?
+
+KirimSimpan
+
+This page in English · هذه الصفحة بالعربية · Bu sayfa Türkçe · یہ صفحہ اردو میں
+
+## Siapkan di malam takbiran
+
+Kirim stiker yang kamu suka ke dirimu sendiri, ketuk, lalu tambahkan ke favorit. Pagi Lebaran tinggal satu ketukan. Mau pakai foto keluarga? Pakai pembuat stiker online; fotonya tetap di ponselmu. Selama puasa ada stiker Ramadhan.
+
+## Cara mengirim stiker ini di WhatsApp
+
+### Di Android
+
+- Ketuk Kirim di bawah stiker.
+- Pilih WhatsApp di menu berbagi, lalu pilih chatnya.
+- Stiker terkirim sebagai stiker, bukan foto, karena filenya sudah dalam format stiker WhatsApp (WebP 512 × 512).
+
+### Di iPhone
+
+Tekan lama stikernya, lalu simpan ke Foto. Setelah itu buka panel stiker di WhatsApp, pilih menu buat stiker, dan pilih gambar tadi.
+
+### Di komputer
+
+Klik Simpan. Di WhatsApp Web, klik tanda plus di samping kotak pesan, pilih stiker baru, lalu buka filenya.
+
+### Simpan stiker untuk dipakai lagi
+
+Ketuk stiker di chat, lalu tambahkan ke favorit. Stiker itu akan ada di balik tanda bintang di panel stiker.
+
+## Pertanyaan
+
+Q: Kapan Idul Fitri 2027?
+A: Diperkirakan sekitar 10 Maret 2027 (1 Syawal 1448 H). Tanggal pastinya menunggu sidang isbat.
+
+Q: Bagaimana cara kirim stiker Lebaran di WA?
+A: Di Android, ketuk Kirim di bawah stiker, pilih WhatsApp, lalu pilih chatnya. Di iPhone, simpan gambarnya lalu pilih di Buat stiker di WhatsApp.
+
+Q: Bisa bikin stiker Lebaran pakai suara sendiri?
+A: Bisa. Simpan stiker dari halaman ini, lalu tambahkan suaramu di pembuat stiker WhatsApp atau di aplikasi gratis Sticker Search. Langkahnya ada di panduan stiker suara.
+
+---
+
+URL: https://stickersearch.krisgarg.in/tr/bayram-cikartmalari/
+
+Title: WhatsApp Bayram Çıkartmaları 2027: Ücretsiz Bayram Mesajları
+Summary: WhatsApp için ücretsiz bayram çıkartmaları: iyi bayramlar, bayramınız mübarek olsun, baklava nerede ve bayram harçlığı. Dokun gönder, uygulama ve filigran yok.
+
+# WhatsApp için bayram çıkartmaları
+
+Gönder'e dokun, WhatsApp'ı seçAile grubu için ve harçlığı unutan amcan için bayram çıkartmaları. Ücretsiz, filigransız, uygulamasız. Ramazan Bayramı'nın 2027'de 9 Mart civarında başlaması bekleniyor; Kurban Bayramı'nda da iş görürler.
+
+## İyi bayramlar
+
+Hilal, fener ve öğlene kalmayacak bir tabak baklava.
+- İyi Bayramlar
+
+GönderKaydet
+- Bayramınız mübarek olsun
+
+GönderKaydet
+- Bayramınız kutlu olsun
+
+GönderKaydet
+- Baklava nerede?
+
+GönderKaydet
+- İyi bayramlar bayramlık tamam
+
+GönderKaydet
+- Bayram harçlığı?
+
+GönderKaydet
+
+## Gerçekten bayram
+
+Babaanneye gidiyorum, baklava daha mı, ve harçlık soran kedi.
+- Bayrama geldik!
+
+GönderKaydet
+- Babaanneme gidiyorum
+
+GönderKaydet
+- Baklava daha mı?!
+
+GönderKaydet
+- Harçlık?
+
+GönderKaydet
+
+This page in English · هذه الصفحة بالعربية · Halaman ini dalam bahasa Indonesia · یہ صفحہ اردو میں
+
+## Arife günü hazırla
+
+Beğendiklerini kendine gönder, her birine dokunup favorilere ekle. Bayram sabahı tek dokunuş yeter. Ramazan boyunca da Ramazan çıkartmaları var.
+
+## Bu çıkartmalar WhatsApp'ta nasıl gönderilir?
+
+### Android'de
+
+- Bir çıkartmanın altındaki Gönder'e dokun.
+- Paylaşım menüsünde WhatsApp'ı, sonra sohbeti seç.
+- Fotoğraf olarak değil çıkartma olarak gider, çünkü dosya zaten WhatsApp'ın çıkartma biçimindedir (512 × 512 WebP).
+
+### iPhone'da
+
+Çıkartmaya basılı tut ve Fotoğraflar'a kaydet. Sonra WhatsApp'ta çıkartma panelini aç, çıkartma oluşturmayı seç ve resmi ekle.
+
+### Bilgisayarda
+
+Kaydet'e tıkla. WhatsApp Web'de mesaj kutusunun yanındaki artıya tıkla, yeni çıkartmayı seç ve dosyayı aç.
+
+### Bir dahaki sefere sakla
+
+Sohbetteki çıkartmaya dokun ve favorilere ekle. Çıkartma panelindeki yıldızın altında kalır.
+
+## Sorular
+
+Q: Ramazan Bayramı 2027 ne zaman?
+A: 9 Mart 2027 civarında başlaması bekleniyor; kesin tarih için resmî takvime bak.
+
+Q: Bayram çıkartmasını WhatsApp'ta nasıl gönderirim?
+A: Android'de çıkartmanın altındaki Gönder'e dokun, WhatsApp'ı ve sohbetleri seç. iPhone'da resmi kaydet ve WhatsApp'taki çıkartma oluşturma bölümünde seç.
+
+Q: Kendi sesimle bayram çıkartması yapabilir miyim?
+A: Evet. Buradan bir çıkartma kaydet, WhatsApp'ın çıkartma oluşturucusunda ya da ücretsiz Sticker Search uygulamasında sesini ekle. Adımlar sesli çıkartma sayfasında.
+
+---
+
+URL: https://stickersearch.krisgarg.in/ur/eid-mubarak-stickers/
+
+Title: عید مبارک WhatsApp اسٹیکرز 2027: مفت، بغیر ایپ
+Summary: WhatsApp کے لیے مفت عید مبارک اسٹیکرز: عید مبارک، نئے کپڑے، مٹھائی کہاں ہے، اور میری عیدی کہاں ہے؟ ایک ٹیپ میں بھیجیں، بغیر ایپ اور واٹر مارک۔
+
+# WhatsApp کے لیے عید مبارک اسٹیکرز
+
+بھیجیں دبائیں، WhatsApp چنیںفیملی گروپ کے لیے، اور اس کزن کے لیے جس نے ابھی تک عیدی نہیں دی۔ مفت، بغیر واٹر مارک اور بغیر کسی ایپ کے۔ عید الفطر 2027 چاند نظر آنے پر 10 مارچ کے آس پاس متوقع ہے۔
+
+## عید مبارک
+
+ہلال، فانوس، اور مٹھائی کی پلیٹ جو دوپہر تک نہیں بچے گی۔
+- عید مبارک
+
+بھیجیںمحفوظ کریں
+- خوشیوں بھری عید
+
+بھیجیںمحفوظ کریں
+- آپ سب کو عید مبارک
+
+بھیجیںمحفوظ کریں
+- مٹھائی کہاں ہے؟
+
+بھیجیںمحفوظ کریں
+- عید مبارک نئے کپڑے!
+
+بھیجیںمحفوظ کریں
+- میری عیدی کہاں ہے؟
+
+بھیجیںمحفوظ کریں
+
+## اصل والی عید
+
+نانی کے گھر چلا، بس اور نہیں، اور عیدی کا پوچھتی بلی۔
+- چلو، عید ملنے!
+
+بھیجیںمحفوظ کریں
+- نانی کے گھر چلا
+
+بھیجیںمحفوظ کریں
+- بس، اور نہیں!
+
+بھیجیںمحفوظ کریں
+- عیدی؟
+
+بھیجیںمحفوظ کریں
+
+This page in English · هذه الصفحة بالعربية · Halaman ini dalam bahasa Indonesia · Bu sayfa Türkçe
+
+## چاند رات کو تیار کر لیں
+
+پسند کے اسٹیکر خود کو بھیجیں، ٹیپ کر کے پسندیدہ میں شامل کریں۔ عید کی صبح بس ایک ٹیپ۔ روزوں کے لیے رمضان اسٹیکرز بھی ہیں۔
+
+## یہ اسٹیکر WhatsApp پر کیسے بھیجیں
+
+### Android پر
+
+- اسٹیکر کے نیچے بھیجیں دبائیں۔
+- شیئر مینو میں WhatsApp چنیں، پھر چیٹ چنیں۔
+- یہ تصویر نہیں بلکہ اسٹیکر بن کر جاتا ہے، کیونکہ فائل پہلے ہی WhatsApp کے اسٹیکر فارمیٹ (512 × 512 WebP) میں ہے۔
+
+### iPhone پر
+
+اسٹیکر کو دبا کر رکھیں اور Photos میں محفوظ کریں۔ پھر WhatsApp میں اسٹیکر ٹرے کھولیں، نیا اسٹیکر بنانے کا انتخاب کریں اور یہ تصویر چنیں۔
+
+### کمپیوٹر پر
+
+محفوظ کریں پر کلک کریں۔ WhatsApp Web میں پیغام کے خانے کے پاس پلس پر کلک کریں، نیا اسٹیکر چنیں اور فائل کھولیں۔
+
+### اگلی بار کے لیے رکھ لیں
+
+چیٹ میں اسٹیکر پر ٹیپ کریں اور اسے پسندیدہ میں شامل کریں۔ پھر وہ اسٹیکر ٹرے میں ستارے کے پیچھے رہتا ہے۔
+
+## سوال جواب
+
+Q: عید الفطر 2027 کب ہے؟
+A: چاند نظر آنے پر 10 مارچ 2027 کے آس پاس متوقع ہے۔
+
+Q: WhatsApp پر عید مبارک کا اسٹیکر کیسے بھیجیں؟
+A: Android پر اسٹیکر کے نیچے بھیجیں دبائیں، WhatsApp اور پھر چیٹ چنیں۔ iPhone پر تصویر محفوظ کریں اور WhatsApp کے اسٹیکر بنانے والے حصے میں اسے چنیں۔
+
+Q: کیا اپنی آواز میں عید کا اسٹیکر بن سکتا ہے؟
+A: جی ہاں۔ یہاں سے اسٹیکر محفوظ کریں اور WhatsApp کے اسٹیکر میکر یا مفت Sticker Search ایپ میں اپنی آواز لگائیں۔ طریقہ آواز والے اسٹیکرز کے صفحے پر ہے۔
+
+---
+
+URL: https://stickersearch.krisgarg.in/stickers/love/
+
+Title: Love & Valentine's Day Stickers for WhatsApp: Free to Send
+Summary: Free love and Valentine's Day stickers for WhatsApp: be my valentine, miss you, good night my love, and single and fine. Tap to send, no app, no watermark.
+
+# Love and Valentine's Day stickers for WhatsApp
+
+Tap Send, choose WhatsAppHearts, a bear with heart eyes, two seals who can't let go, and one sticker for everybody happily single. Free, without a watermark, and on Android they arrive as real stickers with no app to install.
+
+## Be my valentine, miss you, love you
+
+For 14 February and for an ordinary Tuesday.
+- Happy Valentine's
+
+SendSave
+- Be my Valentine
+
+SendSave
+- Love you this much
+
+SendSave
+- Miss you
+
+SendSave
+- This is for you
+
+SendSave
+- Good night my love
+
+SendSave
+
+## For people who say it with animals
+
+Thinking of you, text me back, single and fine.
+- My favourite person
+
+SendSave
+- Thinking of you
+
+SendSave
+- Text me back
+
+SendSave
+- Dreaming of you
+
+SendSave
+- Single and fine
+
+SendSave
+
+Esta página en español · Esta página em português · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia
+
+## Say it in your own voice
+
+A sticker with your voice beats a card. Save one from this page and add a recording in WhatsApp's own sticker maker: the sound sticker guide shows each step. Or put a photo of the two of you on a sticker with the online sticker maker, without uploading it.
+
+## How to send these stickers on WhatsApp
+
+### On Android
+
+- Tap Send under a sticker.
+- Choose WhatsApp in the share menu, then the chat or chats.
+- It goes as a sticker, not as a photo, because the file is already in WhatsApp's own sticker format (512 × 512 WebP).
+
+### On iPhone
+
+Touch and hold a sticker here and save it to Photos. Then open the sticker tray in WhatsApp, choose Create sticker and pick the picture.
+
+### On a computer
+
+Click Save. In WhatsApp Web, click the plus sign beside the message box, choose New sticker and open the file.
+
+### Keep a sticker for next time
+
+Tap the sticker in the chat and add it to favourites. It then stays behind the star in your sticker tray.
+
+## Questions
+
+Q: How do I send a love sticker on WhatsApp?
+A: On Android, tap Send under a sticker on this page, choose WhatsApp and pick the chat. On iPhone, save the picture and choose it in WhatsApp's Create sticker.
+
+Q: Are these Valentine's stickers free?
+A: Yes, all of them, to send, save and share, with no watermark and no sign-up.
+
+Q: Can I make a sticker of us?
+A: Yes, with the online sticker maker: pick a photo, cut it out and save it in WhatsApp's format. The photo never leaves your phone.
+
+---
+
+URL: https://stickersearch.krisgarg.in/es/stickers-de-amor/
+
+Title: Stickers de amor para WhatsApp y San Valentín: gratis
+Summary: Stickers de amor para WhatsApp, gratis: te quiero un montón, te extraño, buenas noches mi amor y feliz San Valentín. Toca y envía, sin app ni marca de agua.
+
+# Stickers de amor para WhatsApp
+
+Toca Enviar y elige WhatsAppCorazones, un oso enamorado, dos focas que no se sueltan y uno para los solteros felices. Gratis y sin marca de agua. En Android llegan como stickers de verdad, sin instalar nada.
+
+## Te quiero, te extraño, feliz San Valentín
+
+Para el 14 de febrero y para un martes cualquiera.
+- Feliz San Valentín
+
+EnviarGuardar
+- Te quiero un montón
+
+EnviarGuardar
+- Te amo así de mucho
+
+EnviarGuardar
+- Te extraño
+
+EnviarGuardar
+- Esto es para ti
+
+EnviarGuardar
+- Buenas noches mi amor
+
+EnviarGuardar
+
+## Para decirlo con animales
+
+Pensando en ti, contéstame, solteros y felices.
+- Mi persona favorita
+
+EnviarGuardar
+- Pensando en ti
+
+EnviarGuardar
+- Contéstame
+
+EnviarGuardar
+- Soñando contigo
+
+EnviarGuardar
+- Solteros y felices
+
+EnviarGuardar
+
+This page in English · Esta página em português · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia
+
+## Dilo con tu voz
+
+Un sticker con tu voz gana a cualquier tarjeta. Guarda uno de esta página y añádele una grabación en el creador de WhatsApp: los pasos están en la guía de stickers con audio. O pon una foto de los dos con el creador de stickers online, sin subirla a ningún sitio.
+
+## Cómo enviar estos stickers por WhatsApp
+
+### En Android
+
+- Toca Enviar debajo de un sticker.
+- Elige WhatsApp en el menú de compartir y después el chat o los chats.
+- Llega como sticker y no como foto, porque el archivo ya está en el formato de stickers de WhatsApp (WebP de 512 × 512).
+
+### En iPhone
+
+Mantén pulsado un sticker y guárdalo en Fotos. Después abre los stickers en WhatsApp, elige Crear sticker y selecciona la imagen.
+
+### En el ordenador
+
+Haz clic en Guardar. En WhatsApp Web, pulsa el signo más junto al mensaje, elige nuevo sticker y abre el archivo.
+
+### Guarda el sticker para la próxima vez
+
+Toca el sticker en el chat y añádelo a favoritos. Se queda en la estrella de tu panel de stickers.
+
+## Preguntas
+
+Q: ¿Cómo envío un sticker de amor por WhatsApp?
+A: En Android, toca Enviar debajo de un sticker, elige WhatsApp y el chat. En iPhone, guarda la imagen y selecciónala en Crear sticker, dentro de WhatsApp.
+
+Q: ¿Son gratis?
+A: Sí, todos: para enviar, guardar y compartir, sin marca de agua ni registro.
+
+Q: ¿Puedo hacer un sticker con nuestra foto?
+A: Sí, con el creador de stickers online: elige la foto, recórtala y guárdala en el formato de WhatsApp. La foto no sale de tu teléfono.
+
+---
+
+URL: https://stickersearch.krisgarg.in/pt/figurinhas-de-amor/
+
+Title: Figurinhas de Amor para WhatsApp: Grátis, Toque e Envie
+Summary: Figurinhas de amor para WhatsApp grátis: eu te amo, que saudade, boa noite meu amor e gosto muito de você. Toque e envie, sem app e sem marca d'água.
+
+# Figurinhas de amor para WhatsApp
+
+Toque em Enviar e escolha o WhatsAppCorações, um urso apaixonado, duas focas que não se largam e uma para os solteiros felizes. Grátis e sem marca d'água. No Android elas chegam como figurinhas de verdade, sem instalar nada.
+
+## Eu te amo, que saudade, boa noite meu amor
+
+Para o Dia dos Namorados e para uma terça qualquer.
+- Eu te amo
+
+EnviarSalvar
+- Gosto muito de você
+
+EnviarSalvar
+- Te amo muito mesmo
+
+EnviarSalvar
+- Que saudade
+
+EnviarSalvar
+- Pra você
+
+EnviarSalvar
+- Boa noite meu amor
+
+EnviarSalvar
+
+## Para dizer com bichos
+
+Pensando em você, me responde, solteiros e felizes.
+- Minha pessoa favorita
+
+EnviarSalvar
+- Pensando em você
+
+EnviarSalvar
+- Me responde
+
+EnviarSalvar
+- Sonhando com você
+
+EnviarSalvar
+- Solteiros e felizes
+
+EnviarSalvar
+
+This page in English · Esta página en español · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia
+
+## Diga com a sua voz
+
+Figurinha com a sua voz ganha de qualquer cartão. Salve uma desta página e grave um áudio no criador do WhatsApp: o passo a passo está no guia de figurinhas com som. Ou coloque uma foto de vocês dois com o criador de figurinhas online, sem enviar a foto para lugar nenhum.
+
+## Como enviar estas figurinhas no WhatsApp
+
+### No Android
+
+- Toque em Enviar embaixo da figurinha.
+- Escolha o WhatsApp no menu de compartilhar e depois a conversa ou as conversas.
+- Ela chega como figurinha, e não como foto, porque o arquivo já está no formato de figurinha do WhatsApp (WebP de 512 × 512).
+
+### No iPhone
+
+Toque e segure a figurinha e salve em Fotos. Depois abra as figurinhas no WhatsApp, escolha Criar figurinha e selecione a imagem.
+
+### No computador
+
+Clique em Salvar. No WhatsApp Web, clique no sinal de mais ao lado da mensagem, escolha nova figurinha e abra o arquivo.
+
+### Guarde a figurinha para a próxima vez
+
+Toque na figurinha na conversa e adicione aos favoritos. Ela fica na estrela do seu painel de figurinhas.
+
+## Perguntas
+
+Q: Como envio uma figurinha de amor no WhatsApp?
+A: No Android, toque em Enviar embaixo da figurinha, escolha o WhatsApp e a conversa. No iPhone, salve a imagem e escolha-a em Criar figurinha, dentro do WhatsApp.
+
+Q: São grátis?
+A: Sim, todas: para enviar, salvar e compartilhar, sem marca d'água e sem cadastro.
+
+Q: Dá para fazer figurinha com a nossa foto?
+A: Dá, com o criador de figurinhas online: escolha a foto, recorte e salve no formato do WhatsApp. A foto não sai do seu celular.
+
+---
+
+URL: https://stickersearch.krisgarg.in/hi/love-stickers/
+
+Title: WhatsApp लव स्टिकर: वैलेंटाइन डे के लिए मुफ़्त, एक टैप में
+Summary: WhatsApp के लिए मुफ़्त लव स्टिकर: आई लव यू, याद आ रही है, शुभ रात्रि जान, meri jaan और single aur khush. भेजें दबाइए, न ऐप चाहिए, न वॉटरमार्क।
+
+# WhatsApp के लिए लव स्टिकर
+
+भेजें दबाइए, WhatsApp चुनिएदिल, प्यार में डूबा भालू, एक-दूसरे को न छोड़ने वाली दो सील, और ख़ुश सिंगल लोगों के लिए भी एक। मुफ़्त और बिना वॉटरमार्क। Android पर ये असली स्टिकर बनकर जाते हैं, कोई ऐप नहीं चाहिए।
+
+## आई लव यू, याद आ रही है
+
+14 फ़रवरी के लिए भी, और किसी आम मंगलवार के लिए भी।
+- आई लव यू
+
+भेजेंसेव करें
+- तुम मेरी जान हो
+
+भेजेंसेव करें
+- Miss you bahut saara
+
+भेजेंसेव करें
+- याद आ रही है
+
+भेजेंसेव करें
+- ये फूल तुम्हारे लिए
+
+भेजेंसेव करें
+- शुभ रात्रि जान
+
+भेजेंसेव करें
+
+## जो प्यार जानवरों से जताते हैं
+
+Teri yaad aa rahi hai, reply to kar de, single aur khush।
+- Meri jaan
+
+भेजेंसेव करें
+- Teri yaad aa rahi hai
+
+भेजेंसेव करें
+- Reply to kar de
+
+भेजेंसेव करें
+- Sapne mein tum
+
+भेजेंसेव करें
+- Single aur khush
+
+भेजेंसेव करें
+
+This page in English · Esta página en español · Esta página em português · Halaman ini dalam bahasa Indonesia
+
+## अपनी आवाज़ में कहिए
+
+आपकी आवाज़ वाला स्टिकर किसी भी कार्ड से अच्छा है। यहाँ से एक स्टिकर सेव कीजिए और WhatsApp के स्टिकर मेकर में रिकॉर्डिंग जोड़िए: तरीक़ा साउंड स्टिकर गाइड में है। या ऑनलाइन स्टिकर मेकर से अपनी फ़ोटो का स्टिकर बनाइए, फ़ोटो कहीं अपलोड नहीं होती।
+
+## ये स्टिकर WhatsApp पर कैसे भेजें
+
+### Android पर
+
+- स्टिकर के नीचे भेजें दबाएँ।
+- शेयर मेन्यू में WhatsApp चुनें, फिर चैट चुनें।
+- यह फ़ोटो नहीं, स्टिकर बनकर जाता है, क्योंकि फ़ाइल पहले से WhatsApp के स्टिकर फ़ॉर्मैट (512 × 512 WebP) में है।
+
+### iPhone पर
+
+यहाँ स्टिकर को दबाकर रखें और Photos में सेव करें। फिर WhatsApp की स्टिकर ट्रे खोलें, स्टिकर बनाने का विकल्प चुनें और यह तस्वीर चुनें।
+
+### कंप्यूटर पर
+
+सेव करें पर क्लिक करें। WhatsApp Web में मैसेज बॉक्स के पास प्लस पर क्लिक करके नया स्टिकर चुनें और यह फ़ाइल खोलें।
+
+### स्टिकर अगली बार के लिए रखें
+
+चैट में स्टिकर पर टैप करें और उसे फ़ेवरेट में जोड़ें। फिर वह स्टिकर ट्रे में स्टार के पीछे मिलेगा।
+
+## सवाल
+
+Q: WhatsApp पर लव स्टिकर कैसे भेजें?
+A: Android पर स्टिकर के नीचे भेजें दबाएँ, WhatsApp चुनें और चैट चुनें। iPhone पर तस्वीर सेव करें और WhatsApp में स्टिकर बनाते समय उसे चुनें।
+
+Q: क्या ये स्टिकर मुफ़्त हैं?
+A: हाँ, सभी: भेजने, सेव करने और शेयर करने के लिए, बिना वॉटरमार्क और बिना साइन-अप।
+
+Q: क्या हमारी फ़ोटो का स्टिकर बन सकता है?
+A: हाँ, ऑनलाइन स्टिकर मेकर से: फ़ोटो चुनिए, काटिए और WhatsApp के फ़ॉर्मैट में सेव कीजिए। फ़ोटो आपके फ़ोन में ही रहती है।
+
+---
+
+URL: https://stickersearch.krisgarg.in/id/stiker-cinta/
+
+Title: Stiker WA Cinta dan Romantis: Gratis, Langsung Kirim
+Summary: Stiker WA cinta gratis: aku sayang kamu, kangen nih, rindu kamu, selamat tidur sayang, sampai jomblo bahagia. Ketuk kirim, tanpa aplikasi, tanpa watermark.
+
+# Stiker WA cinta dan romantis
+
+Ketuk Kirim, pilih WhatsAppHati, beruang yang jatuh cinta, dua anjing laut yang tidak mau lepas, dan satu buat jomblo bahagia. Gratis dan tanpa watermark. Di Android langsung terkirim sebagai stiker, tanpa pasang aplikasi.
+
+## Aku sayang kamu, kangen nih
+
+Buat yang jauh, dan buat yang duduk di sebelah.
+- Aku sayang kamu
+
+KirimSimpan
+- Kangen nih
+
+KirimSimpan
+- Sayang kamu sebanyak ini
+
+KirimSimpan
+- Rindu kamu
+
+KirimSimpan
+- Buat kamu
+
+KirimSimpan
+- Selamat tidur sayang
+
+KirimSimpan
+
+## Bilangnya lewat hewan saja
+
+Kepikiran kamu, bales dong, jomblo bahagia.
+- Orang favoritku
+
+KirimSimpan
+- Kepikiran kamu
+
+KirimSimpan
+- Bales dong
+
+KirimSimpan
+- Mimpiin kamu
+
+KirimSimpan
+- Jomblo bahagia
+
+KirimSimpan
+
+This page in English · Esta página en español · Esta página em português · यह पेज हिन्दी में
+
+## Bilang dengan suaramu sendiri
+
+Stiker dengan suaramu mengalahkan kartu ucapan mana pun. Simpan satu dari halaman ini, lalu tambahkan rekaman di pembuat stiker WhatsApp: langkahnya ada di panduan stiker suara. Atau pakai foto kalian berdua di pembuat stiker online, tanpa mengunggah fotonya.
+
+## Cara mengirim stiker ini di WhatsApp
+
+### Di Android
+
+- Ketuk Kirim di bawah stiker.
+- Pilih WhatsApp di menu berbagi, lalu pilih chatnya.
+- Stiker terkirim sebagai stiker, bukan foto, karena filenya sudah dalam format stiker WhatsApp (WebP 512 × 512).
+
+### Di iPhone
+
+Tekan lama stikernya, lalu simpan ke Foto. Setelah itu buka panel stiker di WhatsApp, pilih menu buat stiker, dan pilih gambar tadi.
+
+### Di komputer
+
+Klik Simpan. Di WhatsApp Web, klik tanda plus di samping kotak pesan, pilih stiker baru, lalu buka filenya.
+
+### Simpan stiker untuk dipakai lagi
+
+Ketuk stiker di chat, lalu tambahkan ke favorit. Stiker itu akan ada di balik tanda bintang di panel stiker.
+
+## Pertanyaan
+
+Q: Bagaimana cara kirim stiker cinta di WA?
+A: Di Android, ketuk Kirim di bawah stiker, pilih WhatsApp, lalu pilih chatnya. Di iPhone, simpan gambarnya lalu pilih di Buat stiker di WhatsApp.
+
+Q: Apakah stikernya gratis?
+A: Ya, semuanya: bebas dikirim, disimpan, dan dibagikan, tanpa watermark dan tanpa daftar.
+
+Q: Bisa bikin stiker dari foto kami?
+A: Bisa, pakai pembuat stiker online: pilih foto, potong, lalu simpan dalam format WhatsApp. Fotonya tidak keluar dari ponselmu.
+
+---
+
+URL: https://stickersearch.krisgarg.in/es/buscar-stickers-whatsapp/
+
+Title: Cómo buscar stickers en WhatsApp: por texto, imagen o cara
+Summary: La lupa de WhatsApp busca por etiquetas. Cómo encontrar cualquier sticker que te enviaron por lo que dice, lo que muestra o quién sale, y dónde están los favoritos.
+
+# Cómo buscar stickers en WhatsApp
+
+Por Kris Garg, creador de Sticker Search. Actualizado el 1 de enero de 2027.
+
+La respuesta cortaEn un chat, abre los stickers y toca la lupa: WhatsApp busca por las etiquetas y emojis de cada paquete. No lee lo que pone en el sticker ni ve la imagen. Para encontrar los que te mandaron tus amigos, la app gratuita Sticker Search para Android los busca por el texto, por lo que se ve (gato llorando) o por quién sale.
+
+## Buscar con la lupa de WhatsApp
+
+- Abre un chat y toca el icono de stickers junto al mensaje.
+- Toca la lupa.
+- Escribe una palabra o un emoji y elige entre los resultados.
+
+Funciona bien con paquetes descargados. Los stickers hechos a partir de fotos casi nunca llevan etiquetas, así que no aparecen.
+
+## Encontrar cualquier sticker que te enviaron
+
+WhatsApp guarda en tu teléfono cada sticker que envías o recibes. Sticker Search lee esa carpeta en el propio teléfono y te deja buscar en todos:
+| Buscas por | Escribes, por ejemplo | 
+| Lo que dice | buenas noches, feliz cumpleaños | 
+| Lo que se ve | gato llorando, café | 
+| Quién sale | toca una cara, o el nombre que le pusiste | 
+
+La app está en español y busca en español. También puedes escribir una palabra en el chat, seleccionarla y elegir Buscar sticker: los resultados salen encima de la conversación, con tu teclado de siempre.
+
+## Dónde están los stickers favoritos
+
+Abre los stickers en un chat y toca la estrella. Para añadir uno, tócalo en la conversación y elige añadirlo a favoritos. El reloj de al lado muestra los últimos que usaste.
+
+## ¿Sube mis stickers a internet?
+
+No. La lectura y la búsqueda ocurren en el teléfono, sin cuenta. La app es gratuita y de código abierto; los anuncios son opcionales y puedes decir que no.
+
+## Preguntas
+
+Q: ¿Cómo busco un sticker por su texto en WhatsApp?
+A: La búsqueda de WhatsApp no lee el texto de los stickers, solo las etiquetas del paquete. Con Sticker Search, una app gratuita para Android, escribes la palabra y salen todos los stickers que la llevan.
+
+Q: ¿Cómo encuentro un sticker antiguo que me enviaron?
+A: Si el chat sigue existiendo, el archivo sigue en tu teléfono. Sticker Search lo encuentra por lo que dice, por lo que muestra o por la cara que sale.
+
+Q: ¿Hay versión para iPhone?
+A: No, Sticker Search es solo para Android 10 o superior. En iPhone puedes usar la lupa y los favoritos de WhatsApp.
+
+English · Português · Bahasa Indonesia · العربية · हिन्दी · Türkçe · اردو · Français · Deutsch · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/pt/procurar-figurinhas-whatsapp/
+
+Title: Como procurar figurinhas no WhatsApp: texto, imagem ou rosto
+Summary: A lupa do WhatsApp procura por etiquetas. Como achar qualquer figurinha que te mandaram pelo que está escrito, pelo que mostra ou por quem aparece nela.
+
+# Como procurar figurinhas no WhatsApp
+
+Por Kris Garg, criador do Sticker Search. Atualizado em 1 de janeiro de 2027.
+
+A resposta curtaEm uma conversa, abra as figurinhas e toque na lupa: o WhatsApp procura pelas etiquetas e emojis de cada pacote. Ele não lê o que está escrito na figurinha nem vê a imagem. Para achar as que os amigos mandaram, o app gratuito Sticker Search para Android procura pelo texto, pelo que aparece (gato chorando) ou por quem está nela.
+
+## Procurar com a lupa do WhatsApp
+
+- Abra uma conversa e toque no ícone de figurinhas ao lado da mensagem.
+- Toque na lupa.
+- Digite uma palavra ou um emoji e escolha um resultado.
+
+Funciona bem com pacotes baixados. Figurinhas feitas de fotos quase nunca têm etiquetas, por isso não aparecem.
+
+## Achar qualquer figurinha que te mandaram
+
+O WhatsApp guarda no celular cada figurinha que você envia ou recebe. O Sticker Search lê essa pasta no próprio aparelho e deixa você procurar em todas:
+| Procure por | Digite, por exemplo | 
+| O que está escrito | boa noite, feliz aniversário | 
+| O que aparece | gato chorando, café | 
+| Quem está nela | toque em um rosto, ou no nome que você deu | 
+
+O app está em português e entende buscas em português. Você também pode digitar uma palavra na conversa, selecioná-la e escolher Achar figurinha: os resultados aparecem por cima do chat, com o teclado que você já usa.
+
+## Onde ficam as figurinhas favoritas
+
+Abra as figurinhas em uma conversa e toque na estrela. Para adicionar uma, toque nela na conversa e escolha adicionar aos favoritos. O relógio ao lado mostra as últimas que você usou.
+
+## O app envia minhas figurinhas para a internet?
+
+Não. A leitura e a busca acontecem no celular, sem conta. O app é grátis e de código aberto; os anúncios são opcionais e você pode dizer não.
+
+## Perguntas
+
+Q: Como procurar figurinha pelo texto no WhatsApp?
+A: A busca do WhatsApp não lê o texto das figurinhas, só as etiquetas do pacote. Com o Sticker Search, app gratuito para Android, você digita a palavra e aparecem todas as figurinhas que a trazem escrita.
+
+Q: Como achar uma figurinha antiga que me mandaram?
+A: Se a conversa ainda existe, o arquivo ainda está no celular. O Sticker Search acha pelo que está escrito, pelo que mostra ou pelo rosto que aparece.
+
+Q: Tem versão para iPhone?
+A: Não, o Sticker Search é só para Android 10 ou mais novo. No iPhone, use a lupa e os favoritos do WhatsApp.
+
+English · Español · Bahasa Indonesia · العربية · हिन्दी · Türkçe · اردو · Français · Deutsch · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/id/cara-mencari-stiker-wa/
+
+Title: Cara Mencari Stiker WA Lewat Tulisan, Gambar, atau Wajah
+Summary: Kaca pembesar di WhatsApp mencari lewat tag. Ini cara menemukan stiker mana pun yang pernah dikirim ke kamu lewat tulisannya, gambarnya, atau siapa yang ada di situ.
+
+# Cara mencari stiker di WhatsApp
+
+Oleh Kris Garg, pembuat Sticker Search. Diperbarui 1 Januari 2027.
+
+Jawaban singkatnyaDi dalam chat, buka stiker lalu ketuk kaca pembesar: WhatsApp mencari lewat tag dan emoji tiap paket. WhatsApp tidak membaca tulisan di stiker dan tidak melihat gambarnya. Untuk menemukan stiker kiriman teman, aplikasi gratis Sticker Search untuk Android mencarinya lewat tulisan, lewat gambar (kucing nangis), atau lewat wajah.
+
+## Mencari dengan kaca pembesar WhatsApp
+
+- Buka chat dan ketuk ikon stiker di samping kotak pesan.
+- Ketuk kaca pembesar.
+- Ketik kata atau emoji, lalu pilih hasilnya.
+
+Cara ini cocok untuk paket yang diunduh. Stiker buatan dari foto biasanya tidak punya tag, jadi tidak akan muncul.
+
+## Menemukan stiker mana pun yang pernah kamu terima
+
+WhatsApp menyimpan setiap stiker yang kamu kirim atau terima di ponsel. Sticker Search membaca folder itu langsung di ponsel, sehingga semuanya bisa dicari:
+| Cari lewat | Ketik misalnya | 
+| Tulisannya | selamat pagi, selamat ulang tahun | 
+| Gambarnya | kucing nangis, kopi | 
+| Orangnya | ketuk wajah, atau nama yang kamu beri | 
+
+Aplikasinya berbahasa Indonesia dan mengerti pencarian dalam bahasa Indonesia. Kamu juga bisa mengetik satu kata di chat, memilihnya, lalu menekan Cari stiker: hasilnya muncul di atas chat, dengan keyboard yang biasa kamu pakai.
+
+## Di mana stiker favorit di WA?
+
+Buka stiker di chat, lalu ketuk tanda bintang. Untuk menambahkan, ketuk stikernya di chat dan pilih tambahkan ke favorit. Ikon jam di sebelahnya berisi stiker yang terakhir kamu pakai.
+
+## Apakah stiker saya diunggah ke internet?
+
+Tidak. Membaca dan mencari terjadi di ponsel, tanpa akun. Aplikasinya gratis dan open source; iklannya opsional dan boleh ditolak.
+
+## Pertanyaan
+
+Q: Bagaimana cara mencari stiker WA berdasarkan tulisannya?
+A: Pencarian WhatsApp tidak membaca tulisan di stiker, hanya tag paketnya. Dengan Sticker Search, aplikasi Android gratis, ketik katanya dan semua stiker yang memuat tulisan itu muncul.
+
+Q: Bagaimana menemukan stiker lama yang pernah dikirim?
+A: Selama chatnya belum dihapus, filenya masih ada di ponsel. Sticker Search menemukannya lewat tulisan, gambar, atau wajah di stiker.
+
+Q: Apakah ada untuk iPhone?
+A: Tidak, Sticker Search hanya untuk Android 10 ke atas. Di iPhone, pakai kaca pembesar dan favorit di WhatsApp.
+
+English · Español · Português · العربية · हिन्दी · Türkçe · اردو · Français · Deutsch · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/ar/albahth-an-mulsaqat-whatsapp/
+
+Title: كيف تبحث عن ملصق في واتساب وتجد أي ملصق وصلك
+Summary: عدسة البحث في واتساب تبحث بالوسوم فقط. إليك كيف تجد أي ملصق أُرسل إليك بوصف ما يظهر فيه أو بمن يظهر فيه، وأين توجد الملصقات المفضلة.
+
+# كيف تبحث عن ملصق في واتساب
+
+بقلم Kris Garg, مطوّر Sticker Search. آخر تحديث 1 يناير 2027.
+
+الجواب القصيرافتح الملصقات داخل أي محادثة واضغط على العدسة: يبحث واتساب في وسوم كل حزمة ورموزها التعبيرية، ولا يرى ما في الصورة. أما الملصقات التي أرسلها أصدقاؤك فيجدها تطبيق Sticker Search المجاني لأندرويد بوصف ما يظهر فيها (قطة تبكي) أو بمن يظهر فيها.
+
+## البحث بعدسة واتساب
+
+- افتح محادثة واضغط على رمز الملصقات بجانب خانة الرسالة.
+- اضغط على العدسة.
+- اكتب كلمة أو رمزًا تعبيريًا واختر من النتائج.
+
+تنجح هذه الطريقة مع الحزم التي نزّلتها. أما الملصقات المصنوعة من الصور فنادرًا ما تحمل وسومًا، فلا تظهر.
+
+## العثور على أي ملصق وصلك
+
+يحفظ واتساب على هاتفك كل ملصق ترسله أو تستقبله. يقرأ Sticker Search هذا المجلد على الهاتف نفسه ويتيح لك البحث فيها كلها:
+| ابحث بـ | اكتب مثلًا | 
+| ما يظهر في الملصق | قطة تبكي، قهوة | 
+| من يظهر فيه | اضغط على وجه، أو اكتب الاسم الذي أعطيته له | 
+| وسومك أنت | أي كلمة تضيفها إلى الملصق | 
+
+التطبيق بالعربية ويفهم البحث بالعربية. لكنه يقرأ الكتابة اللاتينية والهندية على الملصقات، ولا يقرأ الكتابة العربية بعد، فابحث عن تلك الملصقات بوصف الصورة. ويمكنك أيضًا كتابة كلمة في المحادثة وتحديدها ثم اختيار بحث عن ملصق، فتظهر النتائج فوق المحادثة.
+
+## أين الملصقات المفضلة في واتساب؟
+
+افتح الملصقات داخل محادثة واضغط على النجمة. ولإضافة ملصق، اضغط عليه في المحادثة واختر إضافته إلى المفضلة. أما رمز الساعة فيعرض آخر ما استخدمته.
+
+## هل تُرفع ملصقاتي إلى الإنترنت؟
+
+لا. تتم القراءة والبحث على الهاتف، بلا حساب. التطبيق مجاني ومفتوح المصدر، والإعلانات فيه اختيارية ويمكنك رفضها.
+
+## أسئلة
+
+Q: كيف أجد ملصقًا قديمًا أُرسل إليّ في واتساب؟
+A: ما دامت المحادثة موجودة فالملف ما زال على هاتفك. يجده Sticker Search بوصف ما يظهر فيه أو بالوجه الذي فيه.
+
+Q: هل يقرأ التطبيق الكتابة العربية على الملصقات؟
+A: ليس بعد. يقرأ الحروف اللاتينية والهندية. ابحث عن الملصقات العربية بوصف ما يظهر فيها، أو أضف إليها وسمًا بالعربية.
+
+Q: هل يعمل على آيفون؟
+A: لا، Sticker Search لأندرويد 10 أو أحدث فقط. على آيفون استخدم عدسة واتساب والمفضلة.
+
+English · Español · Português · Bahasa Indonesia · हिन्दी · Türkçe · اردو · Français · Deutsch · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/hi/whatsapp-sticker-kaise-dhoondhe/
+
+Title: WhatsApp में स्टिकर कैसे ढूँढें: लिखे शब्द, तस्वीर या चेहरे से
+Summary: WhatsApp का सर्च सिर्फ़ टैग देखता है। दोस्तों के भेजे किसी भी स्टिकर को उस पर लिखे शब्द, तस्वीर या चेहरे से कैसे ढूँढें, और फ़ेवरेट स्टिकर कहाँ मिलते हैं।
+
+# WhatsApp में स्टिकर कैसे ढूँढें
+
+लेखक Kris Garg, Sticker Search के निर्माता. अपडेट किया गया 1 जनवरी 2027.
+
+छोटा जवाबचैट में स्टिकर खोलिए और सर्च का निशान दबाइए: WhatsApp हर पैक के टैग और इमोजी में ढूँढता है। वह न स्टिकर पर लिखा पढ़ता है, न तस्वीर देखता है। दोस्तों के भेजे स्टिकर के लिए Android का मुफ़्त ऐप Sticker Search है, जो लिखे शब्दों से, तस्वीर से (रोती बिल्ली या ro rahi billi) या चेहरे से ढूँढता है।
+
+## WhatsApp के अपने सर्च से
+
+- चैट खोलिए और मैसेज बॉक्स के पास स्टिकर का निशान दबाइए।
+- सर्च का निशान दबाइए।
+- कोई शब्द या इमोजी लिखिए और स्टिकर चुनिए।
+
+डाउनलोड किए पैक के लिए यह ठीक है। फ़ोटो से बने स्टिकर में अक्सर कोई टैग नहीं होता, इसलिए वे नहीं मिलते।
+
+## किसी ने भी भेजा हो, कोई भी स्टिकर ढूँढिए
+
+आप जो भी स्टिकर भेजते या पाते हैं, WhatsApp उसे फ़ोन में रखता है। Sticker Search उसी फ़ोल्डर को फ़ोन पर ही पढ़ता है और सब में ढूँढने देता है:
+| किससे ढूँढें | क्या लिखें | 
+| उस पर लिखे शब्द | शुभ रात्रि, kya baat, happy birthday | 
+| जो दिखता है | रोती बिल्ली, chai | 
+| कौन है उसमें | चेहरे पर टैप करें, या वह नाम लिखें जो आपने दिया | 
+
+ऐप हिन्दी और Hinglish दोनों में है, और खोज भी दोनों में समझता है। चैट में कोई शब्द लिखकर उसे चुनिए और स्टिकर ढूँढें दबाइए: नतीजे चैट के ऊपर ही आ जाते हैं, आपके अपने कीबोर्ड के साथ।
+
+## फ़ेवरेट स्टिकर कहाँ मिलते हैं?
+
+चैट में स्टिकर खोलिए और स्टार दबाइए। नया जोड़ने के लिए चैट में स्टिकर पर टैप करके उसे फ़ेवरेट में जोड़िए। बग़ल की घड़ी में हाल में भेजे स्टिकर मिलते हैं।
+
+## क्या मेरे स्टिकर इंटरनेट पर जाते हैं?
+
+नहीं। पढ़ना और ढूँढना फ़ोन पर ही होता है, बिना किसी अकाउंट के। ऐप मुफ़्त और ओपन-सोर्स है; विज्ञापन आपकी मर्ज़ी से हैं, मना भी कर सकते हैं।
+
+## सवाल
+
+Q: WhatsApp में लिखे शब्द से स्टिकर कैसे ढूँढें?
+A: WhatsApp का सर्च स्टिकर पर लिखा नहीं पढ़ता, सिर्फ़ पैक के टैग देखता है। Sticker Search में शब्द लिखिए और वे सारे स्टिकर आ जाते हैं जिन पर वह लिखा है, हिन्दी में भी और अंग्रेज़ी अक्षरों वाली हिन्दी से भी।
+
+Q: पुराना भेजा हुआ स्टिकर कैसे मिलेगा?
+A: जब तक वह चैट है, फ़ाइल फ़ोन में है। Sticker Search उसे लिखे शब्द, तस्वीर या चेहरे से ढूँढ देता है।
+
+Q: क्या iPhone पर चलता है?
+A: नहीं, Sticker Search सिर्फ़ Android 10 या नए फ़ोन के लिए है। iPhone पर WhatsApp का अपना सर्च और फ़ेवरेट इस्तेमाल कीजिए।
+
+English · Español · Português · Bahasa Indonesia · العربية · Türkçe · اردو · Français · Deutsch · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/tr/whatsapp-cikartma-arama/
+
+Title: WhatsApp'ta Çıkartma Arama: Yazıdan, Resimden, Yüzden Bul
+Summary: WhatsApp'ın büyüteci yalnızca etiketlerde arar. Sana gönderilen herhangi bir çıkartmayı üzerindeki yazıdan, gösterdiği şeyden ya da içindeki kişiden böyle bulursun.
+
+# WhatsApp'ta çıkartma nasıl bulunur?
+
+Yazan: Kris Garg, Sticker Search'ün geliştiricisi. Güncelleme: 1 Ocak 2027.
+
+Kısa cevapBir sohbette çıkartmaları aç ve büyütece dokun: WhatsApp, paketlerin etiketlerinde ve emojilerinde arar. Çıkartmanın üzerindeki yazıyı okumaz, resmi görmez. Arkadaşlarının gönderdiklerini ise Android için ücretsiz Sticker Search uygulaması yazıdan, resimden (kedi ağlıyor) ya da yüzden bulur.
+
+## WhatsApp'ın büyüteciyle arama
+
+- Bir sohbet aç ve mesaj kutusunun yanındaki çıkartma simgesine dokun.
+- Büyütece dokun.
+- Bir kelime ya da emoji yaz ve sonuçlardan seç.
+
+İndirilen paketlerde işe yarar. Fotoğraftan yapılan çıkartmaların genellikle etiketi yoktur, bu yüzden çıkmazlar.
+
+## Sana gönderilen herhangi bir çıkartmayı bulma
+
+WhatsApp gönderdiğin ve aldığın her çıkartmayı telefonda saklar. Sticker Search bu klasörü telefonda okur ve hepsinde arama yapmanı sağlar:
+| Neye göre | Örneğin yaz | 
+| Üzerindeki yazı | iyi geceler, doğum günü | 
+| Gösterdiği şey | kedi ağlıyor, kahve | 
+| İçindeki kişi | bir yüze ya da verdiğin isme dokun | 
+
+Uygulama Türkçe ve Türkçe aramayı anlar. Sohbette bir kelime yazıp seçerek Çıkartma bul da diyebilirsin: sonuçlar, kendi klavyenle, sohbetin üzerinde açılır.
+
+## Favori çıkartmalar nerede?
+
+Bir sohbette çıkartmaları aç ve yıldıza dokun. Eklemek için sohbetteki çıkartmaya dokunup favorilere ekle. Yanındaki saat son kullandıklarını gösterir.
+
+## Çıkartmalarım internete yükleniyor mu?
+
+Hayır. Okuma ve arama telefonda yapılır, hesap gerekmez. Uygulama ücretsiz ve açık kaynaklıdır; reklamlar isteğe bağlıdır, hayır diyebilirsin.
+
+## Sorular
+
+Q: WhatsApp'ta üzerindeki yazıya göre çıkartma aranır mı?
+A: WhatsApp'ın araması çıkartmadaki yazıyı okumaz. Sticker Search ile kelimeyi yazarsın, üzerinde o kelime olan bütün çıkartmalar çıkar.
+
+Q: Eskiden gönderilen bir çıkartmayı nasıl bulurum?
+A: Sohbet duruyorsa dosya da telefondadır. Sticker Search onu yazısından, gösterdiği şeyden ya da yüzden bulur.
+
+Q: iPhone'da var mı?
+A: Hayır, Sticker Search yalnızca Android 10 ve üstü için. iPhone'da WhatsApp'ın büyütecini ve favorilerini kullan.
+
+English · Español · Português · Bahasa Indonesia · العربية · हिन्दी · اردو · Français · Deutsch · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/ur/whatsapp-sticker-search/
+
+Title: WhatsApp میں اسٹیکر کیسے ڈھونڈیں: تصویر، چہرے یا الفاظ سے
+Summary: WhatsApp کی تلاش صرف ٹیگ دیکھتی ہے۔ دوستوں کا بھیجا کوئی بھی اسٹیکر اس کی تصویر، چہرے یا لکھے الفاظ سے کیسے ڈھونڈیں، اور پسندیدہ اسٹیکر کہاں ملتے ہیں۔
+
+# WhatsApp میں اسٹیکر کیسے ڈھونڈیں
+
+تحریر: Kris Garg, Sticker Search کے بنانے والے. اپ ڈیٹ: 1 جنوری 2027.
+
+مختصر جوابچیٹ میں اسٹیکر کھولیں اور تلاش کا نشان دبائیں: WhatsApp ہر پیک کے ٹیگ اور ایموجی میں ڈھونڈتا ہے، تصویر نہیں دیکھتا۔ دوستوں کے بھیجے اسٹیکر کے لیے Android کی مفت ایپ Sticker Search ہے، جو تصویر کی بات سے (روتی بلی یا ro rahi billi) یا چہرے سے ڈھونڈتی ہے۔
+
+## WhatsApp کی اپنی تلاش سے
+
+- چیٹ کھولیں اور پیغام کے خانے کے پاس اسٹیکر کا نشان دبائیں۔
+- تلاش کا نشان دبائیں۔
+- کوئی لفظ یا ایموجی لکھیں اور نتیجہ چنیں۔
+
+ڈاؤن لوڈ کیے پیک کے لیے یہ ٹھیک ہے۔ تصویروں سے بنے اسٹیکرز پر اکثر ٹیگ نہیں ہوتا، اس لیے وہ نہیں ملتے۔
+
+## کسی کا بھی بھیجا کوئی بھی اسٹیکر ڈھونڈیں
+
+آپ جو اسٹیکر بھیجتے یا پاتے ہیں، WhatsApp اسے فون میں رکھتا ہے۔ Sticker Search وہی فولڈر فون پر ہی پڑھتی ہے اور سب میں ڈھونڈنے دیتی ہے:
+| کس سے ڈھونڈیں | مثلاً لکھیں | 
+| جو نظر آتا ہے | روتی بلی، chai | 
+| کون ہے اس میں | چہرے پر ٹیپ کریں، یا وہ نام لکھیں جو آپ نے دیا | 
+| انگریزی حروف میں لکھے الفاظ | good night، kya baat | 
+
+ایپ اردو میں ہے اور اردو اور رومن اردو میں تلاش سمجھتی ہے۔ البتہ اسٹیکر پر لکھی اردو ابھی نہیں پڑھ سکتی، ایسے اسٹیکر تصویر کی بات سے ڈھونڈیں۔ چیٹ میں کوئی لفظ لکھ کر منتخب کریں اور اسٹیکر ڈھونڈیں دبائیں: نتیجے چیٹ کے اوپر ہی آ جاتے ہیں۔
+
+## پسندیدہ اسٹیکر کہاں ہیں؟
+
+چیٹ میں اسٹیکر کھولیں اور ستارہ دبائیں۔ نیا شامل کرنے کے لیے چیٹ میں اسٹیکر پر ٹیپ کر کے اسے پسندیدہ میں ڈالیں۔ ساتھ والی گھڑی میں حال ہی میں بھیجے اسٹیکر ملتے ہیں۔
+
+## کیا میرے اسٹیکر انٹرنیٹ پر جاتے ہیں؟
+
+نہیں۔ پڑھنا اور ڈھونڈنا فون پر ہی ہوتا ہے، بغیر اکاؤنٹ کے۔ ایپ مفت اور اوپن سورس ہے؛ اشتہار آپ کی مرضی سے ہیں، منع بھی کر سکتے ہیں۔
+
+## سوال جواب
+
+Q: پرانا بھیجا ہوا اسٹیکر کیسے ملے گا؟
+A: جب تک وہ چیٹ موجود ہے، فائل فون میں ہے۔ Sticker Search اسے تصویر کی بات یا چہرے سے ڈھونڈ دیتی ہے۔
+
+Q: کیا ایپ اسٹیکر پر لکھی اردو پڑھ سکتی ہے؟
+A: ابھی نہیں۔ وہ انگریزی اور ہندی حروف پڑھتی ہے۔ اردو والے اسٹیکر تصویر کی بات سے ڈھونڈیں یا ان پر اپنا ٹیگ لگا دیں۔
+
+Q: کیا یہ iPhone پر چلتی ہے؟
+A: نہیں، Sticker Search صرف Android 10 یا نئے فون کے لیے ہے۔ iPhone پر WhatsApp کی اپنی تلاش اور پسندیدہ استعمال کریں۔
+
+English · Español · Português · Bahasa Indonesia · العربية · हिन्दी · Türkçe · Français · Deutsch · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/fr/rechercher-sticker-whatsapp/
+
+Title: Retrouver un sticker WhatsApp : par texte, image ou visage
+Summary: La loupe de WhatsApp ne cherche que dans les étiquettes. Comment retrouver n’importe quel sticker reçu d’après son texte, ce qu’il montre ou la personne dessus.
+
+# Comment retrouver un sticker sur WhatsApp
+
+Par Kris Garg, créateur de Sticker Search. Mis à jour le 1 janvier 2027.
+
+La réponse courteDans une discussion, ouvrez les stickers et touchez la loupe : WhatsApp cherche dans les étiquettes et les emojis de chaque pack. Il ne lit pas le texte du sticker et ne voit pas l’image. Pour ceux que vos amis ont envoyés, l’app gratuite Sticker Search pour Android cherche par texte, par image (chat pleure) ou par visage.
+
+## Chercher avec la loupe de WhatsApp
+
+- Ouvrez une discussion et touchez l’icône des stickers à côté du message.
+- Touchez la loupe.
+- Tapez un mot ou un emoji et choisissez un résultat.
+
+Cela marche bien avec les packs téléchargés. Les stickers faits à partir de photos n’ont presque jamais d’étiquettes : ils n’apparaissent pas.
+
+## Retrouver n’importe quel sticker reçu
+
+WhatsApp garde sur le téléphone chaque sticker envoyé ou reçu. Sticker Search lit ce dossier sur l’appareil et permet de chercher dans tous :
+| Chercher par | Tapez par exemple | 
+| Le texte dessus | bonne nuit, joyeux anniversaire | 
+| Ce qu’il montre | chat pleure, café | 
+| Qui est dessus | touchez un visage, ou le nom que vous lui avez donné | 
+
+L’app est en français et comprend les recherches en français. Vous pouvez aussi taper un mot dans la discussion, le sélectionner et choisir Trouver un sticker : les résultats s’affichent par-dessus, avec votre clavier habituel.
+
+## Où sont les stickers favoris ?
+
+Ouvrez les stickers dans une discussion et touchez l’étoile. Pour en ajouter un, touchez-le dans la discussion et ajoutez-le aux favoris. L’horloge à côté montre les derniers utilisés.
+
+## Mes stickers sont-ils envoyés sur internet ?
+
+Non. La lecture et la recherche se font sur le téléphone, sans compte. L’app est gratuite et open source ; les publicités sont facultatives et vous pouvez dire non.
+
+## Questions
+
+Q: Peut-on chercher un sticker WhatsApp par son texte ?
+A: La recherche de WhatsApp ne lit pas le texte des stickers. Avec Sticker Search, app gratuite pour Android, tapez le mot : tous les stickers qui le portent apparaissent.
+
+Q: Comment retrouver un vieux sticker qu’on m’a envoyé ?
+A: Tant que la discussion existe, le fichier est encore sur le téléphone. Sticker Search le retrouve par son texte, ce qu’il montre ou le visage dessus.
+
+Q: Existe-t-il une version iPhone ?
+A: Non, Sticker Search est réservé à Android 10 ou plus récent. Sur iPhone, utilisez la loupe et les favoris de WhatsApp.
+
+English · Español · Português · Bahasa Indonesia · العربية · हिन्दी · Türkçe · اردو · Deutsch · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/de/whatsapp-sticker-suchen/
+
+Title: WhatsApp-Sticker suchen: nach Text, Bild oder Gesicht finden
+Summary: Die Lupe in WhatsApp sucht nur in Schlagwörtern. So findest du jeden Sticker, den du bekommen hast: nach dem Text darauf, dem Motiv oder der Person.
+
+# WhatsApp-Sticker suchen und wiederfinden
+
+Von Kris Garg, Macher von Sticker Search. Aktualisiert am 1 Januar 2027.
+
+Die kurze AntwortÖffne im Chat die Sticker und tippe auf die Lupe: WhatsApp sucht in den Schlagwörtern und Emojis der Pakete. Den Text auf einem Sticker liest es nicht, das Bild sieht es nicht. Sticker von Freunden findet die kostenlose Android-App Sticker Search nach Text, nach Motiv (Katze weinen) oder nach Gesicht.
+
+## Mit der Lupe in WhatsApp suchen
+
+- Öffne einen Chat und tippe neben dem Textfeld auf das Sticker-Symbol.
+- Tippe auf die Lupe.
+- Gib ein Wort oder Emoji ein und wähle ein Ergebnis.
+
+Das klappt gut bei heruntergeladenen Paketen. Sticker aus Fotos haben fast nie Schlagwörter und tauchen deshalb nicht auf.
+
+## Jeden Sticker finden, den du je bekommen hast
+
+WhatsApp speichert jeden gesendeten und empfangenen Sticker auf dem Handy. Sticker Search liest diesen Ordner direkt auf dem Gerät, und du kannst alle durchsuchen:
+| Suche nach | Tippe zum Beispiel | 
+| Text darauf | gute Nacht, Geburtstag | 
+| Motiv | Katze weinen, Kaffee | 
+| Person | tippe auf ein Gesicht oder den Namen, den du vergeben hast | 
+
+Die App ist auf Deutsch und versteht deutsche Suchwörter. Du kannst auch im Chat ein Wort tippen, es markieren und Sticker finden wählen: Die Ergebnisse erscheinen über dem Chat, mit deiner gewohnten Tastatur.
+
+## Wo sind die Sticker-Favoriten?
+
+Öffne im Chat die Sticker und tippe auf den Stern. Zum Hinzufügen tippe im Chat auf den Sticker und füge ihn den Favoriten hinzu. Die Uhr daneben zeigt die zuletzt benutzten.
+
+## Werden meine Sticker hochgeladen?
+
+Nein. Lesen und Suchen passieren auf dem Handy, ohne Konto. Die App ist kostenlos und quelloffen; Werbung ist freiwillig, du kannst Nein sagen.
+
+## Fragen
+
+Q: Kann man WhatsApp-Sticker nach Text durchsuchen?
+A: WhatsApps eigene Suche liest den Text auf Stickern nicht. In Sticker Search, kostenlos für Android, tippst du das Wort ein und siehst alle Sticker, auf denen es steht.
+
+Q: Wie finde ich einen alten Sticker wieder?
+A: Solange es den Chat gibt, liegt die Datei auf dem Handy. Sticker Search findet sie nach Text, Motiv oder Gesicht.
+
+Q: Gibt es die App für das iPhone?
+A: Nein, Sticker Search läuft nur auf Android 10 oder neuer. Auf dem iPhone helfen die Lupe und die Favoriten in WhatsApp.
+
+English · Español · Português · Bahasa Indonesia · العربية · हिन्दी · Türkçe · اردو · Français · Italiano
+
+---
+
+URL: https://stickersearch.krisgarg.in/it/cercare-sticker-whatsapp/
+
+Title: Come cercare uno sticker su WhatsApp: testo, immagine, volto
+Summary: La lente di WhatsApp cerca solo nelle etichette. Come trovare qualsiasi sticker ricevuto dal testo che c’è sopra, da quello che mostra o da chi si vede.
+
+# Come cercare e ritrovare uno sticker su WhatsApp
+
+Di Kris Garg, creatore di Sticker Search. Aggiornato il 1 gennaio 2027.
+
+La risposta breveIn una chat apri gli sticker e tocca la lente: WhatsApp cerca nelle etichette e nelle emoji dei pacchetti. Non legge il testo sullo sticker e non vede l’immagine. Per quelli mandati dagli amici, l’app gratuita Sticker Search per Android cerca per testo, per immagine (gatto piange) o per volto.
+
+## Cercare con la lente di WhatsApp
+
+- Apri una chat e tocca l’icona degli sticker accanto al messaggio.
+- Tocca la lente.
+- Scrivi una parola o un’emoji e scegli un risultato.
+
+Funziona bene con i pacchetti scaricati. Gli sticker fatti dalle foto non hanno quasi mai etichette, quindi non compaiono.
+
+## Trovare qualsiasi sticker che hai ricevuto
+
+WhatsApp conserva sul telefono ogni sticker inviato o ricevuto. Sticker Search legge quella cartella sul dispositivo e ti fa cercare in tutti:
+| Cerca per | Scrivi per esempio | 
+| Il testo sopra | buonanotte, buon compleanno | 
+| Quello che mostra | gatto piange, caffè | 
+| Chi si vede | tocca un volto, o il nome che gli hai dato | 
+
+L’app è in italiano e capisce le ricerche in italiano. Puoi anche scrivere una parola nella chat, selezionarla e scegliere Trova sticker: i risultati compaiono sopra la chat, con la tua solita tastiera.
+
+## Dove sono gli sticker preferiti?
+
+Apri gli sticker in una chat e tocca la stella. Per aggiungerne uno, toccalo nella chat e mettilo tra i preferiti. L’orologio accanto mostra gli ultimi usati.
+
+## I miei sticker finiscono su internet?
+
+No. Lettura e ricerca avvengono sul telefono, senza account. L’app è gratuita e open source; la pubblicità è facoltativa e puoi dire di no.
+
+## Domande
+
+Q: Si può cercare uno sticker su WhatsApp dal testo?
+A: La ricerca di WhatsApp non legge il testo sugli sticker. Con Sticker Search, app gratuita per Android, scrivi la parola e compaiono tutti gli sticker che la riportano.
+
+Q: Come ritrovo un vecchio sticker che mi hanno mandato?
+A: Finché la chat esiste, il file è ancora sul telefono. Sticker Search lo trova dal testo, da quello che mostra o dal volto.
+
+Q: C’è una versione per iPhone?
+A: No, Sticker Search è solo per Android 10 o successivo. Su iPhone usa la lente e i preferiti di WhatsApp.
+
+English · Español · Português · Bahasa Indonesia · العربية · हिन्दी · Türkçe · اردو · Français · Deutsch
+
+---
+
 URL: https://stickersearch.krisgarg.in/sound-stickers/download/
 
-Title: Download WhatsApp Sound Stickers: 22 Free, With Audio
-Summary: Hear and download 22 free sound stickers for WhatsApp: air horn, sad trombone, birthday song, good morning, Happy New Year 2027. Picture and MP3, no watermark.
+Title: Download WhatsApp Sound Stickers: 42 Free, With Audio
+Summary: Hear and download 42 free sound stickers for WhatsApp: air horn, sad trombone, birthday song, good morning, Happy New Year 2027. Picture and MP3, no watermark.
 
 # Sound stickers for WhatsApp to download
 
-Tap a sticker to hear itThen save its picture and its sound, and join them in WhatsApp's own sticker maker: Create sticker, pick the picture, tap the sound button, choose File. All 22 are free, made for this site and without a watermark.
+Tap a sticker to hear itThen save its picture and its sound, and join them in WhatsApp's own sticker maker: Create sticker, pick the picture, tap the sound button, choose File. All 42 are free, made for this site and without a watermark.
+
+## Funny animals with sound
+
+For the group chat, for Mondays and for the friend who won't stop typing.
+- 
+
+Wait, what?!
+
+SendPicture
+- Sound
+- 
+
+Who are you?
+
+SendPicture
+- Sound
+- 
+
+I'm watching you
+
+SendPicture
+- Sound
+- 
+
+Nooooo!
+
+SendPicture
+- Sound
+- 
+
+Say that again
+
+SendPicture
+- Sound
+- 
+
+Okay, bye.
+
+SendPicture
+- Sound
+- 
+
+Brain not found
+
+SendPicture
+- Sound
+- 
+
+And? so what?
+
+SendPicture
+- Sound
+- 
+
+Monday?!
+
+SendPicture
+- Sound
+- 
+
+Hard at work
+
+SendPicture
+- Sound
+- 
+
+5 more minutes
+
+SendPicture
+- Sound
+- 
+
+Wake up!
+
+SendPicture
+- Sound
+- 
+
+Go to sleep
+
+SendPicture
+- Sound
+- 
+
+So much talking
+
+SendPicture
+- Sound
+- 
+
+Diet tomorrow
+
+SendPicture
+- Sound
+- 
+
+We were friends!
+
+SendPicture
+- Sound
+- 
+
+Party when?
+
+SendPicture
+- Sound
+- 
+
+So cold
+
+SendPicture
+- Sound
+- 
+
+Love you
+
+SendPicture
+- Sound
+- 
+
+Think twice
+
+SendPicture
+- Sound
 
 ## Everyday sound stickers
 
@@ -4933,7 +7130,7 @@ Bye 2026Picture
 2027 loadingPicture
 - Sound
 
-यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · Esta página en español · Esta página em português · هذه الصفحة بالعربية
+हिन्दी · Bahasa Indonesia · Español · Português · العربية · Türkçe · اردو · Français · Deutsch · Italiano
 
 ## How to add a sound sticker to WhatsApp
 
@@ -4944,9 +7141,9 @@ Bye 2026Picture
 
 On iPhone, touch and hold the picture to save it to Photos; the sound goes to Files. If there is no sound button yet, update WhatsApp: see what to do when the button is missing.
 
-## Get all 22 without saving files
+## Get all 42 without saving files
 
-The free Sticker Search app for Android has every one of these inside. Open its Sounds tab and tap Add to WhatsApp: the whole pack lands in WhatsApp's own sticker tray, each sticker with its sound. It needs WhatsApp from December 2026 or newer.
+The free Sticker Search app for Android has 207 ready-made sound stickers in 16 languages, and adds a whole pack to WhatsApp's own sticker tray with one tap, each with its sound. Open Sounds and tap Add to WhatsApp. It needs WhatsApp from December 2026 or newer.
 
 ## Make your own
 
@@ -4970,12 +7167,226 @@ A: Yes. Save the picture, and in WhatsApp's sticker maker choose Record or pick 
 
 URL: https://stickersearch.krisgarg.in/hi/sound-sticker-download/
 
-Title: WhatsApp साउंड स्टिकर डाउनलोड: आवाज़ वाले 22 मुफ़्त स्टिकर
-Summary: WhatsApp के लिए आवाज़ वाले 22 स्टिकर सुनिए और मुफ़्त डाउनलोड कीजिए: क्या बात है, जन्मदिन, शुभ रात्रि, नया साल मुबारक 2027। तस्वीर और MP3, कोई वॉटरमार्क नहीं।
+Title: WhatsApp साउंड स्टिकर डाउनलोड: आवाज़ वाले 57 मुफ़्त स्टिकर
+Summary: WhatsApp के लिए आवाज़ वाले 57 स्टिकर सुनिए और मुफ़्त डाउनलोड कीजिए: क्या बात है, जन्मदिन, शुभ रात्रि, नया साल मुबारक 2027। तस्वीर और MP3, कोई वॉटरमार्क नहीं।
 
 # WhatsApp के लिए साउंड स्टिकर डाउनलोड
 
-सुनने के लिए स्टिकर पर टैप करेंफिर उसकी तस्वीर और आवाज़ सेव करें और WhatsApp के अपने स्टिकर मेकर में दोनों को जोड़ें: Create sticker, तस्वीर चुनें, साउंड बटन दबाएँ, ऑडियो फ़ाइल चुनें। सभी 22 मुफ़्त हैं और उन पर कोई वॉटरमार्क नहीं है।
+सुनने के लिए स्टिकर पर टैप करेंफिर उसकी तस्वीर और आवाज़ सेव करें और WhatsApp के अपने स्टिकर मेकर में दोनों को जोड़ें: Create sticker, तस्वीर चुनें, साउंड बटन दबाएँ, ऑडियो फ़ाइल चुनें। सभी 57 मुफ़्त हैं और उन पर कोई वॉटरमार्क नहीं है।
+
+## देसी मीम, आवाज़ के साथ
+
+Aayein, kaun hai tu, phir se bol: रोज़ के जवाब, असली आवाज़ के साथ।
+- 
+
+Aayein?!
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Dekh lunga tujhe
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Bas, main chala
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Kaun hai tu?
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Phir se bol
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Dimaag ka dahi
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Toh main kya karu?
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Gadha hai kya?
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Gussa mat dila
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Nahiiii!
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Uth jaa bhai!
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+So jaa bhai
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Sir, network issue hai
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Kaam chal raha hai
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Work from home
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Ek aur meeting?
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Monday?!
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Kal se padhunga
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+5 minute aur
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Raat bhar jaaga hoon
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Gayi bhains paani mein
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Yeh seat meri hai
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Party kab dega?
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Bhai bhai
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Akele akele?
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Hum toh dost the!
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Chalo gang
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Kitna bolta hai
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Bakwaas band kar
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Thand lag rahi hai
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Jaan hai tu
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Diet kal se
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Namaste uncle ji
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Soch le
+
+भेजेंतस्वीर
+- आवाज़
+- 
+
+Aaj nahi yaar
+
+भेजेंतस्वीर
+- आवाज़
 
 ## रोज़ के साउंड स्टिकर
 
@@ -5073,7 +7484,7 @@ Summary: WhatsApp के लिए आवाज़ वाले 22 स्टि�
 2027 लोडिंगतस्वीर
 - आवाज़
 
-This page in English · Halaman ini dalam bahasa Indonesia · Esta página en español · Esta página em português · هذه الصفحة بالعربية
+English · Bahasa Indonesia · Español · Português · العربية · Türkçe · اردو · Français · Deutsch · Italiano
 
 ## साउंड स्टिकर WhatsApp में कैसे जोड़ें
 
@@ -5084,9 +7495,9 @@ This page in English · Halaman ini dalam bahasa Indonesia · Esta página en es
 
 iPhone पर तस्वीर को दबाकर रखें और Photos में सेव करें; आवाज़ Files में जाती है। साउंड बटन न दिखे तो WhatsApp अपडेट करें: बटन न मिलने पर क्या करें।
 
-## बिना फ़ाइल सेव किए सभी 22 पाएँ
+## बिना फ़ाइल सेव किए सभी 57 पाएँ
 
-Android के मुफ़्त Sticker Search ऐप में ये सभी पहले से हैं। Sounds टैब खोलें और Add to WhatsApp पर टैप करें: पूरा पैक आवाज़ के साथ WhatsApp की स्टिकर ट्रे में आ जाता है। इसके लिए दिसंबर 2026 या उसके बाद का WhatsApp चाहिए।
+Android का मुफ़्त Sticker Search ऐप, जो हिन्दी और Hinglish में भी है, 207 साउंड स्टिकर के साथ आता है और पूरा पैक एक टैप में WhatsApp में जोड़ देता है, हर स्टिकर अपनी आवाज़ के साथ। आवाज़ें खोलिए और WhatsApp में जोड़ें दबाइए। दिसंबर 2026 या नया WhatsApp चाहिए।
 
 ## अपना बनाइए
 
@@ -5107,12 +7518,136 @@ A: साउंड स्टिकर तब तक म्यूट रहता
 
 URL: https://stickersearch.krisgarg.in/id/download-stiker-suara-wa/
 
-Title: Download Stiker WA Suara Gratis: 22 Stiker Bersuara
-Summary: Dengarkan dan download 22 stiker WhatsApp bersuara, gratis: klakson, trombon sedih, lagu ulang tahun, kicau pagi, terompet Tahun Baru 2027. Gambar dan MP3.
+Title: Download Stiker WA Suara Gratis: 42 Stiker Bersuara
+Summary: Dengarkan dan download 42 stiker WhatsApp bersuara, gratis: klakson, trombon sedih, lagu ulang tahun, kicau pagi, terompet Tahun Baru 2027. Gambar dan MP3.
 
 # Download stiker WA suara
 
-Ketuk stiker untuk mendengarnyaLalu simpan gambar dan suaranya, dan satukan di pembuat stiker WhatsApp: Buat stiker, pilih gambarnya, ketuk tombol suara, pilih file audio. Semua 22 stiker gratis dan tanpa watermark.
+Ketuk stiker untuk mendengarnyaLalu simpan gambar dan suaranya, dan satukan di pembuat stiker WhatsApp: Buat stiker, pilih gambarnya, ketuk tombol suara, pilih file audio. Semua 42 stiker gratis dan tanpa watermark.
+
+## Hewan lucu bersuara
+
+Buat grup, buat hari Senin, dan buat teman yang mengetik terus.
+- 
+
+Hah?!
+
+KirimGambar
+- Suara
+- 
+
+Kamu siapa?
+
+KirimGambar
+- Suara
+- 
+
+Awas kamu ya
+
+KirimGambar
+- Suara
+- 
+
+Tidaaak!
+
+KirimGambar
+- Suara
+- 
+
+Coba ulangi
+
+KirimGambar
+- Suara
+- 
+
+Aku pergi dulu
+
+KirimGambar
+- Suara
+- 
+
+Pusing aku
+
+KirimGambar
+- Suara
+- 
+
+Terus aku harus gimana?
+
+KirimGambar
+- Suara
+- 
+
+Senin?!
+
+KirimGambar
+- Suara
+- 
+
+Lagi kerja nih
+
+KirimGambar
+- Suara
+- 
+
+5 menit lagi...
+
+KirimGambar
+- Suara
+- 
+
+Bangun!
+
+KirimGambar
+- Suara
+- 
+
+Tidur sana
+
+KirimGambar
+- Suara
+- 
+
+Berisik banget
+
+KirimGambar
+- Suara
+- 
+
+Diet mulai besok
+
+KirimGambar
+- Suara
+- 
+
+Kita kan teman!
+
+KirimGambar
+- Suara
+- 
+
+Kapan traktir?
+
+KirimGambar
+- Suara
+- 
+
+Dingin banget
+
+KirimGambar
+- Suara
+- 
+
+Sayang kamu
+
+KirimGambar
+- Suara
+- 
+
+Pikir dulu...
+
+KirimGambar
+- Suara
 
 ## Stiker suara sehari-hari
 
@@ -5210,7 +7745,7 @@ Dadah 2026Gambar
 2027 loadingGambar
 - Suara
 
-This page in English · यह पेज हिन्दी में · Esta página en español · Esta página em português · هذه الصفحة بالعربية
+English · हिन्दी · Español · Português · العربية · Türkçe · اردو · Français · Deutsch · Italiano
 
 ## Cara memasukkan stiker suara ke WhatsApp
 
@@ -5223,7 +7758,7 @@ Di iPhone, tekan lama gambarnya untuk menyimpannya ke Foto; suaranya masuk ke Fi
 
 ## Ambil semuanya tanpa menyimpan file
 
-Aplikasi gratis Sticker Search untuk Android sudah berisi semua stiker ini. Buka tab Sounds dan ketuk Add to WhatsApp: seluruh paket masuk ke daftar stiker WhatsApp, lengkap dengan suaranya. Butuh WhatsApp versi Desember 2026 atau lebih baru.
+Aplikasi gratis Sticker Search untuk Android, berbahasa Indonesia, membawa 207 stiker suara dalam 16 bahasa dan memasukkan satu paket penuh ke WhatsApp dengan sekali ketuk, lengkap dengan suaranya. Buka Suara lalu ketuk Tambahkan ke WhatsApp. Perlu WhatsApp Desember 2026 atau lebih baru.
 
 ## Buat sendiri
 
@@ -5244,12 +7779,136 @@ A: Stiker suara bisu sampai diketuk. Kalau tetap tidak berbunyi, naikkan volume 
 
 URL: https://stickersearch.krisgarg.in/es/descargar-stickers-con-audio/
 
-Title: Descargar stickers con audio para WhatsApp: 22 gratis
-Summary: Escucha y descarga gratis 22 stickers con sonido para WhatsApp: bocina, trombón triste, cumpleaños, buenas noches y Año Nuevo 2027. Imagen y MP3, sin marca de agua.
+Title: Descargar stickers con audio para WhatsApp: 42 gratis
+Summary: Escucha y descarga gratis 42 stickers con sonido para WhatsApp: bocina, trombón triste, cumpleaños, buenas noches y Año Nuevo 2027. Imagen y MP3, sin marca de agua.
 
 # Descargar stickers con audio para WhatsApp
 
-Toca un sticker para oírloDespués guarda su imagen y su sonido, y júntalos en el creador de WhatsApp: Crear sticker, elige la imagen, toca el botón de sonido y elige el archivo. Los 22 son gratis y no llevan marca de agua.
+Toca un sticker para oírloDespués guarda su imagen y su sonido, y júntalos en el creador de WhatsApp: Crear sticker, elige la imagen, toca el botón de sonido y elige el archivo. Los 42 son gratis y no llevan marca de agua.
+
+## Animales graciosos con sonido
+
+Para el grupo, para los lunes y para quien no deja de escribir.
+- 
+
+¿¿quéee??
+
+EnviarImagen
+- Sonido
+- 
+
+¿Y tú quién eres?
+
+EnviarImagen
+- Sonido
+- 
+
+Ya verás...
+
+EnviarImagen
+- Sonido
+- 
+
+¡Nooooo!
+
+EnviarImagen
+- Sonido
+- 
+
+Repite eso
+
+EnviarImagen
+- Sonido
+- 
+
+Bueno, yo me voy
+
+EnviarImagen
+- Sonido
+- 
+
+No entiendo nada
+
+EnviarImagen
+- Sonido
+- 
+
+¿Y a mí qué?
+
+EnviarImagen
+- Sonido
+- 
+
+¿¿lunes??
+
+EnviarImagen
+- Sonido
+- 
+
+Trabajando duro
+
+EnviarImagen
+- Sonido
+- 
+
+5 minutitos más
+
+EnviarImagen
+- Sonido
+- 
+
+¡Despierta!
+
+EnviarImagen
+- Sonido
+- 
+
+Ya duérmete
+
+EnviarImagen
+- Sonido
+- 
+
+Cuánto hablas
+
+EnviarImagen
+- Sonido
+- 
+
+La dieta, mañana
+
+EnviarImagen
+- Sonido
+- 
+
+¡Éramos amigos!
+
+EnviarImagen
+- Sonido
+- 
+
+¿Y la fiesta?
+
+EnviarImagen
+- Sonido
+- 
+
+Qué frío
+
+EnviarImagen
+- Sonido
+- 
+
+Te quiero
+
+EnviarImagen
+- Sonido
+- 
+
+Piénsalo...
+
+EnviarImagen
+- Sonido
 
 ## Stickers con sonido para cada día
 
@@ -5347,7 +8006,7 @@ Adiós 2026Imagen
 2027 cargandoImagen
 - Sonido
 
-This page in English · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · Esta página em português · هذه الصفحة بالعربية
+English · हिन्दी · Bahasa Indonesia · Português · العربية · Türkçe · اردو · Français · Deutsch · Italiano
 
 ## Cómo añadir un sticker con audio a WhatsApp
 
@@ -5360,7 +8019,7 @@ En iPhone, mantén pulsada la imagen para guardarla en Fotos; el sonido va a Arc
 
 ## Consíguelos todos sin guardar archivos
 
-La app gratuita Sticker Search para Android los trae todos. Abre la pestaña Sounds y toca Add to WhatsApp: el paquete entero queda en tu bandeja de stickers de WhatsApp, cada uno con su sonido. Necesita un WhatsApp de diciembre de 2026 o posterior.
+La app gratuita Sticker Search para Android, en español, trae 207 stickers con sonido en 16 idiomas y añade un paquete entero a WhatsApp con un toque, cada uno con su audio. Abre Sonidos y toca Añadir a WhatsApp. Necesita un WhatsApp de diciembre de 2026 o posterior.
 
 ## Haz los tuyos
 
@@ -5381,12 +8040,136 @@ A: Los stickers con audio están en silencio hasta que alguien los toca. Si al t
 
 URL: https://stickersearch.krisgarg.in/pt/baixar-figurinhas-com-som/
 
-Title: Baixar figurinhas com som para WhatsApp: 22 grátis
-Summary: Ouça e baixe grátis 22 figurinhas com áudio para WhatsApp: corneta, trombone triste, parabéns, boa noite e Ano Novo 2027. Imagem e MP3, sem marca d'água.
+Title: Baixar figurinhas com som para WhatsApp: 42 grátis
+Summary: Ouça e baixe grátis 42 figurinhas com áudio para WhatsApp: corneta, trombone triste, parabéns, boa noite e Ano Novo 2027. Imagem e MP3, sem marca d'água.
 
 # Baixar figurinhas com som para WhatsApp
 
-Toque numa figurinha para ouvirDepois salve a imagem e o som e junte os dois no criador do WhatsApp: Criar figurinha, escolha a imagem, toque no botão de som e escolha o arquivo. Todas as 22 são grátis e sem marca d'água.
+Toque numa figurinha para ouvirDepois salve a imagem e o som e junte os dois no criador do WhatsApp: Criar figurinha, escolha a imagem, toque no botão de som e escolha o arquivo. Todas as 42 são grátis e sem marca d'água.
+
+## Bichos engraçados com som
+
+Para o grupo, para as segundas e para quem não para de digitar.
+- 
+
+Oi?!
+
+EnviarImagem
+- Som
+- 
+
+Quem é você?
+
+EnviarImagem
+- Som
+- 
+
+Tô de olho em você
+
+EnviarImagem
+- Som
+- 
+
+Nãããão!
+
+EnviarImagem
+- Som
+- 
+
+Repete aí
+
+EnviarImagem
+- Som
+- 
+
+Fui!
+
+EnviarImagem
+- Som
+- 
+
+Não entendi nada
+
+EnviarImagem
+- Som
+- 
+
+E eu com isso?
+
+EnviarImagem
+- Som
+- 
+
+Segunda?!
+
+EnviarImagem
+- Som
+- 
+
+Trabalhando muito
+
+EnviarImagem
+- Som
+- 
+
+Só mais 5 minutinhos
+
+EnviarImagem
+- Som
+- 
+
+Acorda!
+
+EnviarImagem
+- Som
+- 
+
+Vai dormir
+
+EnviarImagem
+- Som
+- 
+
+Fala demais, hein
+
+EnviarImagem
+- Som
+- 
+
+Dieta só segunda
+
+EnviarImagem
+- Som
+- 
+
+A gente era amigo!
+
+EnviarImagem
+- Som
+- 
+
+Cadê a festa?
+
+EnviarImagem
+- Som
+- 
+
+Que frio
+
+EnviarImagem
+- Som
+- 
+
+Te amo
+
+EnviarImagem
+- Som
+- 
+
+Pensa bem...
+
+EnviarImagem
+- Som
 
 ## Figurinhas com som para o dia a dia
 
@@ -5484,7 +8267,7 @@ Tchau 2026Imagem
 2027 carregandoImagem
 - Som
 
-This page in English · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · Esta página en español · هذه الصفحة بالعربية
+English · हिन्दी · Bahasa Indonesia · Español · العربية · Türkçe · اردو · Français · Deutsch · Italiano
 
 ## Como colocar uma figurinha com som no WhatsApp
 
@@ -5497,7 +8280,7 @@ No iPhone, toque e segure a imagem para salvar em Fotos; o som vai para Arquivos
 
 ## Pegue todas sem salvar arquivos
 
-O app gratuito Sticker Search para Android já vem com todas. Abra a aba Sounds e toque em Add to WhatsApp: o pacote inteiro vai para a sua bandeja de figurinhas do WhatsApp, cada uma com o som. Precisa do WhatsApp de dezembro de 2026 ou mais novo.
+O app gratuito Sticker Search para Android, em português, traz 207 figurinhas com som em 16 idiomas e coloca um pacote inteiro no WhatsApp com um toque, cada uma com o seu áudio. Abra Sons e toque em Adicionar ao WhatsApp. Precisa de um WhatsApp de dezembro de 2026 ou mais novo.
 
 ## Faça as suas
 
@@ -5518,12 +8301,136 @@ A: Figurinhas com som ficam mudas até alguém tocar nelas. Se mesmo assim não 
 
 URL: https://stickersearch.krisgarg.in/ar/tahmil-mulsaqat-sawtiya/
 
-Title: تحميل ملصقات صوتية للواتساب: 22 ملصقًا مجانيًا بالصوت
-Summary: استمع إلى 22 ملصق واتساب بالصوت وحمّلها مجانًا: بوق، ترومبون حزين، عيد ميلاد، صباح الخير، تصبح على خير ورأس السنة 2027. صورة وملف MP3 دون علامة مائية.
+Title: تحميل ملصقات صوتية للواتساب: 42 ملصقًا مجانيًا بالصوت
+Summary: استمع إلى 42 ملصق واتساب بالصوت وحمّلها مجانًا: بوق، ترومبون حزين، عيد ميلاد، صباح الخير، تصبح على خير ورأس السنة 2027. صورة وملف MP3 دون علامة مائية.
 
 # تحميل ملصقات صوتية للواتساب
 
-اضغط على ملصق لتسمعهثم احفظ صورته وصوته واجمعهما في صانع الملصقات داخل واتساب: إنشاء ملصق، اختر الصورة، اضغط زر الصوت، ثم اختر الملف الصوتي. الملصقات الـ 22 كلها مجانية ودون علامة مائية.
+اضغط على ملصق لتسمعهثم احفظ صورته وصوته واجمعهما في صانع الملصقات داخل واتساب: إنشاء ملصق، اختر الصورة، اضغط زر الصوت، ثم اختر الملف الصوتي. الملصقات الـ 42 كلها مجانية ودون علامة مائية.
+
+## حيوانات مضحكة بأصواتها
+
+للمجموعة، وليوم الدوام، ولمن لا يتوقف عن الكتابة.
+- 
+
+نعم؟!
+
+إرسالالصورة
+- الصوت
+- 
+
+مين أنت؟
+
+إرسالالصورة
+- الصوت
+- 
+
+حسابك عندي
+
+إرسالالصورة
+- الصوت
+- 
+
+لاااااا!
+
+إرسالالصورة
+- الصوت
+- 
+
+عيد كلامك
+
+إرسالالصورة
+- الصوت
+- 
+
+أنا ماشي
+
+إرسالالصورة
+- الصوت
+- 
+
+ما فهمت شي
+
+إرسالالصورة
+- الصوت
+- 
+
+وأنا مالي؟
+
+إرسالالصورة
+- الصوت
+- 
+
+دوام؟!
+
+إرسالالصورة
+- الصوت
+- 
+
+مشغول جدًا
+
+إرسالالصورة
+- الصوت
+- 
+
+خمس دقايق بس
+
+إرسالالصورة
+- الصوت
+- 
+
+اصحى!
+
+إرسالالصورة
+- الصوت
+- 
+
+روح نام
+
+إرسالالصورة
+- الصوت
+- 
+
+كلامك كثير
+
+إرسالالصورة
+- الصوت
+- 
+
+الرجيم من بكرا
+
+إرسالالصورة
+- الصوت
+- 
+
+كنا أصحاب!
+
+إرسالالصورة
+- الصوت
+- 
+
+وين العزومة؟
+
+إرسالالصورة
+- الصوت
+- 
+
+بردان
+
+إرسالالصورة
+- الصوت
+- 
+
+بحبك
+
+إرسالالصورة
+- الصوت
+- 
+
+فكّر فيها...
+
+إرسالالصورة
+- الصوت
 
 ## ملصقات صوتية لكل يوم
 
@@ -5621,7 +8528,7 @@ Summary: استمع إلى 22 ملصق واتساب بالصوت وحمّلها 
 2027 قيد التحميلالصورة
 - الصوت
 
-This page in English · यह पेज हिन्दी में · Halaman ini dalam bahasa Indonesia · Esta página en español · Esta página em português
+English · हिन्दी · Bahasa Indonesia · Español · Português · Türkçe · اردو · Français · Deutsch · Italiano
 
 ## كيف تضيف ملصقًا صوتيًا إلى واتساب
 
@@ -5634,7 +8541,7 @@ This page in English · यह पेज हिन्दी में · Halaman
 
 ## احصل عليها كلها دون حفظ ملفات
 
-تطبيق Sticker Search المجاني لأندرويد يضمها كلها. افتح تبويب Sounds واضغط Add to WhatsApp: تصل الحزمة كاملة إلى ملصقات واتساب، وكل ملصق مع صوته. يتطلب إصدار واتساب من ديسمبر 2026 أو أحدث.
+تطبيق Sticker Search المجاني لأندرويد، وهو بالعربية، فيه 207 ملصقات صوتية بـ16 لغة، ويضيف حزمة كاملة إلى واتساب بضغطة واحدة، كل ملصق مع صوته. افتح الأصوات واضغط إضافة إلى واتساب. يحتاج إلى واتساب من ديسمبر 2026 أو أحدث.
 
 ## اصنع ملصقك
 
@@ -5650,6 +8557,791 @@ A: نعم. صُنعت الصور والأصوات لهذا المشروع، دو
 
 Q: لماذا لا يصدر الملصق صوتًا؟
 A: يبقى الملصق الصوتي صامتًا حتى يُضغط عليه. وإن لم تسمع شيئًا بعد الضغط، فارفع صوت الوسائط وحدّث واتساب على الهاتفين.
+
+---
+
+URL: https://stickersearch.krisgarg.in/tr/sesli-cikartma-indir/
+
+Title: WhatsApp Sesli Çıkartma İndir: 22 Ücretsiz Çıkartma
+Summary: 22 ücretsiz WhatsApp sesli çıkartması: "Pazartesi mi?!" diye bağıran kedi, üzgün trombon, doğum günü şarkısı. Dokunup dinle, resmi ve MP3'ü indir. Filigran yok.
+
+# WhatsApp için sesli çıkartmalar
+
+Dinlemek için bir çıkartmaya dokunSonra resmini ve sesini kaydet, WhatsApp'ın kendi çıkartma oluşturucusunda birleştir. Adımlar aşağıda. 22'si de ücretsiz ve filigransız.
+
+## Sesli komik hayvanlar
+
+Aile grubu için, pazartesiler için ve çok konuşan arkadaş için.
+- 
+
+Ne?!
+
+GönderResim
+- Ses
+- 
+
+Hayııır!
+
+GönderResim
+- Ses
+- 
+
+Ben kaçtım
+
+GönderResim
+- Ses
+- 
+
+Sen kimsin?
+
+GönderResim
+- Ses
+- 
+
+Bir daha söyle
+
+GönderResim
+- Ses
+- 
+
+Bana ne?
+
+GönderResim
+- Ses
+- 
+
+Pazartesi mi?!
+
+GönderResim
+- Ses
+- 
+
+5 dakika daha
+
+GönderResim
+- Ses
+- 
+
+Canımsın
+
+GönderResim
+- Ses
+- 
+
+Uyan!
+
+GönderResim
+- Ses
+
+## Her gün için sesler
+
+Tepkiler, günaydın, iyi geceler ve doğum günü şarkısı.
+- 
+
+Ba dum tssResim
+- Ses
+- 
+
+Üzgün trombonResim
+- Ses
+- 
+
+Yanlış cevapResim
+- Ses
+- 
+
+Dan dan daanResim
+- Ses
+- 
+
+Havalı kornaResim
+- Ses
+- 
+
+AlkışResim
+- Ses
+- 
+
+DingResim
+- Ses
+- 
+
+IşıltıResim
+- Ses
+- 
+
+Doğum günü şarkısıResim
+- Ses
+- 
+
+Çay höpürtüsüResim
+- Ses
+- 
+
+Sabah kuşlarıResim
+- Ses
+- 
+
+NinniResim
+- Ses
+
+English · हिन्दी · Bahasa Indonesia · Español · Português · العربية · اردو · Français · Deutsch · Italiano
+
+## WhatsApp'a sesli çıkartma nasıl eklenir?
+
+- Çıkartmanın altında Resim ile resmi, Ses ile MP3'ü kaydet.
+- WhatsApp'ta bir sohbet aç, çıkartma panelinden yeni çıkartma oluşturmayı seç ve kaydettiğin resmi ekle.
+- Düzenleyicinin üstündeki ses düğmesine dokun ve MP3 dosyasını seç.
+- Sesi onayla ve gönder. Çıkartma, sesiyle birlikte çıkartmalarında kalır.
+
+Ses düğmesini görmüyorsan WhatsApp'ı güncelle: özellik Aralık 2026'da herkese açıldı. Ayrıntılar İngilizce rehberde.
+
+## Dosya kaydetmeden, tek dokunuşla
+
+Android için ücretsiz Sticker Search uygulamasında Türkçe komik hayvanlar ve bu sesler hazır. Sesler sekmesini aç, WhatsApp’a ekle'ye dokun: paket, sesleriyle birlikte WhatsApp'ta. Uygulama Türkçe; WhatsApp'ın Aralık 2026 veya sonrası sürümü gerekir.
+
+## Kendi sesinle yap
+
+Arkadaşının kahkahası her indirmeden komiktir. Uygulamada fotoğrafını seç, sesini kaydet ya da yazdığını telefonuna okut; sesleri önce dinleyip sonra seçebilirsin.
+
+## Sorular
+
+Q: Sesli çıkartmalar bir siteden doğrudan WhatsApp'a eklenir mi?
+A: Hayır. WhatsApp bir çıkartmanın sesini yalnızca kendi oluşturucusundan ya da telefondaki bir uygulamanın paketinden alır. Site sana resmi ve sesi verir, sen birleştirirsin.
+
+Q: Ücretsiz mi?
+A: Evet, göndermek, kaydetmek ve paylaşmak için. Filigran ve üyelik yok.
+
+Q: Çıkartmam neden ses çıkarmıyor?
+A: Sesli çıkartmalar dokunulana kadar sessizdir. Dokununca da ses yoksa medya sesini aç ve iki telefonda da WhatsApp'ı güncelle.
+
+---
+
+URL: https://stickersearch.krisgarg.in/ur/sound-stickers/
+
+Title: آواز والے WhatsApp اسٹیکرز ڈاؤن لوڈ کریں: 22 مفت
+Summary: WhatsApp کے لیے آواز والے 22 مفت اسٹیکرز: پیر پر چیختی بلی، اداس ٹرومبون، سالگرہ کا گانا۔ ٹیپ کر کے سنیں، تصویر اور MP3 ڈاؤن لوڈ کریں، بغیر واٹر مارک۔
+
+# WhatsApp کے لیے آواز والے اسٹیکرز
+
+سننے کے لیے اسٹیکر پر ٹیپ کریںپھر اس کی تصویر اور آواز محفوظ کریں اور WhatsApp کے اپنے اسٹیکر میکر میں جوڑ دیں۔ طریقہ نیچے ہے۔ سب 22 مفت ہیں اور کسی پر واٹر مارک نہیں۔
+
+## آواز والے مزے دار جانور
+
+فیملی گروپ کے لیے، پیر کے دن کے لیے، اور بہت بولنے والے دوست کے لیے۔
+- 
+
+کیا؟!
+
+بھیجیںتصویر
+- آواز
+- 
+
+نہیییں!
+
+بھیجیںتصویر
+- آواز
+- 
+
+میں چلا
+
+بھیجیںتصویر
+- آواز
+- 
+
+تم کون ہو؟
+
+بھیجیںتصویر
+- آواز
+- 
+
+پھر سے بولو
+
+بھیجیںتصویر
+- آواز
+- 
+
+تو میں کیا کروں؟
+
+بھیجیںتصویر
+- آواز
+- 
+
+پیر کا دن؟!
+
+بھیجیںتصویر
+- آواز
+- 
+
+پانچ منٹ اور
+
+بھیجیںتصویر
+- آواز
+- 
+
+جان ہو تم
+
+بھیجیںتصویر
+- آواز
+- 
+
+اٹھ جاؤ!
+
+بھیجیںتصویر
+- آواز
+
+## روز کی آوازیں
+
+ردعمل، صبح بخیر، شب بخیر اور سالگرہ کا گانا۔
+- 
+
+با ڈم ٹستصویر
+- آواز
+- 
+
+اداس ٹرومبونتصویر
+- آواز
+- 
+
+غلط جوابتصویر
+- آواز
+- 
+
+ڈن ڈن ڈنتصویر
+- آواز
+- 
+
+ایئر ہارنتصویر
+- آواز
+- 
+
+تالیاںتصویر
+- آواز
+- 
+
+ڈنگتصویر
+- آواز
+- 
+
+چمکتصویر
+- آواز
+- 
+
+سالگرہ کا گاناتصویر
+- آواز
+- 
+
+چائے کی چسکیتصویر
+- آواز
+- 
+
+صبح کی چڑیاںتصویر
+- آواز
+- 
+
+لوریتصویر
+- آواز
+
+English · हिन्दी · Bahasa Indonesia · Español · Português · العربية · Türkçe · Français · Deutsch · Italiano
+
+## WhatsApp میں آواز والا اسٹیکر کیسے لگائیں
+
+- اسٹیکر کے نیچے تصویر سے تصویر اور آواز سے MP3 محفوظ کریں۔
+- WhatsApp میں کوئی چیٹ کھولیں، اسٹیکر ٹرے سے نیا اسٹیکر بنانا چنیں اور محفوظ کی ہوئی تصویر لگائیں۔
+- ایڈیٹر کے اوپر آواز کا بٹن دبائیں اور MP3 فائل چنیں۔
+- آواز کی تصدیق کریں اور بھیج دیں۔ اسٹیکر اپنی آواز کے ساتھ آپ کے اسٹیکرز میں رہے گا۔
+
+آواز کا بٹن نظر نہ آئے تو WhatsApp اپ ڈیٹ کریں: یہ فیچر دسمبر 2026 میں سب کے لیے آیا۔ تفصیل انگریزی گائیڈ میں ہے۔
+
+## فائلیں محفوظ کیے بغیر، ایک ٹیپ میں
+
+Android کی مفت Sticker Search ایپ میں اردو کے مزے دار جانور اور یہ آوازیں پہلے سے موجود ہیں۔ آوازوں والا ٹیب کھولیں اور WhatsApp میں شامل کریں دبائیں: پورا پیک آواز سمیت WhatsApp میں۔ ایپ اردو میں ہے؛ دسمبر 2026 یا بعد کا WhatsApp چاہیے۔
+
+## اپنی آواز میں بنائیں
+
+دوست کی ہنسی کسی بھی ڈاؤن لوڈ سے زیادہ مزے دار ہے۔ ایپ میں تصویر چنیں، اپنی آواز ریکارڈ کریں، یا لکھے ہوئے الفاظ فون سے بلوائیں؛ ہر آواز پہلے سن کر چن سکتے ہیں۔
+
+## سوال جواب
+
+Q: کیا ویب سائٹ سے آواز والا اسٹیکر سیدھا WhatsApp میں جا سکتا ہے؟
+A: نہیں۔ WhatsApp اسٹیکر کی آواز صرف اپنے اسٹیکر میکر سے یا فون کی کسی ایپ کے پیک سے لیتا ہے۔ ویب سائٹ تصویر اور آواز دیتی ہے، جوڑنا آپ کو ہوتا ہے۔
+
+Q: کیا یہ مفت ہیں؟
+A: جی ہاں، بھیجنے، محفوظ کرنے اور شیئر کرنے کے لیے، بغیر واٹر مارک اور بغیر سائن اپ۔
+
+Q: میرے اسٹیکر سے آواز کیوں نہیں آتی؟
+A: آواز والے اسٹیکر ٹیپ کرنے تک خاموش رہتے ہیں۔ ٹیپ پر بھی آواز نہ آئے تو میڈیا والیوم بڑھائیں اور دونوں فونز پر WhatsApp اپ ڈیٹ کریں۔
+
+---
+
+URL: https://stickersearch.krisgarg.in/fr/stickers-sonores-whatsapp/
+
+Title: Stickers WhatsApp avec son à télécharger : 22 gratuits
+Summary: 22 stickers WhatsApp avec son, gratuits : le chat du lundi, le trombone triste, joyeux anniversaire. Touchez pour écouter, prenez l’image et le MP3, sans filigrane.
+
+# Stickers WhatsApp avec son à télécharger
+
+Touchez un sticker pour l’entendreEnregistrez ensuite son image et son audio, puis réunissez-les dans le créateur de stickers de WhatsApp : les étapes sont plus bas. Les 22 sont gratuits et sans filigrane.
+
+## Animaux rigolos avec son
+
+Pour le groupe, pour les lundis et pour l’ami qui parle trop.
+- 
+
+Quoi ?!
+
+EnvoyerImage
+- Son
+- 
+
+Noooon !
+
+EnvoyerImage
+- Son
+- 
+
+Bon, j’y vais
+
+EnvoyerImage
+- Son
+- 
+
+T’es qui ?
+
+EnvoyerImage
+- Son
+- 
+
+Répète un peu
+
+EnvoyerImage
+- Son
+- 
+
+Et alors ?
+
+EnvoyerImage
+- Son
+- 
+
+Lundi ?!
+
+EnvoyerImage
+- Son
+- 
+
+Encore 5 minutes
+
+EnvoyerImage
+- Son
+- 
+
+Je t’aime
+
+EnvoyerImage
+- Son
+- 
+
+Debout !
+
+EnvoyerImage
+- Son
+
+## Des sons pour tous les jours
+
+Réactions, bonjour, bonne nuit et une chanson d’anniversaire.
+- 
+
+Ba dum tssImage
+- Son
+- 
+
+Trombone tristeImage
+- Son
+- 
+
+Mauvaise réponseImage
+- Son
+- 
+
+Tin tin tiiinImage
+- Son
+- 
+
+Corne de brumeImage
+- Son
+- 
+
+ApplaudissementsImage
+- Son
+- 
+
+DingImage
+- Son
+- 
+
+ÉtincelleImage
+- Son
+- 
+
+Joyeux anniversaireImage
+- Son
+- 
+
+Gorgée de théImage
+- Son
+- 
+
+Oiseaux du matinImage
+- Son
+- 
+
+BerceuseImage
+- Son
+
+English · हिन्दी · Bahasa Indonesia · Español · Português · العربية · Türkçe · اردو · Deutsch · Italiano
+
+## Comment ajouter un sticker avec son dans WhatsApp
+
+- Sous un sticker, touchez Image pour enregistrer l’image et Son pour enregistrer son MP3.
+- Dans WhatsApp, ouvrez une discussion, puis les stickers, choisissez de créer un sticker et sélectionnez l’image enregistrée.
+- Touchez le bouton du son en haut de l’éditeur et choisissez le fichier MP3.
+- Validez le son et envoyez. Le sticker reste dans vos stickers avec son audio.
+
+Pas de bouton du son ? Mettez WhatsApp à jour : la fonction est ouverte à tous depuis décembre 2026. Tout est expliqué dans le guide en anglais.
+
+## Sans enregistrer de fichiers, en une touche
+
+L’app gratuite Sticker Search pour Android contient les animaux rigolos en français et ces sons. Ouvrez l’onglet Sons et touchez Ajouter à WhatsApp : tout le paquet arrive avec son audio. L’app est en français et demande un WhatsApp de décembre 2026 ou plus récent.
+
+## Faites le vôtre
+
+Le rire d’un ami bat tous les téléchargements. Dans l’app, choisissez une photo, enregistrez votre voix, ou faites lire votre texte par le téléphone : vous écoutez chaque voix avant de choisir.
+
+## Questions
+
+Q: Peut-on ajouter un sticker sonore à WhatsApp depuis un site ?
+A: Non. WhatsApp ne prend le son d’un sticker que dans son propre créateur ou dans le paquet d’une app installée sur le téléphone. Un site peut donner l’image et le son, que vous réunissez ensuite.
+
+Q: Est-ce gratuit ?
+A: Oui, pour envoyer, enregistrer et partager, sans filigrane ni inscription.
+
+Q: Pourquoi mon sticker ne fait-il aucun bruit ?
+A: Un sticker sonore reste muet tant qu’on ne le touche pas. S’il reste muet ensuite, montez le volume des médias et mettez WhatsApp à jour sur les deux téléphones.
+
+---
+
+URL: https://stickersearch.krisgarg.in/de/whatsapp-sticker-mit-ton/
+
+Title: WhatsApp-Sticker mit Ton herunterladen: 22 kostenlos
+Summary: 22 kostenlose WhatsApp-Sticker mit Ton: die Montagskatze, die traurige Posaune, ein Geburtstagslied. Antippen und anhören, Bild und MP3 laden, ohne Wasserzeichen.
+
+# WhatsApp-Sticker mit Ton zum Herunterladen
+
+Tippe auf einen Sticker, um ihn zu hörenDann speichere Bild und Ton und füge sie im Sticker-Editor von WhatsApp zusammen: Die Schritte stehen unten. Alle 22 sind kostenlos und ohne Wasserzeichen.
+
+## Lustige Tiere mit Ton
+
+Für die Gruppe, für Montage und für den Freund, der zu viel redet.
+- 
+
+Was?!
+
+SendenBild
+- Ton
+- 
+
+Neeein!
+
+SendenBild
+- Ton
+- 
+
+Ich bin dann mal weg
+
+SendenBild
+- Ton
+- 
+
+Wer bist du?
+
+SendenBild
+- Ton
+- 
+
+Sag das noch mal
+
+SendenBild
+- Ton
+- 
+
+Na und?
+
+SendenBild
+- Ton
+- 
+
+Montag?!
+
+SendenBild
+- Ton
+- 
+
+Noch 5 Minuten
+
+SendenBild
+- Ton
+- 
+
+Hab dich lieb
+
+SendenBild
+- Ton
+- 
+
+Aufstehen!
+
+SendenBild
+- Ton
+
+## Töne für jeden Tag
+
+Reaktionen, guten Morgen, gute Nacht und ein Geburtstagslied.
+- 
+
+Ba dum tssBild
+- Ton
+- 
+
+Traurige PosauneBild
+- Ton
+- 
+
+Falsche AntwortBild
+- Ton
+- 
+
+Dam dam daaamBild
+- Ton
+- 
+
+DrucklufthupeBild
+- Ton
+- 
+
+ApplausBild
+- Ton
+- 
+
+DingBild
+- Ton
+- 
+
+GlitzernBild
+- Ton
+- 
+
+GeburtstagsliedBild
+- Ton
+- 
+
+Tee schlürfenBild
+- Ton
+- 
+
+Vögel am MorgenBild
+- Ton
+- 
+
+SchlafliedBild
+- Ton
+
+English · हिन्दी · Bahasa Indonesia · Español · Português · العربية · Türkçe · اردو · Français · Italiano
+
+## So kommt ein Sticker mit Ton in WhatsApp
+
+- Tippe unter einem Sticker auf Bild, um das Bild zu speichern, und auf Ton für die MP3.
+- Öffne in WhatsApp einen Chat, dann die Sticker, erstelle einen neuen Sticker und wähle das gespeicherte Bild.
+- Tippe oben im Editor auf die Ton-Taste und wähle die MP3-Datei.
+- Bestätige den Ton und sende ihn. Der Sticker bleibt mit seinem Ton bei deinen Stickern.
+
+Keine Ton-Taste zu sehen? Aktualisiere WhatsApp: Die Funktion gibt es seit Dezember 2026 für alle. Mehr steht in der englischen Anleitung.
+
+## Ohne Dateien, mit einem Tipp
+
+In der kostenlosen App Sticker Search für Android sind die lustigen Tiere auf Deutsch und diese Töne schon drin. Öffne Töne und tippe auf Zu WhatsApp hinzufügen: Das ganze Paket kommt samt Ton. Die App ist auf Deutsch und braucht ein WhatsApp ab Dezember 2026.
+
+## Mach deinen eigenen
+
+Das Lachen eines Freundes schlägt jeden Download. Wähle in der App ein Foto, nimm deine Stimme auf oder lass das Handy deinen Text sprechen: Jede Stimme kannst du vorher anhören.
+
+## Fragen
+
+Q: Kann ich Sticker mit Ton direkt von einer Website zu WhatsApp hinzufügen?
+A: Nein. WhatsApp nimmt den Ton eines Stickers nur aus dem eigenen Editor oder aus dem Paket einer App auf dem Handy. Eine Website kann Bild und Ton liefern, zusammenfügen musst du sie selbst.
+
+Q: Sind die Sticker kostenlos?
+A: Ja, zum Senden, Speichern und Teilen, ohne Wasserzeichen und ohne Anmeldung.
+
+Q: Warum höre ich bei meinem Sticker nichts?
+A: Sticker mit Ton sind stumm, bis jemand darauf tippt. Bleibt es dann still, stell die Medienlautstärke höher und aktualisiere WhatsApp auf beiden Handys.
+
+---
+
+URL: https://stickersearch.krisgarg.in/it/sticker-con-audio-whatsapp/
+
+Title: Sticker con audio per WhatsApp da scaricare: 22 gratis
+Summary: 22 sticker con audio per WhatsApp, gratis: il gatto del lunedì, il trombone triste, tanti auguri. Tocca per ascoltare, scarica immagine e MP3, senza filigrana.
+
+# Sticker con audio per WhatsApp da scaricare
+
+Tocca uno sticker per ascoltarloPoi salva l’immagine e il suono e uniscili nel creatore di sticker di WhatsApp: i passaggi sono più sotto. Tutti e 22 sono gratis e senza filigrana.
+
+## Animali buffi con audio
+
+Per il gruppo, per i lunedì e per l’amico che parla troppo.
+- 
+
+Cosa?!
+
+InviaImmagine
+- Suono
+- 
+
+Nooooo!
+
+InviaImmagine
+- Suono
+- 
+
+Vabbè, io vado
+
+InviaImmagine
+- Suono
+- 
+
+E tu chi sei?
+
+InviaImmagine
+- Suono
+- 
+
+Ripeti un po’
+
+InviaImmagine
+- Suono
+- 
+
+E allora?
+
+InviaImmagine
+- Suono
+- 
+
+Lunedì?!
+
+InviaImmagine
+- Suono
+- 
+
+Altri 5 minuti
+
+InviaImmagine
+- Suono
+- 
+
+Ti voglio bene
+
+InviaImmagine
+- Suono
+- 
+
+Sveglia!
+
+InviaImmagine
+- Suono
+
+## Suoni per tutti i giorni
+
+Reazioni, buongiorno, buonanotte e la canzone di compleanno.
+- 
+
+Ba dum tssImmagine
+- Suono
+- 
+
+Trombone tristeImmagine
+- Suono
+- 
+
+Risposta sbagliataImmagine
+- Suono
+- 
+
+Tan tan taaanImmagine
+- Suono
+- 
+
+Tromba da stadioImmagine
+- Suono
+- 
+
+ApplausiImmagine
+- Suono
+- 
+
+DinImmagine
+- Suono
+- 
+
+ScintillioImmagine
+- Suono
+- 
+
+Tanti auguriImmagine
+- Suono
+- 
+
+Sorso di tèImmagine
+- Suono
+- 
+
+Uccellini del mattinoImmagine
+- Suono
+- 
+
+Ninna nannaImmagine
+- Suono
+
+English · हिन्दी · Bahasa Indonesia · Español · Português · العربية · Türkçe · اردو · Français · Deutsch
+
+## Come aggiungere uno sticker con audio a WhatsApp
+
+- Sotto uno sticker, tocca Immagine per salvare l’immagine e Suono per salvare il suo MP3.
+- In WhatsApp apri una chat, poi gli sticker, scegli di crearne uno nuovo e seleziona l’immagine salvata.
+- Tocca il pulsante del suono in alto nell’editor e scegli il file MP3.
+- Conferma il suono e invia. Lo sticker resta tra i tuoi sticker con il suo audio.
+
+Non vedi il pulsante del suono? Aggiorna WhatsApp: la funzione è aperta a tutti da dicembre 2026. I dettagli sono nella guida in inglese.
+
+## Senza salvare file, con un tocco
+
+L’app gratuita Sticker Search per Android ha già gli animali buffi in italiano e questi suoni. Apri Suoni e tocca Aggiungi a WhatsApp: arriva tutto il pacchetto, con l’audio. L’app è in italiano e richiede un WhatsApp di dicembre 2026 o successivo.
+
+## Creane uno tuo
+
+La risata di un amico batte qualsiasi download. Nell’app scegli una foto, registra la tua voce o fai leggere il testo al telefono: ogni voce si può ascoltare prima di sceglierla.
+
+## Domande
+
+Q: Si può aggiungere uno sticker con audio a WhatsApp da un sito?
+A: No. WhatsApp prende il suono di uno sticker solo dal proprio creatore o dal pacchetto di un’app installata sul telefono. Un sito può dare immagine e suono, che poi unisci tu.
+
+Q: Sono gratis?
+A: Sì, da inviare, salvare e condividere, senza filigrana e senza registrazione.
+
+Q: Perché il mio sticker non suona?
+A: Gli sticker con audio sono muti finché non li tocchi. Se anche così non si sente nulla, alza il volume dei contenuti multimediali e aggiorna WhatsApp su entrambi i telefoni.
 
 ---
 
@@ -5751,7 +9443,7 @@ iPhone पर WhatsApp का अपना स्टिकर मेकर स�
 
 ## आवाज़ वाला स्टिकर चाहिए?
 
-मुफ़्त Sticker Search ऐप में तस्वीर और आवाज़ चुनें, फिर Add to WhatsApp दबाएँ। पूरा तरीक़ा साउंड स्टिकर गाइड में है।
+मुफ़्त Sticker Search ऐप में तस्वीर और आवाज़ चुनें, फिर WhatsApp में जोड़ें दबाएँ। पूरा तरीक़ा साउंड स्टिकर गाइड में है।
 
 ## सवाल-जवाब
 
@@ -5805,7 +9497,7 @@ En iPhone lo más fácil es el creador de WhatsApp: abre los stickers, elige Cre
 
 ## ¿Lo quieres con audio?
 
-Con la app gratuita Sticker Search eliges la imagen y el sonido y tocas Add to WhatsApp. Los pasos están en la guía de stickers con audio.
+Con la app gratuita Sticker Search eliges la imagen y el sonido y tocas Añadir a WhatsApp. Los pasos están en la guía de stickers con audio.
 
 ## Preguntas
 
@@ -5859,7 +9551,7 @@ No iPhone o mais simples é o criador do próprio WhatsApp: abra as figurinhas, 
 
 ## Quer com som?
 
-Com o app gratuito Sticker Search você escolhe a imagem e o som e toca em Add to WhatsApp. O passo a passo está no guia de figurinhas com som.
+Com o app gratuito Sticker Search você escolhe a imagem e o som e toca em Adicionar ao WhatsApp. O passo a passo está no guia de figurinhas com som.
 
 ## Perguntas
 
@@ -5913,7 +9605,7 @@ Di iPhone, cara termudah adalah pembuat stiker bawaan WhatsApp: buka panel stike
 
 ## Mau yang bersuara?
 
-Dengan aplikasi gratis Sticker Search, pilih gambar dan suaranya lalu ketuk Add to WhatsApp. Langkahnya ada di panduan stiker suara.
+Dengan aplikasi gratis Sticker Search, pilih gambar dan suaranya lalu ketuk Tambahkan ke WhatsApp. Langkahnya ada di panduan stiker suara.
 
 ## Pertanyaan
 

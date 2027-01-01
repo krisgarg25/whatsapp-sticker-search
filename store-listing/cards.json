@@ -245,7 +245,7 @@
  },
  {
   "file": "changelog",
-  "kicker": "Version 0.8: desi memes, 30 MB smaller",
+  "kicker": "Version 0.9: in 16 languages",
   "title": "What's new in Sticker Search",
   "screen": "assets/app/sound-stickers-tab.webp",
   "stickers": [
@@ -265,13 +265,46 @@
   ]
  },
  {
+  "file": "find-old-whatsapp-stickers",
+  "kicker": "Every chat at once · words, picture, face",
+  "title": "How to find an old sticker on WhatsApp",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "goodNight",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "find-this-sticker",
+  "kicker": "Its pack, its maker, or your own copy",
+  "title": "Find this sticker",
+  "screen": "assets/app/search-whatsapp-stickers-by-text.webp",
+  "stickers": [
+   "kyaBaat",
+   "catShock",
+   "thumb"
+  ]
+ },
+ {
+  "file": "best-whatsapp-sticker-apps",
+  "kicker": "Find · browse · make · add sound",
+  "title": "Which WhatsApp sticker app to use",
+  "screen": "assets/app/whatsapp-sticker-search-in-chat.webp",
+  "stickers": [
+   "kyaBaat",
+   "speaker",
+   "thumb"
+  ]
+ },
+ {
   "file": "stickers",
   "kicker": "Tap to send · no app · no watermark",
   "title": "Free WhatsApp stickers",
   "wall": [
-   "happy-new-year-2027",
+   "love-bear-en",
    "good-morning-coffee",
-   "good-night-cat",
+   "ramadan-lantern-en",
    "namaste"
   ]
  },
@@ -463,69 +496,399 @@
   ]
  },
  {
+  "file": "stickers-ramadan",
+  "kicker": "Ramadan Kareem · suhoor · iftar",
+  "title": "Ramadan stickers for WhatsApp",
+  "wall": [
+   "ramadan-crescent-en",
+   "ramadan-lantern-en",
+   "ramadan-suhoor-en",
+   "ramadan-dates-en"
+  ]
+ },
+ {
+  "file": "ar-mulsaqat-ramadan",
+  "kicker": "رمضان كريم · سحور · إفطار",
+  "title": "ملصقات رمضان للواتساب",
+  "wall": [
+   "ramadan-crescent-ar",
+   "ramadan-lantern-ar",
+   "ramadan-suhoor-ar",
+   "ramadan-dates-ar"
+  ]
+ },
+ {
+  "file": "id-stiker-ramadhan",
+  "kicker": "Selamat puasa · sahur · bukber",
+  "title": "Stiker WA Ramadhan 2027",
+  "wall": [
+   "ramadan-crescent-id",
+   "ramadan-lantern-id",
+   "ramadan-suhoor-id",
+   "ramadan-dates-id"
+  ]
+ },
+ {
+  "file": "tr-ramazan-cikartmalari",
+  "kicker": "Hayırlı Ramazanlar · sahur · iftar",
+  "title": "WhatsApp için Ramazan çıkartmaları",
+  "wall": [
+   "ramadan-crescent-tr",
+   "ramadan-lantern-tr",
+   "ramadan-suhoor-tr",
+   "ramadan-dates-tr"
+  ]
+ },
+ {
+  "file": "ur-ramzan-stickers",
+  "kicker": "رمضان مبارک · سحری · افطار",
+  "title": "WhatsApp کے لیے رمضان اسٹیکرز",
+  "wall": [
+   "ramadan-crescent-ur",
+   "ramadan-lantern-ur",
+   "ramadan-suhoor-ur",
+   "ramadan-dates-ur"
+  ]
+ },
+ {
+  "file": "stickers-eid-mubarak",
+  "kicker": "Eid Mubarak · sweets first · Eidi?",
+  "title": "Eid Mubarak stickers for WhatsApp",
+  "wall": [
+   "eid-eid-en",
+   "eid-lantern-en",
+   "eid-eidcat-en",
+   "eid-envelope-en"
+  ]
+ },
+ {
+  "file": "ar-mulsaqat-eid",
+  "kicker": "عيد مبارك · كعك العيد · وين العيدية؟",
+  "title": "ملصقات العيد للواتساب",
+  "wall": [
+   "eid-eid-ar",
+   "eid-lantern-ar",
+   "eid-eidcat-ar",
+   "eid-envelope-ar"
+  ]
+ },
+ {
+  "file": "id-stiker-lebaran",
+  "kicker": "Mohon maaf lahir batin · THR-nya mana?",
+  "title": "Stiker WA Lebaran dan Idul Fitri",
+  "wall": [
+   "eid-eid-id",
+   "eid-ketupat-id",
+   "eid-eidcat-id",
+   "eid-envelope-id"
+  ]
+ },
+ {
+  "file": "tr-bayram-cikartmalari",
+  "kicker": "İyi bayramlar · baklava nerede?",
+  "title": "WhatsApp için bayram çıkartmaları",
+  "wall": [
+   "eid-eid-tr",
+   "eid-lantern-tr",
+   "eid-eidcat-tr",
+   "eid-envelope-tr"
+  ]
+ },
+ {
+  "file": "ur-eid-mubarak-stickers",
+  "kicker": "عید مبارک · میری عیدی کہاں ہے؟",
+  "title": "WhatsApp کے لیے عید مبارک اسٹیکرز",
+  "wall": [
+   "eid-eid-ur",
+   "eid-lantern-ur",
+   "eid-eidcat-ur",
+   "eid-envelope-ur"
+  ]
+ },
+ {
+  "file": "stickers-love",
+  "kicker": "Be my valentine · miss you · love you",
+  "title": "Love stickers for WhatsApp",
+  "wall": [
+   "love-bear-en",
+   "love-heartsay-en",
+   "love-loveletter-en",
+   "love-lovecat-en"
+  ]
+ },
+ {
+  "file": "es-stickers-de-amor",
+  "kicker": "Te quiero · te extraño · San Valentín",
+  "title": "Stickers de amor para WhatsApp",
+  "wall": [
+   "love-bear-es",
+   "love-heartsay-es",
+   "love-loveletter-es",
+   "love-lovecat-es"
+  ]
+ },
+ {
+  "file": "pt-figurinhas-de-amor",
+  "kicker": "Eu te amo · que saudade · boa noite",
+  "title": "Figurinhas de amor para WhatsApp",
+  "wall": [
+   "love-bear-pt",
+   "love-heartsay-pt",
+   "love-loveletter-pt",
+   "love-lovecat-pt"
+  ]
+ },
+ {
+  "file": "hi-love-stickers",
+  "kicker": "आई लव यू · याद आ रही है",
+  "title": "WhatsApp के लिए लव स्टिकर",
+  "wall": [
+   "love-bear-hi",
+   "love-heartsay-hi",
+   "love-loveletter-hi",
+   "love-lovecat-hi"
+  ]
+ },
+ {
+  "file": "id-stiker-cinta",
+  "kicker": "Aku sayang kamu · kangen nih",
+  "title": "Stiker WA cinta dan romantis",
+  "wall": [
+   "love-bear-id",
+   "love-heartsay-id",
+   "love-loveletter-id",
+   "love-lovecat-id"
+  ]
+ },
+ {
+  "file": "es-buscar-stickers-whatsapp",
+  "kicker": "Por texto · por imagen · por cara",
+  "title": "Cómo buscar stickers en WhatsApp",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "pt-procurar-figurinhas-whatsapp",
+  "kicker": "Por texto · por imagem · por rosto",
+  "title": "Como procurar figurinhas no WhatsApp",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "id-cara-mencari-stiker-wa",
+  "kicker": "Lewat tulisan · gambar · wajah",
+  "title": "Cara mencari stiker di WhatsApp",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "ar-albahth-an-mulsaqat-whatsapp",
+  "kicker": "بوصف الصورة · بالوجه · بالوسم",
+  "title": "كيف تبحث عن ملصق في واتساب",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "hi-whatsapp-sticker-kaise-dhoondhe",
+  "kicker": "लिखे शब्द · तस्वीर · चेहरा",
+  "title": "WhatsApp में स्टिकर कैसे ढूँढें",
+  "screen": "assets/app/search-hindi-whatsapp-stickers.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "tr-whatsapp-cikartma-arama",
+  "kicker": "Yazıdan · resimden · yüzden",
+  "title": "WhatsApp'ta çıkartma nasıl bulunur?",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "ur-whatsapp-sticker-search",
+  "kicker": "تصویر · چہرہ · الفاظ",
+  "title": "WhatsApp میں اسٹیکر کیسے ڈھونڈیں",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "fr-rechercher-sticker-whatsapp",
+  "kicker": "Par texte · par image · par visage",
+  "title": "Retrouver un sticker sur WhatsApp",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "de-whatsapp-sticker-suchen",
+  "kicker": "Nach Text · nach Motiv · nach Gesicht",
+  "title": "WhatsApp-Sticker suchen und finden",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "it-cercare-sticker-whatsapp",
+  "kicker": "Per testo · per immagine · per volto",
+  "title": "Come cercare uno sticker su WhatsApp",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "kyaBaat",
+   "riyaOk"
+  ]
+ },
+ {
   "file": "sound-stickers-download",
   "kicker": "Tap to hear · picture and MP3 · free",
-  "title": "22 sound stickers for WhatsApp",
+  "title": "42 sound stickers for WhatsApp",
   "wall": [
    "whyyy-crying-cat",
-   "kya-baat-hai",
    "aaah",
-   "2027-fireworks"
+   "en-monday",
+   "en-kaun-hai-tu"
   ]
  },
  {
   "file": "hi-sound-sticker-download",
   "kicker": "टैप करके सुनें · तस्वीर और MP3 · मुफ़्त",
-  "title": "WhatsApp के 22 साउंड स्टिकर",
+  "title": "WhatsApp के 57 साउंड स्टिकर",
   "wall": [
    "whyyy-crying-cat",
-   "kya-baat-hai",
    "aaah",
-   "2027-fireworks"
+   "monday",
+   "kaun-hai-tu"
   ]
  },
  {
   "file": "id-download-stiker-suara-wa",
   "kicker": "Ketuk untuk mendengar · gratis",
-  "title": "22 stiker WA bersuara",
+  "title": "42 stiker WA bersuara",
   "wall": [
    "whyyy-crying-cat",
-   "kya-baat-hai",
    "aaah",
-   "2027-fireworks"
+   "id-monday",
+   "id-kaun-hai-tu"
   ]
  },
  {
   "file": "es-descargar-stickers-con-audio",
   "kicker": "Toca para oír · imagen y MP3 · gratis",
-  "title": "22 stickers con audio para WhatsApp",
+  "title": "42 stickers con audio para WhatsApp",
   "wall": [
    "whyyy-crying-cat",
-   "kya-baat-hai",
    "aaah",
-   "2027-fireworks"
+   "es-monday",
+   "es-kaun-hai-tu"
   ]
  },
  {
   "file": "pt-baixar-figurinhas-com-som",
   "kicker": "Toque para ouvir · imagem e MP3 · grátis",
-  "title": "22 figurinhas com som para WhatsApp",
+  "title": "42 figurinhas com som para WhatsApp",
   "wall": [
    "whyyy-crying-cat",
-   "kya-baat-hai",
    "aaah",
-   "2027-fireworks"
+   "pt-monday",
+   "pt-kaun-hai-tu"
   ]
  },
  {
   "file": "ar-tahmil-mulsaqat-sawtiya",
   "kicker": "اضغط لتسمع · مجانًا",
-  "title": "22 ملصقًا صوتيًا للواتساب",
+  "title": "42 ملصقًا صوتيًا للواتساب",
   "wall": [
    "whyyy-crying-cat",
-   "kya-baat-hai",
    "aaah",
-   "2027-fireworks"
+   "ar-monday",
+   "ar-kaun-hai-tu"
+  ]
+ },
+ {
+  "file": "tr-sesli-cikartma-indir",
+  "kicker": "Dokun dinle · resim ve MP3 · ücretsiz",
+  "title": "WhatsApp için 22 sesli çıkartma",
+  "wall": [
+   "whyyy-crying-cat",
+   "aaah",
+   "tr-monday",
+   "tr-kaun-hai-tu"
+  ]
+ },
+ {
+  "file": "ur-sound-stickers",
+  "kicker": "ٹیپ کر کے سنیں · تصویر اور MP3 · مفت",
+  "title": "WhatsApp کے لیے آواز والے 22 اسٹیکرز",
+  "wall": [
+   "whyyy-crying-cat",
+   "aaah",
+   "ur-monday",
+   "ur-kaun-hai-tu"
+  ]
+ },
+ {
+  "file": "fr-stickers-sonores-whatsapp",
+  "kicker": "Touchez pour écouter · image et MP3 · gratuit",
+  "title": "22 stickers WhatsApp avec son",
+  "wall": [
+   "whyyy-crying-cat",
+   "aaah",
+   "fr-monday",
+   "fr-kaun-hai-tu"
+  ]
+ },
+ {
+  "file": "de-whatsapp-sticker-mit-ton",
+  "kicker": "Antippen und hören · Bild und MP3 · gratis",
+  "title": "22 WhatsApp-Sticker mit Ton",
+  "wall": [
+   "whyyy-crying-cat",
+   "aaah",
+   "de-monday",
+   "de-kaun-hai-tu"
+  ]
+ },
+ {
+  "file": "it-sticker-con-audio-whatsapp",
+  "kicker": "Tocca per ascoltare · immagine e MP3 · gratis",
+  "title": "22 sticker con audio per WhatsApp",
+  "wall": [
+   "whyyy-crying-cat",
+   "aaah",
+   "it-monday",
+   "it-kaun-hai-tu"
   ]
  },
  {

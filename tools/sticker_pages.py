@@ -56,11 +56,20 @@ SEND = {
            "iphone": "Di iPhone", "iphone_text": "Tekan lama stikernya, lalu simpan ke Foto. Setelah itu buka panel stiker di WhatsApp, pilih menu buat stiker, dan pilih gambar tadi.",
            "web": "Di komputer", "web_text": "Klik <strong>Simpan</strong>. Di WhatsApp Web, klik tanda plus di samping kotak pesan, pilih stiker baru, lalu buka filenya.",
            "keep": "Simpan stiker untuk dipakai lagi", "keep_text": "Ketuk stiker di chat, lalu tambahkan ke favorit. Stiker itu akan ada di balik tanda bintang di panel stiker."},
+    "ar": {"send": "إرسال", "save": "حفظ", "failed": "لم ينجح ذلك. استخدم الحفظ بدلًا منه.",
+           "how": "كيف ترسل هذه الملصقات على واتساب",
+           "android": "على أندرويد", "android_steps": [
+               "اضغط <strong>إرسال</strong> تحت الملصق.",
+               "اختر <strong>واتساب</strong> من قائمة المشاركة ثم المحادثة.",
+               "يصل ملصقًا لا صورة، لأن الملف جاهز بصيغة ملصقات واتساب (WebP بمقاس 512 × 512)."],
+           "iphone": "على آيفون", "iphone_text": "اضغط مطولًا على الملصق واحفظه في الصور. ثم افتح لوحة الملصقات في واتساب واختر إنشاء ملصق وحدّد الصورة.",
+           "web": "على الكمبيوتر", "web_text": "اضغط <strong>حفظ</strong>. في واتساب ويب اضغط علامة الزائد بجانب خانة الرسالة، واختر ملصقًا جديدًا وافتح الملف.",
+           "keep": "احتفظ بالملصق للمرة القادمة", "keep_text": "اضغط على الملصق في المحادثة وأضفه إلى المفضلة، فيبقى خلف النجمة في لوحة الملصقات."},
 }
 
 # Every free sticker, by kind.
 HUB = {
-    "chips": [("new-year", "New Year 2027"), ("good-morning", "Good morning"), ("good-night", "Good night"), ("birthday", "Birthday"), ("hindi", "Hindi"), ("reactions", "Reactions")],
+    "chips": [("season", "Love, Ramadan, Eid"), ("good-morning", "Good morning"), ("good-night", "Good night"), ("birthday", "Birthday"), ("hindi", "Hindi"), ("reactions", "Reactions")],
     "sections": [
         ("new-year", "Happy New Year 2027 stickers", "More, with Hindi, Spanish, Portuguese and Indonesian ones, on the <a href=\"{BASE}stickers/happy-new-year/\">New Year stickers page</a>."),
         ("good-morning", "Good morning stickers", "For the family group: suns, coffee and a very happy sunflower. More, with roosters and sleepy cats, on the <a href=\"{BASE}stickers/good-morning/\">good morning and good night page</a>."),

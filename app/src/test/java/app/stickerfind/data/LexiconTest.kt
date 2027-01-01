@@ -73,4 +73,17 @@ class LexiconTest {
         assertTrue("suprabhat" in m.others && Search.normalize("सुप्रभात") in m.others)
         assertTrue("buongiorno" !in m.others && "good morning" !in m.others)
     }
+
+    /** The examples in tools/find_pages.py: what the website says to type has to work. */
+    @Test
+    fun `the searches the website shows find what they say`() {
+        val crying = mapOf(
+            "es" to "gato llorando", "pt" to "gato chorando", "id" to "kucing nangis", "ar" to "قطة تبكي", "hi" to "रोती बिल्ली",
+            "tr" to "kedi ağlıyor", "ur" to "روتی بلی", "fr" to "chat pleure", "de" to "Katze weinen", "it" to "gatto piange",
+        )
+        for ((l, q) in crying) assertEquals("$l: $q", setOf("crying", "cat"), english(q, l).orEmpty().split(' ').toSet())
+        assertEquals(setOf("crying", "cat"), english("ro rahi billi", "ur", "hi-Latn").orEmpty().split(' ').toSet())
+        val coffee = mapOf("es" to "café", "pt" to "café", "id" to "kopi", "ar" to "قهوة", "tr" to "kahve", "fr" to "café", "de" to "Kaffee", "it" to "caffè")
+        for ((l, q) in coffee) assertEquals("$l: $q", "coffee", english(q, l))
+    }
 }

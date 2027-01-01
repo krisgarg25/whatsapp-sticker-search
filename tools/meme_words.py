@@ -1,4 +1,6 @@
 """The captions of the website's photo stickers, in each language's own words. Drawn by web_memes.py, laid out by build_site.py."""
+from season_words import PHOTO
+
 # photo: what is on it is in memes.json. A line break is "/".
 FUNNY = {
     "en": {"aayein": "WAIT, WHAT?!", "kaun-hai-tu": "WHO ARE YOU?", "dekh-lunga": "I'M WATCHING/YOU", "nahiii": "NOOOOO!", "phir-se-bol": "SAY THAT AGAIN", "main-chala": "OKAY, BYE.", "dimaag-ka-dahi": "BRAIN/NOT FOUND",
@@ -36,4 +38,4 @@ DAY = {
     "id": {"uth-jaa": "SELAMAT PAGI!", "gang": "PAGI,/SEMUANYA!", "party-kab-dega": "PAGI!/MANA KOPI?", "nahiii": "PAGI.../NGANTUK", "kaun-hai-tu": "SUDAH PAGI?", "jaan-hai-tu": "PAGI,/SAYANG",
            "so-jaa": "SELAMAT/MALAM", "aaj-nahi-yaar": "TIDUR/NYENYAK", "raat-bhar-jaaga": "BELUM/NGANTUK", "neend": "MIMPI INDAH"},
 }
-SETS = {"": FUNNY, "2027-": YEAR, "day-": DAY}
+SETS = {"": FUNNY, "2027-": YEAR, "day-": DAY, **{f"{season}-": langs for season, langs in PHOTO.items()}}
