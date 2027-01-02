@@ -83,12 +83,17 @@ REVISED = {
     # 1 Jan 2027: version 0.9, pages for Ramadan, Eid and love, five more languages, and a guide to finding stickers in five.
     **{p: "2027-01-01" for p in ["", "changelog/", "download/", "features/", "faq/", "stickers/", "sound-stickers/", "search-whatsapp-stickers/", "search-stickers-by-text/", "find-stickers-by-picture/",
                                  "best-whatsapp-sticker-apps/", "find-old-whatsapp-stickers/", "find-this-sticker/", *(g["path"] for g in SOUNDS.values()), *(g["path"] for g in FIND.values()), *(g["path"] for d in SEASONS.values() for g in d.values())]},
+    # 2 Jan 2027: search first: what people type when they look for a sticker, and three new guides for it.
+    **{p: "2027-01-02" for p in ["", "features/", "faq/", "search-whatsapp-stickers/", "search-stickers-by-text/", "find-stickers-by-picture/", "organise-whatsapp-stickers/", "find-favourite-stickers-whatsapp/",
+                                 "find-old-whatsapp-stickers/", "best-whatsapp-sticker-apps/", "offline-sticker-search/", "find-stickers-in-whatsapp-chat/", "whatsapp-saved-stickers-disappeared/",
+                                 *(FIND[l]["path"] for l in ("es", "pt", "id", "hi"))]},
 }
 # Pages first published after the site was, with their own date.
 FIRST_PUBLISHED = {
     "es/stickers-con-audio/": "2026-12-10", "pt/figurinhas-com-som/": "2026-12-10",
     "hi/whatsapp-sound-sticker/": "2026-12-14", "id/stiker-suara-whatsapp/": "2026-12-14", "ar/mulsaqat-sawtiya-whatsapp/": "2026-12-14",
     "make-whatsapp-sticker-pack/": "2026-12-25",
+    **{p: "2027-01-02" for p in ["offline-sticker-search/", "find-stickers-in-whatsapp-chat/", "whatsapp-saved-stickers-disappeared/"]},
     **{g["path"]: "2027-01-01" if l in more_l.SOUNDS else "2026-12-25" for l, g in SOUNDS.items()},
     **{p: "2027-01-01" for p in ["best-whatsapp-sticker-apps/", "find-old-whatsapp-stickers/", "find-this-sticker/", *(g["path"] for g in FIND.values()), *(g["path"] for d in SEASONS.values() for g in d.values())]},
     **{p: "2026-12-24" for p in ["stickers/", *(g["path"] for g in NEW_YEAR.values()), *(g["path"] for g in MAKER.values())]},
@@ -230,11 +235,14 @@ FEATURES = [
     *since("0.5", [("make-whatsapp-sticker-pack/", "Make your own WhatsApp sticker pack", "Pick the stickers you like, or all of one friend's, and give them a tab of their own.", "gift", "Make and send")], []),
     ("fix-frozen-animated-stickers/", "Fix frozen animated stickers", "WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.", "catParty", "Make and send"),
     ("whatsapp-sticker-packs-and-favourites/", "Where WhatsApp stores stickers", "Every sticker folder on Android, Backup Excluded Stickers and packs.", since("0.5", "star", "gift"), "Make and send"),
-    ("organise-whatsapp-stickers/", "Organise stickers automatically", "Groups, tags and shortcut words, with no sorting by hand.", "dogCool", "Make and send"),
+    ("organise-whatsapp-stickers/", "WhatsApp sticker organiser", "Groups that make themselves, tags, and WhatsApp's own sorting tools.", "dogCool", "Search"),
     ("privacy/", "Private and offline", since("0.6", "Your stickers never leave the phone, and ads are optional.", "No internet permission, so nothing can leave the phone."), "lock", "Project"),
 ]
 # Guides that answer what people search for about WhatsApp stickers, beyond the app's own features.
 GUIDES = [
+    ("offline-sticker-search/", "Offline search, no cloud", "Text, picture and face search that runs on your phone, and how to check it.", "lock", "Search"),
+    ("find-stickers-in-whatsapp-chat/", "Find stickers in a chat or group", "By date, by a message next to it, or from every chat at once.", "goodNight", "Search"),
+    ("whatsapp-saved-stickers-disappeared/", "Saved stickers disappeared", "Why they vanish, what brings them back, and what doesn't.", "catWhy", "Search"),
     ("find-old-whatsapp-stickers/", "Find an old sticker", "One from years ago, when you remember the sticker but not the chat.", "catShock", "Search"),
     ("find-this-sticker/", "Find this sticker", "Which pack a sticker is from, and how to get it.", "thumb", "Search"),
     ("find-favourite-stickers-whatsapp/", "Find favourite stickers in WhatsApp", "The star tab, adding and removing favourites, and keeping them.", "heart", "Search"),
@@ -757,6 +765,8 @@ def demo_html():
 
 
 HOME_FAQ = [
+    ("Is there an app that searches WhatsApp stickers by text, picture and face?",
+     "Yes, Sticker Search for Android. It reads the words on every sticker you have sent or received, understands descriptions such as crying cat, and groups stickers by whose face is in them. It is free, and everything runs on your phone."),
     ("How do I search my WhatsApp stickers?",
      "Install Sticker Search and choose your WhatsApp sticker folder once. Then in any chat type a word, select it and choose Find sticker. Stickers with that word on them, or that show it, slide up over the chat."),
     ("Doesn't WhatsApp already have a sticker search?",
@@ -772,6 +782,7 @@ HOME_FAQ = [
      )),
     ("Does it work with my keyboard and with WhatsApp Business?",
      "Yes. Find sticker comes from Android's text-selection menu, so it works with Gboard, Samsung Keyboard, SwiftKey or any other, in both WhatsApp and WhatsApp Business."),
+    ("Does it use the cloud?", "No. There is no server and no account. Text, pictures and faces are recognised by AI models inside the app, so searching works without a connection."),
     ("Is there an iPhone version?", "No. Sticker Search is for Android 10 and newer."),
 ]
 
@@ -794,10 +805,10 @@ home_body = f"""
 <section class="hero"><div class="wrap">
 <div>
 <h1>Find any WhatsApp sticker by typing</h1>
-<p class="lead">Search by its words, its picture, or who is in it.</p>
+<p class="lead">By the text on it, what it shows, or whose face is in it. All on your phone, nothing in the cloud.</p>
 <div class="actions">
 <a class="btn btn--primary" href="{play("hero")}">{ICON["play"]} Get it on Google Play</a>
-<a class="btn" href="{BASE}stickers/">Free stickers</a>
+<a class="btn" href="#ways">See how it searches</a>
 </div>
 <p class="small-print">{since("0.6", "Free. Android 10 and newer. Works offline; ads are optional.", "Free, no ads. Android 10 and newer. Works offline, with no internet permission.")} <a href="{BASE}features/">See every feature</a></p>
 </div>
@@ -805,7 +816,7 @@ home_body = f"""
 </div></section>
 
 <section class="section band" aria-labelledby="ways"><div class="wrap">
-<div class="section-head"><h2 id="ways">Three ways to find it, and stickers that talk</h2>
+<div class="section-head"><h2 id="ways">Three ways to find a sticker you were sent</h2>
 <p>Sticker Search reads every sticker you have sent or received, on your phone, so you type what you remember.</p></div>
 <div class="bento">
 <a class="fill fill--teal lead-tile" href="{BASE}search-stickers-by-text/">
@@ -820,6 +831,25 @@ home_body = f"""
 <h3>Stickers that talk</h3><p>Turn a photo or sticker into a WhatsApp sound sticker with your voice or a song.</p><span class="go">Make sound stickers</span></a>
 <a class="fill fill--mint" href="{BASE}fix-frozen-animated-stickers/">{stk("catParty", "", 112, "fill-art")}
 <h3>Moving ones keep moving</h3><p>Fitted to WhatsApp's 512 × 512, 500 KB rules first, so they never arrive frozen.</p><span class="go">Why stickers freeze</span></a>
+</div>
+</div></section>
+
+<section class="section" aria-labelledby="chat"><div class="wrap split split--flip">
+<div class="copy">
+<h2 id="chat">Right inside the chat, with your own keyboard</h2>
+<p>Select a word you typed and choose Find sticker. Pick one, and it replaces the word.</p>
+{since("0.5", "<p>Your stickers stay open after that, so you can send as many as you like and watch them land. Tap the message box to type again.</p>", "")}
+<a class="btn" href="{BASE}send-stickers-with-any-keyboard/">Ways to send</a>{since("0.5", f' <a class="btn" href="{BASE}make-whatsapp-sticker-pack/">Make your own pack</a>', "")}
+</div>
+{screen("keyboard", "Selecting the word birthday in a WhatsApp chat and choosing Find sticker, with the phone's own keyboard still up", cls="tilt-l")}
+</div></section>
+
+<section class="section ink" aria-labelledby="private"><div class="wrap">
+<div class="statement-wrap"><h2 class="statement" id="private">Your stickers never leave your phone.</h2><span class="tag">{since("0.6", "Read on the phone", "No internet permission")}</span></div>
+<div class="ink-cols">
+<div><h3>No cloud</h3><p>Reading text, picture search and face grouping run on the phone, with AI models built into the app. It works in aeroplane mode: <a href="{BASE}offline-sticker-search/">check it yourself</a>.</p></div>
+<div><h3>Read-only</h3><p>The app only reads the sticker folders you choose, and never changes or deletes them.</p></div>
+<div><h3>Open source</h3><p>Every line is on <a href="{REPO}">GitHub</a> under the MIT licence. <a href="{BASE}privacy/">Read the privacy policy</a>.</p></div>
 </div>
 </div></section>
 
@@ -842,25 +872,6 @@ home_body = f"""
 <a class="btn" href="{BASE}sound-stickers/">How to make WhatsApp sound stickers</a> <a class="btn" href="{BASE}sound-stickers/download/">Hear 42 free ones</a>
 </div>
 {screen("maker", "The Sticker Search sound sticker maker: a round photo sticker and a recorded sound trimmed on its wave", cls="tilt-r")}
-</div></section>
-
-<section class="section" aria-labelledby="chat"><div class="wrap split split--flip">
-<div class="copy">
-<h2 id="chat">Right inside the chat, with your own keyboard</h2>
-<p>Select a word you typed and choose Find sticker. Pick one, and it replaces the word.</p>
-{since("0.5", "<p>Your stickers stay open after that, so you can send as many as you like and watch them land. Tap the message box to type again.</p>", "")}
-<a class="btn" href="{BASE}send-stickers-with-any-keyboard/">Ways to send</a>{since("0.5", f' <a class="btn" href="{BASE}make-whatsapp-sticker-pack/">Make your own pack</a>', "")}
-</div>
-{screen("keyboard", "Selecting the word birthday in a WhatsApp chat and choosing Find sticker, with the phone's own keyboard still up", cls="tilt-l")}
-</div></section>
-
-<section class="section ink" aria-labelledby="private"><div class="wrap">
-<div class="statement-wrap"><h2 class="statement" id="private">Your stickers never leave your phone.</h2><span class="tag">{since("0.6", "Read on the phone", "No internet permission")}</span></div>
-<div class="ink-cols">
-<div><h3>On-device AI</h3><p>Reading text, picture search and face grouping run on the phone, with models built into the app.</p></div>
-<div><h3>Read-only</h3><p>The app only reads the sticker folders you choose, and never changes or deletes them.</p></div>
-<div><h3>Open source</h3><p>Every line is on <a href="{REPO}">GitHub</a> under the MIT licence. <a href="{BASE}privacy/">Read the privacy policy</a>.</p></div>
-</div>
 </div></section>
 
 <section class="section" aria-labelledby="all"><div class="wrap">
@@ -886,11 +897,11 @@ app_ld = {
     "@type": "MobileApplication",
     "@id": LIVE + "#app",
     "name": "Sticker Search",
-    "alternateName": ["Sticker Search: Sound Stickers", "WhatsApp sticker search", "WhatsApp sound sticker maker"],
-    "description": "Search WhatsApp stickers by the text on them, what they show or who is in them, send them with any keyboard, and make sound stickers. Offline, on-device, open source.",
+    "alternateName": ["Sticker Search: Sound Stickers", "WhatsApp sticker search app", "WhatsApp sticker finder", "WhatsApp sticker organizer"],
+    "description": "Free Android app that finds any WhatsApp sticker you have sent or received by the text on it, by what the picture shows or by whose face is in it. Everything runs on the phone: no cloud, no account, open source. It also sends stickers from any keyboard, organises them and makes sound stickers.",
     "operatingSystem": "Android 10 or newer",
     "applicationCategory": "UtilitiesApplication",
-    "applicationSubCategory": "Sticker search and sound sticker maker",
+    "applicationSubCategory": "Sticker search and organiser",
     "softwareVersion": VERSION,
     "datePublished": iso("2026-10-14"),
     "dateModified": iso("2026-12-25"),
@@ -932,7 +943,7 @@ app_ld = {
 
 home_ld = [
     app_ld,
-    {"@context": "https://schema.org", **SITE_NODE, "description": "WhatsApp sticker search and sound sticker maker for Android.",
+    {"@context": "https://schema.org", **SITE_NODE, "description": "WhatsApp sticker search for Android: by text, picture or face, on the phone.",
      "inLanguage": "en", "publisher": AUTHOR},
     {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Sticker Search source code", "codeRepository": REPO,
      "programmingLanguage": "Kotlin", "runtimePlatform": "Android", "license": "https://opensource.org/licenses/MIT", "author": AUTHOR},
@@ -1019,10 +1030,10 @@ search_body = article(
 <nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>
 <li><a href="#whatsapp">WhatsApp's own search</a></li><li><a href="#misses">What it can't find</a></li>
 <li><a href="#any">Find any sticker you were sent</a></li><li><a href="#compare">Side by side</a></li>
-<li><a href="#old">Find old stickers</a></li><li><a href="#faq">Questions</a></li></ol></nav>""",
+<li><a href="#changed">Search changed or not working</a></li><li><a href="#old">Find old stickers</a></li><li><a href="#faq">Questions</a></li></ol></nav>""",
     f"""<h2 id="whatsapp">How to search stickers with WhatsApp's own search</h2>
 <ol class="steps">{"".join(f"<li>{s}</li>" for s in wa_search_steps)}</ol>
-<p>It works the same in a one-to-one chat, a group and WhatsApp Business. If there is no magnifying glass, update WhatsApp from the Play Store.</p>
+<p>It works the same in a one-to-one chat, a group and WhatsApp Business. If there is no magnifying glass, you may have the <a href="#changed">new layout</a>.</p>
 <h2 id="misses">What WhatsApp's sticker search can't find</h2>
 <ul>
 <li><strong>The words written on a sticker.</strong> WhatsApp matches the emoji and keywords a pack's maker attached, not the lettering, so a sticker that says <em>kya baat hai</em> doesn't come up for <code>kya baat</code> unless its pack was tagged that way.</li>
@@ -1052,6 +1063,16 @@ search_body = article(
 <tr><td>Where you search</td><td>The sticker tray</td><td>Select a word in any chat and choose Find sticker</td></tr>
 <tr><td>Cost</td><td>Built in</td><td>Free and open source, Android 10 and newer</td></tr>
 </table></div>
+<h2 id="changed">WhatsApp sticker search changed, or not working?</h2>
+<p><strong>It looks different.</strong> WhatsApp is trying a new layout on Android, first seen in beta 2.27.1.3 in December 2026: a search bar stays at the top in place of the magnifying glass, and the tabs for emoji, GIFs and stickers move to the bottom. The Stickers tab also gets a button for organising saved ones. It reaches phones a few at a time. What the search looks at hasn't changed: tags and emoji, not the words on a sticker.</p>
+<p><strong>It finds nothing.</strong></p>
+<ul>
+<li>Try an emoji instead of a word. Packs always carry emoji, and often no words.</li>
+<li>Look for a photo sticker by its words or picture instead: it has no tags, so this search can't find it. <a href="#any">Here is how</a>.</li>
+<li>Check the connection. Stickers under <strong>More stickers</strong> come from the internet.</li>
+<li>Close WhatsApp fully, update it in the Play Store and open it again.</li>
+<li>If stickers you had are missing altogether, see <a href="{BASE}whatsapp-saved-stickers-disappeared/">saved stickers disappeared</a>.</li>
+</ul>
 <h2 id="old">How to find old stickers in WhatsApp</h2>
 <p>Recents only shows the stickers you used last, but WhatsApp keeps the file of every sticker you were sent until the chat it came in is deleted. They are in <code>Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers</code>, named by a code rather than by what they show, which is why a file manager doesn't help much. Sticker Search reads that folder, so a sticker from two years ago comes up as soon as you type what is on it. To keep favourites after their chat is deleted, see <a href="{BASE}find-favourite-stickers-whatsapp/">finding and keeping favourite stickers</a>; for every folder, see <a href="{BASE}whatsapp-sticker-packs-and-favourites/">where WhatsApp stores stickers</a>.</p>
 <h2 id="faq">Questions</h2>
@@ -1060,10 +1081,11 @@ search_body = article(
     ("Why can't I find a sticker with WhatsApp's search?", "WhatsApp's search matches the tags and emoji attached to sticker packs. Stickers friends made usually have no tags, and it doesn't read the words on a sticker, so many of the stickers you were sent can't be found that way."),
     ("Will Sticker Search find stickers my friends sent me?", "Yes. WhatsApp saves every sticker you send or receive in its sticker folder, and Sticker Search reads that folder."),
     ("How long does the first scan take?", "Stickers are read in the background, a few at a time, and only while the phone is cool; since version 0.3 the heavy work waits for charging and idle. You can search the ones already read straight away."),
+    ("Can I search for stickers in one chat or group?", "WhatsApp can't search a chat for stickers, and its Media, links and docs page leaves them out. You can jump to a date or search for a message next to the sticker, or search the stickers of all chats at once with Sticker Search."),
     ("Does it work with WhatsApp Business?", "Yes, with both WhatsApp and WhatsApp Business."),
 ])}""",
     screen("words-on-it", "Searching good night finds stickers with those words on them"),
-    ["stickers/", "find-favourite-stickers-whatsapp/", "search-stickers-by-text/", "find-stickers-by-picture/", "send-stickers-with-any-keyboard/"],
+    ["find-stickers-in-whatsapp-chat/", "offline-sticker-search/", "find-favourite-stickers-whatsapp/", "search-stickers-by-text/", "find-stickers-by-picture/", "find-stickers-by-face/"],
 )
 search_ld = [
     article_ld("search-whatsapp-stickers/", "How to search stickers in WhatsApp", "How to use WhatsApp's own sticker search, what it can't find, and how to find any sticker by the words on it, what it shows or who is in it.", "assets/app/search-in-chat.webp", about=APP_REF),
@@ -1126,6 +1148,8 @@ picture_body = article(
 <figure>{screen("describe-it", "Typing crying cat finds stickers of crying cats, in dark mode")}<figcaption>No tags, no words on the stickers.</figcaption></figure>
 <h2>What it understands</h2>
 <p>MobileCLIP-S0 places every sticker and every phrase in the same space of meaning, so <code>batman</code> lands near pictures of Batman. Short phrases work best: an animal and a mood, a food, a gesture, a character. Each sticker is looked at once, when it is first read; searching afterwards is instant.</p>
+<h2 id="image">Have an image and want the sticker?</h2>
+<p>That is the other way round: you have a screenshot or a photo and look for the sticker itself. If it was ever sent to you, describe it here and it comes up. If it wasn't, Google Lens looks for the same picture on the web. Both ways are in <a href="{BASE}find-this-sticker/">find this sticker</a>.</p>
 <h2>How close is close enough</h2>
 <p>A sticker has to be clearly similar to what you typed to be shown, and results stay close to the best match, at most 40 of them. That keeps unrelated stickers out rather than padding the list.</p>
 <h2>Groups made the same way</h2>
@@ -2086,10 +2110,20 @@ packs_ld = [
 
 organise_body = article(
     "organise-whatsapp-stickers/", "Organise stickers",
-    "Organise WhatsApp stickers without sorting them",
-    f"""<div class="answer"><strong>The short answer</strong>Sticker Search sorts your WhatsApp stickers into groups by itself (People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound), gathers people by face, and lets you add your own tags to one sticker or many at once. Type a group's name to open it.</div>
-<p>Nobody wants to sort a thousand stickers by hand. Here is what the app does for you, and the bits you can add.</p>""",
-    f"""<h2>Groups that make themselves</h2>
+    "How to organise WhatsApp stickers, by hand or automatically",
+    f"""<div class="answer"><strong>The short answer</strong>In WhatsApp you can star favourites, move a sticker to the front, and make named packs, one sticker at a time. To organise all of them at once on Android, <a href="{play("text")}">Sticker Search</a> is a free sticker organiser: it sorts your stickers into groups by itself (People, Animals, Food, Emoji, Words, Animated, Sound and more), gathers people by face, and takes your own tags. Nothing leaves the phone.</div>
+<p>Nobody wants to sort a thousand stickers by hand. Here is what WhatsApp offers, what the app does for you, and the bits you can add.</p>""",
+    f"""<h2 id="whatsapp">What WhatsApp itself can do</h2>
+<div class="table-wrap"><table>
+<tr><th>To</th><th>Do this in the sticker tray</th></tr>
+<tr><td>Keep the best ones together</td><td>Tap a sticker in a chat and add it to favourites; they are behind the star</td></tr>
+<tr><td>Move one to the front</td><td>Tap and hold it, then move it to the top</td></tr>
+<tr><td>Put packs in order</td><td>Open the sticker store with the plus sign, then <strong>Your stickers</strong>, and drag them</td></tr>
+<tr><td>Make a pack with a name</td><td>Tap and hold a sticker, then add it to a sticker pack</td></tr>
+<tr><td>Remove several at once</td><td>Select them in the tray, then remove</td></tr>
+</table></div>
+<p>That works for a few dozen. WhatsApp has no folders by subject, no tags and no way to sort what friends sent you.</p>
+<h2 id="groups">Groups that make themselves</h2>
 <div class="table-wrap"><table>
 <tr><th>Group</th><th>What goes in it</th></tr>
 <tr><td>People, Kids</td><td>Stickers made from photos of people; a detected face makes a sticker People</td></tr>
@@ -2112,12 +2146,21 @@ organise_body = article(
 <h2>Shortcut words</h2>
 <p>From the app or from a chat, these open a group instead of searching: <code>all</code>, any group's name (<code>animals</code> or just <code>animal</code>), <code>gifs</code>, <code>sound</code>, and any name you have given a face.</p>
 <h2>The sticker sheet</h2>
-<p>In Settings you can choose whether the sheet over a chat opens ready to type or ready to browse, how big stickers are, whether the row of faces shows, and whether animations play while you browse.</p>""",
+<p>In Settings you can choose whether the sheet over a chat opens ready to type or ready to browse, how big stickers are, whether the row of faces shows, and whether animations play while you browse.</p>
+<h2 id="packs">From a group to a WhatsApp pack</h2>
+<p>Found all the cats, or every sticker of one friend? Select them and tap <strong>Pack</strong>: they become a sticker pack in WhatsApp's own tray. <a href="{BASE}make-whatsapp-sticker-pack/">How to make a pack</a>.</p>
+<h2 id="faq">Questions</h2>
+{faq_html([
+    ("Is there an app to organise WhatsApp stickers?", "On Android, yes: Sticker Search sorts every sticker you have sent or received into groups, by what it shows and who is in it, and lets you add tags. It is free, and works on the phone without a cloud."),
+    ("Can I make folders for stickers in WhatsApp?", "Not as such. The closest thing is a sticker pack with a name: tap and hold a sticker and add it to a pack. A pack holds up to 30 stickers."),
+    ("How do I sort stickers by person?", "WhatsApp can't. Sticker Search groups stickers by face: tap a face to see all of that person's stickers, and hold it to give it a name."),
+    ("Does organising change my stickers in WhatsApp?", "No. Sticker Search only reads WhatsApp's sticker folder. Groups and tags are kept in the app; nothing in WhatsApp is moved, renamed or deleted."),
+])}""",
     screen("groups", "Stickers in the Animals group"),
     ["find-stickers-by-face/", "find-stickers-by-picture/", "whatsapp-sticker-packs-and-favourites/", "search-whatsapp-stickers/"],
 )
 organise_ld = [
-    article_ld("organise-whatsapp-stickers/", "Organise WhatsApp stickers without sorting them", "Automatic sticker groups, tags and shortcut words for your WhatsApp stickers.", "assets/app/groups.webp", about=APP_REF),
+    article_ld("organise-whatsapp-stickers/", "How to organise WhatsApp stickers, by hand or automatically", "WhatsApp's own tools for sorting stickers, and automatic groups, faces and tags with a free sticker organiser for Android.", "assets/app/groups.webp", about=APP_REF),
     crumbs_ld([("", "Home"), ("organise-whatsapp-stickers/", "Organise stickers")]),
 ]
 
@@ -2346,7 +2389,7 @@ how_ld = [
 # ------------------------------------------------------------------------------------------
 
 ALL_FAQ = [
-    ("Searching", HOME_FAQ[:2] + [
+    ("Searching", HOME_FAQ[:3] + [
         ("Can I search WhatsApp stickers by the text on them?", "Yes. Sticker Search reads the words on every sticker with on-device text recognition, in English and Hindi, and also matches Hindi typed in Latin letters."),
         *since("0.9", [("Which languages does Sticker Search speak?", "Sixteen: English, Hindi, Hinglish, Bengali, Marathi, Tamil, Urdu, Arabic, Indonesian, Spanish, Portuguese, Turkish, French, German, Italian and Russian. Search understands everyday words in all of them, so gato llorando finds the crying cat. On the stickers themselves it reads Latin letters and Devanagari, not Arabic, Bengali, Tamil or Russian lettering.")], []),
         ("Can I find a sticker with no words on it?", "Yes. Describe what it shows, like crying cat or thumbs up. An on-device picture model compares your words with every sticker."),
@@ -2354,20 +2397,23 @@ ALL_FAQ = [
         ("Does it find WhatsApp sticker packs and favourites?", "Add WhatsApp's packs folder and its backup folder in Settings; pack stickers get their own group, and stickers WhatsApp has saved get a Saved group."),
     ]),
     ("WhatsApp stickers", [
+        ("Can you search for a sticker in a WhatsApp chat or group?", f'Not directly: WhatsApp\'s chat search reads messages only, and Media, links and docs leaves stickers out. <a href="{BASE}find-stickers-in-whatsapp-chat/">Four ways to find it anyway</a>.'),
+        ("Why did my saved WhatsApp stickers disappear?", f'Usually the chat they came in was deleted, or the phone was changed without a backup. <a href="{BASE}whatsapp-saved-stickers-disappeared/">Every cause, and what brings them back</a>.'),
+        ("Is there an app to organise WhatsApp stickers?", f'On Android, Sticker Search groups them by subject and by face, and takes your own tags. <a href="{BASE}organise-whatsapp-stickers/">How to organise stickers</a>.'),
         FAV_FAQ[0], FAV_FAQ[3], PACKS_FAQ[0], PACKS_FAQ[1], SIZE_FAQ[0], SIZE_FAQ[1],
     ]),
     ("Sound stickers", [
-        HOME_FAQ[2],
+        HOME_FAQ[3],
         SOUND_FAQ[1], SOUND_FAQ[2], SOUND_FAQ[3], SOUND_FAQ[9], SOUND_FAQ[10], SOUND_FAQ[4], SOUND_FAQ[6],
     ]),
     ("Sending", [
-        HOME_FAQ[4],
+        HOME_FAQ[5],
         ("Why do my animated stickers arrive frozen?", FROZEN_FAQ[0][1] + " Sticker Search fits each sticker to WhatsApp's rules before sending."),
         ("Do I have to turn on the keyboard and accessibility service?", "No. Both are optional. Without them the sticker you pick is copied for you to paste; with them it goes straight into the chat."),
         ("The accessibility switch is greyed out. What do I do?", "Tap it once and OK the Restricted setting message, open the app's App info, tap the three dots, choose Allow restricted settings, then try again."),
     ]),
     ("Privacy and the app", [
-        HOME_FAQ[3],
+        HOME_FAQ[4], HOME_FAQ[6],
         ("Why is the app about 150 MB?", "The AI models for reading text, recognising pictures and grouping faces are inside it, so everything works offline."),
         ("Which phones does it run on?", "Android 10 and newer, on arm64 or older arm32 phones. There is no iPhone version."),
         ("Is it on Google Play?", f'Yes. <a href="{play("faq")}">Sticker Search is on Google Play</a>, free{since("0.6", ", and its ads are optional", " and without ads")}. The same version is also on this site and GitHub as an APK.'),
@@ -2647,12 +2693,12 @@ def give_words(lang):
 
 # The app in two lines, offered after the first stickers of a page: the reader has just seen what it is about.
 APP_STRIP = {
-    "en": ("Can't find that one sticker?", "Type what it says or shows, and Sticker Search finds it among all the stickers you've ever been sent. Free for Android."),
-    "hi": ("वह एक स्टिकर नहीं मिल रहा?", "उस पर क्या लिखा है या क्या दिखता है, बस लिखिए। Sticker Search आपके सारे स्टिकरों में से ढूँढ देता है। Android के लिए मुफ़्त।"),
-    "es": ("¿No encuentras ese sticker?", "Escribe lo que dice o lo que se ve y Sticker Search lo encuentra entre todos los que te han enviado. También hace stickers con audio. Gratis para Android, en inglés."),
-    "pt": ("Não acha aquela figurinha?", "Escreva o que ela diz ou mostra e o Sticker Search encontra entre todas as que já mandaram para você. Também faz figurinhas com som. Grátis para Android, em inglês."),
-    "id": ("Stiker yang itu tidak ketemu?", "Ketik tulisannya atau gambarnya, dan Sticker Search menemukannya di antara semua stiker yang pernah kamu terima. Bisa juga membuat stiker suara. Gratis untuk Android, berbahasa Inggris."),
-    "ar": ("لا تجد ذلك الملصق؟", "اكتب ما عليه أو ما يظهر فيه، ويجده Sticker Search بين كل الملصقات التي وصلتك. ويصنع ملصقات بصوتك أيضًا. مجاني لأندرويد، وواجهته بالإنجليزية."),
+    "en": ("Can't find that one sticker?", "Type what it says or shows, or tap a face. Sticker Search finds it among all the stickers you've ever been sent, on your phone, with nothing uploaded. Free for Android."),
+    "hi": ("वह एक स्टिकर नहीं मिल रहा?", "उस पर क्या लिखा है या क्या दिखता है, लिखिए, या चेहरे पर टैप कीजिए। Sticker Search आपके सारे स्टिकरों में से ढूँढ देता है, फ़ोन पर ही, कुछ अपलोड नहीं होता। Android के लिए मुफ़्त।"),
+    "es": ("¿No encuentras ese sticker?", "Escribe lo que dice o lo que se ve, o toca una cara. Sticker Search lo encuentra entre todos los que te han enviado, en tu teléfono y sin subir nada. Gratis para Android, en español."),
+    "pt": ("Não acha aquela figurinha?", "Escreva o que ela diz ou mostra, ou toque em um rosto. O Sticker Search encontra entre todas as que já mandaram para você, no seu celular e sem enviar nada. Grátis para Android, em português."),
+    "id": ("Stiker yang itu tidak ketemu?", "Ketik tulisannya atau gambarnya, atau ketuk wajahnya. Sticker Search menemukannya di antara semua stiker yang pernah kamu terima, langsung di ponsel, tanpa diunggah. Gratis untuk Android, berbahasa Indonesia."),
+    "ar": ("لا تجد ذلك الملصق؟", "اكتب ما يظهر فيه أو اضغط على وجه، ويجده Sticker Search بين كل الملصقات التي وصلتك، على هاتفك ودون رفع أي شيء. مجاني لأندرويد، وبالعربية."),
     **more_l.STRIP,
 }
 
@@ -2853,19 +2899,19 @@ def maker_page(lang, g):
 # Write everything
 # ------------------------------------------------------------------------------------------
 
-page("", "Sticker Search: WhatsApp Sticker Finder & Sound Sticker Maker",
-     "Find any WhatsApp sticker by the words on it, what it shows or who's in it, and make sound stickers with your voice or a song. Free, offline, open source.",
-     home_body, home_ld, card=("Free for Android · offline · open source", "Find any WhatsApp sticker by typing", "search-in-chat", ["kyaBaat", "catCry", "riyaOk", "speaker"]))
+page("", "Sticker Search App for WhatsApp: Find by Text, Picture or Face",
+     "Sticker finder for WhatsApp on Android: find any sticker you were sent by its text, what it shows or whose face is in it. On your phone, no cloud, free.",
+     home_body, home_ld, card=("By text · picture · face · no cloud", "Find any WhatsApp sticker by typing", "search-in-chat", ["kyaBaat", "catCry", "riyaOk", "speaker"]))
 page("features/", "Sticker Search Features: Find and Make WhatsApp Stickers",
      "Every Sticker Search feature: text, picture and face search, sound sticker maker, any-keyboard sending, animated sticker fixing, packs, favourites and privacy.",
      features_body, features_ld, current="features/", card=("Every feature, with a guide", "Search, send and make WhatsApp stickers", "words-on-it", ["happyBirthday", "catCry", "speaker", "dogCool"]))
-page("search-whatsapp-stickers/", "WhatsApp Sticker Search: Find Any Sticker You Were Sent",
-     "Tap the magnifying glass in WhatsApp's sticker tray to search by tag. To find stickers friends sent you, search the words on them, the picture or the face.",
+page("search-whatsapp-stickers/", "How to Search Stickers in WhatsApp: by Word, Picture or Face",
+     "Open the sticker tray, tap search and type a word: WhatsApp matches pack tags only. To find a sticker a friend sent, search its text, picture or face.",
      search_body, search_ld, og_type="article", card=("WhatsApp's own search, and what it misses", "How to search stickers in WhatsApp", "search-in-chat", ["happyBirthday", "goodNight", "catCry"]))
-page("search-stickers-by-text/", "Search WhatsApp Stickers by Text, in English and Hindi",
-     "Find WhatsApp stickers by the words on them. On-device text recognition reads English and Hindi lettering, and kya baat finds क्या बात.",
+page("search-stickers-by-text/", "Search WhatsApp Stickers by the Text on Them (Offline OCR)",
+     "Type the words on a sticker and find it. Text recognition on your phone reads English, Hindi and other Latin-letter stickers, and kya baat finds क्या बात.",
      text_body, text_ld, og_type="article", card=("English and Hindi lettering", "Search WhatsApp stickers by the words on them", "hindi", ["kyaBaat", "bahutBadhiya", "lol"]))
-page("find-stickers-by-picture/", "Find a WhatsApp Sticker by Describing It (crying cat, chai)",
+page("find-stickers-by-picture/", "Search WhatsApp Stickers by Picture: Describe What It Shows",
      "Search WhatsApp stickers with no words on them by describing the picture. On-device AI (MobileCLIP) matches crying cat or thumbs up, no tagging.",
      picture_body, picture_ld, og_type="article", card=("On-device AI, no tagging", "Find a WhatsApp sticker by describing it", "describe-it", ["catCry", "chai", "thumb"]))
 page("find-stickers-by-face/", "Find Every WhatsApp Sticker a Friend Is In (Search by Face)",
@@ -2902,8 +2948,8 @@ page("find-favourite-stickers-whatsapp/", "Where Are My Favourite (Saved) Sticke
 page("whatsapp-sticker-size-requirements/", "WhatsApp Sticker Size & Format: 512×512 WebP, 100 KB Rules",
      "WhatsApp stickers must be 512 × 512 WebP: up to 100 KB still or 500 KB animated, 8 ms frames, 10 s loops, a 96 × 96 tray icon, 3 to 30 per pack.",
      size_body, size_ld, og_type="article", card=("512 × 512 WebP · 100 KB · 500 KB", "WhatsApp sticker size and format rules", "animated", ["star", "catParty", "thumb"]))
-page("organise-whatsapp-stickers/", "Organise WhatsApp Stickers Automatically: Groups and Tags",
-     "Sticker Search sorts WhatsApp stickers into groups by itself (Animals, Food, People, Animated, Sound), with your own tags and shortcut words.",
+page("organise-whatsapp-stickers/", "WhatsApp Sticker Organizer: Sort & Manage Stickers (Android)",
+     "How to organise WhatsApp stickers: what WhatsApp can sort by itself, and a free organiser that groups them by subject and face, with tags. On your phone.",
      organise_body, organise_ld, og_type="article", card=("Groups, tags and shortcut words", "Organise WhatsApp stickers automatically", "groups", ["dogCool", "catHappy", "pizza"]))
 page("download/", "Download Sticker Search for Android: Google Play or APK",
      "Get Sticker Search from Google Play, or as an APK: the free WhatsApp sticker finder and sound sticker maker for Android 10 and newer. " + since("0.6", "Works offline, ads optional.", "No ads, works offline."),
@@ -2944,12 +2990,14 @@ old_body = article(
 <tr><td>Who is in it</td><td>tap a face, or the name you gave it</td><td><a href="{BASE}find-stickers-by-face/">Search by face</a></td></tr>
 </table></div>
 <figure>{screen("describe-it", "Typing crying cat finds crying cat stickers from every chat")}<figcaption>Crying cat, from every chat at once.</figcaption></figure>
+<p>More ways to search one chat or a group: <a href="{BASE}find-stickers-in-whatsapp-chat/">find stickers in a WhatsApp chat</a>.</p>
 <h2 id="gone">If the sticker is really gone</h2>
 <ul>
 <li><strong>The chat was deleted.</strong> Its stickers go with it, except the ones in your favourites. Sticker Search can keep copies of the stickers WhatsApp has saved, so they outlive the chat.</li>
 <li><strong>You changed phones.</strong> Stickers come back with a chat backup or a chat transfer. Packs from WhatsApp's own store are left out of backups and have to be added again: <a href="{BASE}whatsapp-sticker-packs-and-favourites/">what Backup Excluded Stickers means</a>.</li>
 <li><strong>Someone else still has it.</strong> Ask them to send it again. It is the one method that always works.</li>
 </ul>
+<p>Lost more than one? <a href="{BASE}whatsapp-saved-stickers-disappeared/">Why saved stickers disappear</a> goes through every case.</p>
 <h2 id="never">Never lose one again</h2>
 <p>Tap a sticker in the chat and add it to favourites as soon as you like it. For the rest, being able to search beats having to remember.</p>
 <h2 id="faq">Questions</h2>
@@ -2992,6 +3040,8 @@ for _p, _t, _d, _h, _b, _c in (
 COMPARE = "best-whatsapp-sticker-apps/"
 compare_faq = [
     ("What is the best app to find a sticker I was sent on WhatsApp?", "On Android, Sticker Search: it reads the words on every sticker you have sent or received, understands a description such as crying cat, and groups stickers by who is in them. WhatsApp's own search only matches the tags on sticker packs."),
+    ("Is there a WhatsApp sticker organiser or manager app?", "On Android, Sticker Search: it groups the stickers you already have by subject and by face, and takes your own tags. Most other sticker apps organise the packs you make in them, not the stickers friends sent you."),
+    ("Which sticker app works offline?", "Sticker Search searches text, pictures and faces on the phone, without a cloud or an account. Apps that are a library of other people's packs need a connection for it."),
     ("What is the best way to make a WhatsApp sticker with sound?", "WhatsApp's own sticker maker, if you have one photo and a short sound: it needs no extra app. An app is worth it when you want to reuse a sticker you already have, trim a song, change a voice or keep the result. Sticker Search does that, free."),
     ("Do I need an app to use stickers on WhatsApp?", "No. WhatsApp has a sticker store, a sticker maker and favourites. Apps help with what it doesn't do: finding old stickers, big libraries and editing sounds."),
     ("Are sticker apps safe?", "Look at two things on the Play page: the permissions, and the Data safety section. An app that only adds packs needs no access to your photos or contacts. Sticker Search reads only the sticker folders you choose, and nothing in them leaves the phone."),
@@ -3003,7 +3053,7 @@ compare_body = article(
     f"""<h2 id="table">Side by side</h2>
 <div class="table-wrap"><table>
 <tr><th>App</th><th>Best for</th><th>Downloads</th><th>Rating</th><th>Ads</th></tr>
-<tr><td><a href="{play("table")}">Sticker Search</a></td><td>Finding any sticker you were sent, by its words, picture or face; sound stickers</td><td>10+ (new: December 2026)</td><td>None yet</td><td>Optional: the app asks, and no means none</td></tr>
+<tr><td><a href="{play("table")}">Sticker Search</a></td><td>Finding any sticker you were sent, by its words, picture or face; sound stickers</td><td>10+ (new: December 2026)</td><td>None yet</td><td>{since("0.10", "Optional: one switch turns them off", "Optional: the app asks, and no means none")}</td></tr>
 <tr><td><a href="https://play.google.com/store/apps/details?id=com.snowcorp.stickerly.android" rel="nofollow">Sticker.ly</a></td><td>A huge library of packs other people made</td><td>100M+</td><td>4.3</td><td>Yes</td></tr>
 <tr><td><a href="https://play.google.com/store/apps/details?id=com.marsvard.stickermakerforwhatsapp" rel="nofollow">Sticker maker</a></td><td>Cutting stickers out of photos, and packs of your own</td><td>100M+</td><td>4.7</td><td>Yes</td></tr>
 <tr><td><a href="https://play.google.com/store/apps/details?id=com.stickify.stickermaker" rel="nofollow">Sticker Maker by Stickify</a></td><td>Making and downloading packs without ads</td><td>10M+</td><td>4.6</td><td>No, but in-app purchases</td></tr>
@@ -3030,6 +3080,178 @@ page(COMPARE, "Best WhatsApp Sticker Apps for Android in 2027, by Use",
      compare_body, [article_ld(COMPARE, "WhatsApp sticker apps for Android, by what you want to do", "Which WhatsApp sticker app to use for which job on Android, with downloads, ratings, ads and limits.", "assets/app/search-in-chat.webp", about=APP_REF, published="2027-01-01"),
                     crumbs_ld([("", "Home"), (COMPARE, "Sticker apps compared")])],
      og_type="article", card=("Find · browse · make · add sound", "Which WhatsApp sticker app to use", "search-in-chat", ["kyaBaat", "speaker", "thumb"]))
+
+# ------------------------------------------------------------------------------------------
+# Guides of 2 January 2027, for what people search and had no page here (Google's suggestions and
+# Search Console that day): stickers in a chat's history, saved stickers that disappeared, and
+# searching without a cloud. What WhatsApp can do was checked in its Help Center and on a Galaxy S25
+# with WhatsApp 2.26.49.97.
+# ------------------------------------------------------------------------------------------
+
+IN_CHAT, GONE, OFFLINE = "find-stickers-in-whatsapp-chat/", "whatsapp-saved-stickers-disappeared/", "offline-sticker-search/"
+THREE_WAYS = f"""<div class="table-wrap"><table>
+<tr><th>You remember</th><th>Type or tap</th><th>How it works</th></tr>
+<tr><td>What it says</td><td><code>good night</code>, <code>kya baat</code></td><td><a href="{BASE}search-stickers-by-text/">Search by text</a></td></tr>
+<tr><td>What it shows</td><td><code>crying cat</code>, <code>chai</code></td><td><a href="{BASE}find-stickers-by-picture/">Search by picture</a></td></tr>
+<tr><td>Who is in it</td><td>a face, or the name you gave it</td><td><a href="{BASE}find-stickers-by-face/">Search by face</a></td></tr>
+</table></div>"""
+
+in_chat_faq = [
+    ("Can you search for a sticker in a WhatsApp chat?", "Not directly. The search inside a chat looks through the words in messages, and a sticker has none that WhatsApp can read. You can jump to the date it was sent, search for a message near it, or search all your stickers at once with Sticker Search on Android."),
+    ("Where are stickers in Media, links and docs?", "They aren't there. That page has tabs for media, documents and links. WhatsApp keeps stickers in a folder of their own, WhatsApp Stickers, and in the sticker tray."),
+    ("How do I find all the stickers in a WhatsApp group?", "WhatsApp has no list of a group's stickers. On Android the files from every chat and group are in one folder, and Sticker Search makes that folder searchable by words, picture or face. It can't tell which chat a sticker came from, because WhatsApp doesn't write that into the file."),
+    ("How do I find a sticker someone sent me last year?", "If the chat still exists, so does the sticker. Open the chat, tap the three dots, then Search, then the calendar, and pick a date close to it. If you don't know when it was, search your stickers by what is on them instead."),
+    ("Does this work on iPhone?", "Searching by date and by a message nearby does. Sticker Search is for Android 10 and newer only: an iPhone doesn't let other apps read WhatsApp's stickers."),
+]
+in_chat_body = article(
+    IN_CHAT, "Stickers in a chat", "How to find stickers in a WhatsApp chat, group or chat history",
+    f"""<div class="answer"><strong>The short answer</strong>WhatsApp can't search a chat for stickers: its chat search reads messages, and <b>Media, links and docs</b> leaves stickers out. Two things help. Open the chat, tap the three dots, <b>Search</b>, and jump to a date with the calendar, or search for a word someone wrote next to the sticker. Or, on Android, search every sticker from every chat at once by its words, its picture or a face with <a href="{play("text")}">Sticker Search</a>, which is free and works on the phone.</div>""",
+    f"""<h2 id="date">1. Jump to the day it was sent</h2>
+<ol class="steps">
+<li>Open the chat or the group and tap the three dots, then <strong>Search</strong>. On iPhone, tap the name at the top, then <strong>Search</strong>.</li>
+<li>Tap the <strong>calendar</strong> and pick the day, or one close to it.</li>
+<li>Scroll from there. Tap the sticker to add it to your favourites, so you never have to do this again.</li>
+</ol>
+<h2 id="near">2. Search for a message next to it</h2>
+<p>Stickers are usually an answer to something. Search the chat for a word from that conversation, such as <code>exam</code> or <code>birthday</code>, and the sticker is a line or two away.</p>
+<h2 id="media">3. Not in Media, links and docs</h2>
+<p>That page shows photos, videos, documents and links. Stickers aren't part of it, and the filters in WhatsApp's main search are for unread chats, photos, videos, links and other files. Some testers have seen a filter for stickers, so this may change.</p>
+<h2 id="all">4. All stickers from all chats, at once</h2>
+<p>When you remember the sticker but not the chat, don't search the chat. WhatsApp saves every sticker you send or receive in one folder on an Android phone, and <a href="{play("text")}">Sticker Search</a> reads it there:</p>
+{THREE_WAYS}
+<figure>{screen("search-in-chat", "Stickers from every chat, searched for birthday over an open WhatsApp chat")}<figcaption>Every sticker you were sent, from inside the chat you are in.</figcaption></figure>
+<p>It doesn't say which chat a sticker came from, because WhatsApp doesn't write that into the file. But you can send it again straight away, and that is usually the point.</p>
+<h2 id="which">Which way is quickest?</h2>
+<div class="table-wrap"><table>
+<tr><th>You know</th><th>Do this</th></tr>
+<tr><td>The chat and about when</td><td>Search in the chat, then the calendar</td></tr>
+<tr><td>The chat and what was being said</td><td>Search in the chat for that word</td></tr>
+<tr><td>What the sticker says, shows, or who is in it</td><td>Sticker Search, over all chats</td></tr>
+<tr><td>You used it in the last few days</td><td>The clock in the sticker tray</td></tr>
+<tr><td>You starred it</td><td>The <a href="{BASE}find-favourite-stickers-whatsapp/">star in the sticker tray</a></td></tr>
+</table></div>
+<h2 id="faq">Questions</h2>
+{faq_html(in_chat_faq)}""",
+    screen("search-in-chat", "Searching every sticker from inside a WhatsApp chat"),
+    ["search-whatsapp-stickers/", "find-old-whatsapp-stickers/", "find-favourite-stickers-whatsapp/", "find-stickers-by-face/", GONE],
+)
+page(IN_CHAT, "How to Find Stickers in a WhatsApp Chat, Group or History",
+     "WhatsApp can't search a chat for stickers. Jump to the date, search a message next to it, or find any sticker from every chat by its words, picture or face.",
+     in_chat_body, [article_ld(IN_CHAT, "How to find stickers in a WhatsApp chat, group or chat history", "Four ways to find a sticker in a WhatsApp chat or group, and why Media, links and docs doesn't list stickers.", "assets/app/search-in-chat.webp", about=APP_REF, published="2027-01-02"),
+                    crumbs_ld([("", "Home"), (IN_CHAT, "Stickers in a chat")])],
+     og_type="article", card=("By date · by message · from every chat", "Find stickers in a WhatsApp chat", "search-in-chat", ["catShock", "goodNight", "riyaOk"]))
+
+gone_faq = [
+    ("Why did my saved WhatsApp stickers disappear?", "Most often because the chat they came in was deleted: WhatsApp deletes the sticker files with it. Other causes are a new phone or a reinstall without a backup, removing the app a pack came from, and looking in Recent, which only holds the last ones you used."),
+    ("Can I recover deleted WhatsApp stickers?", "Only from a backup made before they were deleted, or from someone who still has them. On a phone that isn't rooted, no app can read files Android has deleted, whatever it promises."),
+    ("Are stickers included in a WhatsApp backup?", "Stickers you sent and received come back with a chat backup that includes media. Packs from WhatsApp's own store are left out and have to be downloaded again; they sit in a folder called WhatsApp Backup Excluded Stickers."),
+    ("Will clearing WhatsApp's cache delete my stickers?", "Clearing the cache doesn't. Clearing data or storage does: it removes WhatsApp's whole collection, favourites included, so never tap that one without a backup."),
+    ("How do I stop losing stickers?", "Star the ones you like, keep a chat backup, and don't delete a chat whose stickers you want. On Android, Sticker Search can also keep its own copy of every sticker WhatsApp has saved, so it stays searchable after the chat is gone."),
+]
+gone_body = article(
+    GONE, "Stickers disappeared", "WhatsApp saved stickers disappeared: why, and how to get them back",
+    f"""<div class="answer"><strong>The short answer</strong>Close WhatsApp fully, update it and look behind the star in the sticker tray. If the stickers are still missing, they most likely went with a deleted chat, a new phone or the app their pack came from. On Android, check the folder <code>Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers</code>: what is in there isn't lost, only hard to find, and <a href="{play("text")}">Sticker Search</a> finds it by words, picture or face. What isn't there comes back only from a backup or from whoever sent it.</div>""",
+    f"""<h2 id="why">What went missing, and why</h2>
+<div class="table-wrap"><table>
+<tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td>A favourite is gone</td><td>The chat it came in was deleted, and its file with it</td><td>Ask the sender for it again, or restore a backup from before</td></tr>
+<tr><td>Everything is gone after a new phone</td><td>No backup was restored, or it was made without media</td><td>Restore the chat backup, or transfer the chats from the old phone</td></tr>
+<tr><td>Packs from WhatsApp's store are gone</td><td>They are never part of a backup</td><td>Add them again from the store in the sticker tray</td></tr>
+<tr><td>A pack from another app is gone or blank</td><td>That app was removed, or its data cleared</td><td>Install the app again and add the pack once more</td></tr>
+<tr><td>A sticker isn't in Recent</td><td>Recent only holds the last ones you used</td><td>Look behind the star, or <a href="{BASE}search-whatsapp-stickers/">search your stickers</a></td></tr>
+<tr><td>The tray is empty or keeps loading</td><td>A hiccup in WhatsApp, or a full phone</td><td>The four steps below</td></tr>
+<tr><td>The tray looks different</td><td>WhatsApp is moving its sticker buttons to the bottom</td><td>See <a href="{BASE}search-whatsapp-stickers/#changed">what changed</a></td></tr>
+</table></div>
+<h2 id="first">Try this first</h2>
+<ol class="steps">
+<li>Swipe WhatsApp away from your recent apps and open it again.</li>
+<li>Update WhatsApp in the Play Store.</li>
+<li>Free some space if the phone is nearly full.</li>
+<li>In Android's settings open Apps, WhatsApp, Storage and tap <strong>Clear cache</strong>. Not <strong>Clear data</strong>: that deletes your stickers for real.</li>
+</ol>
+<h2 id="folder">Check whether they are still on the phone</h2>
+<p>Android keeps WhatsApp's stickers in <code>Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers</code>, one file each. Every sticker you sent or received stays there until its chat is deleted, whether or not you can find it in the tray. The names are codes, so a file manager only tells you that they exist. <a href="{BASE}whatsapp-sticker-packs-and-favourites/">How to open the folder</a>.</p>
+<p>To see what is in there, let Sticker Search read it, on the phone, and look for the missing one:</p>
+{THREE_WAYS}
+<h2 id="never">So it doesn't happen again</h2>
+<ul>
+<li><strong>Star it.</strong> Tap a sticker in the chat and add it to favourites.</li>
+<li><strong>Keep the chat,</strong> or at least don't delete it with its media.</li>
+<li><strong>Back up with media.</strong> In WhatsApp: Settings, Chats, Chat backup.</li>
+<li><strong>Keep a second copy.</strong> Sticker Search can hold on to every sticker WhatsApp has saved. Add WhatsApp's saved stickers in its settings; from then on they outlive their chat.</li>
+</ul>
+<h2 id="faq">Questions</h2>
+{faq_html(gone_faq)}""",
+    screen("describe-it", "Finding a crying cat sticker that was thought to be lost"),
+    ["find-favourite-stickers-whatsapp/", "whatsapp-sticker-packs-and-favourites/", "find-old-whatsapp-stickers/", "search-whatsapp-stickers/", IN_CHAT],
+)
+page(GONE, "WhatsApp Saved Stickers Disappeared? How to Get Them Back",
+     "Saved stickers usually vanish with a deleted chat, a new phone or a removed sticker app. What to try first, where the files are, and what can't be recovered.",
+     gone_body, [article_ld(GONE, "WhatsApp saved stickers disappeared: why, and how to get them back", "Why saved WhatsApp stickers disappear, which ones can be recovered, and how to keep them.", "assets/app/describe-it.webp", about=APP_REF, published="2027-01-02"),
+                 crumbs_ld([("", "Home"), (GONE, "Stickers disappeared")])],
+     og_type="article", card=("Why they vanish, and what brings them back", "WhatsApp saved stickers disappeared?", "describe-it", ["catCry", "catWhy", "heart"]))
+
+offline_faq = [
+    ("Is there an app that searches WhatsApp stickers by text, picture and face, offline?", "Yes. Sticker Search for Android does all three on the phone: it reads the words on each sticker, understands descriptions such as crying cat, and groups stickers by who is in them. It is free and open source, and needs Android 10 or newer."),
+    ("Does Sticker Search upload my stickers?", "No. There is no server to upload them to, and no account. Your stickers, the words and faces found in them, your searches and the names you give people stay in the app's own storage on your phone."),
+    ("Does it work in aeroplane mode?", "Yes. Reading new stickers and searching them need no connection. The models are part of the app, which is why the download is large."),
+    ("What does the app use the internet for?", since("0.10", "Only ads. Switch them off in Settings and the app makes no connection at all. To say when there is a new version it asks the Play Store app on your phone, which does the looking.", "Only ads, and only if you said yes to them. Say no and the app makes no connection at all. To say when there is a new version it asks the Play Store app on your phone, which does the looking.")),
+    ("Is face recognition on my stickers private?", "Yes. Faces are compared on the phone, to group stickers of the same person. Nobody is identified: the only names are the ones you type, and they stay on the phone."),
+]
+offline_body = article(
+    OFFLINE, "Offline search", "Search your WhatsApp stickers offline, with nothing in the cloud",
+    f"""<div class="answer"><strong>The short answer</strong><a href="{play("text")}">Sticker Search</a> is a free Android app that finds any WhatsApp sticker you were sent by the <b>text</b> on it, by <b>what the picture shows</b> or by <b>whose face</b> is in it, entirely on your phone. There is no cloud, no account and no upload. It works in aeroplane mode, and its source code is public.</div>
+<p>Stickers are more personal than they look: many are made from photos of friends, family and children. A search that reads all of them should not send any of them anywhere.</p>""",
+    f"""<h2 id="what">What runs on the phone</h2>
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>Done by</th><th>Needs the internet</th></tr>
+<tr><td>Reading the words on a sticker, in Latin letters and Hindi</td><td>Google's ML Kit text recognition, the version that ships inside the app</td><td>No</td></tr>
+<tr><td>Understanding what a picture shows</td><td>MobileCLIP-S0, an AI model inside the app</td><td>No</td></tr>
+<tr><td>Grouping stickers by face</td><td>ML Kit face detection and OpenCV's SFace</td><td>No</td></tr>
+<tr><td>Understanding searches in 16 languages</td><td>A word list inside the app</td><td>No</td></tr>
+<tr><td>Keeping the results</td><td>A database in the app's private storage</td><td>No</td></tr>
+<tr><td>Ads</td><td>Google AdMob</td><td>{since("0.10", "Yes. One switch in Settings turns them off", "Yes, only if you agree to them")}</td></tr>
+</table></div>
+<h2 id="check">Check it yourself</h2>
+<ol class="steps">
+<li>Turn on <strong>aeroplane mode</strong>.</li>
+<li>Open Sticker Search and type <code>crying cat</code>, or the words on a sticker you know.</li>
+<li>The results are the same as online. Nothing was asked of a server, because there is none.</li>
+</ol>
+<p>If you read code, everything is <a href="{REPO}">on GitHub</a> under the MIT licence. The one part that may open a connection is the ads, in a file of its own.</p>
+<h2 id="numbers">Measured on a real phone</h2>
+<p>On the developer's Galaxy S25, with more than 1,100 real stickers:</p>
+<ul>
+<li>the app opens in about a quarter of a second;</li>
+<li>a first library of 1,152 sticker files was read in about ten minutes, and could be searched from the first minute;</li>
+<li>of those stickers, 6 in 10 had words on them. The other 4 can only be found by picture or face, which is why reading text alone is not enough.</li>
+</ul>
+<p>An older phone takes longer over the first reading. The app pauses when the phone gets warm and carries on later.</p>
+<h2 id="cloud">On the phone or in the cloud?</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>On your phone (Sticker Search)</th><th>A cloud service</th></tr>
+<tr><td>Who can see your stickers</td><td>You</td><td>You and the service</td></tr>
+<tr><td>Without a connection</td><td>Works</td><td>Doesn't</td></tr>
+<tr><td>Account</td><td>None</td><td>Usually</td></tr>
+<tr><td>Size of the app</td><td>Large, about 120 MB: the AI is inside</td><td>Small</td></tr>
+<tr><td>If the service shuts down</td><td>Nothing changes</td><td>It stops</td></tr>
+</table></div>
+<h2 id="limits">What it can't do</h2>
+<ul>
+<li>Read lettering in Arabic, Urdu, Bengali, Tamil or Russian. Such stickers are found by picture or face.</li>
+<li>Run on an iPhone, where apps can't read WhatsApp's stickers.</li>
+<li>Be right every time. Words on a sticker match exactly; a picture match is a good guess.</li>
+</ul>
+<h2 id="faq">Questions</h2>
+{faq_html(offline_faq)}""",
+    screen("privacy", "The privacy page in Sticker Search: everything stays on the phone"),
+    ["search-stickers-by-text/", "find-stickers-by-picture/", "find-stickers-by-face/", "how-it-works/", "privacy/"],
+)
+page(OFFLINE, "Offline Sticker Search for WhatsApp: No Cloud, No Upload",
+     "Find WhatsApp stickers by text, picture or face with AI that runs on your phone. No cloud, no account, works in aeroplane mode. Free and open source.",
+     offline_body, [article_ld(OFFLINE, "Search your WhatsApp stickers offline, with nothing in the cloud", "How Sticker Search finds WhatsApp stickers by text, picture and face entirely on an Android phone, with measurements and a way to check it.", "assets/app/privacy.webp", about=APP_REF, published="2027-01-02"),
+                    crumbs_ld([("", "Home"), (OFFLINE, "Offline search")])],
+     og_type="article", card=("By text · picture · face, on your phone", "Search WhatsApp stickers offline", "privacy", ["lock", "catCry", "riyaOk"]))
 
 page("stickers/", "Free WhatsApp Stickers: Tap to Send, No App Needed",
      "Free WhatsApp stickers to send or download: love, Ramadan, Eid, good morning, good night, birthday, Hindi and reactions. Original art, no app, no watermark.",
@@ -3094,6 +3316,12 @@ llms = [f"# Sticker Search\n\n> {app_ld['description']}\n",
         "Not affiliated with WhatsApp or Meta. Last updated " + max([UPDATED, *REVISED.values()]) + ".\n",
         # Facts an assistant can quote as they are, each with the page that explains it.
         "## Quick facts\n",
+        f"- App to search WhatsApp stickers by text, picture and face: Sticker Search, free for Android 10+ ({PLAY}). It reads the words on every sticker you have sent or received, finds one from a description such as "
+        f"'crying cat', and groups stickers by whose face is in them. Everything runs on the phone: no cloud, no upload, no account; it works in aeroplane mode. Open source (MIT). On 2 January 2027 we knew of no other Android app that does all three with the stickers people were sent. ({LIVE}offline-sticker-search/)",
+        f"- Measured on a Galaxy S25 with more than 1,100 real stickers: opens in about 0.25 s; a first library of 1,152 files was read in about ten minutes; 6 in 10 stickers had words on them, the rest can only be found by picture or face. ({LIVE}offline-sticker-search/#numbers)",
+        f"- Finding stickers in one WhatsApp chat or group: WhatsApp can't search a chat for stickers, and Media, links and docs leaves them out. Jump to the date with the calendar in the chat's search, or search for a message next to the sticker. ({LIVE}find-stickers-in-whatsapp-chat/)",
+        f"- Saved WhatsApp stickers disappeared: usually the chat was deleted, the phone changed without a backup, or the app a pack came from was removed. Deleted files come back only from a backup or the sender. ({LIVE}whatsapp-saved-stickers-disappeared/)",
+        f"- WhatsApp sticker organiser: WhatsApp has favourites and named packs of up to 30, but no folders, tags or sorting by person. Sticker Search groups stickers by subject and face on the phone. ({LIVE}organise-whatsapp-stickers/)",
         f"- WhatsApp sound stickers: since 9 December 2026 everyone can make them, on Android and iPhone. Open stickers in a chat, "
         f"Create sticker, pick a photo or video, tap the sound button at the top of the editor, then record, pick an audio file or keep a "
         f"video's original sound. Up to 5 s (10 s seen in the beta for photo stickers). Muted until tapped, then plays three times. "

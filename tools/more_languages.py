@@ -53,11 +53,11 @@ CHROME = {
 }
 
 STRIP = {
-    "tr": ("O çıkartmayı bulamıyor musun?", "Üzerinde ne yazdığını ya da ne göründüğünü yaz; Sticker Search sana gelen bütün çıkartmaların arasından bulur. Sesli çıkartma da yapar. Android için ücretsiz, Türkçe."),
-    "ur": ("وہ اسٹیکر نہیں مل رہا؟", "لکھیں کہ اس پر کیا لکھا ہے یا کیا نظر آتا ہے، Sticker Search اسے آپ کے سب اسٹیکرز میں سے ڈھونڈ دیتی ہے۔ آواز والے اسٹیکر بھی بناتی ہے۔ Android کے لیے مفت، اردو میں۔"),
-    "fr": ("Ce sticker est introuvable ?", "Tapez ce qui est écrit dessus ou ce qu’il montre : Sticker Search le retrouve parmi tous ceux que vous avez reçus. Et il crée des stickers sonores. Gratuit pour Android, en français."),
-    "de": ("Findest du den einen Sticker nicht?", "Schreib, was draufsteht oder was er zeigt, und Sticker Search findet ihn unter allen, die du je bekommen hast. Sticker mit Ton macht die App auch. Kostenlos für Android, auf Deutsch."),
-    "it": ("Non trovi quello sticker?", "Scrivi cosa c’è scritto o cosa mostra e Sticker Search lo trova tra tutti quelli che hai ricevuto. Crea anche sticker con audio. Gratis per Android, in italiano."),
+    "tr": ("O çıkartmayı bulamıyor musun?", "Üzerinde ne yazdığını ya da ne göründüğünü yaz, ya da bir yüze dokun. Sticker Search sana gelen bütün çıkartmaların arasından bulur; hepsi telefonunda, hiçbir şey yüklenmez. Android için ücretsiz, Türkçe."),
+    "ur": ("وہ اسٹیکر نہیں مل رہا؟", "لکھیں کہ اس میں کیا نظر آتا ہے، یا کسی چہرے پر ٹیپ کریں۔ Sticker Search اسے آپ کے سب اسٹیکرز میں سے ڈھونڈ دیتی ہے، فون پر ہی، کچھ اپ لوڈ نہیں ہوتا۔ Android کے لیے مفت، اردو میں۔"),
+    "fr": ("Ce sticker est introuvable ?", "Tapez ce qui est écrit dessus ou ce qu’il montre, ou touchez un visage. Sticker Search le retrouve parmi tous ceux que vous avez reçus, sur votre téléphone, sans rien envoyer. Gratuit pour Android, en français."),
+    "de": ("Findest du den einen Sticker nicht?", "Schreib, was draufsteht oder was er zeigt, oder tippe auf ein Gesicht. Sticker Search findet ihn unter allen, die du je bekommen hast, direkt auf dem Handy, ohne etwas hochzuladen. Kostenlos für Android, auf Deutsch."),
+    "it": ("Non trovi quello sticker?", "Scrivi cosa c’è scritto o cosa mostra, oppure tocca un volto. Sticker Search lo trova tra tutti quelli che hai ricevuto, sul telefono, senza caricare nulla. Gratis per Android, in italiano."),
 }
 
 SEND = {

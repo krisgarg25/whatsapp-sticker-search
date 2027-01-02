@@ -1,7 +1,7 @@
 [
  {
   "file": "home",
-  "kicker": "Free for Android · offline · open source",
+  "kicker": "By text · picture · face · no cloud",
   "title": "Find any WhatsApp sticker by typing",
   "screen": "assets/app/whatsapp-sticker-search-in-chat.webp",
   "stickers": [
@@ -295,6 +295,39 @@
    "kyaBaat",
    "speaker",
    "thumb"
+  ]
+ },
+ {
+  "file": "find-stickers-in-whatsapp-chat",
+  "kicker": "By date · by message · from every chat",
+  "title": "Find stickers in a WhatsApp chat",
+  "screen": "assets/app/whatsapp-sticker-search-in-chat.webp",
+  "stickers": [
+   "catShock",
+   "goodNight",
+   "riyaOk"
+  ]
+ },
+ {
+  "file": "whatsapp-saved-stickers-disappeared",
+  "kicker": "Why they vanish, and what brings them back",
+  "title": "WhatsApp saved stickers disappeared?",
+  "screen": "assets/app/find-whatsapp-sticker-by-describing-it.webp",
+  "stickers": [
+   "catCry",
+   "catWhy",
+   "heart"
+  ]
+ },
+ {
+  "file": "offline-sticker-search",
+  "kicker": "By text · picture · face, on your phone",
+  "title": "Search WhatsApp stickers offline",
+  "screen": "assets/app/sticker-search-privacy-offline.webp",
+  "stickers": [
+   "lock",
+   "catCry",
+   "riyaOk"
   ]
  },
  {

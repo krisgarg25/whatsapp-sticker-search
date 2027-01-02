@@ -1,22 +1,22 @@
 # Sticker Search: every page as plain text
 
-Source: https://stickersearch.krisgarg.in/ (updated 2027-01-01). Cite the page URL given above each section.
+Source: https://stickersearch.krisgarg.in/ (updated 2027-01-02). Cite the page URL given above each section.
 
 URL: https://stickersearch.krisgarg.in/
 
-Title: Sticker Search: WhatsApp Sticker Finder & Sound Sticker Maker
-Summary: Find any WhatsApp sticker by the words on it, what it shows or who's in it, and make sound stickers with your voice or a song. Free, offline, open source.
+Title: Sticker Search App for WhatsApp: Find by Text, Picture or Face
+Summary: Sticker finder for WhatsApp on Android: find any sticker you were sent by its text, what it shows or whose face is in it. On your phone, no cloud, free.
 
 # Find any WhatsApp sticker by typing
 
-Search by its words, its picture, or who is in it.
+By the text on it, what it shows, or whose face is in it. All on your phone, nothing in the cloud.
 
 Get it on Google Play
-- Free stickers
+- See how it searches
 
 Free. Android 10 and newer. Works offline; ads are optional. See every feature
 
-## Three ways to find it, and stickers that talk
+## Three ways to find a sticker you were sent
 
 Sticker Search reads every sticker you have sent or received, on your phone, so you type what you remember.
 
@@ -45,6 +45,28 @@ Turn a photo or sticker into a WhatsApp sound sticker with your voice or a song.
 ### Moving ones keep moving
 
 Fitted to WhatsApp's 512 × 512, 500 KB rules first, so they never arrive frozen.Why stickers freeze
+
+## Right inside the chat, with your own keyboard
+
+Select a word you typed and choose Find sticker. Pick one, and it replaces the word.
+
+Your stickers stay open after that, so you can send as many as you like and watch them land. Tap the message box to type again.
+Ways to send
+- Make your own pack
+
+## Your stickers never leave your phone.Read on the phone
+
+### No cloud
+
+Reading text, picture search and face grouping run on the phone, with AI models built into the app. It works in aeroplane mode: check it yourself.
+
+### Read-only
+
+The app only reads the sticker folders you choose, and never changes or deletes them.
+
+### Open source
+
+Every line is on GitHub under the MIT licence. Read the privacy policy.
 
 ## Free stickers to send right now
 
@@ -75,28 +97,6 @@ Since 9 December 2026 everyone on WhatsApp can make stickers with sound. Make on
 How to make WhatsApp sound stickers
 - Hear 42 free ones
 
-## Right inside the chat, with your own keyboard
-
-Select a word you typed and choose Find sticker. Pick one, and it replaces the word.
-
-Your stickers stay open after that, so you can send as many as you like and watch them land. Tap the message box to type again.
-Ways to send
-- Make your own pack
-
-## Your stickers never leave your phone.Read on the phone
-
-### On-device AI
-
-Reading text, picture search and face grouping run on the phone, with models built into the app.
-
-### Read-only
-
-The app only reads the sticker folders you choose, and never changes or deletes them.
-
-### Open source
-
-Every line is on GitHub under the MIT licence. Read the privacy policy.
-
 ## Everything it does
 
 Each feature has its own guide.
@@ -109,13 +109,16 @@ Search your WhatsApp stickers: Set it up once, then find any sticker from inside
 - Make your own WhatsApp sticker pack: Pick the stickers you like, or all of one friend's, and give them a tab of their own.
 - Fix frozen animated stickers: WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
 - Where WhatsApp stores stickers: Every sticker folder on Android, Backup Excluded Stickers and packs.
-- Organise stickers automatically: Groups, tags and shortcut words, with no sorting by hand.
+- WhatsApp sticker organiser: Groups that make themselves, tags, and WhatsApp's own sorting tools.
 - Private and offline: Your stickers never leave the phone, and ads are optional.
 
 ### WhatsApp sticker guides
 
 Answers to what people ask about WhatsApp stickers, whether or not they use the app.
-Find an old sticker: One from years ago, when you remember the sticker but not the chat.
+Offline search, no cloud: Text, picture and face search that runs on your phone, and how to check it.
+- Find stickers in a chat or group: By date, by a message next to it, or from every chat at once.
+- Saved stickers disappeared: Why they vanish, what brings them back, and what doesn't.
+- Find an old sticker: One from years ago, when you remember the sticker but not the chat.
 - Find this sticker: Which pack a sticker is from, and how to get it.
 - Find favourite stickers in WhatsApp: The star tab, adding and removing favourites, and keeping them.
 - WhatsApp sticker size and format: 512 × 512 WebP, 100 KB still, 500 KB animated: every rule in one table.
@@ -123,6 +126,9 @@ Find an old sticker: One from years ago, when you remember the sticker but not t
 ## Questions
 
 All questions and answers
+
+Q: Is there an app that searches WhatsApp stickers by text, picture and face?
+A: Yes, Sticker Search for Android. It reads the words on every sticker you have sent or received, understands descriptions such as crying cat, and groups stickers by whose face is in them. It is free, and everything runs on your phone.
 
 Q: How do I search my WhatsApp stickers?
 A: Install Sticker Search and choose your WhatsApp sticker folder once. Then in any chat type a word, select it and choose Find sticker. Stickers with that word on them, or that show it, slide up over the chat.
@@ -139,6 +145,9 @@ A: It is free and open source, with no account. It never uploads your stickers: 
 Q: Does it work with my keyboard and with WhatsApp Business?
 A: Yes. Find sticker comes from Android's text-selection menu, so it works with Gboard, Samsung Keyboard, SwiftKey or any other, in both WhatsApp and WhatsApp Business.
 
+Q: Does it use the cloud?
+A: No. There is no server and no account. Text, pictures and faces are recognised by AI models inside the app, so searching works without a connection.
+
 Q: Is there an iPhone version?
 A: No. Sticker Search is for Android 10 and newer.
 
@@ -151,7 +160,7 @@ Summary: Every Sticker Search feature: text, picture and face search, sound stic
 
 # Every Sticker Search feature
 
-Version 0.9, updated 1 January 2027.
+Version 0.9, updated 2 January 2027.
 
 Sticker Search is a free Android app that makes your WhatsApp stickers searchable and lets you make sound stickers. Here is everything it does, with a guide for each part.
 Search your WhatsApp stickers: Set it up once, then find any sticker from inside a chat.
@@ -163,8 +172,11 @@ Search your WhatsApp stickers: Set it up once, then find any sticker from inside
 - Make your own WhatsApp sticker pack: Pick the stickers you like, or all of one friend's, and give them a tab of their own.
 - Fix frozen animated stickers: WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
 - Where WhatsApp stores stickers: Every sticker folder on Android, Backup Excluded Stickers and packs.
-- Organise stickers automatically: Groups, tags and shortcut words, with no sorting by hand.
+- WhatsApp sticker organiser: Groups that make themselves, tags, and WhatsApp's own sorting tools.
 - Private and offline: Your stickers never leave the phone, and ads are optional.
+- Offline search, no cloud: Text, picture and face search that runs on your phone, and how to check it.
+- Find stickers in a chat or group: By date, by a message next to it, or from every chat at once.
+- Saved stickers disappeared: Why they vanish, what brings them back, and what doesn't.
 - Find an old sticker: One from years ago, when you remember the sticker but not the chat.
 - Find this sticker: Which pack a sticker is from, and how to get it.
 - Find favourite stickers in WhatsApp: The star tab, adding and removing favourites, and keeping them.
@@ -232,12 +244,12 @@ Privacy, in the app's words
 
 URL: https://stickersearch.krisgarg.in/search-whatsapp-stickers/
 
-Title: WhatsApp Sticker Search: Find Any Sticker You Were Sent
-Summary: Tap the magnifying glass in WhatsApp's sticker tray to search by tag. To find stickers friends sent you, search the words on them, the picture or the face.
+Title: How to Search Stickers in WhatsApp: by Word, Picture or Face
+Summary: Open the sticker tray, tap search and type a word: WhatsApp matches pack tags only. To find a sticker a friend sent, search its text, picture or face.
 
 # How to search stickers in WhatsApp
 
-By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
 
 Short answer: In a chat, open the sticker tray, tap the magnifying glass and type a word or an emoji. WhatsApp's search matches the tags on sticker packs and suggests stickers to download, but it doesn't read the words written on a sticker or see what it shows. To find any sticker you were sent by its words, its picture or who is in it, use Sticker Search: select a word in the chat and choose Find sticker.
 
@@ -250,7 +262,7 @@ WhatsApp keeps every sticker you send and receive, yet finding a particular one 
 - Type a word, like love or hi, or pick an emoji.
 - Look under My stickers for packs you have, Text stickers for a sticker WhatsApp makes from your word, and More stickers for ones to download. Tap one to send it.
 
-It works the same in a one-to-one chat, a group and WhatsApp Business. If there is no magnifying glass, update WhatsApp from the Play Store.
+It works the same in a one-to-one chat, a group and WhatsApp Business. If there is no magnifying glass, you may have the new layout.
 
 ## What WhatsApp's sticker search can't find
 
@@ -301,6 +313,22 @@ Word matches always come first, because they are exact; picture matches follow. 
 
 | Cost | Built in | Free and open source, Android 10 and newer | 
 
+## WhatsApp sticker search changed, or not working?
+
+It looks different. WhatsApp is trying a new layout on Android, first seen in beta 2.27.1.3 in December 2026: a search bar stays at the top in place of the magnifying glass, and the tabs for emoji, GIFs and stickers move to the bottom. The Stickers tab also gets a button for organising saved ones. It reaches phones a few at a time. What the search looks at hasn't changed: tags and emoji, not the words on a sticker.
+
+It finds nothing.
+
+- Try an emoji instead of a word. Packs always carry emoji, and often no words.
+
+- Look for a photo sticker by its words or picture instead: it has no tags, so this search can't find it. Here is how.
+
+- Check the connection. Stickers under More stickers come from the internet.
+
+- Close WhatsApp fully, update it in the Play Store and open it again.
+
+- If stickers you had are missing altogether, see saved stickers disappeared.
+
 ## How to find old stickers in WhatsApp
 
 Recents only shows the stickers you used last, but WhatsApp keeps the file of every sticker you were sent until the chat it came in is deleted. They are in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers, named by a code rather than by what they show, which is why a file manager doesn't help much. Sticker Search reads that folder, so a sticker from two years ago comes up as soon as you type what is on it. To keep favourites after their chat is deleted, see finding and keeping favourite stickers; for every folder, see where WhatsApp stores stickers.
@@ -319,6 +347,9 @@ A: Yes. WhatsApp saves every sticker you send or receive in its sticker folder, 
 Q: How long does the first scan take?
 A: Stickers are read in the background, a few at a time, and only while the phone is cool; since version 0.3 the heavy work waits for charging and idle. You can search the ones already read straight away.
 
+Q: Can I search for stickers in one chat or group?
+A: WhatsApp can't search a chat for stickers, and its Media, links and docs page leaves them out. You can jump to a date or search for a message next to the sticker, or search the stickers of all chats at once with Sticker Search.
+
 Q: Does it work with WhatsApp Business?
 A: Yes, with both WhatsApp and WhatsApp Business.
 
@@ -326,12 +357,12 @@ A: Yes, with both WhatsApp and WhatsApp Business.
 
 URL: https://stickersearch.krisgarg.in/search-stickers-by-text/
 
-Title: Search WhatsApp Stickers by Text, in English and Hindi
-Summary: Find WhatsApp stickers by the words on them. On-device text recognition reads English and Hindi lettering, and kya baat finds क्या बात.
+Title: Search WhatsApp Stickers by the Text on Them (Offline OCR)
+Summary: Type the words on a sticker and find it. Text recognition on your phone reads English, Hindi and other Latin-letter stickers, and kya baat finds क्या बात.
 
 # Search WhatsApp stickers by the words on them
 
-By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
 
 Short answer: Sticker Search reads the lettering on every one of your WhatsApp stickers with on-device text recognition, in English and Hindi. Type good night and every sticker that says good night comes up, including शुभ रात्रि ones when you type shubh ratri.
 
@@ -375,12 +406,12 @@ Hit and miss: Hindi recognition on very stylised lettering. If a sticker isn't f
 
 URL: https://stickersearch.krisgarg.in/find-stickers-by-picture/
 
-Title: Find a WhatsApp Sticker by Describing It (crying cat, chai)
+Title: Search WhatsApp Stickers by Picture: Describe What It Shows
 Summary: Search WhatsApp stickers with no words on them by describing the picture. On-device AI (MobileCLIP) matches crying cat or thumbs up, no tagging.
 
 # Find a WhatsApp sticker by describing it
 
-By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
 
 Short answer: Type what the sticker shows, like crying cat, chai or thumbs up. Sticker Search uses an on-device AI model, MobileCLIP, that understands both pictures and words, so it finds stickers with no text on them and you never have to tag anything.
 
@@ -399,6 +430,10 @@ No tags, no words on the stickers.
 ## What it understands
 
 MobileCLIP-S0 places every sticker and every phrase in the same space of meaning, so batman lands near pictures of Batman. Short phrases work best: an animal and a mood, a food, a gesture, a character. Each sticker is looked at once, when it is first read; searching afterwards is instant.
+
+## Have an image and want the sticker?
+
+That is the other way round: you have a screenshot or a photo and look for the sticker itself. If it was ever sent to you, describe it here and it comes up. If it wasn't, Google Lens looks for the same picture on the web. Both ways are in find this sticker.
 
 ## How close is close enough
 
@@ -1580,7 +1615,7 @@ Summary: Open the sticker tray in any chat and tap the star: your favourite, sav
 
 # How to find your favourite stickers in WhatsApp
 
-By Kris Garg, maker of Sticker Search. Updated 30 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
 
 Short answer: Open any chat, tap the emoji button in the message box, choose the Stickers tab and tap the star at the top of the sticker tray: that is your Favourites. To add one, tap a sticker in a chat and choose Add to Favourites. To remove one, tap and hold it in Favourites, tap the bin and choose Remove. Deleting the chat a sticker came in deletes its file, so Sticker Search keeps a copy of your favourites and lets you search them by what is on them.
 
@@ -1739,16 +1774,32 @@ A: Yes, since late 2026. In WhatsApp's own sticker maker, up to 10 seconds on a 
 
 URL: https://stickersearch.krisgarg.in/organise-whatsapp-stickers/
 
-Title: Organise WhatsApp Stickers Automatically: Groups and Tags
-Summary: Sticker Search sorts WhatsApp stickers into groups by itself (Animals, Food, People, Animated, Sound), with your own tags and shortcut words.
+Title: WhatsApp Sticker Organizer: Sort & Manage Stickers (Android)
+Summary: How to organise WhatsApp stickers: what WhatsApp can sort by itself, and a free organiser that groups them by subject and face, with tags. On your phone.
 
-# Organise WhatsApp stickers without sorting them
+# How to organise WhatsApp stickers, by hand or automatically
 
-By Kris Garg, maker of Sticker Search. Updated 7 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
 
-Short answer: Sticker Search sorts your WhatsApp stickers into groups by itself (People, Kids, Characters, Animals, Food, Emoji, Words, Things, Animated, Sound), gathers people by face, and lets you add your own tags to one sticker or many at once. Type a group's name to open it.
+Short answer: In WhatsApp you can star favourites, move a sticker to the front, and make named packs, one sticker at a time. To organise all of them at once on Android, Sticker Search is a free sticker organiser: it sorts your stickers into groups by itself (People, Animals, Food, Emoji, Words, Animated, Sound and more), gathers people by face, and takes your own tags. Nothing leaves the phone.
 
-Nobody wants to sort a thousand stickers by hand. Here is what the app does for you, and the bits you can add.
+Nobody wants to sort a thousand stickers by hand. Here is what WhatsApp offers, what the app does for you, and the bits you can add.
+
+## What WhatsApp itself can do
+
+| To | Do this in the sticker tray | 
+
+| Keep the best ones together | Tap a sticker in a chat and add it to favourites; they are behind the star | 
+
+| Move one to the front | Tap and hold it, then move it to the top | 
+
+| Put packs in order | Open the sticker store with the plus sign, then Your stickers, and drag them | 
+
+| Make a pack with a name | Tap and hold a sticker, then add it to a sticker pack | 
+
+| Remove several at once | Select them in the tray, then remove | 
+
+That works for a few dozen. WhatsApp has no folders by subject, no tags and no way to sort what friends sent you.
 
 ## Groups that make themselves
 
@@ -1789,6 +1840,24 @@ From the app or from a chat, these open a group instead of searching: all, any g
 ## The sticker sheet
 
 In Settings you can choose whether the sheet over a chat opens ready to type or ready to browse, how big stickers are, whether the row of faces shows, and whether animations play while you browse.
+
+## From a group to a WhatsApp pack
+
+Found all the cats, or every sticker of one friend? Select them and tap Pack: they become a sticker pack in WhatsApp's own tray. How to make a pack.
+
+## Questions
+
+Q: Is there an app to organise WhatsApp stickers?
+A: On Android, yes: Sticker Search sorts every sticker you have sent or received into groups, by what it shows and who is in it, and lets you add tags. It is free, and works on the phone without a cloud.
+
+Q: Can I make folders for stickers in WhatsApp?
+A: Not as such. The closest thing is a sticker pack with a name: tap and hold a sticker and add it to a pack. A pack holds up to 30 stickers.
+
+Q: How do I sort stickers by person?
+A: WhatsApp can't. Sticker Search groups stickers by face: tap a face to see all of that person's stickers, and hold it to give it a name.
+
+Q: Does organising change my stickers in WhatsApp?
+A: No. Sticker Search only reads WhatsApp's sticker folder. Groups and tags are kept in the app; nothing in WhatsApp is moved, renamed or deleted.
 
 ---
 
@@ -1924,9 +1993,12 @@ Summary: Answers about searching WhatsApp stickers, favourites, sticker folders 
 
 # Questions and answers
 
-Updated 1 January 2027. Missing something? Ask on GitHub.
+Updated 2 January 2027. Missing something? Ask on GitHub.
 
 ## Searching
+
+Q: Is there an app that searches WhatsApp stickers by text, picture and face?
+A: Yes, Sticker Search for Android. It reads the words on every sticker you have sent or received, understands descriptions such as crying cat, and groups stickers by whose face is in them. It is free, and everything runs on your phone.
 
 Q: How do I search my WhatsApp stickers?
 A: Install Sticker Search and choose your WhatsApp sticker folder once. Then in any chat type a word, select it and choose Find sticker. Stickers with that word on them, or that show it, slide up over the chat.
@@ -1950,6 +2022,15 @@ Q: Does it find WhatsApp sticker packs and favourites?
 A: Add WhatsApp's packs folder and its backup folder in Settings; pack stickers get their own group, and stickers WhatsApp has saved get a Saved group.
 
 ## WhatsApp stickers
+
+Q: Can you search for a sticker in a WhatsApp chat or group?
+A: Not directly: WhatsApp's chat search reads messages only, and Media, links and docs leaves stickers out. Four ways to find it anyway.
+
+Q: Why did my saved WhatsApp stickers disappear?
+A: Usually the chat they came in was deleted, or the phone was changed without a backup. Every cause, and what brings them back.
+
+Q: Is there an app to organise WhatsApp stickers?
+A: On Android, Sticker Search groups them by subject and by face, and takes your own tags. How to organise stickers.
 
 Q: Where is the favourites tab in WhatsApp stickers?
 A: In the sticker tray. Open a chat, tap the emoji button in the message box, choose the Stickers tab, and tap the star at the top of the tray. That row is your favourites.
@@ -2013,6 +2094,9 @@ A: Tap it once and OK the Restricted setting message, open the app's App info, t
 
 Q: Is it free, and does it upload my stickers?
 A: It is free and open source, with no account. It never uploads your stickers: all the reading and searching happens on your phone. Ads are optional: the app asks once, and if you say no there are none and it stays offline.
+
+Q: Does it use the cloud?
+A: No. There is no server and no account. Text, pictures and faces are recognised by AI models inside the app, so searching works without a connection.
 
 Q: Why is the app about 150 MB?
 A: The AI models for reading text, recognising pictures and grouping faces are inside it, so everything works offline.
@@ -2241,7 +2325,7 @@ Summary: Recent shows only the last stickers you used. Where WhatsApp keeps the 
 
 # How to find an old sticker on WhatsApp
 
-By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
 
 Short answer: Look behind the clock (recent) and the star (favourites) in the sticker tray first. If it isn't there, the file is most likely still on your phone: WhatsApp keeps every sticker you sent or received until its chat is deleted. On Android, Sticker Search searches all of them at once by the words on the sticker, what it shows or who is in it.
 
@@ -2267,6 +2351,8 @@ When you remember the sticker but not the chat, search the stickers themselves. 
 
 Crying cat, from every chat at once.
 
+More ways to search one chat or a group: find stickers in a WhatsApp chat.
+
 ## If the sticker is really gone
 
 - The chat was deleted. Its stickers go with it, except the ones in your favourites. Sticker Search can keep copies of the stickers WhatsApp has saved, so they outlive the chat.
@@ -2274,6 +2360,8 @@ Crying cat, from every chat at once.
 - You changed phones. Stickers come back with a chat backup or a chat transfer. Packs from WhatsApp's own store are left out of backups and have to be added again: what Backup Excluded Stickers means.
 
 - Someone else still has it. Ask them to send it again. It is the one method that always works.
+
+Lost more than one? Why saved stickers disappear goes through every case.
 
 ## Never lose one again
 
@@ -2355,7 +2443,7 @@ Summary: Which sticker app to use on Android: to find stickers you were sent, br
 
 # WhatsApp sticker apps for Android, by what you want to do
 
-By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
 
 Short answer: To find stickers you were sent: Sticker Search. To browse packs made by others: Sticker.ly. To make one from a photo: WhatsApp's own maker, or Sticker maker for more control. To make one with sound: WhatsApp's own maker for a quick one, Sticker Search to reuse, trim and edit.
 
@@ -2404,6 +2492,12 @@ Since 9 December 2026 WhatsApp's maker can add a recording, an audio file or a v
 Q: What is the best app to find a sticker I was sent on WhatsApp?
 A: On Android, Sticker Search: it reads the words on every sticker you have sent or received, understands a description such as crying cat, and groups stickers by who is in them. WhatsApp's own search only matches the tags on sticker packs.
 
+Q: Is there a WhatsApp sticker organiser or manager app?
+A: On Android, Sticker Search: it groups the stickers you already have by subject and by face, and takes your own tags. Most other sticker apps organise the packs you make in them, not the stickers friends sent you.
+
+Q: Which sticker app works offline?
+A: Sticker Search searches text, pictures and faces on the phone, without a cloud or an account. Apps that are a library of other people's packs need a connection for it.
+
 Q: What is the best way to make a WhatsApp sticker with sound?
 A: WhatsApp's own sticker maker, if you have one photo and a short sound: it needs no extra app. An app is worth it when you want to reuse a sticker you already have, trim a song, change a voice or keep the result. Sticker Search does that, free.
 
@@ -2412,6 +2506,256 @@ A: No. WhatsApp has a sticker store, a sticker maker and favourites. Apps help w
 
 Q: Are sticker apps safe?
 A: Look at two things on the Play page: the permissions, and the Data safety section. An app that only adds packs needs no access to your photos or contacts. Sticker Search reads only the sticker folders you choose, and nothing in them leaves the phone.
+
+---
+
+URL: https://stickersearch.krisgarg.in/find-stickers-in-whatsapp-chat/
+
+Title: How to Find Stickers in a WhatsApp Chat, Group or History
+Summary: WhatsApp can't search a chat for stickers. Jump to the date, search a message next to it, or find any sticker from every chat by its words, picture or face.
+
+# How to find stickers in a WhatsApp chat, group or chat history
+
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
+
+Short answer: WhatsApp can't search a chat for stickers: its chat search reads messages, and Media, links and docs leaves stickers out. Two things help. Open the chat, tap the three dots, Search, and jump to a date with the calendar, or search for a word someone wrote next to the sticker. Or, on Android, search every sticker from every chat at once by its words, its picture or a face with Sticker Search, which is free and works on the phone.
+
+## 1. Jump to the day it was sent
+
+- Open the chat or the group and tap the three dots, then Search. On iPhone, tap the name at the top, then Search.
+
+- Tap the calendar and pick the day, or one close to it.
+
+- Scroll from there. Tap the sticker to add it to your favourites, so you never have to do this again.
+
+## 2. Search for a message next to it
+
+Stickers are usually an answer to something. Search the chat for a word from that conversation, such as exam or birthday, and the sticker is a line or two away.
+
+## 3. Not in Media, links and docs
+
+That page shows photos, videos, documents and links. Stickers aren't part of it, and the filters in WhatsApp's main search are for unread chats, photos, videos, links and other files. Some testers have seen a filter for stickers, so this may change.
+
+## 4. All stickers from all chats, at once
+
+When you remember the sticker but not the chat, don't search the chat. WhatsApp saves every sticker you send or receive in one folder on an Android phone, and Sticker Search reads it there:
+
+| You remember | Type or tap | How it works | 
+
+| What it says | good night, kya baat | Search by text | 
+
+| What it shows | crying cat, chai | Search by picture | 
+
+| Who is in it | a face, or the name you gave it | Search by face | 
+
+Every sticker you were sent, from inside the chat you are in.
+
+It doesn't say which chat a sticker came from, because WhatsApp doesn't write that into the file. But you can send it again straight away, and that is usually the point.
+
+## Which way is quickest?
+
+| You know | Do this | 
+
+| The chat and about when | Search in the chat, then the calendar | 
+
+| The chat and what was being said | Search in the chat for that word | 
+
+| What the sticker says, shows, or who is in it | Sticker Search, over all chats | 
+
+| You used it in the last few days | The clock in the sticker tray | 
+
+| You starred it | The star in the sticker tray | 
+
+## Questions
+
+Q: Can you search for a sticker in a WhatsApp chat?
+A: Not directly. The search inside a chat looks through the words in messages, and a sticker has none that WhatsApp can read. You can jump to the date it was sent, search for a message near it, or search all your stickers at once with Sticker Search on Android.
+
+Q: Where are stickers in Media, links and docs?
+A: They aren't there. That page has tabs for media, documents and links. WhatsApp keeps stickers in a folder of their own, WhatsApp Stickers, and in the sticker tray.
+
+Q: How do I find all the stickers in a WhatsApp group?
+A: WhatsApp has no list of a group's stickers. On Android the files from every chat and group are in one folder, and Sticker Search makes that folder searchable by words, picture or face. It can't tell which chat a sticker came from, because WhatsApp doesn't write that into the file.
+
+Q: How do I find a sticker someone sent me last year?
+A: If the chat still exists, so does the sticker. Open the chat, tap the three dots, then Search, then the calendar, and pick a date close to it. If you don't know when it was, search your stickers by what is on them instead.
+
+Q: Does this work on iPhone?
+A: Searching by date and by a message nearby does. Sticker Search is for Android 10 and newer only: an iPhone doesn't let other apps read WhatsApp's stickers.
+
+---
+
+URL: https://stickersearch.krisgarg.in/whatsapp-saved-stickers-disappeared/
+
+Title: WhatsApp Saved Stickers Disappeared? How to Get Them Back
+Summary: Saved stickers usually vanish with a deleted chat, a new phone or a removed sticker app. What to try first, where the files are, and what can't be recovered.
+
+# WhatsApp saved stickers disappeared: why, and how to get them back
+
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
+
+Short answer: Close WhatsApp fully, update it and look behind the star in the sticker tray. If the stickers are still missing, they most likely went with a deleted chat, a new phone or the app their pack came from. On Android, check the folder Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers: what is in there isn't lost, only hard to find, and Sticker Search finds it by words, picture or face. What isn't there comes back only from a backup or from whoever sent it.
+
+## What went missing, and why
+
+| What you see | Likely cause | What to do | 
+
+| A favourite is gone | The chat it came in was deleted, and its file with it | Ask the sender for it again, or restore a backup from before | 
+
+| Everything is gone after a new phone | No backup was restored, or it was made without media | Restore the chat backup, or transfer the chats from the old phone | 
+
+| Packs from WhatsApp's store are gone | They are never part of a backup | Add them again from the store in the sticker tray | 
+
+| A pack from another app is gone or blank | That app was removed, or its data cleared | Install the app again and add the pack once more | 
+
+| A sticker isn't in Recent | Recent only holds the last ones you used | Look behind the star, or search your stickers | 
+
+| The tray is empty or keeps loading | A hiccup in WhatsApp, or a full phone | The four steps below | 
+
+| The tray looks different | WhatsApp is moving its sticker buttons to the bottom | See what changed | 
+
+## Try this first
+
+- Swipe WhatsApp away from your recent apps and open it again.
+
+- Update WhatsApp in the Play Store.
+
+- Free some space if the phone is nearly full.
+
+- In Android's settings open Apps, WhatsApp, Storage and tap Clear cache. Not Clear data: that deletes your stickers for real.
+
+## Check whether they are still on the phone
+
+Android keeps WhatsApp's stickers in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers, one file each. Every sticker you sent or received stays there until its chat is deleted, whether or not you can find it in the tray. The names are codes, so a file manager only tells you that they exist. How to open the folder.
+
+To see what is in there, let Sticker Search read it, on the phone, and look for the missing one:
+
+| You remember | Type or tap | How it works | 
+
+| What it says | good night, kya baat | Search by text | 
+
+| What it shows | crying cat, chai | Search by picture | 
+
+| Who is in it | a face, or the name you gave it | Search by face | 
+
+## So it doesn't happen again
+
+- Star it. Tap a sticker in the chat and add it to favourites.
+
+- Keep the chat, or at least don't delete it with its media.
+
+- Back up with media. In WhatsApp: Settings, Chats, Chat backup.
+
+- Keep a second copy. Sticker Search can hold on to every sticker WhatsApp has saved. Add WhatsApp's saved stickers in its settings; from then on they outlive their chat.
+
+## Questions
+
+Q: Why did my saved WhatsApp stickers disappear?
+A: Most often because the chat they came in was deleted: WhatsApp deletes the sticker files with it. Other causes are a new phone or a reinstall without a backup, removing the app a pack came from, and looking in Recent, which only holds the last ones you used.
+
+Q: Can I recover deleted WhatsApp stickers?
+A: Only from a backup made before they were deleted, or from someone who still has them. On a phone that isn't rooted, no app can read files Android has deleted, whatever it promises.
+
+Q: Are stickers included in a WhatsApp backup?
+A: Stickers you sent and received come back with a chat backup that includes media. Packs from WhatsApp's own store are left out and have to be downloaded again; they sit in a folder called WhatsApp Backup Excluded Stickers.
+
+Q: Will clearing WhatsApp's cache delete my stickers?
+A: Clearing the cache doesn't. Clearing data or storage does: it removes WhatsApp's whole collection, favourites included, so never tap that one without a backup.
+
+Q: How do I stop losing stickers?
+A: Star the ones you like, keep a chat backup, and don't delete a chat whose stickers you want. On Android, Sticker Search can also keep its own copy of every sticker WhatsApp has saved, so it stays searchable after the chat is gone.
+
+---
+
+URL: https://stickersearch.krisgarg.in/offline-sticker-search/
+
+Title: Offline Sticker Search for WhatsApp: No Cloud, No Upload
+Summary: Find WhatsApp stickers by text, picture or face with AI that runs on your phone. No cloud, no account, works in aeroplane mode. Free and open source.
+
+# Search your WhatsApp stickers offline, with nothing in the cloud
+
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
+
+Short answer: Sticker Search is a free Android app that finds any WhatsApp sticker you were sent by the text on it, by what the picture shows or by whose face is in it, entirely on your phone. There is no cloud, no account and no upload. It works in aeroplane mode, and its source code is public.
+
+Stickers are more personal than they look: many are made from photos of friends, family and children. A search that reads all of them should not send any of them anywhere.
+
+## What runs on the phone
+
+| Step | Done by | Needs the internet | 
+
+| Reading the words on a sticker, in Latin letters and Hindi | Google's ML Kit text recognition, the version that ships inside the app | No | 
+
+| Understanding what a picture shows | MobileCLIP-S0, an AI model inside the app | No | 
+
+| Grouping stickers by face | ML Kit face detection and OpenCV's SFace | No | 
+
+| Understanding searches in 16 languages | A word list inside the app | No | 
+
+| Keeping the results | A database in the app's private storage | No | 
+
+| Ads | Google AdMob | Yes, only if you agree to them | 
+
+## Check it yourself
+
+- Turn on aeroplane mode.
+
+- Open Sticker Search and type crying cat, or the words on a sticker you know.
+
+- The results are the same as online. Nothing was asked of a server, because there is none.
+
+If you read code, everything is on GitHub under the MIT licence. The one part that may open a connection is the ads, in a file of its own.
+
+## Measured on a real phone
+
+On the developer's Galaxy S25, with more than 1,100 real stickers:
+
+- the app opens in about a quarter of a second;
+
+- a first library of 1,152 sticker files was read in about ten minutes, and could be searched from the first minute;
+
+- of those stickers, 6 in 10 had words on them. The other 4 can only be found by picture or face, which is why reading text alone is not enough.
+
+An older phone takes longer over the first reading. The app pauses when the phone gets warm and carries on later.
+
+## On the phone or in the cloud?
+
+| | On your phone (Sticker Search) | A cloud service | 
+
+| Who can see your stickers | You | You and the service | 
+
+| Without a connection | Works | Doesn't | 
+
+| Account | None | Usually | 
+
+| Size of the app | Large, about 120 MB: the AI is inside | Small | 
+
+| If the service shuts down | Nothing changes | It stops | 
+
+## What it can't do
+
+- Read lettering in Arabic, Urdu, Bengali, Tamil or Russian. Such stickers are found by picture or face.
+
+- Run on an iPhone, where apps can't read WhatsApp's stickers.
+
+- Be right every time. Words on a sticker match exactly; a picture match is a good guess.
+
+## Questions
+
+Q: Is there an app that searches WhatsApp stickers by text, picture and face, offline?
+A: Yes. Sticker Search for Android does all three on the phone: it reads the words on each sticker, understands descriptions such as crying cat, and groups stickers by who is in them. It is free and open source, and needs Android 10 or newer.
+
+Q: Does Sticker Search upload my stickers?
+A: No. There is no server to upload them to, and no account. Your stickers, the words and faces found in them, your searches and the names you give people stay in the app's own storage on your phone.
+
+Q: Does it work in aeroplane mode?
+A: Yes. Reading new stickers and searching them need no connection. The models are part of the app, which is why the download is large.
+
+Q: What does the app use the internet for?
+A: Only ads, and only if you said yes to them. Say no and the app makes no connection at all. To say when there is a new version it asks the Play Store app on your phone, which does the looking.
+
+Q: Is face recognition on my stickers private?
+A: Yes. Faces are compared on the phone, to group stickers of the same person. Nobody is identified: the only names are the ones you type, and they stay on the phone.
 
 ---
 
@@ -6388,7 +6732,7 @@ Summary: La lupa de WhatsApp busca por etiquetas. Cómo encontrar cualquier stic
 
 # Cómo buscar stickers en WhatsApp
 
-Por Kris Garg, creador de Sticker Search. Actualizado el 1 de enero de 2027.
+Por Kris Garg, creador de Sticker Search. Actualizado el 2 de enero de 2027.
 
 La respuesta cortaEn un chat, abre los stickers y toca la lupa: WhatsApp busca por las etiquetas y emojis de cada paquete. No lee lo que pone en el sticker ni ve la imagen. Para encontrar los que te mandaron tus amigos, la app gratuita Sticker Search para Android los busca por el texto, por lo que se ve (gato llorando) o por quién sale.
 
@@ -6426,6 +6770,15 @@ A: La búsqueda de WhatsApp no lee el texto de los stickers, solo las etiquetas 
 Q: ¿Cómo encuentro un sticker antiguo que me enviaron?
 A: Si el chat sigue existiendo, el archivo sigue en tu teléfono. Sticker Search lo encuentra por lo que dice, por lo que muestra o por la cara que sale.
 
+Q: ¿Cómo busco los stickers de un chat o de un grupo?
+A: WhatsApp no puede buscar stickers dentro de un chat, y tampoco aparecen en Archivos, enlaces y documentos. Abre la búsqueda del chat y salta a la fecha con el calendario, o busca un mensaje cercano. Para buscar en todos los chats a la vez, usa Sticker Search.
+
+Q: Desaparecieron mis stickers guardados. ¿Qué hago?
+A: Cierra WhatsApp, actualízalo y mira detrás de la estrella. Si borraste el chat, sus stickers se borraron con él y solo vuelven con una copia de seguridad o si alguien te los reenvía.
+
+Q: ¿Funciona sin internet?
+A: Sí. El texto, las imágenes y las caras se reconocen en el teléfono, sin nube ni cuenta. Puedes comprobarlo en modo avión.
+
 Q: ¿Hay versión para iPhone?
 A: No, Sticker Search es solo para Android 10 o superior. En iPhone puedes usar la lupa y los favoritos de WhatsApp.
 
@@ -6440,7 +6793,7 @@ Summary: A lupa do WhatsApp procura por etiquetas. Como achar qualquer figurinha
 
 # Como procurar figurinhas no WhatsApp
 
-Por Kris Garg, criador do Sticker Search. Atualizado em 1 de janeiro de 2027.
+Por Kris Garg, criador do Sticker Search. Atualizado em 2 de janeiro de 2027.
 
 A resposta curtaEm uma conversa, abra as figurinhas e toque na lupa: o WhatsApp procura pelas etiquetas e emojis de cada pacote. Ele não lê o que está escrito na figurinha nem vê a imagem. Para achar as que os amigos mandaram, o app gratuito Sticker Search para Android procura pelo texto, pelo que aparece (gato chorando) ou por quem está nela.
 
@@ -6478,6 +6831,15 @@ A: A busca do WhatsApp não lê o texto das figurinhas, só as etiquetas do paco
 Q: Como achar uma figurinha antiga que me mandaram?
 A: Se a conversa ainda existe, o arquivo ainda está no celular. O Sticker Search acha pelo que está escrito, pelo que mostra ou pelo rosto que aparece.
 
+Q: Tem como procurar figurinhas em uma conversa ou grupo?
+A: O WhatsApp não procura figurinhas dentro de uma conversa, e elas não aparecem em Mídia, links e docs. Abra a busca da conversa e pule para a data pelo calendário, ou procure uma mensagem próxima. Para procurar em todas as conversas de uma vez, use o Sticker Search.
+
+Q: Minhas figurinhas salvas sumiram. E agora?
+A: Feche o WhatsApp, atualize e olhe atrás da estrela. Se você apagou a conversa, as figurinhas foram junto e só voltam com um backup ou se alguém mandar de novo.
+
+Q: Funciona sem internet?
+A: Sim. Texto, imagem e rostos são reconhecidos no celular, sem nuvem e sem conta. Dá para conferir no modo avião.
+
 Q: Tem versão para iPhone?
 A: Não, o Sticker Search é só para Android 10 ou mais novo. No iPhone, use a lupa e os favoritos do WhatsApp.
 
@@ -6492,7 +6854,7 @@ Summary: Kaca pembesar di WhatsApp mencari lewat tag. Ini cara menemukan stiker 
 
 # Cara mencari stiker di WhatsApp
 
-Oleh Kris Garg, pembuat Sticker Search. Diperbarui 1 Januari 2027.
+Oleh Kris Garg, pembuat Sticker Search. Diperbarui 2 Januari 2027.
 
 Jawaban singkatnyaDi dalam chat, buka stiker lalu ketuk kaca pembesar: WhatsApp mencari lewat tag dan emoji tiap paket. WhatsApp tidak membaca tulisan di stiker dan tidak melihat gambarnya. Untuk menemukan stiker kiriman teman, aplikasi gratis Sticker Search untuk Android mencarinya lewat tulisan, lewat gambar (kucing nangis), atau lewat wajah.
 
@@ -6529,6 +6891,15 @@ A: Pencarian WhatsApp tidak membaca tulisan di stiker, hanya tag paketnya. Denga
 
 Q: Bagaimana menemukan stiker lama yang pernah dikirim?
 A: Selama chatnya belum dihapus, filenya masih ada di ponsel. Sticker Search menemukannya lewat tulisan, gambar, atau wajah di stiker.
+
+Q: Bagaimana mencari stiker di satu chat atau grup?
+A: WhatsApp tidak bisa mencari stiker di dalam chat, dan stiker juga tidak muncul di Media, tautan, dan dokumen. Buka pencarian di chat lalu lompat ke tanggalnya lewat kalender, atau cari pesan di dekatnya. Untuk mencari di semua chat sekaligus, pakai Sticker Search.
+
+Q: Bagaimana mencari stiker WA yang hilang atau sudah dihapus?
+A: Tutup WhatsApp, perbarui, lalu lihat di balik tanda bintang. Kalau chatnya sudah dihapus, stikernya ikut terhapus dan hanya kembali lewat cadangan, atau kalau dikirim ulang oleh temanmu. Aplikasi pemulih stiker tidak bisa membaca file yang sudah dihapus Android.
+
+Q: Apakah bisa dipakai tanpa internet?
+A: Bisa. Tulisan, gambar, dan wajah dikenali langsung di ponsel, tanpa cloud dan tanpa akun. Coba saja dalam mode pesawat.
 
 Q: Apakah ada untuk iPhone?
 A: Tidak, Sticker Search hanya untuk Android 10 ke atas. Di iPhone, pakai kaca pembesar dan favorit di WhatsApp.
@@ -6596,7 +6967,7 @@ Summary: WhatsApp का सर्च सिर्फ़ टैग देखत�
 
 # WhatsApp में स्टिकर कैसे ढूँढें
 
-लेखक Kris Garg, Sticker Search के निर्माता. अपडेट किया गया 1 जनवरी 2027.
+लेखक Kris Garg, Sticker Search के निर्माता. अपडेट किया गया 2 जनवरी 2027.
 
 छोटा जवाबचैट में स्टिकर खोलिए और सर्च का निशान दबाइए: WhatsApp हर पैक के टैग और इमोजी में ढूँढता है। वह न स्टिकर पर लिखा पढ़ता है, न तस्वीर देखता है। दोस्तों के भेजे स्टिकर के लिए Android का मुफ़्त ऐप Sticker Search है, जो लिखे शब्दों से, तस्वीर से (रोती बिल्ली या ro rahi billi) या चेहरे से ढूँढता है।
 
@@ -6630,6 +7001,15 @@ Summary: WhatsApp का सर्च सिर्फ़ टैग देखत�
 
 Q: WhatsApp में लिखे शब्द से स्टिकर कैसे ढूँढें?
 A: WhatsApp का सर्च स्टिकर पर लिखा नहीं पढ़ता, सिर्फ़ पैक के टैग देखता है। Sticker Search में शब्द लिखिए और वे सारे स्टिकर आ जाते हैं जिन पर वह लिखा है, हिन्दी में भी और अंग्रेज़ी अक्षरों वाली हिन्दी से भी।
+
+Q: किसी एक चैट या ग्रुप के स्टिकर कैसे ढूँढें?
+A: WhatsApp चैट के अंदर स्टिकर नहीं ढूँढ सकता, और वे मीडिया, लिंक और डॉक्स में भी नहीं दिखते। चैट का सर्च खोलकर कैलेंडर से तारीख़ पर जाइए, या आसपास का कोई मैसेज ढूँढिए। सारी चैट में एक साथ ढूँढने के लिए Sticker Search है।
+
+Q: सेव किए हुए स्टिकर ग़ायब हो गए, क्या करें?
+A: WhatsApp बंद करके अपडेट कीजिए और स्टार के पीछे देखिए। चैट डिलीट की थी तो उसके स्टिकर भी चले गए; वे बैकअप से या दोबारा भेजने पर ही लौटते हैं।
+
+Q: क्या यह बिना इंटरनेट के चलता है?
+A: हाँ। लिखावट, तस्वीर और चेहरे फ़ोन पर ही पहचाने जाते हैं, न क्लाउड, न अकाउंट। एयरप्लेन मोड में आज़मा लीजिए।
 
 Q: पुराना भेजा हुआ स्टिकर कैसे मिलेगा?
 A: जब तक वह चैट है, फ़ाइल फ़ोन में है। Sticker Search उसे लिखे शब्द, तस्वीर या चेहरे से ढूँढ देता है।
