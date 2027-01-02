@@ -455,11 +455,19 @@ class BubbleService : AccessibilityService() {
         }
 
         try {
-            view.alpha = 0f
-            view.scaleX = SMALL
-            view.scaleY = SMALL
+            // With animations off, as they are while the phone saves power, one that is started may never
+            // move on from its first step. The button would then be there, and not to be seen.
+            val grow = ValueAnimator.areAnimatorsEnabled()
+            if (grow) {
+                view.alpha = 0f
+                view.scaleX = SMALL
+                view.scaleY = SMALL
+            }
             wm.addView(box, p)
-            view.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(ARRIVE_MS).setInterpolator(OvershootInterpolator(1.4f)).start()
+            if (grow) {
+                view.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(ARRIVE_MS).setInterpolator(OvershootInterpolator(1.4f)).start()
+                ui.postDelayed({ if (bubble === box && !touched) whole(view) }, ARRIVE_MS + 60)
+            }
             bubble = box
             params = p
             refused = 0
@@ -470,8 +478,18 @@ class BubbleService : AccessibilityService() {
         }
     }
 
+    /** All of the button, at once, whatever became of the animation that was to bring it. */
+    private fun whole(view: View) {
+        if (view.alpha == 1f && view.scaleX == 1f) return
+        view.animate().cancel()
+        view.alpha = 1f
+        view.scaleX = 1f
+        view.scaleY = 1f
+    }
+
     /** The button gives a little under the finger, so a touch is felt to have landed. */
     private fun press(view: View, down: Boolean) {
+        if (!ValueAnimator.areAnimatorsEnabled()) return whole(view)
         val to = if (down) PRESSED else 1f
         view.animate().alpha(1f).scaleX(to).scaleY(to)
             .setDuration(if (down) 90L else 220L)
@@ -488,6 +506,17 @@ class BubbleService : AccessibilityService() {
         val view = bubble ?: return
         val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         if (p.x == x && p.y == y) return
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            glide?.cancel()
+            p.x = x
+            p.y = y
+            try {
+                wm.updateViewLayout(view, p)
+            } catch (e: Exception) {
+                // Gone already; the next window change will place it again.
+            }
+            return
+        }
         // Already on its way there: starting over would make it stutter.
         if (glide?.isRunning == true && glideX == x && glideY == y) return
         glide?.cancel()

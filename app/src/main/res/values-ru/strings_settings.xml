@@ -244,6 +244,7 @@
     </plurals>
     <string name="set_wrong">Если стикер пришёл не таким</string>
     <string name="set_last">Что отправлено последним</string>
+    <string name="set_last_pack">Последний набор, который не принял WhatsApp</string>
     <string name="set_last_copy">Нажмите, чтобы скопировать.</string>
     <string name="set_ads">Реклама</string>
     <string name="set_ads_show">Показывать рекламу</string>
@@ -292,10 +293,10 @@
     <string name="update_notice_title">Вышел новый Sticker Search</string>
     <string name="update_notice_body">Нажмите, чтобы узнать, что нового, и обновить.</string>
     <string name="news_title">Новое в этой версии</string>
-    <string name="news_1">Sticker Search теперь говорит на 16 языках, и искать можно на своём</string>
-    <string name="news_2">Смешные стикеры со звуком, с надписями на вашем языке</string>
-    <string name="news_3">Послушайте каждый голос до выбора и меняйте его потом, не начиная заново</string>
-    <string name="news_4">Изменяйте уже готовые стикеры со звуком</string>
+    <string name="news_sounds">Ищите на вкладке звуков по тому, что звук говорит или для чего он, на своём языке, и добавляйте слова к своим</string>
+    <string name="news_refused">Если WhatsApp не примет набор со звуком, его можно добавить без звука, а звуки попробовать позже</string>
+    <string name="news_button">Круглая кнопка теперь видна и в режиме энергосбережения</string>
+    <string name="news_ads">Теперь при просмотре бывает немного рекламы, если вы раньше не отказались. Настройки › Реклама отключает её. Видео всегда спрашивают сначала</string>
     <string name="news_done">Понятно</string>
     <string name="news_notify">Сообщить о следующей</string>
     <string name="hear_title">Хотите знать о новых версиях?</string>

@@ -23,6 +23,7 @@
     <string name="folder_action">Çıkartma klasörünü seç</string>
     <string name="welcome_language">Dili değiştir</string>
     <string name="welcome_sounds">Ya da sesli çıkartmalarla başla</string>
+    <string name="welcome_ads">Ücretsiz, birkaç reklamla. Ayarlar’dan kapatılabilir.</string>
     <string name="looking_title">Resimlere bakılıyor…</string>
     <string name="looking_body">Hiçbir çıkartmada “%1$s” yazmıyor. Şimdi ne gösterdiklerine bakılıyor.</string>
     <string name="folder_private">Çıkartmaların bu telefonda kalır. Hiçbir şey yüklenmez.</string>
@@ -139,17 +140,6 @@
     <string name="bubble_label">Sticker Search düğmesi</string>
     <string name="bubble_summary">Seçtiğin çıkartmayı doğrudan WhatsApp’a koyar ve çıkartmalarını açan bir düğme gösterebilir</string>
     <string name="bubble_description">Seçtiğin çıkartmayı doğrudan sohbete koyar: Sticker Search klavyesine geçer, yazmak istediğinde seninkine döner ve klavye açılmazsa mesaj kutusuna dokunur. WhatsApp’ta klavyenin üstünde çıkartmalarını açan küçük bir düğme de gösterebilir; bu, Sticker Search ayarlarından kapatılabilir. Yalnızca ekranda hangi uygulama ve klavye olduğuna bakar, gördükleri telefondan asla çıkmaz.</string>
-    <string name="ads_title">Reklam olsa olur mu?</string>
-    <string name="ads_intro">Reklamlar isteğe bağlı. Sticker Search her iki durumda da ücretsiz ve her şey aynı çalışır.</string>
-    <string name="ads_where_title">Gezinirken arada bir</string>
-    <string name="ads_where_body">Çıkartmalarının arasında, yaklaşık iki ekranda bir, açtığın çıkartmanın altında ve Sesler sekmesinde. Yalnızca sabit resimler, arama sonuçlarında asla. Birkaç paket istersen bir video reklamla açılır; her seferinde sorulur, istemezsen bir gün sonra kendiliğinden açılır.</string>
-    <string name="ads_never_title">Sohbetlerinde asla</string>
-    <string name="ads_never_body">WhatsApp’ta değil, çıkartma klavyesinde veya arama sayfasında değil, ve sen izlemek istemedikçe ekranı kaplayan hiçbir şey yok.</string>
-    <string name="ads_data_title">Google ne alır</string>
-    <string name="ads_data_body">Reklamlar interneti kullanan Google AdMob’dan gelir; telefonunun reklam kimliğini, IP adresini ve reklamları nasıl kullandığını alır. Çıkartmalarını, aramalarını, etiketlerini veya kişilere verdiğin adları asla almaz.</string>
-    <string name="ads_no_note">Hayır dersen reklam olmaz ve uygulama çevrimdışı kalır. Fikrini Ayarlar’dan değiştirebilirsin.</string>
-    <string name="ads_yes">Reklamları göster</string>
-    <string name="ads_no">Reklam yok</string>
     <string name="ads_policy">Gizlilik politikası</string>
     <string name="ad_badge">Reklam</string>
     <string name="ad_icon">Reklam verenin simgesi</string>

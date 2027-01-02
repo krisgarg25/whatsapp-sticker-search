@@ -111,7 +111,8 @@ object StickerArt {
      * and labelled with [exif] in place of whatever it said before (a WhatsApp sound sticker's own
      * sound fingerprint must not come along, since the sound here is a different one).
      */
-    fun fromSticker(bytes: ByteArray, exif: ByteArray): ByteArray {
+    fun fromSticker(original: ByteArray, exif: ByteArray): ByteArray {
+        val bytes = settled(original)
         val webp = WebpWriter.check(bytes).frames > 0
         val ready = when {
             !webp -> {
@@ -127,6 +128,14 @@ object StickerArt {
             }
         }
         return WebpWriter.replaceExif(ready, exif)
+    }
+
+    /** [bytes], unless it is an animation in which nothing moves: then the still picture it amounts to. */
+    fun settled(bytes: ByteArray): ByteArray {
+        if (!WebpFrames.isAnimated(bytes) || WebpFrames.moves(bytes)) return bytes
+        WebpFrames.asStill(bytes)?.let { return it }
+        // Its one frame covers only part of the square, so it has to be drawn.
+        return encodeStill(firstFrame(bytes) ?: return bytes, WebpWriter.chunk(bytes, "EXIF"))
     }
 
     /** The first frame of a sticker (or the picture of a still one), at full size. */

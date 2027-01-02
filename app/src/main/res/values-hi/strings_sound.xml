@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">बोलने वाले स्टिकर</string>
     <string name="sounds_hero_body">कोई फ़ोटो या अपना स्टिकर चुनें, अपनी आवाज़ रिकॉर्ड करें या किसी गाने या वीडियो से आवाज़ लें, और एक टैप में WhatsApp में जोड़ें।</string>
     <string name="sounds_make">आवाज़ वाला स्टिकर बनाएँ</string>
+    <string name="sounds_search_hint">आवाज़ें खोजें</string>
+    <string name="sounds_search_none">“%1$s” के लिए कोई आवाज़ नहीं मिली</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">आपकी चैट में %d आवाज़ वाला स्टिकर</item>
         <item quantity="other">आपकी चैट में %d आवाज़ वाले स्टिकर</item>
@@ -159,6 +161,11 @@
     <string name="use_share_sound_detail">ऑडियो फ़ाइल की तरह</string>
     <string name="use_edit">एडिट करें</string>
     <string name="use_edit_detail">तस्वीर, आवाज़, शब्द या साउंड बदलें</string>
+    <string name="use_words">इसे खोजने के शब्द</string>
+    <string name="use_words_detail">इसमें क्या बोला है या यह किसलिए है, किसी भी भाषा में</string>
+    <string name="use_words_listen">शब्द सुनकर लिखें</string>
+    <string name="use_words_listening">इसी फ़ोन पर सुना जा रहा है…</string>
+    <string name="use_words_none">कोई शब्द सुनाई नहीं दिया। खुद लिखें।</string>
     <string name="use_rename">नाम बदलें</string>
     <string name="use_delete">मिटाएँ</string>
     <string name="use_delete_title">“%1$s” मिटाएँ?</string>
@@ -177,6 +184,8 @@
     <string name="pack_mine_behind_body">“मेरी आवाज़ें” जोड़ने के बाद यहाँ कुछ बदला है। एक टैप में अपडेट हो जाएगा।</string>
     <string name="pack_mine_in">ये WhatsApp में हैं</string>
     <string name="pack_mine_in_body">WhatsApp की स्टिकर ट्रे में “मेरी आवाज़ें” पैक में।</string>
+    <string name="pack_mine_without">इनमें से सब WhatsApp में नहीं हैं</string>
+    <string name="pack_mine_without_body">“%1$s” पैक में नहीं जा सकता। उस पर टैप करें, फिर एडिट, और दूसरी तस्वीर आज़माएँ।</string>
     <plurals name="pack_mine_few">
         <item quantity="one">“मेरी आवाज़ें” पैक में। WhatsApp को पैक में कम से कम 3 स्टिकर चाहिए, इसलिए जब तक आप और न बनाएँ, हमारा %d स्टिकर साथ रहेगा।</item>
         <item quantity="other">“मेरी आवाज़ें” पैक में। WhatsApp को पैक में कम से कम 3 स्टिकर चाहिए, इसलिए जब तक आप और न बनाएँ, हमारे %d स्टिकर साथ रहेंगे।</item>
@@ -222,6 +231,10 @@
     <string name="pack_no_whatsapp">इस फ़ोन में WhatsApp नहीं है</string>
     <string name="pack_failed">पैक तैयार नहीं हो सका। फिर कोशिश करें।</string>
     <string name="pack_refused">WhatsApp ने पैक नहीं लिया</string>
+    <string name="pack_refused_title">WhatsApp ने ये आवाज़ें नहीं लीं</string>
+    <string name="pack_refused_body">दूसरे ऐप की आवाज़ें WhatsApp में नई हैं और अभी हर फ़ोन पर नहीं चलतीं। WhatsApp अपडेट करके फिर कोशिश करें, या अभी बिना आवाज़ के स्टिकर जोड़ लें।</string>
+    <string name="pack_refused_again">फिर कोशिश करें</string>
+    <string name="pack_refused_copy">जानकारी कॉपी करें</string>
     <string name="pack_old_title">आपका WhatsApp आवाज़ के लिए पुराना है</string>
     <string name="pack_old_body">यह स्टिकर बिना आवाज़ के जोड़ेगा। पहले WhatsApp अपडेट करें, फिर ये टैप करने पर बोलेंगे।</string>
     <string name="pack_old_update">WhatsApp अपडेट करें</string>

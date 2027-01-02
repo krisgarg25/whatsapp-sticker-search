@@ -29,6 +29,7 @@
     <string name="folder_action">Choose sticker folder</string>
     <string name="welcome_language">Change the language</string>
     <string name="welcome_sounds">Or start with stickers that make a sound</string>
+    <string name="welcome_ads">Free, with a few ads. Settings turns them off.</string>
     <string name="looking_title">Looking at the pictures…</string>
     <string name="looking_body">No sticker has “%1$s” written on it. Checking what they show.</string>
     <string name="folder_private">Your stickers stay on this phone. Nothing is uploaded.</string>
@@ -167,23 +168,12 @@
     <string name="bubble_summary">Puts the sticker you pick straight into WhatsApp, and can show a button for opening your stickers</string>
     <string name="bubble_description">Puts a sticker you pick straight into the chat, by switching to the Sticker Search keyboard and back to yours when you want to type, and taps the message box if the keyboard didn\'t come up. It can also show a small button above the keyboard in WhatsApp for opening your stickers; that can be turned off in Sticker Search\'s settings. It checks which app and keyboard are on screen and nothing else, and what it sees never leaves the phone.</string>
 
-    <!-- Ads. The question is asked once; the switch is in Settings. AdMob forbids asking people to look at or tap ads to help out. -->
-    <string name="ads_title">Are ads OK with you?</string>
-    <string name="ads_intro">Ads are optional. Sticker Search is free either way, and everything in it works the same.</string>
-    <string name="ads_where_title">Now and then, while you browse</string>
-    <string name="ads_where_body">Between your stickers, about two screens apart, under a sticker you open, and in the Sounds tab. Still pictures only, never in search results. A few sticker packs open with a video ad if you want one; you’re asked every time, and they open by themselves a day later if not.</string>
-    <string name="ads_never_title">Never in your chats</string>
-    <string name="ads_never_body">Not in WhatsApp, not in the sticker keyboard or the search sheet, and nothing that covers the screen unless you asked to watch it.</string>
-    <string name="ads_data_title">What Google gets</string>
-    <string name="ads_data_body">Ads come from Google AdMob, which uses the internet and receives your phone’s advertising ID, your IP address and how you use the ads. It never gets your stickers, searches, tags or the names you give people.</string>
-    <string name="ads_no_note">Say no and there are no ads, and the app stays offline. You can change your mind in Settings.</string>
-    <string name="ads_yes">Show ads</string>
-    <string name="ads_no">No ads</string>
+    <!-- Ads. The switch is in Settings. AdMob forbids asking people to look at or tap ads to help out. -->
     <string name="ads_policy">Privacy policy</string>
     <string name="ad_badge">Ad</string>
     <string name="ad_icon">Advertiser’s icon</string>
 
-    <!-- Shown once, to people who have sent a good few stickers -->
+    <!-- Shown now and then as the app opens, to people who have sent a good few stickers, and always there in Settings -->
     <string name="star_title">Help others find this app</string>
     <string name="star_body">It’s made by one person and free for everyone.</string>
     <string name="star_rate">Rate on Google Play</string>

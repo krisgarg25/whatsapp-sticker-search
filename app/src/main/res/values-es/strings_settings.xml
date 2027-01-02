@@ -234,6 +234,7 @@
     </plurals>
     <string name="set_wrong">Si un sticker llegó raro</string>
     <string name="set_last">Lo último que se envió</string>
+    <string name="set_last_pack">El último paquete que WhatsApp rechazó</string>
     <string name="set_last_copy">Toca para copiar.</string>
     <string name="set_ads">Anuncios</string>
     <string name="set_ads_show">Mostrar anuncios</string>
@@ -282,10 +283,10 @@
     <string name="update_notice_title">Hay un nuevo Sticker Search</string>
     <string name="update_notice_body">Toca para ver las novedades y actualizar.</string>
     <string name="news_title">Novedades de esta versión</string>
-    <string name="news_1">Sticker Search ahora habla 16 idiomas, y puedes buscar en el tuyo</string>
-    <string name="news_2">Stickers graciosos con sonido, escritos en tu idioma</string>
-    <string name="news_3">Escucha cada voz antes de elegirla y cámbiala después sin empezar de cero</string>
-    <string name="news_4">Edita los stickers con sonido que ya hiciste</string>
+    <string name="news_sounds">Busca en la pestaña Sonidos por lo que dice o para qué es, en tu idioma, y pon palabras a los tuyos</string>
+    <string name="news_refused">Si WhatsApp rechaza un paquete con sonido, puedes añadirlo sin sonido y probar los sonidos más tarde</string>
+    <string name="news_button">El botón redondo ya se ve también en el modo de ahorro de energía</string>
+    <string name="news_ads">Ahora hay unos pocos anuncios al navegar, salvo que ya dijeras que no. Se quitan en Ajustes › Anuncios. Los vídeos siempre preguntan antes</string>
     <string name="news_done">Entendido</string>
     <string name="news_notify">Avísame de la próxima</string>
     <string name="hear_title">¿Quieres enterarte de las versiones nuevas?</string>

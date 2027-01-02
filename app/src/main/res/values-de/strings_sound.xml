@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">Sticker, die sprechen</string>
     <string name="sounds_hero_body">Nimm ein Foto oder einen deiner Sticker, sprich etwas ein oder nimm Ton aus einem Lied oder Video, und füge ihn mit einem Tipp zu WhatsApp hinzu.</string>
     <string name="sounds_make">Sticker mit Ton machen</string>
+    <string name="sounds_search_hint">Töne suchen</string>
+    <string name="sounds_search_none">Kein Ton für “%1$s” gefunden</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">%d Sticker mit Ton in deinen Chats</item>
         <item quantity="other">%d Sticker mit Ton in deinen Chats</item>
@@ -159,6 +161,11 @@
     <string name="use_share_sound_detail">Als Audiodatei</string>
     <string name="use_edit">Bearbeiten</string>
     <string name="use_edit_detail">Bild, Stimme, Text oder Ton ändern</string>
+    <string name="use_words">Wörter zum Wiederfinden</string>
+    <string name="use_words_detail">Was er sagt oder wofür er ist, in jeder Sprache</string>
+    <string name="use_words_listen">Wörter heraushören</string>
+    <string name="use_words_listening">Hört zu, auf diesem Handy…</string>
+    <string name="use_words_none">Keine Wörter gehört. Schreib eigene.</string>
     <string name="use_rename">Umbenennen</string>
     <string name="use_delete">Löschen</string>
     <string name="use_delete_title">“%1$s” löschen?</string>
@@ -177,6 +184,8 @@
     <string name="pack_mine_behind_body">Hier hat sich etwas geändert, seit du “Meine Töne” hinzugefügt hast. Ein Tipp bringt es auf den neuesten Stand.</string>
     <string name="pack_mine_in">Diese sind in WhatsApp</string>
     <string name="pack_mine_in_body">Im Paket “Meine Töne” in der Sticker-Leiste von WhatsApp.</string>
+    <string name="pack_mine_without">Nicht alle davon sind in WhatsApp</string>
+    <string name="pack_mine_without_body">“%1$s” passt nicht ins Paket. Tippe darauf, dann auf Bearbeiten, und nimm ein anderes Bild.</string>
     <plurals name="pack_mine_few">
         <item quantity="one">Im Paket “Meine Töne”. WhatsApp will mindestens 3 Sticker im Paket, darum leistet %d von uns deinen Gesellschaft, bis du mehr hast.</item>
         <item quantity="other">Im Paket “Meine Töne”. WhatsApp will mindestens 3 Sticker im Paket, darum leisten %d von uns deinen Gesellschaft, bis du mehr hast.</item>
@@ -222,6 +231,10 @@
     <string name="pack_no_whatsapp">WhatsApp ist nicht auf diesem Handy</string>
     <string name="pack_failed">Das Paket ließ sich nicht vorbereiten. Versuch es noch einmal.</string>
     <string name="pack_refused">WhatsApp hat das Paket nicht angenommen</string>
+    <string name="pack_refused_title">WhatsApp hat diese Töne nicht angenommen</string>
+    <string name="pack_refused_body">Töne aus anderen Apps sind in WhatsApp neu und gehen noch nicht auf jedem Handy. Aktualisiere WhatsApp und versuche es noch einmal, oder füge die Sticker erst einmal ohne Ton hinzu.</string>
+    <string name="pack_refused_again">Noch einmal</string>
+    <string name="pack_refused_copy">Details kopieren</string>
     <string name="pack_old_title">Dein WhatsApp ist zu alt für Töne</string>
     <string name="pack_old_body">Es würde diese Sticker ohne Ton hinzufügen. Aktualisiere erst WhatsApp, dann klingen sie beim Antippen.</string>
     <string name="pack_old_update">WhatsApp aktualisieren</string>

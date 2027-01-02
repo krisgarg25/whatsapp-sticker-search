@@ -23,6 +23,7 @@
     <string name="folder_action">اسٹیکر فولڈر چنیں</string>
     <string name="welcome_language">زبان بدلیں</string>
     <string name="welcome_sounds">یا آواز والے اسٹیکرز سے شروع کریں</string>
+    <string name="welcome_ads">مفت ہے، چند اشتہارات کے ساتھ۔ سیٹنگز میں انہیں بند کر سکتے ہیں۔</string>
     <string name="looking_title">تصویریں دیکھی جا رہی ہیں…</string>
     <string name="looking_body">“%1$s” کسی اسٹیکر پر لکھا نہیں ملا۔ اب دیکھ رہے ہیں کہ تصویروں میں کیا ہے۔</string>
     <string name="folder_private">آپ کے اسٹیکرز اسی فون پر رہتے ہیں۔ کچھ اپ لوڈ نہیں ہوتا۔</string>
@@ -139,17 +140,6 @@
     <string name="bubble_label">Sticker Search بٹن</string>
     <string name="bubble_summary">آپ کا چنا ہوا اسٹیکر سیدھا WhatsApp میں ڈالتا ہے، اور اسٹیکرز کھولنے کا بٹن دکھا سکتا ہے</string>
     <string name="bubble_description">آپ کا چنا ہوا اسٹیکر سیدھا چیٹ میں ڈالتا ہے: Sticker Search کی بورڈ پر جا کر، اور ٹائپ کرنا ہو تو آپ کے کی بورڈ پر لوٹ کر۔ کی بورڈ نہ کھلے تو میسج باکس پر ٹیپ کرتا ہے۔ WhatsApp میں کی بورڈ کے اوپر اسٹیکرز کھولنے کا ایک چھوٹا بٹن بھی دکھا سکتا ہے؛ اسے Sticker Search کی سیٹنگز میں بند کیا جا سکتا ہے۔ یہ صرف دیکھتا ہے کہ اسکرین پر کون سی ایپ اور کی بورڈ ہے، اور جو دیکھتا ہے وہ فون سے باہر کبھی نہیں جاتا۔</string>
-    <string name="ads_title">کیا اشتہار چلیں گے؟</string>
-    <string name="ads_intro">اشتہار آپ کی مرضی سے ہیں۔ Sticker Search دونوں طرح مفت ہے اور اس میں سب کچھ ویسا ہی چلتا ہے۔</string>
-    <string name="ads_where_title">کبھی کبھار، جب آپ اسٹیکرز دیکھ رہے ہوں</string>
-    <string name="ads_where_body">آپ کے اسٹیکرز کے بیچ، تقریباً دو اسکرینوں کے فاصلے پر، کھولے ہوئے اسٹیکر کے نیچے، اور آوازیں ٹیب میں۔ صرف ساکت تصویریں، تلاش کے نتائج میں کبھی نہیں۔ کچھ پیکس چاہیں تو ویڈیو اشتہار دیکھ کر کھلتے ہیں؛ ہر بار پوچھا جاتا ہے، اور نہ دیکھیں تو ایک دن بعد خود کھل جاتے ہیں۔</string>
-    <string name="ads_never_title">آپ کی چیٹس میں کبھی نہیں</string>
-    <string name="ads_never_body">نہ WhatsApp میں، نہ اسٹیکر کی بورڈ میں، نہ تلاش کی شیٹ میں، اور پوری اسکرین پر تبھی جب آپ نے خود دیکھنے کو کہا ہو۔</string>
-    <string name="ads_data_title">Google کو کیا ملتا ہے</string>
-    <string name="ads_data_body">اشتہار Google AdMob سے آتے ہیں، جو انٹرنیٹ استعمال کرتا ہے اور جسے آپ کے فون کی اشتہاری آئی ڈی، آئی پی ایڈریس اور اشتہاروں کے ساتھ آپ کا استعمال ملتا ہے۔ اسے آپ کے اسٹیکرز، تلاش، ٹیگ یا لوگوں کو دیے گئے نام کبھی نہیں ملتے۔</string>
-    <string name="ads_no_note">نہیں کہیں تو کوئی اشتہار نہیں، اور ایپ آف لائن رہتی ہے۔ سیٹنگز میں کبھی بھی بدل سکتے ہیں۔</string>
-    <string name="ads_yes">اشتہار دکھائیں</string>
-    <string name="ads_no">اشتہار نہیں</string>
     <string name="ads_policy">رازداری کی پالیسی</string>
     <string name="ad_badge">اشتہار</string>
     <string name="ad_icon">اشتہار دینے والے کا آئیکن</string>

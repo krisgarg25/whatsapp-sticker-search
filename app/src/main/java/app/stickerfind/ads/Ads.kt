@@ -28,8 +28,9 @@ import java.util.EnumSet
  * Never in the keyboard, the sheet or anywhere over a chat; Google Play forbids ads over other
  * apps, and that is where people are busy.
  *
- * Nothing here touches Google's ad library until the user has said yes ([Prefs.adsOn]). Where the
- * law asks for more than that (Europe, some US states), Google's own consent form comes after it.
+ * They are there unless the user switches them off in Settings ([Prefs.adsOn]); from then on nothing
+ * here touches Google's ad library. Where the law asks for a yes first (Europe, some US states),
+ * Google's own consent form comes before the first one.
  * No ad request says anything about stickers, searches or tags.
  *
  * Main thread only, except where noted.
@@ -89,8 +90,11 @@ object Ads {
         load(activity.applicationContext, place)
     }
 
-    /** Whether ads may stand among the stickers now: the user agreed to them and hasn't earned a day without. */
-    private fun on(ctx: Context) = Prefs.adsOn(ctx) && !DayOff.now(ctx)
+    /** The app is being used for the very first time, which is for finding one's way: no ads yet, anywhere. */
+    var firstTime = false
+
+    /** Whether ads may stand among the stickers now: the user hasn't switched them off or earned a day without. */
+    private fun on(ctx: Context) = Prefs.adsOn(ctx) && !firstTime && !DayOff.now(ctx)
 
     /** Takes the ads that are on screen away, for a day without them. */
     fun rest() {

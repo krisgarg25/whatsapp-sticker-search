@@ -12,6 +12,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import app.stickerfind.R
+import app.stickerfind.data.SoundWords
 import app.stickerfind.pack.Pack
 import app.stickerfind.pack.PackLock
 import app.stickerfind.pack.Packs
@@ -33,13 +34,15 @@ class ReadyPackCard(
     private val toWhatsApp: AddToWhatsApp,
 ) {
     private val add: MaterialButton
+    private val card = MaterialCardView(activity)
+    private val tiles = ArrayList<Pair<View, String>>()
     private val count = TextView(activity)
     private var added = false
     private val row = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
 
     init {
         val dim = Ui.color(activity, com.google.android.material.R.attr.colorOnSurfaceVariant)
-        val card = MaterialCardView(activity).apply {
+        card.apply {
             setCardBackgroundColor(Ui.color(activity, com.google.android.material.R.attr.colorSurfaceContainerLow))
             radius = dp(24).toFloat()
             cardElevation = 0f
@@ -66,7 +69,11 @@ class ReadyPackCard(
             },
         )
         row.setPadding(dp(12), 0, dp(12), 0)
-        for (s in pack.stickers) row.addView(tile(s.picture, s.sound, s.name), LinearLayout.LayoutParams(dp(92), dp(92)).apply { marginEnd = dp(8) })
+        for (s in pack.stickers) {
+            val tile = tile(s.picture, s.sound, s.name)
+            tiles.add(tile to "${s.name} ${s.about} ${SoundWords.ofReady(activity, s.picture)}")
+            row.addView(tile, LinearLayout.LayoutParams(dp(92), dp(92)).apply { marginEnd = dp(8) })
+        }
         column.addView(
             HorizontalScrollView(activity).apply {
                 isHorizontalScrollBarEnabled = false
@@ -100,6 +107,18 @@ class ReadyPackCard(
 
     /** Asks WhatsApp again whether it has the pack; it may have been removed there. */
     fun refresh() = toWhatsApp.check(pack.id) { show(it == AddToWhatsApp.State.IN) }
+
+    /** Leaves only the stickers a search found, and the whole card out if there are none. Returns whether there are any. */
+    fun narrow(found: (String) -> Boolean): Boolean {
+        var any = false
+        for ((tile, words) in tiles) {
+            val on = found(words)
+            tile.visibility = if (on) View.VISIBLE else View.GONE
+            any = any || on
+        }
+        card.visibility = if (any) View.VISIBLE else View.GONE
+        return any
+    }
 
     private fun show(added: Boolean) {
         this.added = added

@@ -23,6 +23,7 @@
     <string name="folder_action">स्टिकर फ़ोल्डर चुनें</string>
     <string name="welcome_language">भाषा बदलें</string>
     <string name="welcome_sounds">या आवाज़ वाले स्टिकर से शुरू करें</string>
+    <string name="welcome_ads">मुफ़्त है, थोड़े से विज्ञापनों के साथ। सेटिंग में इन्हें बंद कर सकते हैं।</string>
     <string name="looking_title">तस्वीरें देखी जा रही हैं…</string>
     <string name="looking_body">“%1$s” किसी स्टिकर पर लिखा नहीं मिला। अब देख रहे हैं कि तस्वीरों में क्या है।</string>
     <string name="folder_private">आपके स्टिकर इसी फ़ोन पर रहते हैं। कुछ अपलोड नहीं होता।</string>
@@ -139,17 +140,6 @@
     <string name="bubble_label">Sticker Search बटन</string>
     <string name="bubble_summary">आपका चुना हुआ स्टिकर सीधे WhatsApp में डालता है, और स्टिकर खोलने का बटन दिखा सकता है</string>
     <string name="bubble_description">आपका चुना हुआ स्टिकर सीधे चैट में डालता है: Sticker Search कीबोर्ड पर जाकर, और टाइप करना हो तो आपके कीबोर्ड पर लौटकर। कीबोर्ड न खुले तो मैसेज बॉक्स पर टैप करता है। WhatsApp में कीबोर्ड के ऊपर स्टिकर खोलने का एक छोटा बटन भी दिखा सकता है; इसे Sticker Search की सेटिंग में बंद किया जा सकता है। यह सिर्फ़ देखता है कि स्क्रीन पर कौन सा ऐप और कीबोर्ड है, और जो देखता है वह फ़ोन से बाहर कभी नहीं जाता।</string>
-    <string name="ads_title">क्या विज्ञापन चलेंगे?</string>
-    <string name="ads_intro">विज्ञापन आपकी मर्ज़ी से हैं। Sticker Search दोनों तरह से मुफ़्त है और इसमें सब कुछ वैसा ही चलता है।</string>
-    <string name="ads_where_title">कभी-कभार, जब आप स्टिकर देख रहे हों</string>
-    <string name="ads_where_body">आपके स्टिकर के बीच, लगभग दो स्क्रीन की दूरी पर, खोले हुए स्टिकर के नीचे, और आवाज़ें टैब में। सिर्फ़ तस्वीरें, खोज के नतीजों में कभी नहीं। कुछ स्टिकर पैक चाहें तो वीडियो विज्ञापन देखकर खुलते हैं; हर बार पूछा जाता है, और न देखें तो वे एक दिन बाद खुद खुल जाते हैं।</string>
-    <string name="ads_never_title">आपकी चैट में कभी नहीं</string>
-    <string name="ads_never_body">न WhatsApp में, न स्टिकर कीबोर्ड में, न खोज वाली शीट में, और पूरी स्क्रीन पर तभी जब आपने खुद देखने को कहा हो।</string>
-    <string name="ads_data_title">Google को क्या मिलता है</string>
-    <string name="ads_data_body">विज्ञापन Google AdMob से आते हैं, जो इंटरनेट इस्तेमाल करता है और जिसे आपके फ़ोन की विज्ञापन आईडी, आईपी पता और विज्ञापनों के साथ आपका इस्तेमाल मिलता है। उसे आपके स्टिकर, खोज, टैग या लोगों को दिए नाम कभी नहीं मिलते।</string>
-    <string name="ads_no_note">ना कहें तो कोई विज्ञापन नहीं, और ऐप ऑफ़लाइन रहता है। सेटिंग में कभी भी बदल सकते हैं।</string>
-    <string name="ads_yes">विज्ञापन दिखाएँ</string>
-    <string name="ads_no">विज्ञापन नहीं</string>
     <string name="ads_policy">निजता नीति</string>
     <string name="ad_badge">विज्ञापन</string>
     <string name="ad_icon">विज्ञापन देने वाले का आइकॉन</string>

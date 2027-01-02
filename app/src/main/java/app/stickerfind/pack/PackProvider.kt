@@ -9,6 +9,7 @@ import android.database.MatrixCursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.util.Log
+import app.stickerfind.Prefs
 
 /**
  * Where WhatsApp reads this app's sticker packs from, in the form its sample app lays down
@@ -24,6 +25,7 @@ class PackProvider : ContentProvider() {
     override fun query(uri: Uri, projection: Array<out String>?, selection: String?, selectionArgs: Array<out String>?, sortOrder: String?): Cursor {
         val ctx = requireNotNull(context)
         val path = uri.pathSegments
+        PackLog.add("$callingPackage asks for ${path.joinToString("/")}${if (STICKERS in path) " " + projection?.joinToString(",") else ""}")
         return when {
             path == listOf(METADATA) -> packs(Packs.all(ctx))
             path.size == 2 && path[0] == METADATA -> packs(listOfNotNull(Packs.find(ctx, path[1])))
@@ -47,7 +49,7 @@ class PackProvider : ContentProvider() {
             out.addRow(
                 arrayOf<Any?>(
                     p.id, p.name, "Sticker Search", Pack.TRAY, store, "", "", SITE, "${SITE}privacy/", "",
-                    p.version, 0, if (p.animated) 1 else 0,
+                    if (quiet(p.id)) p.version + Pack.QUIET else p.version, 0, if (p.animated) 1 else 0,
                 ),
             )
         }
@@ -56,11 +58,15 @@ class PackProvider : ContentProvider() {
 
     private fun stickers(pack: Pack?): MatrixCursor {
         val out = MatrixCursor(arrayOf("sticker_file_name", "sticker_emoji", "sticker_accessibility_text", "sticker_sound_file_name"))
+        val quiet = pack != null && quiet(pack.id)
         for (s in pack?.stickers.orEmpty()) {
-            out.addRow(arrayOf<Any?>(s.picture, s.emojis.take(3).joinToString(","), s.about.take(PackRules.MAX_ABOUT), s.sound))
+            out.addRow(arrayOf<Any?>(s.picture, s.emojis.take(3).joinToString(","), s.about.take(PackRules.MAX_ABOUT), if (quiet) null else s.sound))
         }
         return out
     }
+
+    /** Whether the WhatsApp that is asking is to have pack [id] without its sounds, because it can't take them. */
+    private fun quiet(id: String) = callingPackage?.let { Prefs.packQuiet(requireNotNull(context), it, id) } == true
 
     override fun openAssetFile(uri: Uri, mode: String): AssetFileDescriptor? {
         val ctx = requireNotNull(context)
@@ -69,7 +75,10 @@ class PackProvider : ContentProvider() {
         val (_, id, file) = path
         val pack = Packs.find(ctx, id)
         // The name has to be one the pack lists, so a path can't be made to lead anywhere else.
-        if (pack == null || !pack.holds(file)) return null
+        if (pack == null || !pack.holds(file)) {
+            PackLog.add("$file: not in $id")
+            return null
+        }
         return try {
             val own = when {
                 OwnPacks.isOwn(id) -> OwnPacks.file(ctx, id, file)
@@ -80,9 +89,10 @@ class PackProvider : ContentProvider() {
                 AssetFileDescriptor(ParcelFileDescriptor.open(own, ParcelFileDescriptor.MODE_READ_ONLY), 0, AssetFileDescriptor.UNKNOWN_LENGTH)
             } else {
                 ctx.assets.openFd(Packs.assetPath(id, file))
-            }
+            }.also { if (callingPackage != ctx.packageName) PackLog.add("took $file") }
         } catch (e: Exception) {
             Log.w("StickerPack", "couldn't hand over $file", e)
+            PackLog.add("$file: $e")
             null
         }
     }

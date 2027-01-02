@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">பேசும் ஸ்டிக்கர்கள்</string>
     <string name="sounds_hero_body">புகைப்படம் அல்லது உங்கள் ஸ்டிக்கரைத் தேர்ந்தெடுத்து, குரலைப் பதிவு செய்யுங்கள் அல்லது பாடல், வீடியோவிலிருந்து ஒலியை எடுங்கள், ஒரே தட்டலில் WhatsApp-இல் சேருங்கள்.</string>
     <string name="sounds_make">ஒலி ஸ்டிக்கர் உருவாக்கு</string>
+    <string name="sounds_search_hint">ஒலிகளைத் தேடு</string>
+    <string name="sounds_search_none">“%1$s” க்கு ஒலி எதுவும் கிடைக்கவில்லை</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">உங்கள் சாட்களில் %d ஒலி ஸ்டிக்கர்</item>
         <item quantity="other">உங்கள் சாட்களில் %d ஒலி ஸ்டிக்கர்கள்</item>
@@ -159,6 +161,11 @@
     <string name="use_share_sound_detail">ஆடியோ ஃபைலாக</string>
     <string name="use_edit">திருத்து</string>
     <string name="use_edit_detail">படம், குரல், வார்த்தைகள் அல்லது ஒலியை மாற்று</string>
+    <string name="use_words">இதைத் தேடும் சொற்கள்</string>
+    <string name="use_words_detail">இது என்ன சொல்கிறது அல்லது எதற்காக, எந்த மொழியிலும்</string>
+    <string name="use_words_listen">கேட்டு எழுது</string>
+    <string name="use_words_listening">இந்த ஃபோனிலேயே கேட்கிறது…</string>
+    <string name="use_words_none">சொற்கள் எதுவும் கேட்கவில்லை. நீங்களே எழுதுங்கள்.</string>
     <string name="use_rename">பெயர் மாற்று</string>
     <string name="use_delete">நீக்கு</string>
     <string name="use_delete_title">“%1$s” ஐ நீக்கவா?</string>
@@ -177,6 +184,8 @@
     <string name="pack_mine_behind_body">“என் ஒலிகள்” சேர்த்த பிறகு இங்கே ஏதோ மாறியுள்ளது. ஒரே தட்டலில் புதுப்பிக்கலாம்.</string>
     <string name="pack_mine_in">இவை WhatsApp-இல் உள்ளன</string>
     <string name="pack_mine_in_body">WhatsApp-இன் ஸ்டிக்கர் தட்டில் “என் ஒலிகள்” பேக்கில்.</string>
+    <string name="pack_mine_without">இவை அனைத்தும் WhatsApp-இல் இல்லை</string>
+    <string name="pack_mine_without_body">“%1$s” பேக்கில் சேர முடியவில்லை. அதைத் தட்டி, திருத்து என்பதில் வேறு படத்தை முயலுங்கள்.</string>
     <plurals name="pack_mine_few">
         <item quantity="one">“என் ஒலிகள்” பேக்கில். WhatsApp பேக்கில் குறைந்தது 3 ஸ்டிக்கர்கள் வேண்டும், எனவே நீங்கள் மேலும் உருவாக்கும் வரை எங்களுடைய %d கூட இருக்கும்.</item>
         <item quantity="other">“என் ஒலிகள்” பேக்கில். WhatsApp பேக்கில் குறைந்தது 3 ஸ்டிக்கர்கள் வேண்டும், எனவே நீங்கள் மேலும் உருவாக்கும் வரை எங்களுடைய %d கூட இருக்கும்.</item>
@@ -222,6 +231,10 @@
     <string name="pack_no_whatsapp">இந்த ஃபோனில் WhatsApp இல்லை</string>
     <string name="pack_failed">பேக்கைத் தயாராக்க முடியவில்லை. மீண்டும் முயலுங்கள்.</string>
     <string name="pack_refused">WhatsApp பேக்கை ஏற்கவில்லை</string>
+    <string name="pack_refused_title">WhatsApp இந்த ஒலிகளை ஏற்கவில்லை</string>
+    <string name="pack_refused_body">மற்ற ஆப்களின் ஒலிகள் WhatsApp-இல் புதியவை; இன்னும் எல்லா ஃபோன்களிலும் வேலை செய்வதில்லை. WhatsApp-ஐ அப்டேட் செய்து மீண்டும் முயலுங்கள், அல்லது இப்போதைக்கு ஒலி இல்லாமல் ஸ்டிக்கர்களைச் சேர்க்கவும்.</string>
+    <string name="pack_refused_again">மீண்டும் முயல்க</string>
+    <string name="pack_refused_copy">விவரங்களை நகலெடு</string>
     <string name="pack_old_title">உங்கள் WhatsApp ஒலிகளுக்கு மிகப் பழையது</string>
     <string name="pack_old_body">இந்த ஸ்டிக்கர்களை ஒலி இல்லாமல் சேர்க்கும். முதலில் WhatsApp-ஐப் புதுப்பியுங்கள், பிறகு தட்டினால் ஒலிக்கும்.</string>
     <string name="pack_old_update">WhatsApp-ஐப் புதுப்பி</string>

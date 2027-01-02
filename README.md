@@ -38,7 +38,7 @@ It all happens on your phone, with no account. Your stickers are never uploaded.
 - 🔊 **Make sound stickers**: a photo or sticker plus your voice, a song or a video's sound.
 - 💬 **Works inside WhatsApp, with your own keyboard**: select a word, choose *Find sticker*.
 - 🎞️ **Animated stickers arrive moving**: each one is fitted to WhatsApp's rules first.
-- 🔒 **Private by design**: everything is read and searched on the phone. Ads are optional: the app asks once, and if you say no it stays offline.
+- 🔒 **Private by design**: everything is read and searched on the phone. There are a few ads while you browse; one switch in Settings turns them off, and then the app stays offline.
 
 ## Screenshots
 
@@ -106,7 +106,7 @@ Sticker Search fits each sticker before it goes out, by the gentlest means that 
 ### Private and offline
 
 - **Your stickers never leave the phone.** Nor do your searches, tags, recordings or the names you give people.
-- **Ads are optional.** Since 0.6 the app asks once. Say yes and there is an ad now and then in the sticker list, about two screens apart, and in the Sounds tab. They come from Google AdMob, which gets your advertising ID and IP address. Say no and Google's ad library is never started, so the app makes no connection at all. There are never ads in the keyboard, the search sheet or a chat.
+- **Ads are optional.** There is one now and then in the sticker list, about two screens apart, under a sticker you open and in the Sounds tab. Settings › Ads turns them off. They come from Google AdMob, which gets your advertising ID and IP address. With them off, Google's ad library is never started, so the app makes no connection at all. A video ad only plays after you say yes to that one. There are never ads in the keyboard, the search sheet or a chat. (Up to 0.9 the app asked first; whoever said no then still has none.)
 - Your stickers, the text and faces found in them, your tags, sounds and searches stay on the phone.
 - No account, no sign-in, no analytics.
 - To say when there is a new version, the app asks the Play Store app on your phone, which does the looking. A notification about it is off until you turn it on.

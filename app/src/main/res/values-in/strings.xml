@@ -23,6 +23,7 @@
     <string name="folder_action">Pilih folder stiker</string>
     <string name="welcome_language">Ganti bahasa</string>
     <string name="welcome_sounds">Atau mulai dengan stiker bersuara</string>
+    <string name="welcome_ads">Gratis, dengan sedikit iklan. Bisa dimatikan di Pengaturan.</string>
     <string name="looking_title">Melihat gambarnya…</string>
     <string name="looking_body">Tidak ada stiker bertuliskan “%1$s”. Sekarang dicek gambarnya.</string>
     <string name="folder_private">Stikermu tetap di HP ini. Tidak ada yang diunggah.</string>
@@ -138,17 +139,6 @@
     <string name="bubble_label">Tombol Sticker Search</string>
     <string name="bubble_summary">Memasukkan stiker pilihanmu langsung ke WhatsApp, dan bisa menampilkan tombol untuk membuka stikermu</string>
     <string name="bubble_description">Memasukkan stiker pilihanmu langsung ke chat, dengan beralih ke keyboard Sticker Search lalu kembali ke keyboard-mu saat kamu mau mengetik, dan mengetuk kotak pesan kalau keyboard tidak muncul. Bisa juga menampilkan tombol kecil di atas keyboard di WhatsApp untuk membuka stikermu; tombol itu bisa dimatikan di pengaturan Sticker Search. Ia hanya mengecek aplikasi dan keyboard yang ada di layar, dan apa yang dilihatnya tidak pernah keluar dari HP.</string>
-    <string name="ads_title">Boleh ada iklan?</string>
-    <string name="ads_intro">Iklan itu opsional. Sticker Search tetap gratis, dan semua fiturnya sama saja.</string>
-    <string name="ads_where_title">Sesekali, saat kamu melihat-lihat</string>
-    <string name="ads_where_body">Di antara stikermu, sekitar tiap dua layar, di bawah stiker yang kamu buka, dan di tab Suara. Hanya gambar diam, tidak pernah di hasil pencarian. Beberapa paket stiker terbuka dengan iklan video kalau kamu mau; selalu ditanya dulu, dan kalau tidak, paketnya terbuka sendiri sehari kemudian.</string>
-    <string name="ads_never_title">Tidak pernah di chat-mu</string>
-    <string name="ads_never_body">Tidak di WhatsApp, tidak di keyboard stiker atau lembar pencarian, dan tidak ada yang menutupi layar kecuali kamu sendiri yang mau menontonnya.</string>
-    <string name="ads_data_title">Yang didapat Google</string>
-    <string name="ads_data_body">Iklan berasal dari Google AdMob, yang memakai internet dan menerima ID iklan HP-mu, alamat IP, dan caramu berinteraksi dengan iklan. AdMob tidak pernah menerima stiker, pencarian, tag, atau nama yang kamu berikan.</string>
-    <string name="ads_no_note">Kalau kamu bilang tidak, tidak ada iklan dan aplikasi tetap offline. Kamu bisa berubah pikiran di Pengaturan.</string>
-    <string name="ads_yes">Tampilkan iklan</string>
-    <string name="ads_no">Tanpa iklan</string>
     <string name="ads_policy">Kebijakan privasi</string>
     <string name="ad_badge">Iklan</string>
     <string name="ad_icon">Ikon pengiklan</string>

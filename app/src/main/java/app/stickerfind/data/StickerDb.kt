@@ -14,7 +14,7 @@ class Pending(val id: Long, val uri: String)
 /** A face group's running average, used while indexing to place new faces. */
 class Centre(val id: Long, var vector: FloatArray, var count: Int)
 
-class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
+class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 8) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -42,6 +42,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
         addSounds(db)
         addLooks(db)
         addSaid(db)
+        addHeard(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -55,6 +56,16 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
         if (oldVersion < 5) addSounds(db)
         if (oldVersion < 6) addLooks(db)
         if (oldVersion < 7) addSaid(db)
+        if (oldVersion < 8) addHeard(db)
+    }
+
+    /** Version 8: the words the user gave a sound made here, and the ones the phone heard in it. */
+    private fun addHeard(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE made ADD COLUMN tags TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE made ADD COLUMN heard TEXT NOT NULL DEFAULT ''")
+        // Up to here a still picture saved as an animation of one frame counted as moving. Each file is
+        // looked into once more for that, which is quick; the slow reading isn't repeated.
+        db.execSQL("UPDATE stickers SET meta = 0 WHERE animated = 1")
     }
 
     /** Version 7: what a spoken sticker made here says, and in which voice, so that either can be changed later. */
@@ -389,7 +400,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
     }
 
     /** [hash] and [look] are filled in too when given, since the file has just been read anyway. */
-    fun setMeta(id: Long, sound: String, about: String, hash: String?, look: String?) {
+    fun setMeta(id: Long, sound: String, about: String, hash: String?, look: String?, moves: Boolean?) {
         writableDatabase.update(
             "stickers",
             ContentValues().apply {
@@ -398,6 +409,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
                 put("meta", 1)
                 if (hash != null) put("hash", hash)
                 if (look != null) put("look", look)
+                if (moves != null) put("animated", if (moves) 1 else 0)
             },
             "id = ?",
             arrayOf(id.toString()),
@@ -409,7 +421,7 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
     fun loadMade(): List<Made> {
         val out = ArrayList<Made>()
         readableDatabase.rawQuery(
-            "SELECT id, name, picture, sound, duration_ms, animated, created, uses, last_used, said, voice FROM made ORDER BY created DESC",
+            "SELECT id, name, picture, sound, duration_ms, animated, created, uses, last_used, said, voice, tags, heard FROM made ORDER BY created DESC",
             null,
         ).use { c ->
             while (c.moveToNext()) {
@@ -426,6 +438,8 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
                         lastUsed = c.getLong(8),
                         said = c.getString(9),
                         voice = c.getString(10),
+                        tags = c.getString(11),
+                        heard = c.getString(12),
                     ),
                 )
             }
@@ -459,6 +473,8 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
                 put("animated", if (m.animated) 1 else 0)
                 put("said", m.said)
                 put("voice", m.voice)
+                // The sound may be another one now. What the user said about it stays.
+                put("heard", "")
             },
             "id = ?",
             arrayOf(m.id.toString()),
@@ -467,6 +483,14 @@ class StickerDb(ctx: Context) : SQLiteOpenHelper(ctx, "stickers.db", null, 7) {
 
     fun renameMade(id: Long, name: String) {
         writableDatabase.update("made", ContentValues().apply { put("name", name) }, "id = ?", arrayOf(id.toString()))
+    }
+
+    fun tagMade(id: Long, tags: String) {
+        writableDatabase.update("made", ContentValues().apply { put("tags", tags) }, "id = ?", arrayOf(id.toString()))
+    }
+
+    fun setHeard(id: Long, words: String) {
+        writableDatabase.update("made", ContentValues().apply { put("heard", words) }, "id = ?", arrayOf(id.toString()))
     }
 
     fun deleteMade(id: Long) {

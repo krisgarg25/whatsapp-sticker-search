@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">Figurinhas que falam</string>
     <string name="sounds_hero_body">Escolha uma foto ou uma das suas figurinhas, grave sua voz ou pegue o som de uma música ou vídeo, e adicione ao WhatsApp com um toque.</string>
     <string name="sounds_make">Fazer uma figurinha com som</string>
+    <string name="sounds_search_hint">Buscar sons</string>
+    <string name="sounds_search_none">Nenhum som para “%1$s”</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">%d figurinha com som nas suas conversas</item>
         <item quantity="many">%d figurinhas com som nas suas conversas</item>
@@ -160,6 +162,11 @@
     <string name="use_share_sound_detail">Como arquivo de áudio</string>
     <string name="use_edit">Editar</string>
     <string name="use_edit_detail">Mude a imagem, a voz, o texto ou o som</string>
+    <string name="use_words">Palavras para encontrar</string>
+    <string name="use_words_detail">O que ele diz ou para que serve, em qualquer idioma</string>
+    <string name="use_words_listen">Ouvir as palavras</string>
+    <string name="use_words_listening">Ouvindo, neste celular…</string>
+    <string name="use_words_none">Nenhuma palavra ouvida. Digite as suas.</string>
     <string name="use_rename">Renomear</string>
     <string name="use_delete">Apagar</string>
     <string name="use_delete_title">Apagar “%1$s”?</string>
@@ -178,6 +185,8 @@
     <string name="pack_mine_behind_body">Algo mudou aqui desde que você adicionou “Meus sons”. Um toque atualiza.</string>
     <string name="pack_mine_in">Estas estão no WhatsApp</string>
     <string name="pack_mine_in_body">No pacote “Meus sons”, na bandeja de figurinhas do WhatsApp.</string>
+    <string name="pack_mine_without">Nem todos estão no WhatsApp</string>
+    <string name="pack_mine_without_body">“%1$s” não pode entrar no pacote. Toque nele, depois em Editar, e tente outra imagem.</string>
     <plurals name="pack_mine_few">
         <item quantity="one">No pacote “Meus sons”. O WhatsApp quer pelo menos 3 figurinhas por pacote, então %d das nossas faz companhia às suas até você fazer mais.</item>
         <item quantity="many">No pacote “Meus sons”. O WhatsApp quer pelo menos 3 figurinhas por pacote, então %d das nossas fazem companhia às suas até você fazer mais.</item>
@@ -228,6 +237,10 @@
     <string name="pack_no_whatsapp">O WhatsApp não está neste celular</string>
     <string name="pack_failed">Não deu para preparar o pacote. Tente de novo.</string>
     <string name="pack_refused">O WhatsApp não aceitou o pacote</string>
+    <string name="pack_refused_title">O WhatsApp não aceitou estes sons</string>
+    <string name="pack_refused_body">Sons de outros apps são novidade no WhatsApp e ainda não funcionam em todos os celulares. Atualize o WhatsApp e tente de novo, ou adicione as figurinhas sem som por enquanto.</string>
+    <string name="pack_refused_again">Tentar de novo</string>
+    <string name="pack_refused_copy">Copiar detalhes</string>
     <string name="pack_old_title">Seu WhatsApp é antigo demais para os sons</string>
     <string name="pack_old_body">Ele adicionaria estas figurinhas sem o som. Atualize o WhatsApp antes e elas tocam ao serem tocadas.</string>
     <string name="pack_old_update">Atualizar o WhatsApp</string>

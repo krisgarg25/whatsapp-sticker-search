@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">Stiker yang bisa bicara</string>
     <string name="sounds_hero_body">Pilih foto atau salah satu stikermu, rekam suaramu atau ambil suara dari lagu atau video, lalu tambahkan ke WhatsApp dengan sekali ketuk.</string>
     <string name="sounds_make">Buat stiker suara</string>
+    <string name="sounds_search_hint">Cari suara</string>
+    <string name="sounds_search_none">Tidak ada suara untuk “%1$s”</string>
     <plurals name="sounds_in_chats">
         <item quantity="other">%d stiker suara di chat-mu</item>
     </plurals>
@@ -158,6 +160,11 @@
     <string name="use_share_sound_detail">Sebagai file audio</string>
     <string name="use_edit">Edit</string>
     <string name="use_edit_detail">Ganti gambar, suara, atau kata-katanya</string>
+    <string name="use_words">Kata untuk mencarinya</string>
+    <string name="use_words_detail">Apa yang diucapkan atau untuk apa, dalam bahasa apa pun</string>
+    <string name="use_words_listen">Dengarkan katanya</string>
+    <string name="use_words_listening">Mendengarkan, di ponsel ini…</string>
+    <string name="use_words_none">Tidak ada kata terdengar. Ketik sendiri.</string>
     <string name="use_rename">Ganti nama</string>
     <string name="use_delete">Hapus</string>
     <string name="use_delete_title">Hapus “%1$s”?</string>
@@ -176,6 +183,8 @@
     <string name="pack_mine_behind_body">Ada yang berubah sejak kamu menambahkan “Suaraku”. Sekali ketuk untuk memperbaruinya.</string>
     <string name="pack_mine_in">Ini sudah ada di WhatsApp</string>
     <string name="pack_mine_in_body">Di paket “Suaraku” di tempat stiker WhatsApp.</string>
+    <string name="pack_mine_without">Tidak semuanya ada di WhatsApp</string>
+    <string name="pack_mine_without_body">“%1$s” tidak bisa masuk paket. Ketuk, lalu Edit, dan coba gambar lain.</string>
     <plurals name="pack_mine_few">
         <item quantity="other">Di paket “Suaraku”. WhatsApp mau minimal 3 stiker dalam satu paket, jadi %d stiker kami menemani punyamu sampai kamu membuat lagi.</item>
     </plurals>
@@ -216,6 +225,10 @@
     <string name="pack_no_whatsapp">WhatsApp tidak ada di HP ini</string>
     <string name="pack_failed">Paketnya tidak bisa disiapkan. Coba lagi.</string>
     <string name="pack_refused">WhatsApp tidak menerima paketnya</string>
+    <string name="pack_refused_title">WhatsApp tidak menerima suara ini</string>
+    <string name="pack_refused_body">Suara dari aplikasi lain masih baru di WhatsApp dan belum jalan di semua ponsel. Perbarui WhatsApp lalu coba lagi, atau tambahkan stikernya tanpa suara dulu.</string>
+    <string name="pack_refused_again">Coba lagi</string>
+    <string name="pack_refused_copy">Salin detail</string>
     <string name="pack_old_title">WhatsApp-mu terlalu lama untuk suara</string>
     <string name="pack_old_body">Stiker akan ditambahkan tanpa suaranya. Perbarui WhatsApp dulu supaya berbunyi saat diketuk.</string>
     <string name="pack_old_update">Perbarui WhatsApp</string>

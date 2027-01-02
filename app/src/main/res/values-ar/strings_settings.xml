@@ -264,6 +264,7 @@
     </plurals>
     <string name="set_wrong">إذا وصل ملصق بشكل غريب</string>
     <string name="set_last">آخر ما أُرسل</string>
+    <string name="set_last_pack">آخر حزمة رفضها WhatsApp</string>
     <string name="set_last_copy">اضغط للنسخ.</string>
     <string name="set_ads">الإعلانات</string>
     <string name="set_ads_show">إظهار الإعلانات</string>
@@ -312,10 +313,10 @@
     <string name="update_notice_title">صدر Sticker Search الجديد</string>
     <string name="update_notice_body">اضغط لترى الجديد وتحدّث التطبيق.</string>
     <string name="news_title">الجديد في هذا الإصدار</string>
-    <string name="news_1">يتحدث Sticker Search الآن ١٦ لغة، ويمكنك البحث بلغتك</string>
-    <string name="news_2">ملصقات مضحكة بصوت، مكتوبة بلغتك</string>
-    <string name="news_3">استمع إلى كل صوت قبل اختياره، وغيّره لاحقًا دون البدء من جديد</string>
-    <string name="news_4">عدّل الملصقات الصوتية التي صنعتها</string>
+    <string name="news_sounds">ابحث في تبويب الأصوات بلغتك عمّا يقوله الصوت أو مناسبته، وأضف كلمات لأصواتك</string>
+    <string name="news_refused">إذا رفض WhatsApp حزمة أصوات، أضفها بدون صوت وجرّب الأصوات لاحقًا</string>
+    <string name="news_button">يظهر الزر الدائري الآن في وضع توفير الطاقة أيضًا</string>
+    <string name="news_ads">تظهر الآن إعلانات قليلة أثناء التصفح، إلا إذا رفضتها من قبل. أوقفها من الإعدادات › الإعلانات. إعلانات الفيديو تسألك أولًا دائمًا</string>
     <string name="news_done">فهمت</string>
     <string name="news_notify">أخبرني بالإصدار القادم</string>
     <string name="hear_title">هل تريد معرفة الإصدارات الجديدة؟</string>

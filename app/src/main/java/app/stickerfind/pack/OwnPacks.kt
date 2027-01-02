@@ -78,7 +78,7 @@ object OwnPacks {
                 }
                 try {
                     val bytes = Outbox.forPack(ctx, s) ?: continue
-                    val moving = WebpFrames.isAnimated(bytes)
+                    val moving = WebpFrames.moves(bytes)
                     PackRules.pictureProblem(bytes, moving)?.let { error(it) }
                     val file = File(dir, "${sha(bytes).take(16)}-${if (moving) "m" else "s"}.webp")
                     if (!file.exists()) write(file, bytes)

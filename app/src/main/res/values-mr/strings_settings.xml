@@ -224,6 +224,7 @@
     </plurals>
     <string name="set_wrong">एखादा स्टिकर चुकीचा पोहोचला तर</string>
     <string name="set_last">शेवटचे काय पाठवले</string>
+    <string name="set_last_pack">WhatsApp ने न घेतलेला शेवटचा पॅक</string>
     <string name="set_last_copy">कॉपी करायला टॅप करा.</string>
     <string name="set_ads">जाहिराती</string>
     <string name="set_ads_show">जाहिराती दाखवा</string>
@@ -272,10 +273,10 @@
     <string name="update_notice_title">नवीन Sticker Search आले</string>
     <string name="update_notice_body">नवीन काय आहे ते पाहायला आणि अपडेट करायला टॅप करा.</string>
     <string name="news_title">या आवृत्तीत नवीन</string>
-    <string name="news_1">Sticker Search आता १६ भाषा बोलते, आणि तुम्ही तुमच्या भाषेत शोधू शकता</string>
-    <string name="news_2">आवाज असलेले मजेशीर स्टिकर, तुमच्या भाषेत लिहिलेले</string>
-    <string name="news_3">निवडण्याआधी प्रत्येक आवाज ऐका, आणि नंतरही बदला, पुन्हा सुरुवात न करता</string>
-    <string name="news_4">तुम्ही बनवलेले आवाजाचे स्टिकर बदला</string>
+    <string name="news_sounds">साउंड टॅबमध्ये आवाज काय म्हणतो किंवा कशासाठी आहे ते तुमच्या भाषेत शोधा, आणि तुमच्या आवाजांना शब्द द्या</string>
+    <string name="news_refused">WhatsApp ने साउंड पॅक घेतला नाही तर तो आवाजाशिवाय जोडा आणि नंतर आवाजासह पुन्हा प्रयत्न करा</string>
+    <string name="news_button">पॉवर सेव्हिंग मोडमध्येही आता गोल बटण दिसतं</string>
+    <string name="news_ads">आता स्टिकर पाहताना थोड्या जाहिराती दिसतात, तुम्ही आधी नाही म्हटलं असेल तर नाही. सेटिंग्ज › जाहिराती मध्ये बंद करा. व्हिडिओ जाहिराती नेहमी आधी विचारतात</string>
     <string name="news_done">समजले</string>
     <string name="news_notify">पुढच्याची खबर द्या</string>
     <string name="hear_title">नवीन आवृत्त्यांची खबर हवी?</string>

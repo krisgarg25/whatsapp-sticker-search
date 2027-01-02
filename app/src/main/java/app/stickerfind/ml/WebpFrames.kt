@@ -37,6 +37,21 @@ object WebpFrames {
     fun isAnimated(b: ByteArray): Boolean =
         b.size > 21 && tag(b, 0) == "RIFF" && tag(b, 8) == "WEBP" && tag(b, 12) == "VP8X" && (b[20].toInt() and 0x02) != 0
 
+    /**
+     * Whether anything moves. Not the same as [isAnimated]: WhatsApp and other makers save many a still
+     * picture as an animation of one frame (more than a third of the stickers on the phone this was
+     * found on), and WhatsApp takes those neither as still nor as moving in a pack.
+     */
+    fun moves(b: ByteArray): Boolean = (parse(b)?.frames?.size ?: 0) > 1
+
+    /** An animation of one frame as the plain picture it is, or null if [b] isn't one or its frame doesn't fill it. */
+    fun asStill(b: ByteArray): ByteArray? {
+        val p = parse(b) ?: return null
+        val f = p.frames.singleOrNull() ?: return null
+        if (f.x != 0 || f.y != 0 || f.w != p.width || f.h != p.height) return null
+        return WebpWriter.replaceExif(standalone(b, f), WebpWriter.chunk(b, "EXIF"))
+    }
+
     fun info(b: ByteArray): Info? = parse(b)?.let { p ->
         Info(p.width, p.height, p.frames.size, p.frames.sumOf { it.durationMs })
     }

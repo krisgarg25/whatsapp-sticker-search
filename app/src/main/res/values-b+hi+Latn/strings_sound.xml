@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">Bolne wale stickers</string>
     <string name="sounds_hero_body">Koi photo ya apna sticker chunein, apni aawaz record karein ya kisi gaane ya video se aawaz lein, aur ek tap mein WhatsApp mein jodein.</string>
     <string name="sounds_make">Aawaz wala sticker banayein</string>
+    <string name="sounds_search_hint">Sounds khojo</string>
+    <string name="sounds_search_none">“%1$s” ke liye koi sound nahi mila</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">Aapki chats mein %d aawaz wala sticker</item>
         <item quantity="other">Aapki chats mein %d aawaz wale stickers</item>
@@ -159,6 +161,11 @@
     <string name="use_share_sound_detail">Audio file ki tarah</string>
     <string name="use_edit">Edit karein</string>
     <string name="use_edit_detail">Picture, voice, shabd ya aawaz badlein</string>
+    <string name="use_words">Ise khojne ke words</string>
+    <string name="use_words_detail">Isme kya bola hai ya ye kis liye hai, kisi bhi language mein</string>
+    <string name="use_words_listen">Words sunkar likho</string>
+    <string name="use_words_listening">Isi phone par sun rahe hain…</string>
+    <string name="use_words_none">Koi word sunai nahi diya. Khud likho.</string>
     <string name="use_rename">Naam badlein</string>
     <string name="use_delete">Delete karein</string>
     <string name="use_delete_title">“%1$s” delete karein?</string>
@@ -177,6 +184,8 @@
     <string name="pack_mine_behind_body">“Meri aawazein” jodne ke baad yahan kuch badla hai. Ek tap mein update ho jaayega.</string>
     <string name="pack_mine_in">Yeh WhatsApp mein hain</string>
     <string name="pack_mine_in_body">WhatsApp ki sticker tray mein “Meri aawazein” pack mein.</string>
+    <string name="pack_mine_without">Inme se sab WhatsApp mein nahi hain</string>
+    <string name="pack_mine_without_body">“%1$s” pack mein nahi ja sakta. Us par tap karo, phir Edit, aur doosri photo try karo.</string>
     <plurals name="pack_mine_few">
         <item quantity="one">“Meri aawazein” pack mein. WhatsApp ko pack mein kam se kam 3 stickers chahiye, isliye jab tak aap aur na banayein, hamara %d sticker saath rahega.</item>
         <item quantity="other">“Meri aawazein” pack mein. WhatsApp ko pack mein kam se kam 3 stickers chahiye, isliye jab tak aap aur na banayein, hamare %d stickers saath rahenge.</item>
@@ -222,6 +231,10 @@
     <string name="pack_no_whatsapp">Is phone mein WhatsApp nahi hai</string>
     <string name="pack_failed">Pack taiyaar nahi ho saka. Phir try karein.</string>
     <string name="pack_refused">WhatsApp ne pack nahi liya</string>
+    <string name="pack_refused_title">WhatsApp ne ye sounds nahi liye</string>
+    <string name="pack_refused_body">Doosre apps ke sounds WhatsApp mein naye hain aur abhi har phone par nahi chalte. WhatsApp update karke phir try karo, ya abhi bina sound ke stickers add kar lo.</string>
+    <string name="pack_refused_again">Phir try karo</string>
+    <string name="pack_refused_copy">Details copy karo</string>
     <string name="pack_old_title">Aapka WhatsApp aawaz ke liye purana hai</string>
     <string name="pack_old_body">Yeh stickers bina aawaz ke jodega. Pehle WhatsApp update karein, phir yeh tap karne par bolenge.</string>
     <string name="pack_old_update">WhatsApp update karein</string>

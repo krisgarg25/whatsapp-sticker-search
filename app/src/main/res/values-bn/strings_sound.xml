@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">কথা বলা স্টিকার</string>
     <string name="sounds_hero_body">একটা ফটো বা নিজের স্টিকার বাছুন, গলা রেকর্ড করুন বা কোনো গান বা ভিডিও থেকে আওয়াজ নিন, আর এক ট্যাপে WhatsApp-এ যোগ করুন।</string>
     <string name="sounds_make">আওয়াজের স্টিকার বানান</string>
+    <string name="sounds_search_hint">সাউন্ড খুঁজুন</string>
+    <string name="sounds_search_none">“%1$s”-এর জন্য কোনো সাউন্ড পাওয়া যায়নি</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">আপনার চ্যাটে %dটি আওয়াজের স্টিকার</item>
         <item quantity="other">আপনার চ্যাটে %dটি আওয়াজের স্টিকার</item>
@@ -159,6 +161,11 @@
     <string name="use_share_sound_detail">অডিও ফাইল হিসেবে</string>
     <string name="use_edit">এডিট করুন</string>
     <string name="use_edit_detail">ছবি, গলা, কথা বা আওয়াজ বদলান</string>
+    <string name="use_words">খুঁজে পাওয়ার শব্দ</string>
+    <string name="use_words_detail">এতে কী বলা হয়েছে বা এটা কীসের জন্য, যেকোনো ভাষায়</string>
+    <string name="use_words_listen">শুনে শব্দ লিখুন</string>
+    <string name="use_words_listening">এই ফোনেই শোনা হচ্ছে…</string>
+    <string name="use_words_none">কোনো শব্দ শোনা যায়নি। নিজে লিখুন।</string>
     <string name="use_rename">নাম বদলান</string>
     <string name="use_delete">মুছুন</string>
     <string name="use_delete_title">“%1$s” মুছবেন?</string>
@@ -177,6 +184,8 @@
     <string name="pack_mine_behind_body">“আমার আওয়াজ” যোগ করার পর এখানে কিছু বদলেছে। এক ট্যাপেই আপডেট হবে।</string>
     <string name="pack_mine_in">এগুলো WhatsApp-এ আছে</string>
     <string name="pack_mine_in_body">WhatsApp-এর স্টিকার ট্রেতে “আমার আওয়াজ” প্যাকে।</string>
+    <string name="pack_mine_without">এর সবগুলো WhatsApp-এ নেই</string>
+    <string name="pack_mine_without_body">“%1$s” প্যাকে যোগ করা যাচ্ছে না। ওটায় ট্যাপ করে এডিট করুন, অন্য ছবি দিয়ে চেষ্টা করুন।</string>
     <plurals name="pack_mine_few">
         <item quantity="one">“আমার আওয়াজ” প্যাকে। WhatsApp প্যাকে অন্তত ৩টি স্টিকার চায়, তাই আপনি আরও না বানানো পর্যন্ত আমাদের %dটি সঙ্গে থাকবে।</item>
         <item quantity="other">“আমার আওয়াজ” প্যাকে। WhatsApp প্যাকে অন্তত ৩টি স্টিকার চায়, তাই আপনি আরও না বানানো পর্যন্ত আমাদের %dটি সঙ্গে থাকবে।</item>
@@ -222,6 +231,10 @@
     <string name="pack_no_whatsapp">এই ফোনে WhatsApp নেই</string>
     <string name="pack_failed">প্যাক তৈরি করা গেল না। আবার চেষ্টা করুন।</string>
     <string name="pack_refused">WhatsApp প্যাকটা নেয়নি</string>
+    <string name="pack_refused_title">WhatsApp এই সাউন্ডগুলো নেয়নি</string>
+    <string name="pack_refused_body">অন্য অ্যাপের সাউন্ড WhatsApp-এ নতুন, সব ফোনে এখনও চলে না। WhatsApp আপডেট করে আবার চেষ্টা করুন, অথবা আপাতত সাউন্ড ছাড়াই স্টিকারগুলো যোগ করুন।</string>
+    <string name="pack_refused_again">আবার চেষ্টা করুন</string>
+    <string name="pack_refused_copy">বিবরণ কপি করুন</string>
     <string name="pack_old_title">আপনার WhatsApp আওয়াজের জন্য খুব পুরনো</string>
     <string name="pack_old_body">এটা স্টিকারগুলো আওয়াজ ছাড়াই যোগ করবে। আগে WhatsApp আপডেট করুন, তাহলে ট্যাপ করলে বাজবে।</string>
     <string name="pack_old_update">WhatsApp আপডেট করুন</string>

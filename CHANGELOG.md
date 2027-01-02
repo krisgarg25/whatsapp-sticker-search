@@ -2,6 +2,35 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
+## 0.10 — Sounds that get there, and can be found (not released yet)
+
+**Sound stickers in WhatsApp**
+
+- **Fixed: some sound stickers never reached WhatsApp, while the app said they had.** Many stickers are saved as an "animation" of a single frame (more than a third of those on the phone this was found on). Made into a sound sticker, they were left out of "My sounds" without a word. They go in now, and into packs made from your own stickers too. If one ever can't go in, the app says which.
+- **When WhatsApp turns a pack down, there is a way on.** Instead of a short message you can try again, add the stickers without sound and get the sounds later, or copy the details for a report.
+- WhatsApp Business before 2.26.49.71 refused every pack with a sound. The app now knows, and offers to update or to add the pack silent. "Add without sound" really leaves the sounds out now.
+- Every pack is checked against WhatsApp's rules, file by file, right before it is handed over. A damaged file in "My sounds" is made again without a word.
+- The sound saved for WhatsApp's own sticker maker no longer has an "edit list", which WhatsApp can't read.
+
+**The round button in WhatsApp**
+
+- **Fixed: it couldn't be seen while the phone was saving power.** Power saving switches animations off, and the button came in with one: it was there, and could even be tapped, but stayed invisible.
+
+**Finding sounds**
+
+- **New: search in the Sounds tab,** by what a sound says or is for, in all 16 languages.
+- **New: words for your own sounds.** Type them, or have the phone listen and write down what is said. That happens on the phone (Android 13 or newer).
+
+**Ads**
+
+- The still ads among stickers and sounds are now there from the start, and Settings › Ads turns them off for good. Whoever said no before still has none. Video ads go on asking every time.
+
+**Also**
+
+- Still stickers saved that way no longer show up under Animated, and a sound sticker made from one may have 10 seconds of sound instead of 5.
+- The app is about 8 MB smaller: the word model lost the word pieces nobody searches with.
+- The card asking for a rating or a star comes up now and then as the app opens, at most four times, and never again once you have used it.
+
 ## 0.9 — Your language, and voices you can hear first (31 December 2026)
 
 **Languages**

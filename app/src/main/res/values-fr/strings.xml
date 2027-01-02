@@ -23,6 +23,7 @@
     <string name="folder_action">Choisir le dossier de stickers</string>
     <string name="welcome_language">Changer de langue</string>
     <string name="welcome_sounds">Ou commence par des stickers avec du son</string>
+    <string name="welcome_ads">Gratuit, avec quelques pubs. Elles se désactivent dans les réglages.</string>
     <string name="looking_title">On regarde les images…</string>
     <string name="looking_body">Aucun sticker ne contient “%1$s”. On regarde ce qu’ils montrent.</string>
     <string name="folder_private">Tes stickers restent sur ce téléphone. Rien n’est envoyé.</string>
@@ -140,17 +141,6 @@
     <string name="bubble_label">Bouton Sticker Search</string>
     <string name="bubble_summary">Met le sticker choisi directement dans WhatsApp et peut afficher un bouton pour ouvrir tes stickers</string>
     <string name="bubble_description">Met le sticker choisi directement dans la discussion : il passe au clavier Sticker Search, revient au tien quand tu veux écrire, et touche la zone de message si le clavier n’apparaît pas. Il peut aussi afficher un petit bouton au-dessus du clavier dans WhatsApp pour ouvrir tes stickers ; il se désactive dans les paramètres de Sticker Search. Il regarde seulement quelle appli et quel clavier sont à l’écran, et ce qu’il voit ne quitte jamais le téléphone.</string>
-    <string name="ads_title">Des pubs, ça te va ?</string>
-    <string name="ads_intro">Les pubs sont facultatives. Sticker Search est gratuit dans les deux cas, et tout y marche pareil.</string>
-    <string name="ads_where_title">De temps en temps, pendant que tu regardes</string>
-    <string name="ads_where_body">Entre tes stickers, tous les deux écrans environ, sous un sticker ouvert et dans l’onglet Sons. Des images fixes seulement, jamais dans les résultats de recherche. Quelques packs s’ouvrent avec une pub vidéo si tu veux ; on te demande à chaque fois, et sinon ils s’ouvrent tout seuls le lendemain.</string>
-    <string name="ads_never_title">Jamais dans tes discussions</string>
-    <string name="ads_never_body">Ni dans WhatsApp, ni dans le clavier de stickers, ni dans la feuille de recherche, et rien qui couvre l’écran sauf si tu as demandé à la voir.</string>
-    <string name="ads_data_title">Ce que Google reçoit</string>
-    <string name="ads_data_body">Les pubs viennent de Google AdMob, qui utilise internet et reçoit l’identifiant publicitaire de ton téléphone, ton adresse IP et ton usage des pubs. Il ne reçoit jamais tes stickers, recherches, étiquettes ni les noms que tu donnes aux gens.</string>
-    <string name="ads_no_note">Dis non et il n’y a pas de pub, et l’appli reste hors ligne. Tu peux changer d’avis dans les Paramètres.</string>
-    <string name="ads_yes">Afficher les pubs</string>
-    <string name="ads_no">Pas de pubs</string>
     <string name="ads_policy">Politique de confidentialité</string>
     <string name="ad_badge">Pub</string>
     <string name="ad_icon">Icône de l’annonceur</string>

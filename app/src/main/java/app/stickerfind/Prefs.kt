@@ -172,6 +172,19 @@ object Prefs {
 
     fun setPackTaken(ctx: Context, id: String, version: String) = prefs(ctx).edit().putString("pack_taken_$id", version).apply()
 
+    /** WhatsApp app [pkg] turned the sounds of pack [id] down, so it is given the pack without them. */
+    fun packQuiet(ctx: Context, pkg: String, id: String) = prefs(ctx).getBoolean("pack_quiet_${pkg}_$id", false)
+
+    /** Written at once: WhatsApp reads the pack right after. */
+    fun setPackQuiet(ctx: Context, pkg: String, id: String, on: Boolean) = prefs(ctx).edit().apply {
+        if (on) putBoolean("pack_quiet_${pkg}_$id", true) else remove("pack_quiet_${pkg}_$id")
+    }.apply()
+
+    /** What happened the last time WhatsApp turned a pack down, for a report. */
+    fun lastPack(ctx: Context): String = prefs(ctx).getString("last_pack", "") ?: ""
+
+    fun setLastPack(ctx: Context, what: String) = prefs(ctx).edit().putString("last_pack", what).apply()
+
     /** Until when (as the clock counts) there are no ads among the stickers, because a video was watched for it. */
     fun adsRestUntil(ctx: Context) = prefs(ctx).getLong("ads_rest_until", 0L)
 
@@ -188,23 +201,26 @@ object Prefs {
     fun setPackAskedDay(ctx: Context, id: String, day: Long) = prefs(ctx).edit().putLong("pack_asked_$id", day).apply()
 
     /**
-     * What the question about ads promised when it was answered. In 0.6 it was one ad in the sticker
-     * list; since 0.7 they come now and then; since 0.8 also under a sticker that is opened, with videos to open packs. A yes from before is asked for once more. A no stays a no.
+     * Ads that stand still among the stickers and sounds: there unless they are switched off in
+     * Settings. Up to 0.9 the app asked first, and whoever said no then goes on having none.
+     * A video is another matter and always asked about; see ui/AskVideo.kt.
      */
-    private const val ADS_TERMS = 3
+    fun adsOn(ctx: Context) = prefs(ctx).getBoolean("ads", true)
 
-    /** Whether the user has answered the question about ads as it is asked now. Until they first do, there are none. */
-    fun adsAsked(ctx: Context) = prefs(ctx).contains("ads") && (!adsOn(ctx) || prefs(ctx).getInt("ads_terms", 1) >= ADS_TERMS)
+    fun setAdsOn(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("ads", on).apply()
 
-    /** The user said yes to ads. Off unless they did. */
-    fun adsOn(ctx: Context) = prefs(ctx).getBoolean("ads", false)
+    /** The user has gone to the Play Store or GitHub from the card that asks for it, so it isn't asked again. */
+    fun starDone(ctx: Context) = prefs(ctx).getBoolean("star_done", false)
 
-    fun setAdsOn(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("ads", on).putInt("ads_terms", ADS_TERMS).apply()
+    fun setStarDone(ctx: Context) = prefs(ctx).edit().putBoolean("star_done", true).apply()
 
-    /** The card asking for a star or a rating has been used or closed. It is shown once, ever. */
-    fun starAsked(ctx: Context) = prefs(ctx).getBoolean("star_asked", false)
+    /** How often that has been asked, and when last. */
+    fun starTimes(ctx: Context) = prefs(ctx).getInt("star_times", 0)
 
-    fun setStarAsked(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("star_asked", on).apply()
+    fun starLast(ctx: Context) = prefs(ctx).getLong("star_last", 0L)
+
+    fun setStarAskedNow(ctx: Context) =
+        prefs(ctx).edit().putInt("star_times", starTimes(ctx) + 1).putLong("star_last", System.currentTimeMillis()).apply()
 
     /** The user wants one notification when there is a newer version. */
     fun tellUpdates(ctx: Context) = prefs(ctx).getBoolean("tell_updates", false)

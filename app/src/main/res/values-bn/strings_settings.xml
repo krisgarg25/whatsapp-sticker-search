@@ -224,6 +224,7 @@
     </plurals>
     <string name="set_wrong">কোনো স্টিকার ঠিকমতো না পৌঁছালে</string>
     <string name="set_last">শেষ যা পাঠানো হয়েছে</string>
+    <string name="set_last_pack">শেষ যে প্যাক WhatsApp নেয়নি</string>
     <string name="set_last_copy">কপি করতে ট্যাপ করুন।</string>
     <string name="set_ads">বিজ্ঞাপন সেটিং</string>
     <string name="set_ads_show">বিজ্ঞাপন দেখান</string>
@@ -272,10 +273,10 @@
     <string name="update_notice_title">নতুন Sticker Search এসে গেছে</string>
     <string name="update_notice_body">নতুন কী আছে দেখতে আর আপডেট করতে ট্যাপ করুন।</string>
     <string name="news_title">এই সংস্করণে নতুন</string>
-    <string name="news_1">Sticker Search এখন ১৬টি ভাষায় কথা বলে, আর আপনি নিজের ভাষায় খুঁজতে পারেন</string>
-    <string name="news_2">আওয়াজওয়ালা মজার স্টিকার, আপনার ভাষায় লেখা</string>
-    <string name="news_3">বাছার আগে প্রতিটা গলা শুনুন, পরেও বদলান, গোড়া থেকে শুরু না করেই</string>
-    <string name="news_4">আগে বানানো আওয়াজের স্টিকার এডিট করুন</string>
+    <string name="news_sounds">সাউন্ড ট্যাবে নিজের ভাষায় খুঁজুন সাউন্ড কী বলে বা কীসের জন্য, আর নিজের সাউন্ডে শব্দ যোগ করুন</string>
+    <string name="news_refused">WhatsApp কোনো সাউন্ড প্যাক না নিলে সেটা সাউন্ড ছাড়া যোগ করুন, পরে আবার সাউন্ড সহ চেষ্টা করুন</string>
+    <string name="news_button">পাওয়ার সেভিং মোডেও এখন গোল বোতাম দেখা যায়</string>
+    <string name="news_ads">এখন স্টিকার দেখার সময় অল্প কিছু বিজ্ঞাপন থাকে, আগে না বলে থাকলে নয়। সেটিংস › বিজ্ঞাপনে বন্ধ করুন। ভিডিও বিজ্ঞাপন সবসময় আগে জিজ্ঞেস করে</string>
     <string name="news_done">বুঝেছি</string>
     <string name="news_notify">পরেরটার খবর দিন</string>
     <string name="hear_title">নতুন সংস্করণের খবর চান?</string>

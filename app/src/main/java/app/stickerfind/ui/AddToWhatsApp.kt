@@ -2,7 +2,11 @@ package app.stickerfind.ui
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -11,6 +15,8 @@ import app.stickerfind.Prefs
 import app.stickerfind.R
 import app.stickerfind.pack.OwnPacks
 import app.stickerfind.pack.Pack
+import app.stickerfind.pack.PackCheck
+import app.stickerfind.pack.PackLog
 import app.stickerfind.pack.Packs
 import app.stickerfind.pack.WhatsApp
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -27,6 +33,7 @@ class AddToWhatsApp(private val activity: ComponentActivity) {
     private val io = Executors.newSingleThreadExecutor()
     private var onDone: ((Boolean) -> Unit)? = null
     private var handed: Pack? = null
+    private var handedTo = ""
 
     /** Where a pack stands: not in WhatsApp, there but older than what is here, or there as it is. */
     enum class State { OUT, BEHIND, IN }
@@ -34,14 +41,16 @@ class AddToWhatsApp(private val activity: ComponentActivity) {
     private val launcher = activity.registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val problem = result.data?.getStringExtra("validation_error")
         if (problem != null) {
-            // WhatsApp's reason is written for developers; keep it for the log.
             Log.w(TAG, "WhatsApp turned the pack down: $problem")
-            say(R.string.pack_refused)
         }
         val pack = handed
+        val pkg = handedTo
         handed = null
-        if (result.resultCode == Activity.RESULT_OK && pack != null) Prefs.setPackTaken(activity, pack.id, pack.version)
-        finished(result.resultCode == Activity.RESULT_OK)
+        if (result.resultCode == Activity.RESULT_OK && pack != null) {
+            val quiet = Prefs.packQuiet(activity, pkg, pack.id)
+            Prefs.setPackTaken(activity, pack.id, if (quiet) pack.version + Pack.QUIET else pack.version)
+        }
+        if (problem != null && pack != null) refused(pkg, pack, problem) else finished(result.resultCode == Activity.RESULT_OK)
     }
 
     /** Adds the pack called [id]; [done] hears whether WhatsApp took it. */
@@ -84,6 +93,8 @@ class AddToWhatsApp(private val activity: ComponentActivity) {
             val apps = WhatsApp.installed(ctx)
             val state = when {
                 apps.isEmpty() || apps.none { WhatsApp.has(ctx, it, id) } -> State.OUT
+                // It went in without its sounds, and this WhatsApp may take them by now.
+                Prefs.packTaken(ctx, id)?.endsWith(Pack.QUIET) == true && apps.any { WhatsApp.takesSounds(ctx, it) } -> State.BEHIND
                 OwnPacks.isOwn(id) -> if (OwnPacks.find(ctx, id)?.version == Prefs.packTaken(ctx, id)) State.IN else State.BEHIND
                 // The ready-made packs only change with the app itself.
                 id != Packs.MINE -> if (apps.all { WhatsApp.has(ctx, it, id) }) State.IN else State.OUT
@@ -119,11 +130,11 @@ class AddToWhatsApp(private val activity: ComponentActivity) {
             launch(pkg, pack)
             return
         }
-        // An older WhatsApp would take the pack and silently leave the sounds out.
+        // An older WhatsApp would leave the sounds out without a word, or turn the whole pack down.
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.pack_old_title)
             .setMessage(R.string.pack_old_body)
-            .setNegativeButton(R.string.pack_old_anyway) { _, _ -> launch(pkg, pack) }
+            .setNegativeButton(R.string.pack_old_anyway) { _, _ -> launch(pkg, pack, quiet = true) }
             .setPositiveButton(R.string.pack_old_update) { _, _ ->
                 finished(false)
                 try {
@@ -136,14 +147,76 @@ class AddToWhatsApp(private val activity: ComponentActivity) {
             .show()
     }
 
-    private fun launch(pkg: String, pack: Pack) {
-        handed = pack
-        try {
-            launcher.launch(WhatsApp.addIntent(activity, pkg, pack))
-        } catch (e: ActivityNotFoundException) {
-            say(R.string.pack_failed)
-            finished(false)
+    /** Hands [pack] to [pkg], with its sounds or, if it can't take those, [quiet]. */
+    private fun launch(pkg: String, pack: Pack, quiet: Boolean = false) {
+        Prefs.setPackQuiet(activity, pkg, pack.id, quiet)
+        val ctx = activity.applicationContext
+        io.execute {
+            var now = pack
+            var problems = PackCheck.problems(ctx, pack, quiet)
+            if (problems.isNotEmpty() && pack.id == Packs.MINE) {
+                // A file cut short, say by a full phone. It can be made again, so nobody has to hear of it.
+                Log.w(TAG, "making the pack again: $problems")
+                problems = try {
+                    now = Packs.rebuild(ctx)
+                    PackCheck.problems(ctx, now, quiet)
+                } catch (e: Throwable) {
+                    Log.w(TAG, "couldn't", e)
+                    problems
+                }
+            }
+            PackLog.start(about(pkg, now, quiet) + "\nown check: " + problems.ifEmpty { listOf("fine") }.joinToString("; "))
+            if (problems.isNotEmpty()) Log.w(TAG, "the pack isn't right: $problems")
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                handed = now
+                handedTo = pkg
+                try {
+                    launcher.launch(WhatsApp.addIntent(activity, pkg, now))
+                } catch (e: ActivityNotFoundException) {
+                    say(R.string.pack_failed)
+                    finished(false)
+                }
+            }
         }
+    }
+
+    private fun about(pkg: String, pack: Pack, quiet: Boolean): String {
+        val own = try {
+            activity.packageManager.getPackageInfo(activity.packageName, 0).versionName
+        } catch (e: Exception) {
+            null
+        }
+        val sounds = if (quiet) "left out" else pack.stickers.count { it.sound != null }.toString()
+        return "Sticker Search $own, $pkg ${WhatsApp.version(activity, pkg)}, Android ${Build.VERSION.RELEASE}, ${Build.MODEL}\n" +
+            "pack ${pack.id} ${pack.version}, ${pack.stickers.size} ${if (pack.animated) "moving" else "still"}, sounds $sounds"
+    }
+
+    /**
+     * WhatsApp said no. It doesn't say why in words for people, and for some it is only that sounds
+     * aren't switched on for them yet, so there is always a way on: again, or without the sounds.
+     */
+    private fun refused(pkg: String, pack: Pack, problem: String) {
+        val quiet = Prefs.packQuiet(activity, pkg, pack.id)
+        val details = "WhatsApp said: $problem\n${PackLog.text()}"
+        Prefs.setLastPack(activity, details)
+        if (activity.isFinishing || activity.isDestroyed) return finished(false)
+        if (quiet || pack.stickers.none { it.sound != null }) {
+            say(R.string.pack_refused)
+            return finished(false)
+        }
+        MaterialAlertDialogBuilder(activity)
+            .setTitle(R.string.pack_refused_title)
+            .setMessage(R.string.pack_refused_body)
+            .setPositiveButton(R.string.pack_old_anyway) { _, _ -> launch(pkg, pack, quiet = true) }
+            .setNegativeButton(R.string.pack_refused_again) { _, _ -> launch(pkg, pack) }
+            .setNeutralButton(R.string.pack_refused_copy) { _, _ ->
+                (activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Sticker pack", details))
+                say(R.string.set_copied)
+                finished(false)
+            }
+            .setOnCancelListener { finished(false) }
+            .show()
     }
 
     private fun finished(added: Boolean) {

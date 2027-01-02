@@ -77,8 +77,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var moreCard: View
     private lateinit var moreSteps: LinearLayout
     private lateinit var guideCard: View
-    private lateinit var starCard: View
-    private lateinit var support: SupportCard
     private lateinit var search: EditText
     private lateinit var searchBar: View
     private lateinit var searchInfo: ImageView
@@ -126,7 +124,7 @@ class MainActivity : AppCompatActivity() {
         render()
         // On opening, the stickers may only just have been read in.
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            askAboutAds()
+            askForStar()
             wantAds()
         }
     }
@@ -236,7 +234,6 @@ class MainActivity : AppCompatActivity() {
         moreCard = findViewById(R.id.moreCard)
         moreSteps = findViewById(R.id.moreSteps)
         guideCard = findViewById(R.id.guideCard)
-        starCard = findViewById(R.id.starCard)
         search = findViewById(R.id.search)
         searchBar = findViewById(R.id.searchBar)
         searchInfo = findViewById(R.id.searchInfo)
@@ -309,7 +306,6 @@ class MainActivity : AppCompatActivity() {
             Prefs.setGuideSeen(this, true)
             render()
         }
-        support = SupportCard(this, starCard, onUse = ::starDone, onClose = ::starDone)
         findViewById<DemoView>(R.id.guideCardDemo).scene = Topic.BUTTON.scene
         HelpSheet.wire(this, searchInfo, Topic.SEARCH)
         HelpSheet.wire(this, findViewById(R.id.peopleInfo), Topic.PEOPLE)
@@ -365,6 +361,7 @@ class MainActivity : AppCompatActivity() {
 
         columns = maxOf(3, (resources.configuration.screenWidthDp - 24) / 92)
         justBegun = savedInstanceState?.getBoolean(STATE_BEGUN) ?: !Setup.hasFolder(this)
+        Ads.firstTime = justBegun
         grid.layoutManager = GridLayoutManager(this, columns).apply {
             spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
                 override fun getSpanSize(position: Int) = if (adapter.isAd(position)) columns else 1
@@ -507,14 +504,32 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * The question about ads, once: when someone comes back to a library that is up and running,
-     * not in the middle of setting up, reading or something they opened the app to do.
+     * Now and then, as the app opens, whether someone who uses it would rate or star it (see [Asking]).
+     * Not in the middle of setting up, reading or something they opened the app to do, nor on top of
+     * news. The cards offering more folders and the guide don't count: many people leave them there.
      */
-    private fun askAboutAds() {
-        if (questionUp || Prefs.adsAsked(this) || justBegun || !Setup.hasFolder(this) || Repo.all.isEmpty()) return
-        if (indexState.running || onSounds || startTyping || selected.isNotEmpty() || !search.text.isNullOrEmpty()) return
+    private fun askForStar() {
+        if (questionUp || justBegun || onSounds || startTyping || !Setup.hasFolder(this) || Repo.all.isEmpty() || !Asking.due(this)) return
+        if (indexState.running || selected.isNotEmpty() || !search.text.isNullOrEmpty()) return
+        if (listOf(setupCard, newsCard, updateBar).any { it.visibility == View.VISIBLE }) return
         questionUp = true
-        startActivity(Intent(this, AdsChoiceActivity::class.java))
+        Prefs.setStarAskedNow(this)
+        val sheet = com.google.android.material.bottomsheet.BottomSheetDialog(this)
+        val box = FrameLayout(this).apply {
+            Ui.readsLikeTheApp(this)
+            setPadding(dp(16), dp(16), dp(16), dp(24))
+        }
+        val view = layoutInflater.inflate(R.layout.view_support, box, false)
+        box.addView(view)
+        val card = SupportCard(this, view, onUse = {
+            Prefs.setStarDone(this)
+            sheet.dismiss()
+        }, onClose = sheet::dismiss)
+        sheet.setContentView(box)
+        sheet.behavior.skipCollapsed = true
+        sheet.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
+        sheet.show()
+        card.play()
     }
 
     /** The line about a newer version: offered, then on its way, then ready to be put in place. */
@@ -555,7 +570,7 @@ class MainActivity : AppCompatActivity() {
         val lines = findViewById<LinearLayout>(R.id.newsLines)
         lines.removeAllViews()
         val ink = Ui.color(this, com.google.android.material.R.attr.colorOnPrimaryContainer)
-        for (line in if (news) listOf(R.string.news_1, R.string.news_2, R.string.news_3, R.string.news_4) else listOf(R.string.hear_body)) {
+        for (line in if (news) listOf(R.string.news_sounds, R.string.news_button, R.string.news_refused, R.string.news_ads) else listOf(R.string.hear_body)) {
             lines.addView(
                 TextView(this).apply {
                     setText(line)
@@ -585,10 +600,6 @@ class MainActivity : AppCompatActivity() {
         render()
     }
 
-    private fun starDone() {
-        Prefs.setStarAsked(this, true)
-        render()
-    }
 
     private fun renderTabs() {
         val folder = Setup.hasFolder(this)
@@ -608,7 +619,7 @@ class MainActivity : AppCompatActivity() {
         status.postDelayed({ if (!isDestroyed) render() }, 700)
         Indexer.kick(this)
         if (Setup.hasFolder(this) && !indexState.running) Outbox.prepareQuietly(this)
-        askAboutAds()
+        askForStar()
         wantAds()
         Updates.check(this)
     }
@@ -667,7 +678,7 @@ class MainActivity : AppCompatActivity() {
         if (!folder) return
 
         // Direct sending is optional: once both switches are on, or the user has said "not now", the card goes.
-        val news = renderNews(quiet = Prefs.adsAsked(this) && Prefs.guideSeen(this))
+        renderNews(quiet = Prefs.guideSeen(this))
         val setUp = keyboard && helper
         val showSetup = !setUp && !Prefs.setupSkipped(this)
         setupCard.visibility = if (showSetup) View.VISIBLE else View.GONE
@@ -679,12 +690,6 @@ class MainActivity : AppCompatActivity() {
         moreCard.visibility = if (showMore) View.VISIBLE else View.GONE
         if (showMore) renderMore(packsOn, savedOn)
         guideCard.visibility = if (!showSetup && !Prefs.guideSeen(this)) View.VISIBLE else View.GONE
-
-        val showGuide = guideCard.visibility == View.VISIBLE
-        val showStar = !news && !showSetup && !showMore && !showGuide && Prefs.adsAsked(this) && !Prefs.starAsked(this) &&
-            Repo.everything.sumOf { it.uses } >= SENT_ENOUGH
-        starCard.visibility = if (showStar) View.VISIBLE else View.GONE
-        if (showStar) support.play()
 
         cards = PersonCard.build(all, Repo.people)
         val person = cards.firstOrNull { it.key == personKey }
@@ -1014,10 +1019,7 @@ class MainActivity : AppCompatActivity() {
         private const val STATE_SOUNDS = "on_sounds"
         private const val STATE_BEGUN = "just_begun"
 
-        /** Stickers sent before the app asks for a star or a rating. */
-        private const val SENT_ENOUGH = 10
-
-        /** And before it asks whether to tell about new versions. */
+        /** Stickers sent before the app asks whether to tell about new versions. */
         private const val SENT_SOME = 4
 
         private const val STICKER = 0

@@ -20,8 +20,8 @@ android {
         applicationId = "app.stickerfind"
         minSdk = 29
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.9"
+        versionCode = 15
+        versionName = "0.10"
 
         // The languages the app is written in (see ui/Languages.kt). Leaves out the hundred others the
         // libraries bring, so a dialog never mixes two.
@@ -142,8 +142,8 @@ dependencies {
     // sender, which has no place in this app: stay below that.
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
 
-    // The one ad in the sticker list and the one under the sounds, for people who said yes to ads.
-    // Nothing in either library runs before that; see ads/Ads.kt.
+    // The few ads in the sticker list and among the sounds. Nothing in either library runs once the
+    // user has switched them off; see ads/Ads.kt.
     implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
 

@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">Konuşan çıkartmalar</string>
     <string name="sounds_hero_body">Bir fotoğraf veya çıkartma seç, sesini kaydet ya da bir şarkıdan veya videodan ses al, tek dokunuşla WhatsApp’a ekle.</string>
     <string name="sounds_make">Sesli çıkartma yap</string>
+    <string name="sounds_search_hint">Ses ara</string>
+    <string name="sounds_search_none">“%1$s” için ses bulunamadı</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">Sohbetlerinde %d sesli çıkartma</item>
         <item quantity="other">Sohbetlerinde %d sesli çıkartma</item>
@@ -159,6 +161,11 @@
     <string name="use_share_sound_detail">Ses dosyası olarak</string>
     <string name="use_edit">Düzenle</string>
     <string name="use_edit_detail">Resmi, sesi veya sözleri değiştir</string>
+    <string name="use_words">Bulmak için kelimeler</string>
+    <string name="use_words_detail">Ne dediği ya da ne için olduğu, istediğin dilde</string>
+    <string name="use_words_listen">Kelimeleri dinle</string>
+    <string name="use_words_listening">Bu telefonda dinleniyor…</string>
+    <string name="use_words_none">Kelime duyulmadı. Kendin yaz.</string>
     <string name="use_rename">Adını değiştir</string>
     <string name="use_delete">Sil</string>
     <string name="use_delete_title">“%1$s” silinsin mi?</string>
@@ -177,6 +184,8 @@
     <string name="pack_mine_behind_body">“Seslerim” eklendikten sonra burada bir şey değişti. Tek dokunuş günceller.</string>
     <string name="pack_mine_in">Bunlar WhatsApp’ta</string>
     <string name="pack_mine_in_body">WhatsApp’ın çıkartma tepsisindeki “Seslerim” paketinde.</string>
+    <string name="pack_mine_without">Bunların hepsi WhatsApp’ta değil</string>
+    <string name="pack_mine_without_body">“%1$s” pakete giremiyor. Dokun, Düzenle’yi seç ve başka bir resim dene.</string>
     <plurals name="pack_mine_few">
         <item quantity="one">“Seslerim” paketinde. WhatsApp bir pakette en az 3 çıkartma ister; sen daha fazlasını yapana dek bizden %d tanesi seninkilere eşlik eder.</item>
         <item quantity="other">“Seslerim” paketinde. WhatsApp bir pakette en az 3 çıkartma ister; sen daha fazlasını yapana dek bizden %d tanesi seninkilere eşlik eder.</item>
@@ -222,6 +231,10 @@
     <string name="pack_no_whatsapp">WhatsApp bu telefonda yok</string>
     <string name="pack_failed">Paket hazırlanamadı. Tekrar dene.</string>
     <string name="pack_refused">WhatsApp paketi kabul etmedi</string>
+    <string name="pack_refused_title">WhatsApp bu sesleri kabul etmedi</string>
+    <string name="pack_refused_body">Başka uygulamaların sesleri WhatsApp’ta yeni ve henüz her telefonda çalışmıyor. WhatsApp’ı güncelleyip tekrar dene ya da çıkartmaları şimdilik sessiz ekle.</string>
+    <string name="pack_refused_again">Tekrar dene</string>
+    <string name="pack_refused_copy">Ayrıntıları kopyala</string>
     <string name="pack_old_title">WhatsApp’ın sesler için çok eski</string>
     <string name="pack_old_body">Bu çıkartmaları sessiz eklerdi. Önce WhatsApp’ı güncelle, dokununca çalsınlar.</string>
     <string name="pack_old_update">WhatsApp’ı güncelle</string>

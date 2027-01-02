@@ -25,7 +25,18 @@ data class Made(
     /** The words it speaks and the voice, if they were typed; "" for any other sound. */
     val said: String = "",
     val voice: String = "",
+    /** Words the user wants to find it by. */
+    val tags: String = "",
+    /** Words the phone heard in it; [NOTHING] if it listened and there were none, "" if it hasn't listened. */
+    val heard: String = "",
 ) {
+    val listened: Boolean get() = heard.isNotEmpty() || said.isNotEmpty()
+
+    companion object {
+        /** No letter or digit, so that no search finds it. */
+        const val NOTHING = "-"
+    }
+
     val pictureUri: String get() = Uri.fromFile(File(picture)).toString()
 }
 
@@ -114,6 +125,22 @@ object MadeRepo {
     fun rename(ctx: Context, id: Long, name: String) {
         Repo.db.renameMade(id, name.trim())
         reload(ctx)
+    }
+
+    /** Neither of these two changes what WhatsApp is given, so the pack is left alone. */
+    fun tag(id: Long, tags: String) {
+        Repo.db.tagMade(id, tags.trim())
+        all = all.map { if (it.id == id) it.copy(tags = tags.trim()) else it }
+        main.post { listeners.forEach { it() } }
+    }
+
+    /** [sound] is the file that was listened to: by now the sticker may have another. */
+    fun heard(id: Long, sound: String, words: String) {
+        if (all.none { it.id == id && it.sound == sound }) return
+        val w = words.trim().ifEmpty { Made.NOTHING }
+        Repo.db.setHeard(id, w)
+        all = all.map { if (it.id == id) it.copy(heard = w) else it }
+        main.post { listeners.forEach { it() } }
     }
 
     fun delete(ctx: Context, m: Made) {

@@ -7,15 +7,15 @@ Sticker Search bundles the models and libraries below. Each keeps its own licenc
 | File | What it is | Source | Licence |
 | --- | --- | --- | --- |
 | `clip_vision.onnx` | MobileCLIP-S0 image encoder, its weights stored in 8 and 16 bits by [`tools/shrink_vision.py`](tools/shrink_vision.py) | [`Xenova/mobileclip_s0`](https://huggingface.co/Xenova/mobileclip_s0), `onnx/vision_model.onnx` | Apple's licence, in [`licenses/MobileCLIP-LICENSE.txt`](licenses/MobileCLIP-LICENSE.txt) |
-| `clip_text.onnx` | MobileCLIP-S0 text encoder, 8-bit quantised | [`Xenova/mobileclip_s0`](https://huggingface.co/Xenova/mobileclip_s0), `onnx/text_model_quantized.onnx` | Apple's licence, in [`licenses/MobileCLIP-LICENSE.txt`](licenses/MobileCLIP-LICENSE.txt) |
-| `clip_vocab.txt`, `clip_merges.txt` | CLIP's byte-pair vocabulary and merge list, as in the export's `tokenizer.json` | Originally from [OpenAI CLIP](https://github.com/openai/CLIP) | MIT |
+| `clip_text.onnx` | MobileCLIP-S0 text encoder, 8-bit quantised, without the rarest word pieces ([`tools/shrink_words.py`](tools/shrink_words.py)) | [`Xenova/mobileclip_s0`](https://huggingface.co/Xenova/mobileclip_s0), `onnx/text_model_quantized.onnx` | Apple's licence, in [`licenses/MobileCLIP-LICENSE.txt`](licenses/MobileCLIP-LICENSE.txt) |
+| `clip_vocab.txt`, `clip_merges.txt` | CLIP's byte-pair vocabulary and merge list, from the export's `tokenizer.json`, without the same rare pieces | Originally from [OpenAI CLIP](https://github.com/openai/CLIP) | MIT |
 | `sface.onnx` | SFace face recognition, 8-bit quantised | [`opencv/face_recognition_sface`](https://huggingface.co/opencv/face_recognition_sface), `face_recognition_sface_2021dec_int8.onnx` | Apache 2.0, in [`licenses/SFace-LICENSE.txt`](licenses/SFace-LICENSE.txt) |
 
-`clip_vision.onnx` has been modified as described; the others are unmodified copies. SHA-256 checksums:
+The `clip_*` files have been modified as described; `sface.onnx` is an unmodified copy. SHA-256 checksums:
 
 ```
 78a964c4d176b63e3c8d1c6af4c39ea1b4d139c6e3826ecceae6ed2aed47cbbf  clip_vision.onnx
-b8557b10e5c23a0126c6d2e6eba48d240484979007917d128953b31618a04211  clip_text.onnx
+4b9dc13093bbe3277b6235b6d90e9365c7a4c8d49c42c9f3fb5f1a4321a6c37c  clip_text.onnx
 2b0e941e6f16cc048c20aee0c8e31f569118f65d702914540f7bfdc14048d78a  sface.onnx
 ```
 

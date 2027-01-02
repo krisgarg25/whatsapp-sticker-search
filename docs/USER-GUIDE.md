@@ -84,15 +84,24 @@ It is kept in the Sounds tab under **Made here**. Tap the speaker on a tile to h
 
 - **Add to WhatsApp**: WhatsApp opens and asks whether to add the **My sounds** pack. Tap **Add**, and everything you made here is in WhatsApp's sticker tray, sound and all. WhatsApp doesn't notice by itself when you make another, so the button then says **Update in WhatsApp**; tap it, then **Update**. WhatsApp wants at least three stickers in a pack, so until you have made three, ready-made ones keep yours company. Needs WhatsApp from December 2026 (2.26.48.10) or newer.
 - **Use WhatsApp's own sticker maker**, if your WhatsApp is older: the picture is saved to Pictures › Sticker Search and the sound to Downloads › Sticker Search (a moving sticker is saved as a video, with the sound inside, to Movies › Sticker Search), and the app shows the taps: in a chat, open stickers and tap **Create sticker**, pick the picture, tap **Add sound** › **File** and pick the sound, then **Use this sound** and send.
+- **Words to find it by**: what it says or what it is for, in any language. **Listen for words** has your phone write down what is said in it (Android 13 or newer, with offline speech recognition for that language); nothing is sent anywhere.
 - **Edit**: opens it again as you made it. Change the picture, the voice, the words, the effect or the name, then **Save changes**. If it is already in WhatsApp, tap **Update in WhatsApp** afterwards.
 - **Share as a video**: plays with its sound in any app.
 - **Share the sound**, **Rename**, **Delete**. Deleting removes it from the app, and from **My sounds** the next time you update that in WhatsApp. Anything saved to the phone or already sent stays.
+
+### If WhatsApp turns a pack down
+
+Sounds from other apps are new in WhatsApp. It needs WhatsApp 2.26.48.10 or WhatsApp Business 2.26.49.71, and some phones still turn every pack with sounds down. Update WhatsApp and choose **Try again**, or **Add without sound** and try the sounds another day: the button offers them again. **Copy details** has what to put in a bug report.
+
+### Finding a sound
+
+The search at the top of the Sounds tab goes through the ready-made ones and your own, by what they say or are for, in any of the app's languages: `monday`, `सोमवार` or `lunes` all find the Monday cat.
 
 ### Ready-made ones
 
 The Sounds tab also has packs that are ready to use: **Desi memes**, **Office memes**, **Yaari memes**, **Everyday sounds**, **Funny animals** in the languages you use, and **New Year sounds** from 10 December to 15 January. Tap a sticker to hear it, and **Add to WhatsApp** to put the whole pack in WhatsApp's tray. To remove a pack, open the stickers in WhatsApp, tap the three dots beside its name and choose **Remove**.
 
-If you said yes to ads, **Office memes** and **Yaari memes** start closed, though you can hear every sticker in them. **Open this pack** asks whether you want to watch a video ad to open it now. If you choose **No thanks**, it opens by itself the next day. With ads off, every pack is open.
+With ads on, **Office memes** and **Yaari memes** start closed, though you can hear every sticker in them. **Open this pack** asks whether you want to watch a video ad to open it now. If you choose **No thanks**, it opens by itself the next day. With ads off, every pack is open.
 
 Tired of the ads among your stickers? Settings › Ads › **A day without ads** takes them away for 24 hours for one video, and the switch above it turns them off for good.
 

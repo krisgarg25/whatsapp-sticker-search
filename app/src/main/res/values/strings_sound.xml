@@ -17,6 +17,8 @@
     <string name="sounds_hero_title">Stickers that talk</string>
     <string name="sounds_hero_body">Pick a photo or one of your stickers, record your voice or take a sound from a song or a video, and add it to WhatsApp with one tap.</string>
     <string name="sounds_make">Make a sound sticker</string>
+    <string name="sounds_search_hint">Search sounds</string>
+    <string name="sounds_search_none">No sound found for “%1$s”</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">%d sound sticker in your chats</item>
         <item quantity="other">%d sound stickers in your chats</item>
@@ -178,6 +180,11 @@
     <string name="use_share_sound_detail">As an audio file</string>
     <string name="use_edit">Edit</string>
     <string name="use_edit_detail">Change the picture, the voice, the words or the sound</string>
+    <string name="use_words">Words to find it by</string>
+    <string name="use_words_detail">What it says or what it’s for, in any language</string>
+    <string name="use_words_listen">Listen for words</string>
+    <string name="use_words_listening">Listening, on this phone…</string>
+    <string name="use_words_none">No words heard. Type your own.</string>
     <string name="use_rename">Rename</string>
     <string name="use_delete">Delete</string>
     <string name="use_delete_title">Delete “%1$s”?</string>
@@ -198,6 +205,8 @@
     <string name="pack_mine_behind_body">Something changed here since you added “My sounds”. One tap brings it up to date.</string>
     <string name="pack_mine_in">These are in WhatsApp</string>
     <string name="pack_mine_in_body">In the “My sounds” pack in WhatsApp’s sticker tray.</string>
+    <string name="pack_mine_without">Not all of these are in WhatsApp</string>
+    <string name="pack_mine_without_body">“%1$s” can’t go into the pack. Tap it, then Edit, and try another picture.</string>
     <plurals name="pack_mine_few">
         <item quantity="one">In the “My sounds” pack. WhatsApp wants at least 3 stickers in a pack, so %d of ours keeps yours company until you’ve made more.</item>
         <item quantity="other">In the “My sounds” pack. WhatsApp wants at least 3 stickers in a pack, so %d of ours keep yours company until you’ve made more.</item>
@@ -245,6 +254,10 @@
     <string name="pack_no_whatsapp">WhatsApp isn’t on this phone</string>
     <string name="pack_failed">Couldn’t get the pack ready. Try again.</string>
     <string name="pack_refused">WhatsApp didn’t accept the pack</string>
+    <string name="pack_refused_title">WhatsApp didn’t take these sounds</string>
+    <string name="pack_refused_body">Sounds from other apps are new in WhatsApp and don’t work on every phone yet. Update WhatsApp and try again, or add the stickers without sound for now.</string>
+    <string name="pack_refused_again">Try again</string>
+    <string name="pack_refused_copy">Copy details</string>
     <string name="pack_old_title">Your WhatsApp is too old for sounds</string>
     <string name="pack_old_body">It would add these stickers without their sounds. Update WhatsApp first and they play when tapped.</string>
     <string name="pack_old_update">Update WhatsApp</string>

@@ -23,6 +23,7 @@
     <string name="folder_action">Sticker folder chunein</string>
     <string name="welcome_language">Bhasha badlein</string>
     <string name="welcome_sounds">Ya aawaz wale stickers se shuru karein</string>
+    <string name="welcome_ads">Free hai, thode se ads ke saath. Settings mein band kar sakte ho.</string>
     <string name="looking_title">Pictures dekhi ja rahi hain…</string>
     <string name="looking_body">“%1$s” kisi sticker par likha nahi mila. Ab dekh rahe hain ki pictures mein kya hai.</string>
     <string name="folder_private">Aapke stickers isi phone par rehte hain. Kuch upload nahi hota.</string>
@@ -139,17 +140,6 @@
     <string name="bubble_label">Sticker Search button</string>
     <string name="bubble_summary">Aapka chuna hua sticker seedha WhatsApp mein daalta hai, aur stickers kholne ka button dikha sakta hai</string>
     <string name="bubble_description">Aapka chuna hua sticker seedha chat mein daalta hai: Sticker Search keyboard par jaakar, aur type karna ho to aapke keyboard par lautkar. Keyboard na khule to message box par tap karta hai. WhatsApp mein keyboard ke upar stickers kholne ka ek chhota button bhi dikha sakta hai; ise Sticker Search ki settings mein band kiya ja sakta hai. Yeh sirf dekhta hai ki screen par kaunsa app aur keyboard hai, aur jo dekhta hai woh phone se bahar kabhi nahi jaata.</string>
-    <string name="ads_title">Ads chalenge kya?</string>
-    <string name="ads_intro">Ads aapki marzi se hain. Sticker Search dono tarah se free hai aur isme sab kuch waisa hi chalta hai.</string>
-    <string name="ads_where_title">Kabhi kabhaar, jab aap stickers dekh rahe hon</string>
-    <string name="ads_where_body">Aapke stickers ke beech, lagbhag do screen ki doori par, khole hue sticker ke neeche, aur Aawazein tab mein. Sirf pictures, search results mein kabhi nahi. Kuch sticker packs chahein to video ad dekhkar khulte hain; har baar poocha jaata hai, aur na dekhein to woh ek din baad khud khul jaate hain.</string>
-    <string name="ads_never_title">Aapki chats mein kabhi nahi</string>
-    <string name="ads_never_body">Na WhatsApp mein, na sticker keyboard mein, na search sheet mein, aur poori screen par tabhi jab aapne khud dekhne ko kaha ho.</string>
-    <string name="ads_data_title">Google ko kya milta hai</string>
-    <string name="ads_data_body">Ads Google AdMob se aate hain, jo internet use karta hai aur jise aapke phone ki advertising ID, IP address aur ads ke saath aapka use milta hai. Use aapke stickers, searches, tags ya logon ko diye naam kabhi nahi milte.</string>
-    <string name="ads_no_note">Na kahein to koi ads nahi, aur app offline rehta hai. Settings mein kabhi bhi badal sakte hain.</string>
-    <string name="ads_yes">Ads dikhayein</string>
-    <string name="ads_no">Ads nahi</string>
     <string name="ads_policy">Privacy policy</string>
     <string name="ad_badge">Ad</string>
     <string name="ad_icon">Ad dene wale ka icon</string>

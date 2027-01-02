@@ -338,7 +338,7 @@ class SoundMakerActivity : AppCompatActivity() {
                 crop.bitmap = null
                 sticker = bytes
                 stickerUri = s.uri
-                setAnimated(WebpFrames.isAnimated(bytes))
+                setAnimated(WebpFrames.moves(bytes))
                 Thumbs.into(preview, s.uri, dp(320), animated)
                 if (!nameTouched && name.text.isNullOrBlank()) {
                     s.tags.ifBlank { s.about.ifBlank { s.text } }.lineSequence().firstOrNull()?.trim()?.take(40)?.let { name.setText(it) }
@@ -602,7 +602,7 @@ class SoundMakerActivity : AppCompatActivity() {
                     this,
                     label,
                     clip.durationMs,
-                    WebpFrames.isAnimated(picture),
+                    WebpFrames.moves(picture),
                     said = words?.text.orEmpty(),
                     voice = words?.voice.orEmpty(),
                     replacing = old,

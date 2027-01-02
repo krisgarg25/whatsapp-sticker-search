@@ -224,6 +224,7 @@
     </plurals>
     <string name="set_wrong">अगर कोई स्टिकर गलत पहुँचा</string>
     <string name="set_last">आखिरी बार क्या भेजा गया</string>
+    <string name="set_last_pack">आखिरी पैक जो WhatsApp ने नहीं लिया</string>
     <string name="set_last_copy">कॉपी करने के लिए टैप करें।</string>
     <string name="set_ads">विज्ञापन</string>
     <string name="set_ads_show">विज्ञापन दिखाएँ</string>
@@ -272,10 +273,10 @@
     <string name="update_notice_title">नया Sticker Search आ गया</string>
     <string name="update_notice_body">नया क्या है देखने और अपडेट करने के लिए टैप करें।</string>
     <string name="news_title">इस वर्ज़न में नया</string>
-    <string name="news_1">Sticker Search अब 16 भाषाएँ बोलता है, और आप अपनी भाषा में ढूँढ सकते हैं</string>
-    <string name="news_2">आवाज़ वाले मज़ेदार स्टिकर, आपकी भाषा में लिखे हुए</string>
-    <string name="news_3">चुनने से पहले हर आवाज़ सुनें, और बाद में भी बदलें, शुरू से बनाए बिना</string>
-    <string name="news_4">अपने बनाए आवाज़ वाले स्टिकर को एडिट करें</string>
+    <string name="news_sounds">साउंड टैब में अपनी भाषा में खोजें कि आवाज़ क्या कहती है या किसलिए है, और अपनी आवाज़ों को शब्द दें</string>
+    <string name="news_refused">अगर WhatsApp कोई साउंड पैक न ले, तो उसे बिना आवाज़ के जोड़ें और आवाज़ें बाद में फिर आज़माएँ</string>
+    <string name="news_button">पावर सेविंग मोड में भी अब गोल बटन दिखता है</string>
+    <string name="news_ads">अब स्टिकर देखते समय थोड़े विज्ञापन दिखते हैं, अगर आपने पहले मना नहीं किया था। सेटिंग › विज्ञापन में बंद करें। वीडियो विज्ञापन हमेशा पहले पूछते हैं</string>
     <string name="news_done">ठीक है</string>
     <string name="news_notify">अगले की खबर दें</string>
     <string name="hear_title">नए वर्ज़न की खबर चाहिए?</string>

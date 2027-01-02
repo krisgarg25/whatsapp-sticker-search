@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        Only for the ads, and only once the user has said yes to them (ads/Ads.kt). Nothing else in
+        Only for the ads, and not if the user has switched them off (ads/Ads.kt). Nothing else in
         the app opens a connection; ML Kit's usage reporter, which would, is taken out below.
     -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -34,6 +34,10 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
+        <!-- And its own ear, for writing down what a sound says. Only ever asked to work on the phone itself. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
     </queries>
 
     <application
@@ -48,12 +52,6 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_app_id" />
-
-        <activity
-            android:name=".ui.AdsChoiceActivity"
-            android:exported="false"
-            android:label="@string/ads_title"
-            android:parentActivityName=".ui.MainActivity" />
 
         <activity
             android:name=".ui.MainActivity"

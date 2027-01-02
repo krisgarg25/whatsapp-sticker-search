@@ -224,6 +224,7 @@
     </plurals>
     <string name="set_wrong">ஸ்டிக்கர் சரியாகப் போகவில்லை என்றால்</string>
     <string name="set_last">கடைசியாக அனுப்பியது</string>
+    <string name="set_last_pack">WhatsApp கடைசியாக ஏற்காத பேக்</string>
     <string name="set_last_copy">நகலெடுக்க தட்டுங்கள்.</string>
     <string name="set_ads">விளம்பரங்கள்</string>
     <string name="set_ads_show">விளம்பரங்களைக் காட்டு</string>
@@ -272,10 +273,10 @@
     <string name="update_notice_title">புதிய Sticker Search வந்துவிட்டது</string>
     <string name="update_notice_body">புதியவற்றைப் பார்த்துப் புதுப்பிக்க தட்டுங்கள்.</string>
     <string name="news_title">இந்தப் பதிப்பில் புதியவை</string>
-    <string name="news_1">Sticker Search இப்போது 16 மொழிகள் பேசும், உங்கள் மொழியிலேயே தேடலாம்</string>
-    <string name="news_2">உங்கள் மொழியில் எழுதிய, ஒலியுடன் கூடிய வேடிக்கையான ஸ்டிக்கர்கள்</string>
-    <string name="news_3">தேர்ந்தெடுக்கும் முன் ஒவ்வொரு குரலையும் கேளுங்கள், பிறகும் புதிதாகத் தொடங்காமல் மாற்றுங்கள்</string>
-    <string name="news_4">ஏற்கெனவே உருவாக்கிய ஒலி ஸ்டிக்கர்களைத் திருத்துங்கள்</string>
+    <string name="news_sounds">ஒலிகள் டேப்பில், ஒலி என்ன சொல்கிறது அல்லது எதற்காக என்று உங்கள் மொழியில் தேடுங்கள்; உங்கள் ஒலிகளுக்குச் சொற்கள் கொடுங்கள்</string>
+    <string name="news_refused">WhatsApp ஒரு ஒலி பேக்கை ஏற்காவிட்டால், ஒலி இல்லாமல் சேர்த்து, பிறகு ஒலியுடன் மீண்டும் முயலலாம்</string>
+    <string name="news_button">பவர் சேவிங் முறையிலும் இப்போது வட்டப் பொத்தான் தெரியும்</string>
+    <string name="news_ads">இப்போது பார்க்கும்போது சில விளம்பரங்கள் வரும்; முன்பு வேண்டாம் என்றிருந்தால் வராது. அமைப்புகள் › விளம்பரங்களில் நிறுத்தலாம். வீடியோ விளம்பரங்கள் எப்போதும் முதலில் கேட்கும்</string>
     <string name="news_done">புரிந்தது</string>
     <string name="news_notify">அடுத்ததைத் தெரிவி</string>
     <string name="hear_title">புதிய பதிப்புகள் பற்றி அறிய வேண்டுமா?</string>

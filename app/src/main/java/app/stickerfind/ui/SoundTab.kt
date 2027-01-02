@@ -2,7 +2,9 @@ package app.stickerfind.ui
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.text.Editable
 import android.text.TextUtils
+import android.text.TextWatcher
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -10,6 +12,7 @@ import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -23,6 +26,7 @@ import app.stickerfind.ads.Ads
 import app.stickerfind.data.Made
 import app.stickerfind.data.MadeRepo
 import app.stickerfind.data.Repo
+import app.stickerfind.data.SoundWords
 import app.stickerfind.pack.PackRules
 import app.stickerfind.pack.Packs
 import app.stickerfind.sound.Playback
@@ -49,6 +53,7 @@ class SoundTab(
     private val grid: RecyclerView = root.findViewById(R.id.madeGrid)
     private val empty: View = root.findViewById(R.id.madeEmpty)
     private val hint: View = root.findViewById(R.id.madeHint)
+    private val madeHead: View = root.findViewById(R.id.madeHead)
     private val adapter = MadeAdapter()
     private val mineCard: View = root.findViewById(R.id.minePack)
     private val mineTitle: TextView = root.findViewById(R.id.minePackTitle)
@@ -61,6 +66,14 @@ class SoundTab(
     private val adPacks = FrameLayout(activity).apply { visibility = View.GONE }
     private val adCards = HashMap<FrameLayout, AdCard>()
     private val page = root as androidx.core.widget.NestedScrollView
+    private val search: EditText = root.findViewById(R.id.soundSearch)
+    private val field = search.parent as View
+    private val searchClear: View = root.findViewById(R.id.soundSearchClear)
+    private val searchNone: TextView = root.findViewById(R.id.soundSearchNone)
+
+    /** Everything that isn't a sound, and steps aside while one is being looked for. */
+    private val around: List<View> = listOf(R.id.soundsHero, R.id.soundsHow).map(root::findViewById)
+    private val query get() = search.text?.toString()?.trim().orEmpty()
 
     init {
         mineAdd.setOnClickListener {
@@ -76,6 +89,21 @@ class SoundTab(
             // A long row of packs has room for an ad among them, below what is seen on opening the tab.
             if (ready.size == PACKS_BEFORE_AD) readyBox.addView(adPacks, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         }
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) {
+                render()
+                // What stood above the field is gone, or back: either way it is the field that matters.
+                page.post { page.scrollTo(0, if (query.isEmpty()) maxOf(0, field.top - dp(12)) else 0) }
+            }
+        })
+        searchClear.setOnClickListener { search.setText("") }
+        // The word list is read from a file the first time.
+        Thread {
+            Finder.load(activity.applicationContext)
+            root.post { if (query.isNotEmpty()) render() }
+        }.start()
         root.findViewById<View>(R.id.makeSound).setOnClickListener { onMake() }
         chatCard.setOnClickListener { onShowChatSounds() }
         HelpSheet.wire(activity, root.findViewById(R.id.soundsInfo), Topic.SOUND, Ui.color(activity, com.google.android.material.R.attr.colorOnPrimaryContainer))
@@ -89,18 +117,32 @@ class SoundTab(
 
     fun render() {
         val made = MadeRepo.all
-        adapter.submit(made)
-        empty.visibility = if (made.isEmpty()) View.VISIBLE else View.GONE
+        val query = query
+        val looking = query.isNotEmpty()
+        val meaning = if (looking) Finder.meaning(activity, query) else null
+        fun found(words: String) = SoundWords.matches(words, query, meaning)
+        val shown = made.filter { found(SoundWords.ofMade(it)) }
+        adapter.submit(shown)
+        var packs = false
+        for (card in ready) packs = card.narrow(::found) || packs
+        searchClear.visibility = if (looking) View.VISIBLE else View.GONE
+        searchNone.visibility = if (looking && shown.isEmpty() && !packs) View.VISIBLE else View.GONE
+        if (looking) searchNone.text = activity.getString(R.string.sounds_search_none, query)
+        around.forEach { it.visibility = if (looking) View.GONE else View.VISIBLE }
+        madeHead.visibility = if (looking && shown.isEmpty()) View.GONE else View.VISIBLE
+        empty.visibility = if (made.isEmpty() && !looking) View.VISIBLE else View.GONE
         hint.visibility = if (made.isEmpty()) View.GONE else View.VISIBLE
+        // Who searches is after something, and gets just that.
+        renderAd()
 
         val fromChats = Repo.all.count { it.hasSound }
-        chatCard.visibility = if (fromChats > 0) View.VISIBLE else View.GONE
+        chatCard.visibility = if (fromChats > 0 && !looking) View.VISIBLE else View.GONE
         if (fromChats > 0) {
             chatTitle.text = activity.resources.getQuantityString(R.plurals.sounds_in_chats, fromChats, fromChats)
             chatBody.setText(R.string.sounds_in_chats_body)
         }
 
-        mineCard.visibility = if (made.isEmpty()) View.GONE else View.VISIBLE
+        mineCard.visibility = if (made.isEmpty() || looking) View.GONE else View.VISIBLE
         showMine(mineState)
         if (made.isNotEmpty() && made != checkedFor) checkWhatsApp()
     }
@@ -110,12 +152,17 @@ class SoundTab(
 
     /** The one at the very end has nothing under it to push along, so it can come in whenever it is ready. */
     fun renderAd() {
-        put(adBox, Ads.at(activity, Ads.Place.SOUNDS, 0))
+        put(adBox, if (query.isEmpty()) Ads.at(activity, Ads.Place.SOUNDS, 0) else null)
         renderMid()
     }
 
     /** The ones in the middle come in only while their place is out of sight, so nothing moves under a finger. */
     private fun renderMid() {
+        if (query.isNotEmpty()) {
+            put(adPacks, null)
+            put(adMid, null)
+            return
+        }
         putUnseen(adPacks, readyBox.top + adPacks.top, Ads.at(activity, Ads.Place.SOUNDS, 1))
         putUnseen(adMid, readyBox.bottom, if (adSpots() > 2) Ads.at(activity, Ads.Place.SOUNDS, 2) else null)
     }
@@ -151,8 +198,10 @@ class SoundTab(
         mineState = state
         val added = state == AddToWhatsApp.State.IN
         val count = MadeRepo.all.size
+        // Nothing is said to be in WhatsApp that isn't.
+        val without = if (state == AddToWhatsApp.State.OUT) null else MadeRepo.all.take(PackRules.MAX_STICKERS).firstOrNull { !Packs.holds(it) }
         mineTitle.setText(
-            when (state) {
+            if (without != null) R.string.pack_mine_without else when (state) {
                 AddToWhatsApp.State.IN -> R.string.pack_mine_in
                 AddToWhatsApp.State.BEHIND -> R.string.pack_mine_behind
                 AddToWhatsApp.State.OUT -> R.string.pack_mine_out
@@ -162,6 +211,7 @@ class SoundTab(
         mineAdd.setText(if (state == AddToWhatsApp.State.BEHIND) R.string.pack_update else R.string.pack_add)
         val missing = PackRules.MIN_STICKERS - count
         mineBody.text = when {
+            without != null -> activity.getString(R.string.pack_mine_without_body, without.title(activity))
             count > PackRules.MAX_STICKERS -> activity.getString(R.string.pack_mine_full, PackRules.MAX_STICKERS)
             missing > 0 -> activity.resources.getQuantityString(R.plurals.pack_mine_few, missing, missing)
             added -> activity.getString(R.string.pack_mine_in_body)

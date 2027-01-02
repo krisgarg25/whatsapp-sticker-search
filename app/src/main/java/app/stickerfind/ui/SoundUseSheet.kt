@@ -1,6 +1,8 @@
 package app.stickerfind.ui
 
 import android.app.Activity
+import android.content.Context
+import android.content.DialogInterface
 import android.graphics.BitmapFactory
 import android.os.Handler
 import android.os.Looper
@@ -24,6 +26,8 @@ import app.stickerfind.data.Made
 import app.stickerfind.data.MadeRepo
 import app.stickerfind.pack.Packs
 import app.stickerfind.pack.WhatsApp
+import app.stickerfind.sound.Listener
+import app.stickerfind.sound.Mp4
 import app.stickerfind.sound.Playback
 import app.stickerfind.sound.SoundExport
 import app.stickerfind.sound.StickerArt
@@ -155,9 +159,14 @@ object SoundUseSheet {
             go.setText(R.string.use_open_whatsapp)
             go.setIconResource(R.drawable.ic_open_in_new)
         }
+        fun showWithout() {
+            go.isEnabled = true
+            go.setText(R.string.pack_add)
+            body.text = ctx.getString(R.string.pack_mine_without_body, made.title(ctx))
+        }
         toWhatsApp.check(Packs.MINE) {
             when (it) {
-                AddToWhatsApp.State.IN -> showAdded()
+                AddToWhatsApp.State.IN -> if (Packs.holds(made)) showAdded() else showWithout()
                 AddToWhatsApp.State.BEHIND -> body.setText(R.string.use_whatsapp_body_again)
                 AddToWhatsApp.State.OUT -> Unit
             }
@@ -172,7 +181,9 @@ object SoundUseSheet {
             go.isEnabled = false
             go.setText(R.string.pack_adding)
             toWhatsApp.add(Packs.MINE) { ok ->
-                if (ok) {
+                if (ok && !Packs.holds(made)) {
+                    showWithout()
+                } else if (ok) {
                     showAdded()
                     card.announceForAccessibility(ctx.getString(R.string.use_added_title))
                 } else {
@@ -229,6 +240,7 @@ object SoundUseSheet {
             sheet.dismiss()
             onEdit(made)
         }
+        row(R.drawable.ic_search, R.string.use_words, R.string.use_words_detail) { askWords(activity, made.id) }
         row(R.drawable.ic_save_alt, R.string.use_maker, R.string.use_maker_detail) { saveForMaker(activity, made) }
         row(R.drawable.ic_movie, R.string.use_share_video, R.string.use_share_video_detail) {
             share(activity, made, video = true)
@@ -269,7 +281,47 @@ object SoundUseSheet {
         sheet.setOnDismissListener { if (Playback.playing == made.sound) Playback.stop() }
         sheet.show()
         if (playNow) playIt()
+        // What it says, written down once so that it can be searched for.
+        if (!made.listened && Listener.allowed(ctx)) listen(ctx, made) { }
     }
+
+    private fun listen(ctx: Context, made: Made, done: (String?) -> Unit) =
+        Listener.hear(ctx, File(made.sound), Finder.tongues(ctx)) { words ->
+            if (words != null) MadeRepo.heard(made.id, made.sound, words)
+            done(words)
+        }
+
+    /** The user's own words for a sound, with the ones the phone hears in it as a start. */
+    private fun askWords(activity: Activity, id: Long) {
+        val made = MadeRepo.all.firstOrNull { it.id == id } ?: return
+        val heard = made.heard.takeIf { it != Made.NOTHING }.orEmpty()
+        val (box, input) = Ui.textField(activity, R.string.use_words, made.tags.ifBlank { heard }, R.string.use_words_detail)
+        val dialog = MaterialAlertDialogBuilder(activity)
+            .setTitle(R.string.use_words)
+            .setView(Ui.padded(box))
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.save) { _, _ -> MadeRepo.tag(id, input.text.toString().take(MOST_WORDS)) }
+        // A spoken one is known by what was typed for it already.
+        if (Listener.exists(activity) && made.said.isEmpty()) dialog.setNeutralButton(R.string.use_words_listen, null)
+        val shown = dialog.show()
+        // Set here so that the button doesn't close the dialog.
+        shown.getButton(DialogInterface.BUTTON_NEUTRAL)?.setOnClickListener { button ->
+            if (!Listener.allowed(activity)) {
+                // Android's own question; afterwards the button does its work.
+                activity.requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 0)
+                return@setOnClickListener
+            }
+            button.isEnabled = false
+            box.helperText = activity.getString(R.string.use_words_listening)
+            listen(activity, made) { words ->
+                button.isEnabled = true
+                box.helperText = activity.getString(if (words.isNullOrBlank()) R.string.use_words_none else R.string.use_words_detail)
+                if (!words.isNullOrBlank()) input.setText(listOf(input.text.toString().trim(), words).filter { it.isNotEmpty() }.distinct().joinToString(" "))
+            }
+        }
+    }
+
+    private const val MOST_WORDS = 300
 
     /**
      * The other way into WhatsApp: through its own sticker maker, which wants the picture and the
@@ -398,7 +450,7 @@ object SoundUseSheet {
                         VideoMaker.make(File(made.picture).readBytes(), File(made.sound), made.durationMs, it)
                     }
                 } else {
-                    File(SoundExport.shareDir(ctx), "$base.m4a").also { File(made.sound).copyTo(it, overwrite = true) }
+                    File(SoundExport.shareDir(ctx), "$base.m4a").also { it.writeBytes(Mp4.withoutEditList(File(made.sound).readBytes())) }
                 }
             } catch (e: Throwable) {
                 android.util.Log.w("StickerSound", "couldn't prepare to share", e)

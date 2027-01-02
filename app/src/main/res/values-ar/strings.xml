@@ -23,6 +23,7 @@
     <string name="folder_action">اختيار مجلد الملصقات</string>
     <string name="welcome_language">تغيير اللغة</string>
     <string name="welcome_sounds">أو ابدأ بملصقات لها صوت</string>
+    <string name="welcome_ads">مجاني، مع إعلانات قليلة. يمكنك إيقافها من الإعدادات.</string>
     <string name="looking_title">جارٍ النظر في الصور…</string>
     <string name="looking_body">لا يوجد ملصق مكتوب عليه “%1$s”. جارٍ التحقق مما تُظهره الصور.</string>
     <string name="folder_private">ملصقاتك تبقى على هذا الهاتف. لا يُرفع أي شيء.</string>
@@ -143,17 +144,6 @@
     <string name="bubble_label">زر Sticker Search</string>
     <string name="bubble_summary">يضع الملصق الذي تختاره في واتساب مباشرة، ويمكنه إظهار زر لفتح ملصقاتك</string>
     <string name="bubble_description">يضع الملصق الذي تختاره في الدردشة مباشرة: ينتقل إلى لوحة مفاتيح Sticker Search ويعود إلى لوحتك عندما تريد الكتابة، ويضغط مربع الرسالة إذا لم تظهر لوحة المفاتيح. ويمكنه أيضًا إظهار زر صغير فوق لوحة المفاتيح في واتساب لفتح ملصقاتك؛ ويمكن إيقافه من إعدادات Sticker Search. لا يتحقق إلا من التطبيق ولوحة المفاتيح الظاهرين على الشاشة، وما يراه لا يغادر الهاتف أبدًا.</string>
-    <string name="ads_title">هل تناسبك الإعلانات؟</string>
-    <string name="ads_intro">الإعلانات اختيارية. Sticker Search مجاني في الحالتين، وكل شيء فيه يعمل بالطريقة نفسها.</string>
-    <string name="ads_where_title">بين حين وآخر أثناء التصفح</string>
-    <string name="ads_where_body">بين ملصقاتك، كل شاشتين تقريبًا، وتحت الملصق الذي تفتحه، وفي تبويب الأصوات. صور ثابتة فقط، ولا تظهر أبدًا في نتائج البحث. بعض الحزم تُفتح بإعلان فيديو إن أردت؛ نسألك في كل مرة، وإن لم ترد تُفتح وحدها في اليوم التالي.</string>
-    <string name="ads_never_title">لا إعلانات في دردشاتك</string>
-    <string name="ads_never_body">لا في واتساب، ولا في لوحة مفاتيح الملصقات أو نافذة البحث، ولا شيء يغطي الشاشة إلا إذا طلبت مشاهدته.</string>
-    <string name="ads_data_title">ما الذي يصل إلى Google</string>
-    <string name="ads_data_body">تأتي الإعلانات من Google AdMob، الذي يستخدم الإنترنت ويتلقى معرّف الإعلانات في هاتفك وعنوان IP وطريقة تعاملك مع الإعلانات. ولا تصله أبدًا ملصقاتك أو عمليات بحثك أو وسومك أو الأسماء التي تعطيها للناس.</string>
-    <string name="ads_no_note">قل لا فلا تظهر إعلانات ويبقى التطبيق دون اتصال. يمكنك تغيير رأيك من الإعدادات.</string>
-    <string name="ads_yes">إظهار الإعلانات</string>
-    <string name="ads_no">بدون إعلانات</string>
     <string name="ads_policy">سياسة الخصوصية</string>
     <string name="ad_badge">إعلان</string>
     <string name="ad_icon">أيقونة المعلن</string>

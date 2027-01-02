@@ -20,6 +20,12 @@ object PackRules {
     /** The first WhatsApp for Android that reads sounds from other apps' packs. Older ones add the pack silent. */
     const val SOUND_VERSION = "2.26.48.10"
 
+    /**
+     * The same for WhatsApp Business. Those in between don't leave the sounds out, they turn the whole
+     * pack down (github.com/WhatsApp/stickers/issues/1185).
+     */
+    const val SOUND_VERSION_BUSINESS = "2.26.49.71"
+
     /** What is wrong with a sound, or null if WhatsApp will take it. */
     fun soundProblem(b: ByteArray): String? {
         if (b.isEmpty()) return "the sound is empty"

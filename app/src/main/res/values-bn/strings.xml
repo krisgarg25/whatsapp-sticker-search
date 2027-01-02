@@ -23,6 +23,7 @@
     <string name="folder_action">স্টিকার ফোল্ডার বাছুন</string>
     <string name="welcome_language">ভাষা বদলান</string>
     <string name="welcome_sounds">অথবা আওয়াজওয়ালা স্টিকার দিয়ে শুরু করুন</string>
+    <string name="welcome_ads">বিনামূল্যে, অল্প কিছু বিজ্ঞাপন সহ। সেটিংসে বন্ধ করা যায়।</string>
     <string name="looking_title">ছবিগুলো দেখা হচ্ছে…</string>
     <string name="looking_body">“%1$s” কোনো স্টিকারে লেখা নেই। এখন দেখা হচ্ছে ছবিতে কী আছে।</string>
     <string name="folder_private">আপনার স্টিকার এই ফোনেই থাকে। কিছুই আপলোড হয় না।</string>
@@ -139,17 +140,6 @@
     <string name="bubble_label">Sticker Search বোতাম</string>
     <string name="bubble_summary">আপনার বাছা স্টিকার সরাসরি WhatsApp-এ দেয়, আর স্টিকার খোলার বোতাম দেখাতে পারে</string>
     <string name="bubble_description">আপনার বাছা স্টিকার সরাসরি চ্যাটে দেয়: Sticker Search কীবোর্ডে গিয়ে, আর টাইপ করতে চাইলে আপনার কীবোর্ডে ফিরে। কীবোর্ড না খুললে মেসেজ বক্সে ট্যাপ করে। WhatsApp-এ কীবোর্ডের ওপরে স্টিকার খোলার একটা ছোট বোতামও দেখাতে পারে; Sticker Search-এর সেটিংসে তা বন্ধ করা যায়। এটা শুধু দেখে স্ক্রিনে কোন অ্যাপ আর কীবোর্ড আছে, আর যা দেখে তা কখনও ফোনের বাইরে যায় না।</string>
-    <string name="ads_title">বিজ্ঞাপন চলবে?</string>
-    <string name="ads_intro">বিজ্ঞাপন আপনার ইচ্ছেমতো। Sticker Search দুভাবেই ফ্রি, আর সবকিছু একইভাবে চলে।</string>
-    <string name="ads_where_title">মাঝেমধ্যে, যখন স্টিকার দেখছেন</string>
-    <string name="ads_where_body">আপনার স্টিকারের মাঝে, প্রায় দুই স্ক্রিন পরপর, খোলা স্টিকারের নিচে, আর আওয়াজ ট্যাবে। শুধু স্থির ছবি, সার্চের ফলাফলে কখনও নয়। কয়েকটা প্যাক চাইলে ভিডিও বিজ্ঞাপন দেখে খোলা যায়; প্রতিবার জিজ্ঞেস করা হয়, আর না চাইলে একদিন পর নিজেই খুলে যায়।</string>
-    <string name="ads_never_title">আপনার চ্যাটে কখনও নয়</string>
-    <string name="ads_never_body">WhatsApp-এ নয়, স্টিকার কীবোর্ড বা সার্চ শিটে নয়, আর আপনি নিজে দেখতে না চাইলে পুরো স্ক্রিন জুড়ে কিছু নয়।</string>
-    <string name="ads_data_title">Google কী পায়</string>
-    <string name="ads_data_body">বিজ্ঞাপন আসে Google AdMob থেকে, যা ইন্টারনেট ব্যবহার করে আর আপনার ফোনের বিজ্ঞাপন আইডি, আইপি ঠিকানা আর বিজ্ঞাপন কীভাবে ব্যবহার করেন তা পায়। আপনার স্টিকার, সার্চ, ট্যাগ বা মানুষকে দেওয়া নাম কখনও পায় না।</string>
-    <string name="ads_no_note">না বললে কোনো বিজ্ঞাপন নেই, অ্যাপ অফলাইন থাকে। সেটিংসে যেকোনো সময় বদলাতে পারেন।</string>
-    <string name="ads_yes">বিজ্ঞাপন দেখান</string>
-    <string name="ads_no">বিজ্ঞাপন নয়</string>
     <string name="ads_policy">গোপনীয়তা নীতি</string>
     <string name="ad_badge">বিজ্ঞাপন</string>
     <string name="ad_icon">বিজ্ঞাপনদাতার আইকন</string>

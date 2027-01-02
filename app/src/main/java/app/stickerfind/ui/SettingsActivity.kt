@@ -458,14 +458,13 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         val last = Prefs.lastSend(this)
-        if (last.isNotBlank()) {
+        val lastPack = Prefs.lastPack(this)
+        if (last.isNotBlank() || lastPack.isNotBlank()) {
             section(
                 R.drawable.ic_help, null, R.string.set_wrong,
                 // The details stay in English: they are for reporting a problem.
-                row(getString(R.string.set_last), "$last\n\n${getString(R.string.set_last_copy)}") {
-                    (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Last send", last))
-                    Toast.makeText(this, R.string.set_copied, Toast.LENGTH_SHORT).show()
-                },
+                if (last.isBlank()) null else row(getString(R.string.set_last), "$last\n\n${getString(R.string.set_last_copy)}") { copy(last) },
+                if (lastPack.isBlank()) null else row(getString(R.string.set_last_pack), "${lastPack.lines().take(4).joinToString("\n")}\n\n${getString(R.string.set_last_copy)}") { copy(lastPack) },
             )
         }
         section(
@@ -486,7 +485,7 @@ class SettingsActivity : AppCompatActivity() {
             },
         )
         val support = layoutInflater.inflate(R.layout.view_support, column, false)
-        SupportCard(this, support, onUse = { Prefs.setStarAsked(this, true) })
+        SupportCard(this, support, onUse = { Prefs.setStarDone(this) })
         column.addView(support, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(28) })
         section(
             R.drawable.ic_heart, null, R.string.set_tell,
@@ -503,6 +502,11 @@ class SettingsActivity : AppCompatActivity() {
         )
         column.addView(View(this), LinearLayout.LayoutParams(MATCH_PARENT, dp(16)))
         scroll.post { scroll.scrollTo(0, keep) }
+    }
+
+    private fun copy(details: String) {
+        (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Sticker Search", details))
+        Toast.makeText(this, R.string.set_copied, Toast.LENGTH_SHORT).show()
     }
 
     private fun count(plural: Int, n: Int) = resources.getQuantityString(plural, n, n)

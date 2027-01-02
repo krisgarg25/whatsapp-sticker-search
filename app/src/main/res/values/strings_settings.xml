@@ -249,6 +249,7 @@
     </plurals>
     <string name="set_wrong">If a sticker arrived looking wrong</string>
     <string name="set_last">What was sent last</string>
+    <string name="set_last_pack">The last pack WhatsApp turned down</string>
     <string name="set_last_copy">Tap to copy.</string>
 
     <!-- Settings: ads, telling others, privacy -->
@@ -305,10 +306,10 @@
 
     <!-- What's new, once after an update; and asking whether to tell about the next one -->
     <string name="news_title">New in this version</string>
-    <string name="news_1">Sticker Search now speaks 16 languages, and you can search in yours</string>
-    <string name="news_2">Funny stickers with sound, written in your language</string>
-    <string name="news_3">Hear every voice before you choose it, and change it later without starting over</string>
-    <string name="news_4">Edit the sound stickers you’ve already made</string>
+    <string name="news_sounds">Search the Sounds tab by what a sound says or is for, in your language, and give your own sounds words</string>
+    <string name="news_refused">If WhatsApp turns a sound pack down, you can add it without sound and try the sounds again later</string>
+    <string name="news_button">The round button now shows in Power saving mode too</string>
+    <string name="news_ads">There are now a few ads while you browse, unless you said no before. Settings › Ads turns them off. Video ads still always ask first</string>
     <string name="news_done">Got it</string>
     <string name="news_notify">Tell me about the next one</string>
     <string name="hear_title">Want to hear about new versions?</string>

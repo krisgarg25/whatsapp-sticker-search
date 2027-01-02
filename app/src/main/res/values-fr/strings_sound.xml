@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">Des stickers qui parlent</string>
     <string name="sounds_hero_body">Choisis une photo ou un de tes stickers, enregistre ta voix ou prends un son dans une chanson ou une vidéo, et ajoute-le à WhatsApp en un geste.</string>
     <string name="sounds_make">Créer un sticker sonore</string>
+    <string name="sounds_search_hint">Chercher un son</string>
+    <string name="sounds_search_none">Aucun son pour “%1$s”</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">%d sticker sonore dans tes discussions</item>
         <item quantity="many">%d stickers sonores dans tes discussions</item>
@@ -160,6 +162,11 @@
     <string name="use_share_sound_detail">En fichier audio</string>
     <string name="use_edit">Modifier</string>
     <string name="use_edit_detail">Change l’image, la voix, le texte ou le son</string>
+    <string name="use_words">Mots pour le retrouver</string>
+    <string name="use_words_detail">Ce qu’il dit ou à quoi il sert, dans n’importe quelle langue</string>
+    <string name="use_words_listen">Écouter les mots</string>
+    <string name="use_words_listening">Écoute en cours, sur ce téléphone…</string>
+    <string name="use_words_none">Aucun mot entendu. Écrivez les vôtres.</string>
     <string name="use_rename">Renommer</string>
     <string name="use_delete">Supprimer</string>
     <string name="use_delete_title">Supprimer “%1$s” ?</string>
@@ -178,6 +185,8 @@
     <string name="pack_mine_behind_body">Quelque chose a changé ici depuis l’ajout de “Mes sons”. Un geste le met à jour.</string>
     <string name="pack_mine_in">Ils sont dans WhatsApp</string>
     <string name="pack_mine_in_body">Dans le pack “Mes sons” du bac à stickers de WhatsApp.</string>
+    <string name="pack_mine_without">Ils ne sont pas tous dans WhatsApp</string>
+    <string name="pack_mine_without_body">“%1$s” ne peut pas aller dans le pack. Touchez-le, puis Modifier, et essayez une autre image.</string>
     <plurals name="pack_mine_few">
         <item quantity="one">Dans le pack “Mes sons”. WhatsApp veut au moins 3 stickers par pack, donc %d des nôtres tient compagnie aux tiens en attendant.</item>
         <item quantity="many">Dans le pack “Mes sons”. WhatsApp veut au moins 3 stickers par pack, donc %d des nôtres tiennent compagnie aux tiens en attendant.</item>
@@ -228,6 +237,10 @@
     <string name="pack_no_whatsapp">WhatsApp n’est pas sur ce téléphone</string>
     <string name="pack_failed">Impossible de préparer le pack. Réessaie.</string>
     <string name="pack_refused">WhatsApp n’a pas accepté le pack</string>
+    <string name="pack_refused_title">WhatsApp n’a pas accepté ces sons</string>
+    <string name="pack_refused_body">Les sons venant d’autres applis sont nouveaux dans WhatsApp et ne marchent pas encore sur tous les téléphones. Mettez WhatsApp à jour et réessayez, ou ajoutez les stickers sans son pour l’instant.</string>
+    <string name="pack_refused_again">Réessayer</string>
+    <string name="pack_refused_copy">Copier les détails</string>
     <string name="pack_old_title">Ton WhatsApp est trop ancien pour les sons</string>
     <string name="pack_old_body">Il ajouterait ces stickers sans leur son. Mets d’abord WhatsApp à jour, et ils sonneront quand on les touche.</string>
     <string name="pack_old_update">Mettre WhatsApp à jour</string>

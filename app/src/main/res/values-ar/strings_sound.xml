@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">ملصقات تتكلم</string>
     <string name="sounds_hero_body">اختر صورة أو أحد ملصقاتك، وسجّل صوتك أو خذ صوتًا من أغنية أو فيديو، وأضفه إلى واتساب بضغطة واحدة.</string>
     <string name="sounds_make">اصنع ملصقًا صوتيًا</string>
+    <string name="sounds_search_hint">ابحث عن صوت</string>
+    <string name="sounds_search_none">لا يوجد صوت لـ “%1$s”</string>
     <plurals name="sounds_in_chats">
         <item quantity="zero">%d ملصق صوتي في دردشاتك</item>
         <item quantity="one">ملصق صوتي واحد (%d) في دردشاتك</item>
@@ -163,6 +165,11 @@
     <string name="use_share_sound_detail">كملف صوتي</string>
     <string name="use_edit">تعديل</string>
     <string name="use_edit_detail">غيّر الصورة أو الصوت أو الكلمات</string>
+    <string name="use_words">كلمات للعثور عليه</string>
+    <string name="use_words_detail">ما يقوله أو مناسبته، بأي لغة</string>
+    <string name="use_words_listen">استخراج الكلمات</string>
+    <string name="use_words_listening">جارٍ الاستماع على هذا الهاتف…</string>
+    <string name="use_words_none">لم تُسمع أي كلمات. اكتب كلماتك.</string>
     <string name="use_rename">إعادة تسمية</string>
     <string name="use_delete">حذف</string>
     <string name="use_delete_title">حذف “%1$s”؟</string>
@@ -181,6 +188,8 @@
     <string name="pack_mine_behind_body">تغيّر شيء هنا منذ أن أضفت “أصواتي”. ضغطة واحدة تحدّثها.</string>
     <string name="pack_mine_in">هذه موجودة في واتساب</string>
     <string name="pack_mine_in_body">في حزمة “أصواتي” في درج ملصقات واتساب.</string>
+    <string name="pack_mine_without">ليست كل هذه في WhatsApp</string>
+    <string name="pack_mine_without_body">لا يمكن إضافة “%1$s” إلى الحزمة. اضغط عليه ثم تعديل وجرّب صورة أخرى.</string>
     <plurals name="pack_mine_few">
         <item quantity="zero">في حزمة “أصواتي”. يريد واتساب ٣ ملصقات على الأقل في الحزمة، لذلك يرافق ملصقاتك %d ملصق منا حتى تصنع المزيد.</item>
         <item quantity="one">في حزمة “أصواتي”. يريد واتساب ٣ ملصقات على الأقل في الحزمة، لذلك يرافق ملصقاتك ملصق واحد منا (%d) حتى تصنع المزيد.</item>
@@ -246,6 +255,10 @@
     <string name="pack_no_whatsapp">واتساب غير موجود على هذا الهاتف</string>
     <string name="pack_failed">تعذّر تجهيز الحزمة. حاول مرة أخرى.</string>
     <string name="pack_refused">لم يقبل واتساب الحزمة</string>
+    <string name="pack_refused_title">لم يقبل WhatsApp هذه الأصوات</string>
+    <string name="pack_refused_body">أصوات التطبيقات الأخرى جديدة في WhatsApp ولا تعمل على كل الهواتف بعد. حدّث WhatsApp وحاول مرة أخرى، أو أضف الملصقات بدون صوت الآن.</string>
+    <string name="pack_refused_again">حاول مرة أخرى</string>
+    <string name="pack_refused_copy">نسخ التفاصيل</string>
     <string name="pack_old_title">واتساب لديك قديم جدًا للأصوات</string>
     <string name="pack_old_body">سيضيف هذه الملصقات بلا أصواتها. حدّث واتساب أولًا لتعمل عند الضغط عليها.</string>
     <string name="pack_old_update">تحديث واتساب</string>

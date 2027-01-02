@@ -14,6 +14,7 @@ import app.stickerfind.index.Indexer
 import app.stickerfind.ml.GifEncoder
 import app.stickerfind.ml.WebpFrames
 import app.stickerfind.ml.WebpWriter
+import app.stickerfind.sound.StickerArt
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
@@ -143,7 +144,7 @@ object Outbox {
      */
     fun forPack(ctx: Context, s: Sticker): ByteArray? {
         val file = stage(ctx, s)
-        val bytes = if (s.hasSound || !Prefs.fit(ctx)) {
+        val ready = if (s.hasSound || !Prefs.fit(ctx)) {
             when (val fit = if (file.extension.lowercase() == "webp") StickerFit.fit(file.readBytes(), enlarge = true) else StickerFit.fromPicture(file.readBytes())) {
                 StickerFit.Fit.AsIs -> file.readBytes()
                 is StickerFit.Fit.Made -> fit.bytes
@@ -152,6 +153,8 @@ object Outbox {
         } else {
             fitted(ctx, s, file).file.readBytes()
         }
+        // An animation of a single frame belongs in neither kind of pack.
+        val bytes = StickerArt.settled(ready)
         if (WebpFrames.isAnimated(bytes) || bytes.size <= WebpWriter.MAX_STILL_BYTES) return bytes
         // Fine for sending, but a pack takes no still over 100 KB.
         return (StickerFit.fromPicture(bytes) as? StickerFit.Fit.Made)?.bytes

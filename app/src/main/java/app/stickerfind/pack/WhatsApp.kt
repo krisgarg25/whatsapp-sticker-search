@@ -12,14 +12,15 @@ object WhatsApp {
     /** WhatsApp and WhatsApp Business, whichever of them are installed. */
     fun installed(ctx: Context): List<String> = listOf(PERSONAL, BUSINESS).filter { version(ctx, it) != null }
 
-    private fun version(ctx: Context, pkg: String): String? = try {
+    fun version(ctx: Context, pkg: String): String? = try {
         ctx.packageManager.getPackageInfo(pkg, 0).versionName.orEmpty()
     } catch (e: Exception) {
         null
     }
 
-    /** Whether [pkg] is new enough to read sounds from a pack; an older one adds the stickers silent. */
-    fun takesSounds(ctx: Context, pkg: String) = PackRules.atLeast(version(ctx, pkg).orEmpty(), PackRules.SOUND_VERSION)
+    /** Whether [pkg] is new enough to read sounds from a pack; an older one adds the stickers silent or not at all. */
+    fun takesSounds(ctx: Context, pkg: String) =
+        PackRules.atLeast(version(ctx, pkg).orEmpty(), if (pkg == BUSINESS) PackRules.SOUND_VERSION_BUSINESS else PackRules.SOUND_VERSION)
 
     /**
      * Whether the user has added pack [id] to [pkg]. WhatsApp answers this itself, and only about an

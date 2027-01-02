@@ -214,6 +214,7 @@
     </plurals>
     <string name="set_wrong">Kalau stiker sampai dalam keadaan aneh</string>
     <string name="set_last">Yang terakhir dikirim</string>
+    <string name="set_last_pack">Paket terakhir yang ditolak WhatsApp</string>
     <string name="set_last_copy">Ketuk untuk menyalin.</string>
     <string name="set_ads">Iklan</string>
     <string name="set_ads_show">Tampilkan iklan</string>
@@ -262,10 +263,10 @@
     <string name="update_notice_title">Sticker Search baru sudah hadir</string>
     <string name="update_notice_body">Ketuk untuk melihat yang baru dan memperbarui.</string>
     <string name="news_title">Baru di versi ini</string>
-    <string name="news_1">Sticker Search kini berbicara 16 bahasa, dan kamu bisa mencari dalam bahasamu</string>
-    <string name="news_2">Stiker lucu bersuara, ditulis dalam bahasamu</string>
-    <string name="news_3">Dengar setiap suara sebelum memilih, dan ganti nanti tanpa mulai dari awal</string>
-    <string name="news_4">Edit stiker suara yang sudah kamu buat</string>
+    <string name="news_sounds">Cari di tab Suara menurut isi atau kegunaannya, dalam bahasamu, dan beri kata pada suaramu sendiri</string>
+    <string name="news_refused">Jika WhatsApp menolak paket suara, tambahkan tanpa suara dan coba suaranya lagi nanti</string>
+    <string name="news_button">Tombol bulat kini juga muncul dalam mode hemat daya</string>
+    <string name="news_ads">Kini ada sedikit iklan saat menjelajah, kecuali kamu sudah menolak sebelumnya. Matikan di Pengaturan › Iklan. Iklan video tetap selalu bertanya dulu</string>
     <string name="news_done">Oke</string>
     <string name="news_notify">Kabari aku versi berikutnya</string>
     <string name="hear_title">Mau dikabari soal versi baru?</string>

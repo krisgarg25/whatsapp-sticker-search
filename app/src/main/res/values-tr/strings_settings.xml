@@ -224,6 +224,7 @@
     </plurals>
     <string name="set_wrong">Bir çıkartma tuhaf gittiyse</string>
     <string name="set_last">En son gönderilen</string>
+    <string name="set_last_pack">WhatsApp’ın kabul etmediği son paket</string>
     <string name="set_last_copy">Kopyalamak için dokun.</string>
     <string name="set_ads">Reklamlar</string>
     <string name="set_ads_show">Reklamları göster</string>
@@ -272,10 +273,10 @@
     <string name="update_notice_title">Yeni Sticker Search çıktı</string>
     <string name="update_notice_body">Yenilikleri görmek ve güncellemek için dokun.</string>
     <string name="news_title">Bu sürümdeki yenilikler</string>
-    <string name="news_1">Sticker Search artık 16 dil konuşuyor, kendi dilinde arayabilirsin</string>
-    <string name="news_2">Senin dilinde yazılmış, sesli komik çıkartmalar</string>
-    <string name="news_3">Seçmeden önce her sesi dinle, sonra da baştan başlamadan değiştir</string>
-    <string name="news_4">Daha önce yaptığın sesli çıkartmaları düzenle</string>
+    <string name="news_sounds">Sesler sekmesinde bir sesi dediğine ya da ne için olduğuna göre kendi dilinde ara, kendi seslerine kelime ekle</string>
+    <string name="news_refused">WhatsApp bir sesli paketi kabul etmezse sessiz ekleyip sesleri sonra yeniden deneyebilirsin</string>
+    <string name="news_button">Yuvarlak düğme artık güç tasarrufu modunda da görünüyor</string>
+    <string name="news_ads">Artık gezinirken birkaç reklam var, daha önce hayır dediysen yok. Ayarlar › Reklamlar’dan kapat. Video reklamlar her zaman önce sorar</string>
     <string name="news_done">Anladım</string>
     <string name="news_notify">Sonrakini haber ver</string>
     <string name="hear_title">Yeni sürümlerden haberin olsun mu?</string>

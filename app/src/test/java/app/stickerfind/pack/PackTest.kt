@@ -1,5 +1,6 @@
 package app.stickerfind.pack
 
+import app.stickerfind.ml.WebpFrames
 import app.stickerfind.ml.WebpWriter
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -72,6 +73,9 @@ class PackTest {
     fun `versions are compared as numbers`() {
         val need = PackRules.SOUND_VERSION
         for (v in listOf("2.26.48.10", "2.26.49.97", "2.26.48.11", "2.27.1.1", "3.0", "2.26.48.10-beta")) assertTrue(v, PackRules.atLeast(v, need))
+        // WhatsApp Business turned every pack with a sound down until this one.
+        assertFalse(PackRules.atLeast("2.26.48.77", PackRules.SOUND_VERSION_BUSINESS))
+        assertTrue(PackRules.atLeast("2.26.49.71", PackRules.SOUND_VERSION_BUSINESS))
         for (v in listOf("2.26.48.9", "2.26.46.82", "2.25.99.99", "2.26.48", "", "2.9.50")) assertFalse(v, PackRules.atLeast(v, need))
     }
 
@@ -83,6 +87,26 @@ class PackTest {
         val moving = WebpWriter.assemble(512, 512, listOf(WebpWriter.Frame(data, 900), WebpWriter.Frame(data, 900)), null)
         assertNull(PackRules.pictureProblem(moving, animated = true))
         assertNotNull(PackRules.pictureProblem(moving, animated = false))
+    }
+
+    /** What kept a user's sticker out of WhatsApp in 0.9: many stickers are an "animation" of a single frame. */
+    @Test
+    fun `a still picture saved as an animation of one frame goes into either kind of pack`() {
+        val exif = "what its maker wrote".toByteArray()
+        val one = WebpWriter.assemble(512, 512, listOf(WebpWriter.Frame(WebpWriter.frameData(File(assets, "desi-memes/uth-jaa.webp").readBytes())!!, 100)), exif)
+        assertTrue(WebpFrames.isAnimated(one))
+        assertFalse(WebpFrames.moves(one))
+        assertNotNull("as it is, neither", PackRules.pictureProblem(one, animated = true))
+        assertNotNull("as it is, neither", PackRules.pictureProblem(one, animated = false))
+        val still = WebpFrames.asStill(one)!!
+        assertNull(PackRules.pictureProblem(still, animated = false))
+        val moving = Packs.moving(one, 3_500)
+        assertNull(PackRules.pictureProblem(moving, animated = true))
+        assertEquals(3_500, WebpFrames.info(moving)!!.durationMs)
+        for (b in listOf(still, moving)) assertEquals(String(exif), String(WebpWriter.chunk(b, "EXIF")!!))
+        // One that really moves is left alone.
+        assertNull(WebpFrames.asStill(moving))
+        assertTrue(Packs.moving(moving, 1_000) === moving)
     }
 
     @Test

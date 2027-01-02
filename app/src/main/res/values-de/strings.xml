@@ -23,6 +23,7 @@
     <string name="folder_action">Sticker-Ordner wählen</string>
     <string name="welcome_language">Sprache ändern</string>
     <string name="welcome_sounds">Oder mit Stickern anfangen, die Töne machen</string>
+    <string name="welcome_ads">Kostenlos, mit wenig Werbung. In den Einstellungen abschaltbar.</string>
     <string name="looking_title">Die Bilder werden angesehen…</string>
     <string name="looking_body">Auf keinem Sticker steht “%1$s”. Jetzt wird geschaut, was sie zeigen.</string>
     <string name="folder_private">Deine Sticker bleiben auf diesem Handy. Nichts wird hochgeladen.</string>
@@ -139,17 +140,6 @@
     <string name="bubble_label">Sticker-Search-Knopf</string>
     <string name="bubble_summary">Setzt den gewählten Sticker direkt in WhatsApp ein und kann einen Knopf zum Öffnen deiner Sticker zeigen</string>
     <string name="bubble_description">Setzt den gewählten Sticker direkt in den Chat: wechselt zur Sticker-Search-Tastatur und zurück zu deiner, wenn du tippen willst, und tippt auf das Nachrichtenfeld, falls die Tastatur nicht erscheint. Kann in WhatsApp auch einen kleinen Knopf über der Tastatur zeigen, der deine Sticker öffnet; abschaltbar in den Einstellungen von Sticker Search. Prüft nur, welche App und Tastatur zu sehen sind, und was er sieht, verlässt das Handy nie.</string>
-    <string name="ads_title">Ist Werbung für dich okay?</string>
-    <string name="ads_intro">Werbung ist freiwillig. Sticker Search ist so oder so kostenlos, und alles funktioniert gleich.</string>
-    <string name="ads_where_title">Ab und zu beim Stöbern</string>
-    <string name="ads_where_body">Zwischen deinen Stickern, etwa alle zwei Bildschirme, unter einem geöffneten Sticker und im Tab Töne. Nur stehende Bilder, nie in Suchergebnissen. Ein paar Pakete gehen mit einem Werbevideo auf, wenn du willst; du wirst jedes Mal gefragt, und sonst öffnen sie sich einen Tag später von selbst.</string>
-    <string name="ads_never_title">Nie in deinen Chats</string>
-    <string name="ads_never_body">Nicht in WhatsApp, nicht in der Sticker-Tastatur oder im Suchfenster, und nichts, was den Bildschirm verdeckt, außer du wolltest es sehen.</string>
-    <string name="ads_data_title">Was Google bekommt</string>
-    <string name="ads_data_body">Die Werbung kommt von Google AdMob, das das Internet nutzt und die Werbe-ID deines Handys, deine IP-Adresse und deinen Umgang mit der Werbung erhält. Deine Sticker, Suchen, Tags oder vergebenen Namen bekommt es nie.</string>
-    <string name="ads_no_note">Sag Nein, dann gibt es keine Werbung und die App bleibt offline. In den Einstellungen kannst du es ändern.</string>
-    <string name="ads_yes">Werbung zeigen</string>
-    <string name="ads_no">Keine Werbung</string>
     <string name="ads_policy">Datenschutzerklärung</string>
     <string name="ad_badge">Anzeige</string>
     <string name="ad_icon">Symbol des Werbenden</string>

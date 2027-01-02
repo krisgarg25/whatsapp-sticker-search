@@ -9,6 +9,7 @@ import app.stickerfind.data.MadeRepo
 import app.stickerfind.ml.WebpFrames
 import app.stickerfind.ml.WebpWriter
 import app.stickerfind.sound.AudioCodec
+import app.stickerfind.sound.StickerArt
 import app.stickerfind.ui.Languages
 import app.stickerfind.ui.title
 import java.io.File
@@ -131,10 +132,12 @@ object Packs {
             try {
                 stickers.add(prepare(ctx, dir, m))
             } catch (e: Exception) {
-                // One that can't be read any more mustn't keep the others out.
+                // One that can't be read any more mustn't keep the others out. The screens say so: see [holds].
                 Log.w(TAG, "left out ${m.id}", e)
+                PackLog.add("left out ${m.id}: ${e.message}")
             }
         }
+        mineIds = stickers.mapNotNull { it.picture.substringBefore('-').toLongOrNull() }.toSet()
         // WhatsApp takes no pack of fewer than three, so ready-made ones keep the first ones company.
         ready(ctx, EVERYDAY)?.stickers.orEmpty().take(PackRules.MIN_STICKERS - stickers.size).forEach {
             stickers.add(companion(ctx, dir, it))
@@ -152,6 +155,13 @@ object Packs {
         return pack
     }
 
+    /** Makes every file of "My sounds" afresh from the stickers themselves, after one turned out to be damaged. */
+    @Synchronized
+    fun rebuild(ctx: Context): Pack {
+        folder(ctx).listFiles()?.forEach { if (it.name.endsWith(".webp") || it.name.endsWith(".opus")) it.delete() }
+        return build(ctx)
+    }
+
     /** The stickers made here have changed; if WhatsApp has been given the pack, bring it up to date. */
     fun refresh(ctx: Context) {
         val app = ctx.applicationContext
@@ -165,6 +175,13 @@ object Packs {
             }
         }
     }
+
+    /** The stickers made here that are in "My sounds" as it was last put together; null if it hasn't been since the app started. */
+    @Volatile
+    private var mineIds: Set<Long>? = null
+
+    /** Whether [m] is in "My sounds". Not if it couldn't be used, or if there are more than fit. */
+    fun holds(m: Made) = mineIds?.contains(m.id) != false
 
     /** How many of [pack]'s stickers are only there to make up WhatsApp's minimum of three. */
     fun companions(pack: Pack) = pack.stickers.count { it.picture.startsWith(COMPANION) }
@@ -203,8 +220,8 @@ object Packs {
      * a still one becomes an animation of two frames that look the same, as long as its sound.
      */
     fun moving(picture: ByteArray, soundMs: Int): ByteArray {
-        if (WebpFrames.isAnimated(picture)) return picture
-        val data = WebpWriter.frameData(picture) ?: error("can't read the picture")
+        if (WebpFrames.moves(picture)) return picture
+        val data = WebpWriter.frameData(if (WebpFrames.isAnimated(picture)) StickerArt.settled(picture) else picture) ?: error("can't read the picture")
         val each = soundMs.coerceIn(1_000, WebpWriter.MAX_TOTAL_MS) / 2
         val exif = WebpWriter.chunk(picture, "EXIF")
         return WebpWriter.assemble(WebpWriter.SIDE, WebpWriter.SIDE, listOf(WebpWriter.Frame(data, each), WebpWriter.Frame(data, each)), exif)

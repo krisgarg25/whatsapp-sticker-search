@@ -37,7 +37,7 @@ object SoundExport {
      */
     fun saveSound(ctx: Context, base: String, clip: File): Uri =
         save(ctx, MediaStore.Downloads.EXTERNAL_CONTENT_URI, "Download/$FOLDER", "$base.m4a", "audio/mp4") { out ->
-            clip.inputStream().use { it.copyTo(out) }
+            out.write(Mp4.withoutEditList(clip.readBytes()))
         }
 
     /** The sticker with its sound as a video, in Movies/Sticker Search, where WhatsApp's "Create sticker" lists videos. */

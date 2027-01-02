@@ -54,7 +54,7 @@ So the same file, byte for byte, handed to WhatsApp by another app can go out wi
 
 | | |
 | --- | --- |
-| Needs | WhatsApp for Android 2.26.48.10 or newer (iPhone 2.26.48.23) |
+| Needs | WhatsApp for Android 2.26.48.10 or newer (iPhone 2.26.48.23); WhatsApp Business 2.26.49.71 |
 | Where the sound goes | one more column in the stickers cursor, `sticker_sound_file_name`; the file is served from `stickers_asset/<pack>/<file>` like the pictures |
 | Format | Opus in Ogg (`.opus`, recommended) with no gaps in its timestamps, or AAC in `.m4a` without an edit list. Mono is recommended |
 | Limits | 10 s and 256 KB for each sound |
@@ -67,6 +67,10 @@ One sound that breaks a rule and WhatsApp refuses the whole pack.
 - *The last page of the Ogg file must not step backwards.* An encoder flushes some silence at the end. If those packets are kept while the last page's position is set to the real end of the sound, the position runs back, and WhatsApp says "sticker sound rejected". The surplus packets have to go. `sound/OggOpus.kt` does this; the file WhatsApp refused is kept as a test.
 - *WhatsApp doesn't look for changes by itself.* Raising `image_data_version` did nothing on 2.26.49.97, not after reopening the chat and not after restarting WhatsApp. Handing the same pack over again (the same `ENABLE_STICKER_PACK` intent) shows an **Update** button, which replaces it.
 - *Every sticker sent from a pack names the app it came from.* WhatsApp writes the pack's Play Store link into the sticker (`android-app-store-link`).
+
+- *An animation of one frame is neither still nor moving.* WhatsApp wants every sticker of a moving pack to have at least two frames, and none of a still pack to be an animation. WhatsApp's own maker, among others, saves stills as an animation of one frame: 422 of 1,152 stickers on the test phone. `WebpFrames.moves` tells them apart and `StickerArt.settled` makes them plain stills first. Up to 0.9 they were left out of "My sounds", and the unchanged pack then counted as up to date.
+- *It can say no to packs that keep every rule.* WhatsApp Business up to 2.26.49.70 answers `handleStickerPackPreviewResult/failed` to any pack with a sound, WhatsApp's own samples included ([#1185](https://github.com/WhatsApp/stickers/issues/1185), fixed in 2.26.49.71). The same answer has been reported from ordinary WhatsApp 2.26.49.97 ([#1189](https://github.com/WhatsApp/stickers/issues/1189), unanswered on 2 January 2027). Without the sound column the same pack goes in. Since 0.10 the app offers that, and keeps what WhatsApp asked for and answered.
+- *An `.m4a` with an edit list is refused in packs*, and Android's `MediaMuxer` may write one. Packs here use Opus; since 0.10 the `.m4a` saved for WhatsApp's own maker has it taken out as well (`sound/Mp4.kt`).
 
 **What still can't carry a sound:**
 
@@ -137,4 +141,5 @@ Still to try:
 - Android Headlines, [WhatsApp is testing stickers with sound](https://www.androidheadlines.com/2026/11/whatsapp-testing-sound-stickers-android-beta.html); 9to5Mac, [WhatsApp testing stickers with audio](https://9to5mac.com/2026/11/25/whatsapp-testing-stickers-with-audio-including-make-your-own-option/); Digital Trends, [WhatsApp stickers are learning a noisy new trick](https://www.digitaltrends.com/social-media/whatsapp-stickers-are-apparently-learning-a-noisy-new-trick-on-android/)
 - whatsmeow, [`proto/waE2E/WAWebProtobufsE2E.proto`](https://github.com/tulir/whatsmeow/blob/main/proto/waE2E/WAWebProtobufsE2E.proto) (WhatsApp's message definitions)
 - WhatsApp, [stickers](https://github.com/WhatsApp/stickers) (the third-party pack format, with sounds since 10 December 2026)
+- WhatsApp/stickers issues [1185](https://github.com/WhatsApp/stickers/issues/1185), [1187](https://github.com/WhatsApp/stickers/issues/1187) (the sound of a received sticker can't be read by other apps) and [1189](https://github.com/WhatsApp/stickers/issues/1189)
 - WhatsApp 2.26.46.82 and 2.26.49.97 for Android, read and tried on the phone they were installed on

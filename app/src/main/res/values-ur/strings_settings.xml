@@ -224,6 +224,7 @@
     </plurals>
     <string name="set_wrong">اگر کوئی اسٹیکر غلط پہنچا</string>
     <string name="set_last">آخری بار کیا بھیجا گیا</string>
+    <string name="set_last_pack">آخری پیک جو WhatsApp نے نہیں لیا</string>
     <string name="set_last_copy">کاپی کرنے کے لیے ٹیپ کریں۔</string>
     <string name="set_ads">اشتہارات</string>
     <string name="set_ads_show">اشتہار دکھائیں</string>
@@ -272,10 +273,10 @@
     <string name="update_notice_title">نیا Sticker Search آ گیا</string>
     <string name="update_notice_body">نیا کیا ہے دیکھنے اور اپ ڈیٹ کرنے کے لیے ٹیپ کریں۔</string>
     <string name="news_title">اس ورژن میں نیا</string>
-    <string name="news_1">Sticker Search اب 16 زبانیں بولتی ہے، اور آپ اپنی زبان میں ڈھونڈ سکتے ہیں</string>
-    <string name="news_2">آواز والے مزے دار اسٹیکرز، آپ کی زبان میں لکھے ہوئے</string>
-    <string name="news_3">چننے سے پہلے ہر آواز سنیں، اور بعد میں بھی بدلیں، شروع سے بنائے بغیر</string>
-    <string name="news_4">اپنے بنائے آواز والے اسٹیکرز میں ترمیم کریں</string>
+    <string name="news_sounds">ساؤنڈز ٹیب میں اپنی زبان میں تلاش کریں کہ آواز کیا کہتی ہے یا کس لیے ہے، اور اپنی آوازوں کو الفاظ دیں</string>
+    <string name="news_refused">اگر WhatsApp کوئی ساؤنڈ پیک نہ لے تو اسے بغیر آواز شامل کریں اور آوازیں بعد میں دوبارہ آزمائیں</string>
+    <string name="news_button">پاور سیونگ موڈ میں بھی اب گول بٹن نظر آتا ہے</string>
+    <string name="news_ads">اب براؤز کرتے وقت چند اشتہارات ہیں، اگر آپ نے پہلے منع نہیں کیا تھا۔ سیٹنگز › اشتہارات میں بند کریں۔ ویڈیو اشتہار ہمیشہ پہلے پوچھتے ہیں</string>
     <string name="news_done">ٹھیک ہے</string>
     <string name="news_notify">اگلے کی خبر دیں</string>
     <string name="hear_title">نئے ورژن کی خبر چاہیے؟</string>

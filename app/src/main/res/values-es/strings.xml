@@ -23,6 +23,7 @@
     <string name="folder_action">Elegir carpeta de stickers</string>
     <string name="welcome_language">Cambiar el idioma</string>
     <string name="welcome_sounds">O empieza con stickers que suenan</string>
+    <string name="welcome_ads">Gratis, con unos pocos anuncios. Se quitan en Ajustes.</string>
     <string name="looking_title">Mirando las imágenes…</string>
     <string name="looking_body">Ningún sticker dice “%1$s”. Ahora miramos qué muestran.</string>
     <string name="folder_private">Tus stickers se quedan en este teléfono. No se sube nada.</string>
@@ -140,17 +141,6 @@
     <string name="bubble_label">Botón de Sticker Search</string>
     <string name="bubble_summary">Pone el sticker que elijas directamente en WhatsApp y puede mostrar un botón para abrir tus stickers</string>
     <string name="bubble_description">Pone el sticker que elijas directamente en el chat: cambia al teclado de Sticker Search, vuelve al tuyo cuando quieras escribir y toca el cuadro de mensaje si el teclado no aparece. También puede mostrar un botón pequeño sobre el teclado en WhatsApp para abrir tus stickers; se puede quitar en los ajustes de Sticker Search. Solo mira qué app y qué teclado hay en pantalla, y lo que ve nunca sale del teléfono.</string>
-    <string name="ads_title">¿Te parecen bien los anuncios?</string>
-    <string name="ads_intro">Los anuncios son opcionales. Sticker Search es gratis de las dos formas y todo funciona igual.</string>
-    <string name="ads_where_title">De vez en cuando, mientras miras</string>
-    <string name="ads_where_body">Entre tus stickers, cada dos pantallas más o menos, debajo del sticker que abras y en la pestaña Sonidos. Solo imágenes fijas, nunca en los resultados de búsqueda. Algunos paquetes se abren con un anuncio en video si quieres; se te pregunta cada vez, y si no, se abren solos al día siguiente.</string>
-    <string name="ads_never_title">Nunca en tus chats</string>
-    <string name="ads_never_body">Ni en WhatsApp, ni en el teclado de stickers, ni en la hoja de búsqueda, y nada que tape la pantalla a menos que hayas pedido verlo.</string>
-    <string name="ads_data_title">Qué recibe Google</string>
-    <string name="ads_data_body">Los anuncios vienen de Google AdMob, que usa internet y recibe el ID de publicidad de tu teléfono, tu dirección IP y cómo usas los anuncios. Nunca recibe tus stickers, búsquedas, etiquetas ni los nombres que pones a la gente.</string>
-    <string name="ads_no_note">Si dices que no, no hay anuncios y la app sigue sin conexión. Puedes cambiar de idea en Ajustes.</string>
-    <string name="ads_yes">Mostrar anuncios</string>
-    <string name="ads_no">Sin anuncios</string>
     <string name="ads_policy">Política de privacidad</string>
     <string name="ad_badge">Anuncio</string>
     <string name="ad_icon">Icono del anunciante</string>

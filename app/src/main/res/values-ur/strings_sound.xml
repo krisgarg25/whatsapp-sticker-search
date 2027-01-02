@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">بولنے والے اسٹیکرز</string>
     <string name="sounds_hero_body">کوئی تصویر یا اپنا اسٹیکر چنیں، اپنی آواز ریکارڈ کریں یا کسی گانے یا ویڈیو سے آواز لیں، اور ایک ٹیپ میں WhatsApp میں شامل کریں۔</string>
     <string name="sounds_make">آواز والا اسٹیکر بنائیں</string>
+    <string name="sounds_search_hint">آوازیں تلاش کریں</string>
+    <string name="sounds_search_none">“%1$s” کے لیے کوئی آواز نہیں ملی</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">آپ کی چیٹس میں %d آواز والا اسٹیکر</item>
         <item quantity="other">آپ کی چیٹس میں %d آواز والے اسٹیکرز</item>
@@ -159,6 +161,11 @@
     <string name="use_share_sound_detail">آڈیو فائل کی طرح</string>
     <string name="use_edit">ترمیم کریں</string>
     <string name="use_edit_detail">تصویر، آواز یا الفاظ بدلیں</string>
+    <string name="use_words">اسے ڈھونڈنے کے الفاظ</string>
+    <string name="use_words_detail">اس میں کیا کہا گیا ہے یا یہ کس لیے ہے، کسی بھی زبان میں</string>
+    <string name="use_words_listen">سن کر الفاظ لکھیں</string>
+    <string name="use_words_listening">اسی فون پر سنا جا رہا ہے…</string>
+    <string name="use_words_none">کوئی لفظ سنائی نہیں دیا۔ خود لکھیں۔</string>
     <string name="use_rename">نام بدلیں</string>
     <string name="use_delete">مٹائیں</string>
     <string name="use_delete_title">“%1$s” مٹائیں؟</string>
@@ -177,6 +184,8 @@
     <string name="pack_mine_behind_body">“میری آوازیں” شامل کرنے کے بعد یہاں کچھ بدلا ہے۔ ایک ٹیپ میں اپ ڈیٹ ہو جائے گا۔</string>
     <string name="pack_mine_in">یہ WhatsApp میں ہیں</string>
     <string name="pack_mine_in_body">WhatsApp کی اسٹیکر ٹرے میں “میری آوازیں” پیک میں۔</string>
+    <string name="pack_mine_without">ان میں سے سب WhatsApp میں نہیں ہیں</string>
+    <string name="pack_mine_without_body">“%1$s” پیک میں نہیں جا سکتا۔ اس پر ٹیپ کریں، پھر ایڈٹ، اور دوسری تصویر آزمائیں۔</string>
     <plurals name="pack_mine_few">
         <item quantity="one">“میری آوازیں” پیک میں۔ WhatsApp کو پیک میں کم از کم 3 اسٹیکرز چاہئیں، اس لیے جب تک آپ اور نہ بنائیں، ہمارا %d اسٹیکر ساتھ رہے گا۔</item>
         <item quantity="other">“میری آوازیں” پیک میں۔ WhatsApp کو پیک میں کم از کم 3 اسٹیکرز چاہئیں، اس لیے جب تک آپ اور نہ بنائیں، ہمارے %d اسٹیکرز ساتھ رہیں گے۔</item>
@@ -222,6 +231,10 @@
     <string name="pack_no_whatsapp">اس فون میں WhatsApp نہیں ہے</string>
     <string name="pack_failed">پیک تیار نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="pack_refused">WhatsApp نے پیک نہیں لیا</string>
+    <string name="pack_refused_title">WhatsApp نے یہ آوازیں نہیں لیں</string>
+    <string name="pack_refused_body">دوسری ایپس کی آوازیں WhatsApp میں نئی ہیں اور ابھی ہر فون پر نہیں چلتیں۔ WhatsApp اپڈیٹ کر کے دوبارہ کوشش کریں، یا فی الحال اسٹیکرز بغیر آواز کے شامل کر لیں۔</string>
+    <string name="pack_refused_again">دوبارہ کوشش کریں</string>
+    <string name="pack_refused_copy">تفصیل کاپی کریں</string>
     <string name="pack_old_title">آپ کا WhatsApp آواز کے لیے پرانا ہے</string>
     <string name="pack_old_body">یہ اسٹیکرز بغیر آواز کے شامل کرے گا۔ پہلے WhatsApp اپ ڈیٹ کریں، پھر یہ ٹیپ کرنے پر بولیں گے۔</string>
     <string name="pack_old_update">WhatsApp اپ ڈیٹ کریں</string>

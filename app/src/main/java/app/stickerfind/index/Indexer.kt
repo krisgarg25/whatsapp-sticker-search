@@ -312,7 +312,7 @@ object Indexer {
                 Log.w(TAG, "can't make out the details of ${p.uri}: $e")
                 null
             }
-            Repo.db.setMeta(p.id, meta?.soundSha.orEmpty(), meta?.searchText.orEmpty(), bytes?.let(::fingerprint), bytes?.let(Copies::look))
+            Repo.db.setMeta(p.id, meta?.soundSha.orEmpty(), meta?.searchText.orEmpty(), bytes?.let(::fingerprint), bytes?.let(Copies::look), bytes?.let(WebpFrames::moves))
         }
         if (todo.isNotEmpty()) Log.i(TAG, "read the metadata of ${todo.size} stickers")
         return todo.isNotEmpty()
@@ -424,7 +424,7 @@ object Indexer {
         }
 
         lap("faces")
-        Repo.db.setIndexed(p.id, text, romanise(hindiText), group, animated, embed)
+        Repo.db.setIndexed(p.id, text, romanise(hindiText), group, animated && WebpFrames.moves(bytes!!), embed)
         return problem
     }
 

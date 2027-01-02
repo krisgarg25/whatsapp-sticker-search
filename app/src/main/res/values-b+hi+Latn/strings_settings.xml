@@ -224,6 +224,7 @@
     </plurals>
     <string name="set_wrong">Agar koi sticker galat pahuncha</string>
     <string name="set_last">Aakhri baar kya bheja gaya</string>
+    <string name="set_last_pack">Aakhri pack jo WhatsApp ne nahi liya</string>
     <string name="set_last_copy">Copy karne ke liye tap karein.</string>
     <string name="set_ads">Ads</string>
     <string name="set_ads_show">Ads dikhayein</string>
@@ -272,10 +273,10 @@
     <string name="update_notice_title">Naya Sticker Search aa gaya</string>
     <string name="update_notice_body">Naya kya hai dekhne aur update karne ke liye tap karein.</string>
     <string name="news_title">Is version mein naya</string>
-    <string name="news_1">Sticker Search ab 16 bhashayein bolta hai, aur aap apni bhasha mein dhoondh sakte hain</string>
-    <string name="news_2">Aawaz wale mazedaar stickers, aapki bhasha mein likhe hue</string>
-    <string name="news_3">Chunne se pehle har voice sunein, aur baad mein bhi badlein, shuru se banaye bina</string>
-    <string name="news_4">Apne banaye aawaz wale stickers ko edit karein</string>
+    <string name="news_sounds">Sounds tab mein apni language mein khojo ki sound kya bolta hai ya kis liye hai, aur apne sounds ko words do</string>
+    <string name="news_refused">Agar WhatsApp koi sound pack na le, to use bina sound ke add karo aur sounds baad mein phir try karo</string>
+    <string name="news_button">Round button ab Power saving mode mein bhi dikhta hai</string>
+    <string name="news_ads">Ab browse karte time thode ads dikhte hain, agar aapne pehle mana nahi kiya tha. Settings › Ads mein band karo. Video ads hamesha pehle poochhte hain</string>
     <string name="news_done">Theek hai</string>
     <string name="news_notify">Agle ki khabar dein</string>
     <string name="hear_title">Naye versions ki khabar chahiye?</string>

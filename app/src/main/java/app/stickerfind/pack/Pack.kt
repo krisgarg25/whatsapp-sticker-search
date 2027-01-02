@@ -48,6 +48,9 @@ data class Pack(
     companion object {
         const val TRAY = "tray.png"
 
+        /** Added to the version of a pack handed over without its sounds, so that WhatsApp sees the difference later. */
+        const val QUIET = "-quiet"
+
         fun fromJson(json: String): Pack? {
             val o = MiniJson.parseObject(json) ?: return null
             val stickers = (o["stickers"] as? List<*>).orEmpty().mapNotNull { item ->

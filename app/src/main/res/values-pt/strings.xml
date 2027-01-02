@@ -23,6 +23,7 @@
     <string name="folder_action">Escolher pasta de figurinhas</string>
     <string name="welcome_language">Mudar o idioma</string>
     <string name="welcome_sounds">Ou comece com figurinhas que têm som</string>
+    <string name="welcome_ads">Grátis, com poucos anúncios. Dá para desligar nas Configurações.</string>
     <string name="looking_title">Olhando as imagens…</string>
     <string name="looking_body">Nenhuma figurinha tem “%1$s” escrito. Agora vamos ver o que elas mostram.</string>
     <string name="folder_private">Suas figurinhas ficam neste celular. Nada é enviado.</string>
@@ -140,17 +141,6 @@
     <string name="bubble_label">Botão do Sticker Search</string>
     <string name="bubble_summary">Coloca a figurinha escolhida direto no WhatsApp e pode mostrar um botão para abrir suas figurinhas</string>
     <string name="bubble_description">Coloca a figurinha escolhida direto na conversa: troca para o teclado do Sticker Search, volta para o seu quando você quiser digitar e toca na caixa de mensagem se o teclado não aparecer. Também pode mostrar um botãozinho acima do teclado no WhatsApp para abrir suas figurinhas; dá para desativar nas configurações do Sticker Search. Ele só vê qual app e qual teclado estão na tela, e o que vê nunca sai do celular.</string>
-    <string name="ads_title">Tudo bem ter anúncios?</string>
-    <string name="ads_intro">Os anúncios são opcionais. O Sticker Search é grátis dos dois jeitos e tudo funciona igual.</string>
-    <string name="ads_where_title">De vez em quando, enquanto você olha</string>
-    <string name="ads_where_body">Entre suas figurinhas, mais ou menos a cada duas telas, abaixo da figurinha que você abrir e na aba Sons. Só imagens paradas, nunca nos resultados da busca. Alguns pacotes abrem com um anúncio em vídeo, se você quiser; perguntamos toda vez, e se não, eles abrem sozinhos no dia seguinte.</string>
-    <string name="ads_never_title">Nunca nas suas conversas</string>
-    <string name="ads_never_body">Nem no WhatsApp, nem no teclado de figurinhas, nem na folha de busca, e nada que cubra a tela sem você ter pedido para ver.</string>
-    <string name="ads_data_title">O que o Google recebe</string>
-    <string name="ads_data_body">Os anúncios vêm do Google AdMob, que usa a internet e recebe o ID de publicidade do celular, seu endereço IP e como você usa os anúncios. Ele nunca recebe suas figurinhas, buscas, marcações nem os nomes que você dá às pessoas.</string>
-    <string name="ads_no_note">Se disser não, não há anúncios e o app continua offline. Dá para mudar de ideia nas Configurações.</string>
-    <string name="ads_yes">Mostrar anúncios</string>
-    <string name="ads_no">Sem anúncios</string>
     <string name="ads_policy">Política de privacidade</string>
     <string name="ad_badge">Anúncio</string>
     <string name="ad_icon">Ícone do anunciante</string>

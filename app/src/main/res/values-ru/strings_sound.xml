@@ -12,6 +12,8 @@
     <string name="sounds_hero_title">Говорящие стикеры</string>
     <string name="sounds_hero_body">Возьмите фото или свой стикер, запишите голос или звук из песни или видео и добавьте в WhatsApp одним касанием.</string>
     <string name="sounds_make">Сделать стикер со звуком</string>
+    <string name="sounds_search_hint">Найти звук</string>
+    <string name="sounds_search_none">По запросу “%1$s” звуков нет</string>
     <plurals name="sounds_in_chats">
         <item quantity="one">%d стикер со звуком в ваших чатах</item>
         <item quantity="few">%d стикера со звуком в ваших чатах</item>
@@ -161,6 +163,11 @@
     <string name="use_share_sound_detail">Как аудиофайл</string>
     <string name="use_edit">Изменить</string>
     <string name="use_edit_detail">Сменить картинку, голос, слова или звук</string>
+    <string name="use_words">Слова для поиска</string>
+    <string name="use_words_detail">Что в нём говорят или для чего он, на любом языке</string>
+    <string name="use_words_listen">Распознать слова</string>
+    <string name="use_words_listening">Слушаю, прямо на телефоне…</string>
+    <string name="use_words_none">Слов не слышно. Впишите свои.</string>
     <string name="use_rename">Переименовать</string>
     <string name="use_delete">Удалить</string>
     <string name="use_delete_title">Удалить “%1$s”?</string>
@@ -179,6 +186,8 @@
     <string name="pack_mine_behind_body">С тех пор как вы добавили “Мои звуки”, здесь что-то изменилось. Одно касание всё обновит.</string>
     <string name="pack_mine_in">Они в WhatsApp</string>
     <string name="pack_mine_in_body">В наборе “Мои звуки” в панели стикеров WhatsApp.</string>
+    <string name="pack_mine_without">Не все они есть в WhatsApp</string>
+    <string name="pack_mine_without_body">“%1$s” нельзя добавить в набор. Нажмите на него, затем «Изменить», и возьмите другую картинку.</string>
     <plurals name="pack_mine_few">
         <item quantity="one">В наборе “Мои звуки”. WhatsApp нужно не меньше 3 стикеров в наборе, поэтому пока вы не сделали ещё, с вашими побудет %d наш.</item>
         <item quantity="few">В наборе “Мои звуки”. WhatsApp нужно не меньше 3 стикеров в наборе, поэтому пока вы не сделали ещё, с вашими побудут %d наших.</item>
@@ -234,6 +243,10 @@
     <string name="pack_no_whatsapp">На этом телефоне нет WhatsApp</string>
     <string name="pack_failed">Не удалось подготовить набор. Попробуйте ещё раз.</string>
     <string name="pack_refused">WhatsApp не принял набор</string>
+    <string name="pack_refused_title">WhatsApp не принял эти звуки</string>
+    <string name="pack_refused_body">Звуки из других приложений появились в WhatsApp недавно и работают ещё не на всех телефонах. Обновите WhatsApp и попробуйте снова или пока добавьте стикеры без звука.</string>
+    <string name="pack_refused_again">Ещё раз</string>
+    <string name="pack_refused_copy">Копировать детали</string>
     <string name="pack_old_title">Ваш WhatsApp слишком старый для звуков</string>
     <string name="pack_old_body">Он добавит эти стикеры без звука. Сначала обновите WhatsApp, и они будут звучать при нажатии.</string>
     <string name="pack_old_update">Обновить WhatsApp</string>

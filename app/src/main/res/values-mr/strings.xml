@@ -23,6 +23,7 @@
     <string name="folder_action">स्टिकर फोल्डर निवडा</string>
     <string name="welcome_language">भाषा बदला</string>
     <string name="welcome_sounds">किंवा आवाज असलेल्या स्टिकरपासून सुरुवात करा</string>
+    <string name="welcome_ads">मोफत, थोड्या जाहिरातींसह. सेटिंग्जमध्ये त्या बंद करता येतात.</string>
     <string name="looking_title">चित्रे पाहत आहोत…</string>
     <string name="looking_body">“%1$s” कोणत्याही स्टिकरवर लिहिलेले नाही. आता चित्रांत काय आहे ते पाहत आहोत.</string>
     <string name="folder_private">तुमचे स्टिकर याच फोनवर राहतात. काहीही अपलोड होत नाही.</string>
@@ -139,17 +140,6 @@
     <string name="bubble_label">Sticker Search बटण</string>
     <string name="bubble_summary">निवडलेला स्टिकर थेट WhatsApp मध्ये टाकते, आणि स्टिकर उघडण्याचे बटण दाखवू शकते</string>
     <string name="bubble_description">निवडलेला स्टिकर थेट चॅटमध्ये टाकते: Sticker Search कीबोर्डवर जाऊन, आणि टाइप करायचे असेल तेव्हा तुमच्या कीबोर्डवर परत येऊन. कीबोर्ड उघडला नाही तर मेसेज बॉक्सवर टॅप करते. WhatsApp मध्ये कीबोर्डच्या वर स्टिकर उघडण्याचे छोटे बटणही दाखवू शकते; ते Sticker Search च्या सेटिंग्जमध्ये बंद करता येते. स्क्रीनवर कोणते अ‍ॅप आणि कीबोर्ड आहे एवढेच ती पाहते, आणि जे पाहते ते फोनबाहेर कधीही जात नाही.</string>
-    <string name="ads_title">जाहिराती चालतील का?</string>
-    <string name="ads_intro">जाहिराती ऐच्छिक आहेत. Sticker Search दोन्ही प्रकारे मोफत आहे आणि त्यातील सगळे तसेच चालते.</string>
-    <string name="ads_where_title">अधूनमधून, तुम्ही स्टिकर पाहत असताना</string>
-    <string name="ads_where_body">तुमच्या स्टिकरमध्ये, साधारण दोन स्क्रीनच्या अंतराने, उघडलेल्या स्टिकरखाली, आणि आवाज टॅबमध्ये. फक्त स्थिर चित्रे, शोधाच्या निकालांत कधीच नाही. काही पॅक हवे असल्यास व्हिडिओ जाहिरात पाहून उघडतात; दर वेळी विचारले जाते, आणि नको असेल तर ते एका दिवसाने आपोआप उघडतात.</string>
-    <string name="ads_never_title">तुमच्या चॅटमध्ये कधीच नाही</string>
-    <string name="ads_never_body">ना WhatsApp मध्ये, ना स्टिकर कीबोर्डमध्ये, ना शोध शीटमध्ये, आणि पूर्ण स्क्रीनवर फक्त तुम्ही स्वतः पाहायला सांगितले तरच.</string>
-    <string name="ads_data_title">Google ला काय मिळते</string>
-    <string name="ads_data_body">जाहिराती Google AdMob कडून येतात, जे इंटरनेट वापरते आणि ज्याला तुमच्या फोनचा जाहिरात आयडी, आयपी पत्ता आणि तुम्ही जाहिराती कशा वापरता ते मिळते. त्याला तुमचे स्टिकर, शोध, टॅग किंवा लोकांना दिलेली नावे कधीही मिळत नाहीत.</string>
-    <string name="ads_no_note">नाही म्हणा, मग जाहिराती नाहीत आणि अ‍ॅप ऑफलाइन राहते. सेटिंग्जमध्ये कधीही बदलता येते.</string>
-    <string name="ads_yes">जाहिराती दाखवा</string>
-    <string name="ads_no">जाहिराती नकोत</string>
     <string name="ads_policy">गोपनीयता धोरण</string>
     <string name="ad_badge">जाहिरात</string>
     <string name="ad_icon">जाहिरातदाराचे चिन्ह</string>

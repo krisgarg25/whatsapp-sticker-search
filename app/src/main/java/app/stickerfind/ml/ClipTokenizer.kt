@@ -4,7 +4,8 @@ import java.text.Normalizer
 
 /**
  * CLIP's byte-pair tokenizer. [vocab] is one token per line in id order and [merges] is one
- * "left right" pair per line in priority order (both in assets/models).
+ * "left right" pair per line in priority order (both in assets/models). The rarest pieces have been
+ * left out (tools/shrink_words.py); a word that needs one is spelled with smaller ones.
  */
 class ClipTokenizer(vocab: List<String>, merges: List<String>) {
     private val ids = HashMap<String, Int>(vocab.size * 2)
@@ -17,17 +18,21 @@ class ClipTokenizer(vocab: List<String>, merges: List<String>) {
         merges.forEachIndexed { i, pair -> ranks[pair] = i }
     }
 
+    /** The marks for where a text starts and ends are the last two pieces. The model finds the end by its being the highest. */
+    val start = vocab.size - 2
+    val end = vocab.size - 1
+
     /** Start token, the text, end token, then zero padding out to [length]. */
     fun encode(text: String, length: Int = CONTEXT): LongArray {
         val clean = Normalizer.normalize(text, Normalizer.Form.NFC).replace(SPACES, " ").lowercase()
         val tokens = ArrayList<Int>()
-        tokens.add(START)
+        tokens.add(start)
         for (piece in PIECES.findAll(clean)) tokens.addAll(bpe(piece.value))
         val body = tokens.take(length - 1)
         return LongArray(length) { i ->
             when {
                 i < body.size -> body[i].toLong()
-                i == body.size -> END.toLong()
+                i == body.size -> end.toLong()
                 else -> 0L
             }
         }
@@ -59,7 +64,7 @@ class ClipTokenizer(vocab: List<String>, merges: List<String>) {
                 i++
             }
         }
-        symbols.map { ids[it] ?: END }
+        symbols.map { ids[it] ?: end }
     }
 
     /** GPT-2's byte-to-printable-character table, which CLIP's vocabulary is written in. */
@@ -76,8 +81,6 @@ class ClipTokenizer(vocab: List<String>, merges: List<String>) {
 
     companion object {
         const val CONTEXT = 77
-        private const val START = 49406
-        private const val END = 49407
         private const val END_OF_WORD = "</w>"
         private val SPACES = Regex("\\s+")
         private val PIECES = Regex("'s|'t|'re|'ve|'m|'ll|'d|[\\p{L}]+|[\\p{N}]|[^\\s\\p{L}\\p{N}]+")
