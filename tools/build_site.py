@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from release import APK_VERSION, VERSION, since
+from release import APK_VERSION, VERSION, since, since_any
 from sound_pages import NAMES as SOUND_NAMES, ORDER as SOUND_ORDER, SOUNDS
 from sticker_pages import HUB, MAKER, NEW_YEAR, SEND
 from meme_pages import DESI, DRAWN, FUN, IN_APP, MORNING, NIGHT, SEND_AR, SHOWS, said
@@ -65,7 +65,7 @@ REVISED = {
     # 26 Dec 2026: version 0.6, with optional ads.
     **{p: "2026-12-26" for p in ["faq/", "how-it-works/"]},
     # 31 Dec 2026: the privacy policy says how 0.9 will look for new versions.
-    "privacy/": "2026-12-31",
+    "privacy/": "2027-01-02",
     # 31 Dec 2026: version 0.8 is on Google Play.
     **{p: "2026-12-31" for p in ["", "changelog/", "download/", "features/"]},
     # 25 Dec 2026: sound stickers to hear and download, in six languages, and a taste of them on each sound guide.
@@ -2496,19 +2496,19 @@ privacy_body = article(
     "privacy/", "Privacy policy",
     "Privacy policy",
     f"""<p class="byline" style="margin-top:0">Effective <time datetime="{updated("privacy/")}">{day_text(updated("privacy/"))}</time>, for Sticker Search for Android, version 0.5 and later.</p>
-<div class="answer"><strong>In short</strong>Your stickers, searches, tags and the names you give people never leave your phone. Up to version 0.5 the app has no ads and no internet permission at all. {since("0.10", "Since version 0.10 there are a few ads while you browse, which one switch in Settings turns off; versions 0.6 to 0.9 ask first. With ads off there are none and the app stays offline. With ads on, Google AdMob supplies them and receives", "From version 0.6 ads are optional: the app asks once. If you say no, there are none and the app stays offline. If you say yes, Google AdMob supplies them and receives")} the data described under <a href="#ads">Ads</a>.</div>""",
+<div class="answer"><strong>In short</strong>Your stickers, searches, tags and the names you give people never leave your phone. Up to version 0.5 the app has no ads and no internet permission at all. {since_any("0.10", "Since version 0.10 there are a few ads while you browse, which one switch in Settings turns off; versions 0.6 to 0.9 ask first. With ads off there are none and the app stays offline. With ads on, Google AdMob supplies them and receives", "From version 0.6 ads are optional: the app asks once. If you say no, there are none and the app stays offline. If you say yes, Google AdMob supplies them and receives")} the data described under <a href="#ads">Ads</a>.</div>""",
     f"""<h2>What the app reads, and why</h2>
 <div class="table-wrap"><table>
 <tr><th>What</th><th>Why</th><th>Where it stays</th></tr>
 <tr><td>The sticker folders you choose</td><td>To read the text on your stickers, work out what they show and group them by face, so you can search them. Access is read-only, through Android's folder picker.</td><td>An index in the app's private storage on your phone</td></tr>
 <tr><td>Photos, audio files and videos you pick</td><td>Only the ones you choose with Android's own pickers, to make a sound sticker.</td><td>The app's private storage</td></tr>
 <tr><td>The microphone</td><td>Only while you record a sound for a sticker, and only if you allow it.</td><td>The app's private storage, once you save the recording</td></tr>
-{since("0.10", "<tr><td>What is said in a sound you made</td><td>So that you can search for it. Your phone's own speech recognition writes it down, and only the kind that works on the phone itself is used. Android asks for the microphone permission for this; the microphone stays off.</td><td>The app's private storage</td></tr>", "")}<tr><td>Words you type for a sticker to say</td><td>Spoken by a text-to-speech voice that is installed on your phone. Voices that need the internet are not offered.</td><td>The app's private storage, once you save the sticker</td></tr>
+{since_any("0.10", "<tr><td>What is said in a sound you made</td><td>So that you can search for it. Your phone's own speech recognition writes it down, and only the kind that works on the phone itself is used. Android asks for the microphone permission for this; the microphone stays off.</td><td>The app's private storage</td></tr>", "")}<tr><td>Words you type for a sticker to say</td><td>Spoken by a text-to-speech voice that is installed on your phone. Voices that need the internet are not offered.</td><td>The app's private storage, once you save the sticker</td></tr>
 <tr><td>Your tags, names you give to faces, searches and settings</td><td>To make search work the way you set it up.</td><td>The app's private storage</td></tr>
 </table></div>
 <p>Text recognition, picture search and face grouping use models built into the app and run on the phone. None of it is uploaded, and the developer runs no server: there is no account, no analytics and no crash reporting by Sticker Search.</p>
 <h2 id="ads">Ads, from version 0.6</h2>
-<p>{since("0.10", "Ads are optional. <strong>From version 0.10</strong> they are on when you install the app, and <strong>Settings &gt; Ads &gt; Show ads</strong> turns them off. There are none the first time you use it. If you chose <strong>No ads</strong> in an earlier version, they stay off. <strong>Versions 0.6 to 0.9</strong> show them only if you chose <strong>Show ads</strong>. While ads are off, Google's ad library is not started and nothing is sent to it, and everything in the app is open to you.", "Ads are optional. The app shows them only if you choose <strong>Show ads</strong>. Until then, and if you choose <strong>No ads</strong>, Google's ad library is not started and nothing is sent to it, and everything in the app is open to you.")}</p>
+<p>{since_any("0.10", "Ads are optional. <strong>From version 0.10</strong> they are on when you install the app, and <strong>Settings &gt; Ads &gt; Show ads</strong> turns them off. There are none the first time you use it. If you chose <strong>No ads</strong> in an earlier version, they stay off. <strong>Versions 0.6 to 0.9</strong> show them only if you chose <strong>Show ads</strong>. While ads are off, Google's ad library is not started and nothing is sent to it, and everything in the app is open to you.", "Ads are optional. The app shows them only if you choose <strong>Show ads</strong>. Until then, and if you choose <strong>No ads</strong>, Google's ad library is not started and nothing is sent to it, and everything in the app is open to you.")}</p>
 <p>With ads on, they appear in your sticker list and in the Sounds tab: one in the list in version 0.6, and one every couple of screens from version 0.7. From version 0.8 there can also be one under a sticker you open. There are none in search results, the sticker keyboard, the search sheet or your chats. They come from Google AdMob, which collects and uses, on Google's own terms:</p>
 <ul>
 <li>your phone's advertising ID and similar app identifiers;</li>
@@ -2538,7 +2538,7 @@ privacy_body = article(
     ["how-it-works/", "send-stickers-with-any-keyboard/", "download/", "faq/"],
 )
 privacy_ld = [
-    article_ld("privacy/", "Sticker Search privacy policy", since("0.6", "Your stickers, searches and tags never leave your phone. " + since("0.10", "What Google receives when ads are on, and how to turn them off.", "What Google receives if you say yes to ads, and how to change your mind."), "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it."), "assets/app/privacy.webp", "WebPage", APP_REF),
+    article_ld("privacy/", "Sticker Search privacy policy", since("0.6", "Your stickers, searches and tags never leave your phone. " + since_any("0.10", "What Google receives when ads are on, and how to turn them off.", "What Google receives if you say yes to ads, and how to change your mind."), "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it."), "assets/app/privacy.webp", "WebPage", APP_REF),
     crumbs_ld([("", "Home"), ("privacy/", "Privacy policy")]),
 ]
 
@@ -2964,7 +2964,7 @@ page("changelog/", "What's New in Sticker Search (Changelog)",
      "Release notes for every version of Sticker Search, the free WhatsApp sticker search and sound sticker maker for Android, newest first.",
      changelog_body, changelog_ld, card=(since("0.9", f"Version {VERSION}: in 16 languages", None) or since("0.8", f"Version {VERSION}: desi memes, 30 MB smaller", since("0.7", f"Version {VERSION}: a new look and a moving guide", since("0.6", f"Version {VERSION}: a smoother button, optional ads", since("0.5", f"Version {VERSION}: send as many as you like", f"Version {VERSION}: sound stickers")))), "What's new in Sticker Search", "sounds-tab", ["fire", "speaker", "micLoud"]))
 page("privacy/", "Privacy Policy – Sticker Search",
-     since("0.6", "Your stickers, searches and tags never leave your phone. " + since("0.10", "What Google receives when ads are on, and how to turn them off.", "What Google receives if you say yes to ads, and how to change your mind."), "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it."),
+     since("0.6", "Your stickers, searches and tags never leave your phone. " + since_any("0.10", "What Google receives when ads are on, and how to turn them off.", "What Google receives if you say yes to ads, and how to change your mind."), "Sticker Search collects and shares no data. Everything runs on your phone, and the app has no internet permission, so nothing can leave it."),
      privacy_body, privacy_ld, card=(since("0.6", "Stickers stay on the phone · no account", "No internet permission · no account"), "Sticker Search privacy policy", "privacy", ["lock", "ghost"]))
 
 OLD, THIS = "find-old-whatsapp-stickers/", "find-this-sticker/"

@@ -2,7 +2,7 @@
 
 What changed in each version of Sticker Search, newest first. Downloads are on the [releases page](https://github.com/krisgarg25/whatsapp-sticker-search/releases).
 
-## 0.10 — Sounds that get there, and can be found (not released yet)
+## 0.10 — Sounds that get there, and can be found (2 January 2027)
 
 **Sound stickers in WhatsApp**
 

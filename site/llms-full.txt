@@ -1870,12 +1870,12 @@ Summary: Get Sticker Search from Google Play, or as an APK: the free WhatsApp st
 
 By Kris Garg, maker of Sticker Search. Updated 1 January 2027.
 
-Short answer: Install Sticker Search from Google Play. It is free, with optional ads, and needs Android 10 or newer. If you can't use the Play Store, the same version is here as an APK.
+Short answer: Install Sticker Search from Google Play. It is free, with optional ads, and needs Android 10 or newer. If you can't use the Play Store, version 0.10 is here as an APK.
 
 Get it on Google Play
 - 
 
-APK 0.9 (arm64)
+APK 0.10 (arm64)
 
 ## Google Play or the APK?
 
@@ -1885,7 +1885,7 @@ APK 0.9 (arm64)
 
 | Installing | One tap | Android asks you to allow installs from your browser first | 
 
-| What you get | Version 0.9, for your phone's processor | Version 0.9, and you pick the file | 
+| What you get | Version 0.9, for your phone's processor | Version 0.10, and you pick the file | 
 
 Pick one and stay with it. Google Play signs the app with its own key, so Android won't install one copy over the other: to switch you have to uninstall first, and that clears your tags, the names you gave to faces and your sound stickers.
 
@@ -1901,9 +1901,9 @@ Pick one and stay with it. Google Play signs the app with its own key, so Androi
 
 | File | For | 
 
-| StickerSearch-0.9-arm64.apk | Almost every phone from the last few years | 
+| StickerSearch-0.10-arm64.apk | Almost every phone from the last few years | 
 
-| StickerSearch-0.9-arm32.apk | Older 32-bit phones | 
+| StickerSearch-0.10-arm32.apk | Older 32-bit phones | 
 
 - Download the APK on your phone and open it from your notifications or the Downloads app.
 
@@ -2240,15 +2240,15 @@ Latest: version 0.9The app speaks 16 languages and understands searches in them,
 URL: https://stickersearch.krisgarg.in/privacy/
 
 Title: Privacy Policy – Sticker Search
-Summary: Your stickers, searches and tags never leave your phone. What Google receives if you say yes to ads, and how to change your mind.
+Summary: Your stickers, searches and tags never leave your phone. What Google receives when ads are on, and how to turn them off.
 
 # Privacy policy
 
-By Kris Garg, maker of Sticker Search. Updated 31 December 2026.
+By Kris Garg, maker of Sticker Search. Updated 2 January 2027.
 
-Effective 31 December 2026, for Sticker Search for Android, version 0.5 and later.
+Effective 2 January 2027, for Sticker Search for Android, version 0.5 and later.
 
-In shortYour stickers, searches, tags and the names you give people never leave your phone. Up to version 0.5 the app has no ads and no internet permission at all. From version 0.6 ads are optional: the app asks once. If you say no, there are none and the app stays offline. If you say yes, Google AdMob supplies them and receives the data described under Ads.
+In shortYour stickers, searches, tags and the names you give people never leave your phone. Up to version 0.5 the app has no ads and no internet permission at all. Since version 0.10 there are a few ads while you browse, which one switch in Settings turns off; versions 0.6 to 0.9 ask first. With ads off there are none and the app stays offline. With ads on, Google AdMob supplies them and receives the data described under Ads.
 
 ## What the app reads, and why
 
@@ -2260,6 +2260,7 @@ In shortYour stickers, searches, tags and the names you give people never leave 
 
 | The microphone | Only while you record a sound for a sticker, and only if you allow it. | The app's private storage, once you save the recording | 
 
+| What is said in a sound you made | So that you can search for it. Your phone's own speech recognition writes it down, and only the kind that works on the phone itself is used. Android asks for the microphone permission for this; the microphone stays off. | The app's private storage | 
 | Words you type for a sticker to say | Spoken by a text-to-speech voice that is installed on your phone. Voices that need the internet are not offered. | The app's private storage, once you save the sticker | 
 
 | Your tags, names you give to faces, searches and settings | To make search work the way you set it up. | The app's private storage | 
@@ -2268,7 +2269,7 @@ Text recognition, picture search and face grouping use models built into the app
 
 ## Ads, from version 0.6
 
-Ads are optional. The app shows them only if you choose Show ads. Until then, and if you choose No ads, Google's ad library is not started and nothing is sent to it, and everything in the app is open to you.
+Ads are optional. From version 0.10 they are on when you install the app, and Settings > Ads > Show ads turns them off. There are none the first time you use it. If you chose No ads in an earlier version, they stay off. Versions 0.6 to 0.9 show them only if you chose Show ads. While ads are off, Google's ad library is not started and nothing is sent to it, and everything in the app is open to you.
 
 With ads on, they appear in your sticker list and in the Sounds tab: one in the list in version 0.6, and one every couple of screens from version 0.7. From version 0.8 there can also be one under a sticker you open. There are none in search results, the sticker keyboard, the search sheet or your chats. They come from Google AdMob, which collects and uses, on Google's own terms:
 

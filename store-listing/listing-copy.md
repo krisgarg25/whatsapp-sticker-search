@@ -10,21 +10,21 @@ Other languages (Hindi, Indonesian, Arabic, Spanish, Brazilian Portuguese, Turki
 ## App name
 
 ```
-Sticker Search: Sound Stickers
+Sticker Search: Find Stickers
 ```
 
-30 of 30. Keeps the brand first and adds the newest thing people are searching for. Alternative without the sound angle: `Sticker Search: Find Stickers`.
+29 of 30. Says what the app is for. It was "Sound Stickers" until 2 January 2027: Play showed the app 4,300 times in 28 days and 33 people installed it, though 3 in 10 who opened the page did.
 
 ## Short description
 
 ```
-Find WhatsApp stickers by text, picture or face. Sound sticker maker included.
+Find any WhatsApp sticker by text, picture or face. On your phone, no cloud.
 ```
 
 ## Full description
 
 ```
-Sticker Search finds the right WhatsApp sticker in seconds. Search your stickers by the words on them, by what they show, or by who is in them, and send as many as you like without leaving the chat. You can also make sound stickers: stickers that play your voice, a song or any sound when they are tapped.
+Sticker Search finds any WhatsApp sticker you were sent, in seconds. Search by the words on it, what it shows, or whose face is in it. The search runs on your phone: no cloud, no account, and your stickers are never uploaded. It also makes stickers that play your voice or a song.
 
 SEARCH STICKERS THREE WAYS
 
