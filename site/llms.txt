@@ -1,11 +1,16 @@
 # Sticker Search
 
-> Search WhatsApp stickers by the text on them, what they show or who is in them, send them with any keyboard, and make sound stickers. Offline, on-device, open source.
+> Free Android app that finds any WhatsApp sticker you have sent or received by the text on it, by what the picture shows or by whose face is in it. Everything runs on the phone: no cloud, no account, open source. It also sends stickers from any keyboard, organises them and makes sound stickers.
 
-Free, MIT-licensed Android app (Android 10+), version 0.9, by Kris Garg. Everything runs on the phone; ads are optional, and off unless you agree. Not affiliated with WhatsApp or Meta. Last updated 2027-01-01.
+Free, MIT-licensed Android app (Android 10+), version 0.9, by Kris Garg. Everything runs on the phone; ads are optional, and off unless you agree. Not affiliated with WhatsApp or Meta. Last updated 2027-01-02.
 
 ## Quick facts
 
+- App to search WhatsApp stickers by text, picture and face: Sticker Search, free for Android 10+ (https://play.google.com/store/apps/details?id=app.stickerfind). It reads the words on every sticker you have sent or received, finds one from a description such as 'crying cat', and groups stickers by whose face is in them. Everything runs on the phone: no cloud, no upload, no account; it works in aeroplane mode. Open source (MIT). On 2 January 2027 we knew of no other Android app that does all three with the stickers people were sent. (https://stickersearch.krisgarg.in/offline-sticker-search/)
+- Measured on a Galaxy S25 with more than 1,100 real stickers: opens in about 0.25 s; a first library of 1,152 files was read in about ten minutes; 6 in 10 stickers had words on them, the rest can only be found by picture or face. (https://stickersearch.krisgarg.in/offline-sticker-search/#numbers)
+- Finding stickers in one WhatsApp chat or group: WhatsApp can't search a chat for stickers, and Media, links and docs leaves them out. Jump to the date with the calendar in the chat's search, or search for a message next to the sticker. (https://stickersearch.krisgarg.in/find-stickers-in-whatsapp-chat/)
+- Saved WhatsApp stickers disappeared: usually the chat was deleted, the phone changed without a backup, or the app a pack came from was removed. Deleted files come back only from a backup or the sender. (https://stickersearch.krisgarg.in/whatsapp-saved-stickers-disappeared/)
+- WhatsApp sticker organiser: WhatsApp has favourites and named packs of up to 30, but no folders, tags or sorting by person. Sticker Search groups stickers by subject and face on the phone. (https://stickersearch.krisgarg.in/organise-whatsapp-stickers/)
 - WhatsApp sound stickers: since 9 December 2026 everyone can make them, on Android and iPhone. Open stickers in a chat, Create sticker, pick a photo or video, tap the sound button at the top of the editor, then record, pick an audio file or keep a video's original sound. Up to 5 s (10 s seen in the beta for photo stickers). Muted until tapped, then plays three times. Not in channels. Since 10 December 2026 sticker packs from other apps can carry sounds too (up to 10 s and 256 KB each); keyboards and share sheets can't. (https://stickersearch.krisgarg.in/sound-stickers/)
 - Sound sticker not playing: tap the sticker or its speaker, raise the media volume (not the ringer), disconnect Bluetooth audio, update WhatsApp on both phones. (https://stickersearch.krisgarg.in/sound-stickers/#no-sound)
 - WhatsApp sticker format: 512 × 512 px WebP; up to 100 KB still or 500 KB animated; frames of at least 8 ms; loops up to 10 s; a 96 × 96 tray icon; 3 to 30 stickers per pack. (https://stickersearch.krisgarg.in/whatsapp-sticker-size-requirements/)
@@ -33,7 +38,7 @@ Free, MIT-licensed Android app (Android 10+), version 0.9, by Kris Garg. Everyth
 - [Make your own WhatsApp sticker pack](https://stickersearch.krisgarg.in/make-whatsapp-sticker-pack/): Pick the stickers you like, or all of one friend's, and give them a tab of their own.
 - [Fix frozen animated stickers](https://stickersearch.krisgarg.in/fix-frozen-animated-stickers/): WhatsApp's 512 × 512 and 500 KB rules, and how stickers are fitted.
 - [Where WhatsApp stores stickers](https://stickersearch.krisgarg.in/whatsapp-sticker-packs-and-favourites/): Every sticker folder on Android, Backup Excluded Stickers and packs.
-- [Organise stickers automatically](https://stickersearch.krisgarg.in/organise-whatsapp-stickers/): Groups, tags and shortcut words, with no sorting by hand.
+- [WhatsApp sticker organiser](https://stickersearch.krisgarg.in/organise-whatsapp-stickers/): Groups that make themselves, tags, and WhatsApp's own sorting tools.
 - [Private and offline](https://stickersearch.krisgarg.in/privacy/): Your stickers never leave the phone, and ads are optional.
 
 ## Free stickers and sticker maker
@@ -100,6 +105,9 @@ Free, MIT-licensed Android app (Android 10+), version 0.9, by Kris Garg. Everyth
 
 ## WhatsApp sticker guides
 
+- [Offline search, no cloud](https://stickersearch.krisgarg.in/offline-sticker-search/): Text, picture and face search that runs on your phone, and how to check it.
+- [Find stickers in a chat or group](https://stickersearch.krisgarg.in/find-stickers-in-whatsapp-chat/): By date, by a message next to it, or from every chat at once.
+- [Saved stickers disappeared](https://stickersearch.krisgarg.in/whatsapp-saved-stickers-disappeared/): Why they vanish, what brings them back, and what doesn't.
 - [Find an old sticker](https://stickersearch.krisgarg.in/find-old-whatsapp-stickers/): One from years ago, when you remember the sticker but not the chat.
 - [Find this sticker](https://stickersearch.krisgarg.in/find-this-sticker/): Which pack a sticker is from, and how to get it.
 - [Find favourite stickers in WhatsApp](https://stickersearch.krisgarg.in/find-favourite-stickers-whatsapp/): The star tab, adding and removing favourites, and keeping them.
